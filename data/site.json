@@ -1,0 +1,11 @@
+{
+  "name": { "ar": "الصالح للكمبيوتر", "en": "Al-Saleh Computer" },
+  "siteUrl": "https://example.com",
+  "email": "omaredutech@gmail.com",
+  "facebook": "",
+  "phones": [
+    { "id": "sales", "display": "0122 998 2512", "wa": "201229982512" },
+    { "id": "service", "display": "0128 276 8275", "wa": "201282768275" }
+  ],
+  "categories": ["laptops", "desktops", "accessories", "monitors"]
+}

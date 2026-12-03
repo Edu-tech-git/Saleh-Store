@@ -1,0 +1,393 @@
+'use strict';
+// Server-side page rendering (Arabic + English). No dependencies.
+const T = require('./i18n');
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const jsonAttr = o => esc(JSON.stringify(o));
+
+const I = {
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.5z"/></svg>',
+  search: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
+  filt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+  sort: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>',
+  laptop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>',
+  desktop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="13" height="12" rx="1.5"/><path d="M8 20h5M16 9h5v9h-5z"/></svg>',
+  access: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0V8zM12 17v4"/></svg>',
+  monitor: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>',
+  wrench: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4L15 12l-3-3 2.7-2.7z"/></svg>',
+  cart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h3l2.5 12h10L21 7H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>',
+  reset: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>'
+};
+const CAT_ICON = { laptops: I.laptop, desktops: I.desktop, accessories: I.access, monitors: I.monitor };
+
+function makeCtx(lang, site, products, opts = {}) {
+  const t = T[lang];
+  const pub = products.filter(p => p.published !== false);
+  const siteUrl = (process.env.SITE_URL || opts.siteUrl || '').replace(/\/$/, '');
+  const ctx = {
+    lang, t, site, products: pub, isStatic: !!opts.isStatic, siteUrl, v: opts.v || '1',
+    url: (p = '/') => (lang === 'en' ? (p === '/' ? '/en/' : '/en' + p) : p),
+    other: (p = '/') => (lang === 'en' ? p : (p === '/' ? '/en/' : '/en' + p)),
+    pick: o => (o && typeof o === 'object' ? (o[lang] ?? o.ar) : o),
+    wa(num, msg) { return `https://wa.me/${num}` + (msg ? `?text=${encodeURIComponent(msg)}` : ''); },
+    waSales(msg) { return ctx.wa(site.phones[0].wa, msg); },
+    waService(msg) { return ctx.wa(site.phones[1].wa, msg); }
+  };
+  return ctx;
+}
+
+function catCount(ctx, c) { return ctx.products.filter(p => p.category === c).length; }
+
+function head(ctx, o) {
+  const { t, lang } = ctx;
+  const path = o.path || '/';
+  const og = o.image || '/img/probook-front.webp';
+  const canon = ctx.siteUrl ? `<link rel="canonical" href="${esc(ctx.siteUrl + (lang === 'en' ? '/en' + (path === '/' ? '/' : path) : path))}">` : '';
+  const arUrl = path;
+  const enUrl = path === '/' ? '/en/' : '/en' + path;
+  const hre = ctx.siteUrl
+    ? `<link rel="alternate" hreflang="ar" href="${esc(ctx.siteUrl + arUrl)}"><link rel="alternate" hreflang="en" href="${esc(ctx.siteUrl + enUrl)}"><link rel="alternate" hreflang="x-default" href="${esc(ctx.siteUrl + arUrl)}">`
+    : '';
+  const fonts = lang === 'ar'
+    ? ['cairo-arabic', 'cairo-latin', 'tajawal-arabic-400', 'tajawal-arabic-500', 'tajawal-arabic-700', 'tajawal-latin-700']
+    : ['cairo-latin', 'tajawal-latin-400', 'tajawal-latin-500', 'tajawal-latin-700'];
+  return `<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(o.title)}</title>
+<meta name="description" content="${esc(o.desc)}">
+<meta name="theme-color" content="#D90429">
+<meta name="al-api" content="${ctx.isStatic ? 0 : 1}">
+${canon}${hre}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(ctx.pick(ctx.site.name))}">
+<meta property="og:title" content="${esc(o.title)}">
+<meta property="og:description" content="${esc(o.desc)}">
+<meta property="og:locale" content="${lang === 'ar' ? 'ar_EG' : 'en_US'}">
+${ctx.siteUrl ? `<meta property="og:image" content="${esc(ctx.siteUrl + og)}">` : ''}
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+${fonts.map(f => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
+<link rel="stylesheet" href="/css/style.css?v=${ctx.v}">
+${o.preloadImg ? `<link rel="preload" as="image" href="${o.preloadImg}" fetchpriority="high">` : ''}
+${(o.ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
+</head>`;
+}
+
+function header(ctx, cur) {
+  const { t } = ctx;
+  const links = [['home', '/'], ['products', '/products'], ['maintenance', '/maintenance'], ['contact', '/contact']];
+  const a = (k, p, cls = '') => `<a href="${ctx.url(p)}"${cur === k ? ' aria-current="page"' : ''}>${t.nav[k]}</a>`;
+  return `<header class="header">
+<div class="container">
+  <a class="logo" href="${ctx.url('/')}" aria-label="${esc(ctx.pick(ctx.site.name))}"><img src="/img/logo-horizontal.webp" width="360" height="111" alt="${esc(ctx.pick(ctx.site.name))}"></a>
+  <nav class="nav" aria-label="${t.menu}">${links.map(([k, p]) => a(k, p)).join('')}</nav>
+  <div class="h-actions">
+    <a class="icon-btn" href="${ctx.url('/products')}#q" aria-label="${t.search}">${I.search}</a>
+    <a class="icon-btn lang" href="${ctx.other(ctx._path || '/')}" hreflang="${ctx.lang === 'ar' ? 'en' : 'ar'}" lang="${ctx.lang === 'ar' ? 'en' : 'ar'}" aria-label="${t.langSwitchLabel}">${t.langSwitch}</a>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="${t.menu}">${I.menu}</button>
+  </div>
+</div>
+<nav class="drawer" id="drawer" aria-label="${t.menu}">${links.map(([k, p]) => a(k, p)).join('')}</nav>
+</header>`;
+}
+
+function footer(ctx) {
+  const { t, site } = ctx; const f = t.footer;
+  const ph = site.phones;
+  const fb = site.facebook
+    ? `<a class="f-chip round fb" href="${esc(site.facebook)}" rel="noopener" aria-label="${f.fb}">${I.fb}</a>`
+    : `<span class="f-chip round fb" role="img" aria-label="${f.fbSoon}">${I.fb}</span>`;
+  return `<footer class="footer" data-vid="flame">
+<img class="bgvid" src="/img/poster-flame.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+<span class="bgshade"></span>
+<div class="container">
+  <div class="f-logo"><img src="/img/logo-footer.webp" width="400" height="212" alt="${esc(ctx.pick(site.name))}" loading="lazy"><div class="tagline"><span>${f.tag}</span></div></div>
+  <div class="f-cols">
+    <div class="f-col"><h2>${f.pages}</h2>
+      <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a></div>
+    <div class="f-col"><h2>${f.cats}</h2>
+      ${site.categories.map(c => `<a href="${ctx.url('/products')}?cat=${c}">${t.cats[c]}</a>`).join('')}</div>
+  </div>
+  <div class="f-row">
+    ${ph.map(p => `<a class="f-chip num" href="${ctx.wa(p.wa, '')}" rel="noopener" aria-label="${f.wa} ${p.display}">${I.wa}<span class="ltr">${p.display}</span></a>`).join('')}
+    <a class="f-chip round mail" href="mailto:${esc(site.email)}" aria-label="${f.email}">${I.mail}</a>
+    ${fb}
+  </div>
+  <div class="f-copy">© ${new Date().getFullYear()} ${esc(ctx.pick(site.name))} | ${f.rights}</div>
+</div>
+</footer>`;
+}
+
+function layout(ctx, o, body) {
+  ctx._path = o.path || '/';
+  const { t } = ctx;
+  return `<!doctype html>
+<html lang="${t.htmlLang}" dir="${t.dir}">
+${head(ctx, o)}
+<body>
+<a class="skip" href="#main">${t.skip}</a>
+${header(ctx, o.cur)}
+<main id="main">
+${body}
+</main>
+${footer(ctx)}
+<script src="/js/app.js?v=${ctx.v}" defer></script>
+${o.script ? `<script src="${o.script}?v=${ctx.v}" defer></script>` : ''}
+</body>
+</html>`;
+}
+
+function mediaHero(kind, cls, inner, poster, eager) {
+  return `<section class="${cls}" data-vid="${kind}">
+<img class="bgvid" src="${poster}" width="960" height="540" alt="" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>
+<span class="bgshade"></span>
+${inner}
+</section>`;
+}
+
+function waBtn(ctx, msg, label, cls = '', track = '') {
+  return `<a class="btn btn-wa js-wa ${cls}" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(track)}">${I.wa}<span>${label}</span></a>`;
+}
+
+// ----- product pieces -----
+function chipsFor(ctx, p, v) {
+  const t = ctx.t.product;
+  return [t.cpuChip, t.ramChip(v.ram), p.storage, t.screenChip, t.gpuChip[v.gpu]];
+}
+function versionButtons(ctx, p, idPrefix) {
+  return `<div class="vsel" role="group" aria-label="${ctx.t.product.chooseVersion}">${p.versions.map((v, i) =>
+    `<button type="button" data-ver="${esc(v.id)}" aria-pressed="${i === 0}" data-msg="${esc(ctx.pick(v.msg))}" data-chips="${jsonAttr(chipsFor(ctx, p, v))}">${esc(ctx.pick(v.label))}<small>${esc(ctx.pick(v.sub))}</small></button>`).join('')}</div>`;
+}
+function badges(ctx, cls) {
+  const t = ctx.t.product;
+  return `<span class="p-badge">${t.new}</span><span class="p-cond">${t.cond}</span>`;
+}
+
+function productCard(ctx, p, i, lvl = 3) {
+  const t = ctx.t, tp = t.product;
+  const v = p.versions[0];
+  const img = p.images[0];
+  const href = ctx.url('/product/' + p.slug);
+  return `<article class="p-card" data-card="${esc(p.id)}" data-order="${i}">
+<a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${img.thumb || img.src}" srcset="${img.thumb} 600w, ${img.src.replace('.webp', '-800.webp')} 800w, ${img.src} 1200w" sizes="(min-width:1024px) 380px, (min-width:768px) 45vw, 92vw" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="lazy" decoding="async">${p.isNew ? badges(ctx) : ''}</a>
+<div class="p-body">
+<span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
+<h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
+${versionButtons(ctx, p)}
+<div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
+<div class="p-foot">
+<a class="btn btn-wa js-wa" href="${esc(ctx.waSales(ctx.pick(v.msg)))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.ask}</span></a>
+<a class="btn btn-more" href="${href}">${tp.details}</a>
+</div>
+<div class="msgprev">${tp.readyMsg} <b data-msg>"${esc(ctx.pick(v.msg))}"</b></div>
+<div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>${tp.inStore}</span><span>${tp.price}</span></div>
+</div>
+</article>`;
+}
+
+// ----- pages -----
+function home(ctx) {
+  const { t } = ctx, h = t.home;
+  const cats = ctx.site.categories;
+  const catCards = cats.map(c => {
+    const n = catCount(ctx, c);
+    const sub = n ? `${n} ${n === 1 ? t.count1 : t.countN}` : t.soon;
+    return `<a class="cat" href="${ctx.url('/products')}?cat=${c}"><span class="ic">${CAT_ICON[c]}</span><b>${t.cats[c]}</b><span>${sub}</span></a>`;
+  }).join('') + '';
+  const pills = [`<a class="f-pill on" href="${ctx.url('/products')}">${h.all} <span class="n">${ctx.products.length}</span></a>`]
+    .concat(cats.filter(c => catCount(ctx, c)).map(c => `<a class="f-pill" href="${ctx.url('/products')}?cat=${c}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`)).join('');
+  const hero = mediaHero('hero', 'hero', `<div class="container"><div class="hero-copy">
+<h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
+<p>${h.p}</p>
+<div class="hero-cta"><a class="btn btn-main" href="${ctx.url('/products')}">${h.shop}</a><a class="btn btn-ghost js-wa" href="${esc(ctx.waSales(t.cta.msg))}" rel="noopener" data-track="hero">${I.wa}${h.wa}</a></div>
+<div class="hero-stats"><div><b>${h.stat1}</b><span>${h.stat1s}</span></div><div><b>${h.stat2}</b><span>${h.stat2s}</span></div></div>
+</div></div>`, '/img/poster-hero.webp', true);
+  const body = `${hero}
+<section class="section"><div class="container">
+<div class="sec-head"><h2>${h.catsH}</h2><a href="${ctx.url('/products')}">${h.allCats}</a></div>
+<div class="cats">${catCards}</div></div></section>
+<section class="section"><div class="container">
+<div class="sec-head"><h2>${h.newH}</h2><a href="${ctx.url('/products')}">${h.allProducts}</a></div>
+<div class="filters-row">${pills}</div>
+<div class="pgrid">${ctx.products.map((p, i) => productCard(ctx, p, i)).join('')}</div></div></section>
+<div class="container"><section class="services"><h2>${h.srvH}</h2><p>${h.srvP}</p><div class="srv-list">
+<div class="srv"><span class="ic">${I.wrench}</span><div><b>${h.srv1}</b><span>${h.srv1s}</span></div></div>
+<div class="srv"><span class="ic">${I.cart}</span><div><b>${h.srv2}</b><span>${h.srv2s}</span></div></div></div></section>
+${ctaStrip(ctx)}</div>`;
+  const ld = [orgLd(ctx)];
+  return layout(ctx, { title: h.title, desc: h.desc, path: '/', cur: 'home', preloadImg: '/img/poster-hero.webp', ld }, body);
+}
+
+function ctaStrip(ctx) {
+  const c = ctx.t.cta;
+  return `<section class="cta-strip"><h3>${c.h}</h3><p>${c.p}</p><a class="btn btn-red js-wa" href="${esc(ctx.waSales(c.msg))}" rel="noopener" data-track="cta">${I.wa}${c.btn}</a></section>`;
+}
+
+function innerHero(ctx, cur, crumb, h1a, h1b, p) {
+  return mediaHero('flame', 'ihero', `<div class="container"><div class="crumbs"><a href="${ctx.url('/')}">${ctx.t.nav.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${crumb}</b></div><h1>${h1a}<br><span class="hl">${h1b}</span></h1><p>${p}</p></div>`, '/img/poster-flame.webp', false).replace(' loading="lazy"', ' fetchpriority="high"');
+}
+
+function facet(title, name, opts) {
+  if (!opts.length) return '';
+  return `<div class="fg" role="group" aria-label="${title}"><div class="fg-h">${title}</div>${opts.map(o => `<label class="opt${o.n ? '' : ' off'}"><input type="checkbox" name="${name}" value="${esc(o.v)}"> ${esc(o.l)} <em>${o.n}</em></label>`).join('')}</div>`;
+}
+
+function catalogData(ctx) {
+  const tp = ctx.t.products;
+  return ctx.products.map((p, i) => ({
+    id: p.id, order: i, cat: p.category, brand: p.brand, cpu: p.cpuFamily, storage: p.storage,
+    ram: [...new Set(p.versions.map(v => v.ram))], gpu: [...new Set(p.versions.map(v => v.gpu))],
+    versions: p.versions.map(v => ({ id: v.id, ram: v.ram, gpu: v.gpu })),
+    name: p.name,
+    text: [p.name, p.brand, p.cpu, p.cpuFamily, p.storage, ...p.versions.flatMap(v => [ctx.pick(v.label), ctx.pick(v.sub), v.ram + 'gb'])].join(' ').toLowerCase()
+  }));
+}
+
+function listing(ctx) {
+  const { t } = ctx, tp = t.products;
+  const P = ctx.products;
+  const uniq = (fn) => { const m = new Map(); P.forEach(p => fn(p).forEach(v => m.set(v, (m.get(v) || 0) + 1))); return [...m]; };
+  const cats = uniq(p => [p.category]).map(([v, n]) => ({ v, l: t.cats[v], n }));
+  const brands = uniq(p => [p.brand]).map(([v, n]) => ({ v, l: v, n }));
+  const cpus = uniq(p => [p.cpuFamily]).map(([v, n]) => ({ v, l: v, n }));
+  const rams = uniq(p => [...new Set(p.versions.map(v => v.ram))]).sort((a, b) => b[0] - a[0]).map(([v, n]) => ({ v: String(v), l: ctx.lang === 'ar' ? `${v} جيجا` : `${v}GB`, n }));
+  const stor = uniq(p => [p.storage]).map(([v, n]) => ({ v, l: v, n }));
+  const gpus = uniq(p => [...new Set(p.versions.map(v => v.gpu))]).map(([v, n]) => ({ v, l: v === 'none' ? tp.gpuNone : tp.gpuAmd2, n }));
+  const catalog = { lang: ctx.lang, items: catalogData(ctx), s: { count1: tp.countWord, countN: tp.countWords, show: tp.show, empty: tp.empty, clear: tp.clear, chips: t.js.chips, filter: tp.filter, gpu: { none: tp.gpuNone, amd2: tp.gpuAmd2 }, ram: ctx.lang === 'ar' ? ' جيجا' : 'GB' } };
+  const body = `${innerHero(ctx, 'products', t.nav.products, tp.h1a, tp.h1b, tp.p)}
+<div class="container">
+<div class="listing">
+<div class="dim" data-dim></div>
+<aside class="sheet" id="filters" aria-label="${tp.filterH}">
+<div class="grab"></div>
+<div class="sh-head"><h2>${tp.filterH}</h2><button type="button" data-clear>${tp.clear}</button></div>
+<form class="sh-body" id="filter-form">
+${facet(tp.fCat, 'cat', cats)}${facet(tp.fBrand, 'brand', brands)}${facet(tp.fCpu, 'cpu', cpus)}${facet(tp.fRam, 'ram', rams)}${facet(tp.fStorage, 'storage', stor)}${facet(tp.fGpu, 'gpu', gpus)}
+</form>
+<div class="sh-foot"><button type="button" class="b" data-close>${tp.cancel}</button><button type="button" class="a" data-close data-show>${tp.show} <span data-n>${P.length}</span> ${tp.resultsWord}</button></div>
+</aside>
+<div class="results">
+<form class="search" role="search" id="search-form"><svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><label class="sr-only" for="q">${t.search}</label><input id="q" name="q" type="search" placeholder="${tp.searchPh}" autocomplete="off"></form>
+<div class="toolbar"><button type="button" class="tb on filter-open" data-open aria-controls="filters">${I.filt}${tp.filter} <span class="cnt" data-fcount hidden>0</span></button>
+<label class="tb">${I.sort}<span class="sr-only">${tp.sort}</span><select id="sort" aria-label="${tp.sort}"><option value="new">${tp.sort}: ${tp.sortNew}</option><option value="name">${tp.sort}: ${tp.sortName}</option></select></label></div>
+<div class="chips" data-chips></div>
+<p class="count" aria-live="polite" data-count><b>${P.length}</b> ${P.length === 1 ? tp.countWord : tp.countWords}</p>
+<div class="pgrid" data-grid>${P.map((p, i) => productCard(ctx, p, i, 2)).join('')}</div>
+<p class="empty" data-empty hidden>${tp.empty}</p>
+${ctaStrip(ctx)}
+</div></div></div>
+<script type="application/json" id="catalog">${JSON.stringify(catalog).replace(/</g, '\\u003c')}</script>`;
+  return layout(ctx, { title: tp.title, desc: tp.desc, path: '/products', cur: 'products', script: '/js/listing.js', preloadImg: '/img/poster-flame.webp', ld: [orgLd(ctx)] }, body);
+}
+
+function productPage(ctx, p) {
+  const { t } = ctx, tp = t.product;
+  const v = p.versions[0];
+  const title = ctx.pick(p.title);
+  const galleryImgs = p.images;
+  const faqs = p.faq.map((f, i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(ctx.pick(f.q))}${I.chev.replace('<svg', '<svg')}</summary><div class="a">${esc(ctx.pick(f.a))}</div></details>`).join('');
+  const long = ctx.pick(p.long).map(b => `${b.h ? `<h3>${esc(b.h)}</h3>` : ''}<p>${esc(b.p)}</p>`).join('');
+  const others = ctx.products.filter(x => x.id !== p.id && x.category === p.category).slice(0, 3);
+  const soonCard = `<div class="soon-card"><span class="p-cat">${t.soon}</span><h3>${tp.similarSoon}</h3></div>`;
+  const similar = others.length ? `<div class="pgrid">${others.map((o, i) => productCard(ctx, o, i)).join('')}</div>` : `<div class="similar">${soonCard}${soonCard}</div>`;
+  const msg = ctx.pick(v.msg);
+  const body = `<div class="container">
+<nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}?cat=${p.category}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.name)}</b></nav>
+<div class="pp" data-product="${esc(p.id)}">
+<div class="gal" data-gallery>
+<div class="gal-main"><div class="g-badges">${p.isNew ? badges(ctx) : ''}</div>
+${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir="l" aria-label="${ctx.lang === 'ar' ? tp.next : tp.prev}">${I.left}</button><button type="button" class="g-arrow next" data-dir="r" aria-label="${ctx.lang === 'ar' ? tp.prev : tp.next}">${I.right}</button><span class="g-count" data-count>1 / ${galleryImgs.length}</span>` : ''}
+<img data-main src="${galleryImgs[0].src}" srcset="${galleryImgs[0].thumb} 600w, ${galleryImgs[0].src.replace('.webp', '-800.webp')} 800w, ${galleryImgs[0].src} 1200w" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async"></div>
+<div class="thumbs">${galleryImgs.map((im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-src="${im.src}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${im.thumb}" width="168" height="126" alt="" loading="lazy"></button>`).join('')}</div>
+</div>
+<div class="pt">
+<span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
+<h1>${esc(title)}</h1>
+<div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
+<div class="fg-h">${tp.chooseVersion}</div>
+${versionButtons(ctx, p)}
+<div class="price-row"><b>${tp.price}</b><span>${tp.priceHint}</span></div>
+<p class="short">${esc(ctx.pick(p.short))}</p>
+<div class="p-foot buy"><a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.order}</span></a></div>
+<div class="msgprev">${tp.readyMsg} <b data-msg>"${esc(msg)}"</b> ${tp.readyHint}</div>
+</div></div>
+<section class="sec2"><h2>${tp.specsH}</h2><div class="tbl">
+<div><span>${tp.rModel}</span><b>${esc(p.name)}</b></div>
+<div><span>${tp.rCpu}</span><b>${esc(p.cpu)} (${tp.gen6})</b></div>
+<div><span>${tp.rRam}</span><b>${tp.ramBoth}</b></div>
+<div><span>${tp.rStorage}</span><b>${esc(p.storage)}</b></div>
+<div><span>${tp.rGpu}</span><b>${tp.gpuBoth}</b></div>
+<div><span>${tp.rScreen}</span><b>${p.screen} ${tp.inch}</b></div>
+<div><span>${tp.rCond}</span><b>${tp.condUsed}</b></div></div></section>
+<section class="sec2"><h2>${tp.descH}</h2><div class="long">${long}</div></section>
+<section class="sec2"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>
+<section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>
+</div>
+<div class="stickybar"><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.order}</span></a></div>`;
+  const ld = [orgLd(ctx), {
+    '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand },
+    description: ctx.pick(p.short), image: p.images.map(i => (ctx.siteUrl || '') + i.src), category: t.cats[p.category], itemCondition: 'https://schema.org/UsedCondition'
+  }];
+  return layout(ctx, { title: `${p.name} | ${ctx.pick(ctx.site.name)}`, desc: ctx.pick(p.short).slice(0, 200), path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', image: p.images[0].src, ld }, body);
+}
+
+function maintenance(ctx) {
+  const { t } = ctx, m = t.maint;
+  const svc = [[I.laptop, m.s1, m.s1s], [I.desktop, m.s2, m.s2s], [I.reset, m.s3, m.s3s], [I.bolt, m.s4, m.s4s]]
+    .map(([ic, a, b]) => `<div class="svc"><span class="ic">${ic}</span><div><b>${a}</b><span>${b}</span></div></div>`).join('');
+  const steps = [[m.st1, m.st1s], [m.st2, m.st2s], [m.st3, m.st3s], [m.st4, m.st4s]]
+    .map(([a, b], i) => `<div class="step"><span class="n"><span class="ltr">${i + 1}</span></span><div><b>${a}</b><span>${b}</span></div></div>`).join('');
+  const faqs = m.faq.map((f, i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${f[0]}${I.chev}</summary><div class="a">${f[1]}</div></details>`).join('');
+  const body = `${innerHero(ctx, 'maintenance', t.nav.maintenance, m.h1a, m.h1b, m.p)}
+<div class="container">
+<section class="sec2"><div class="sec-head"><h2>${m.fixH}</h2></div><div class="svc-list">${svc}</div></section>
+<section class="sec2"><div class="sec-head"><h2>${m.startH}</h2></div><div class="steps">${steps}</div></section>
+<section class="sec2"><div class="sec-head"><h2>${m.faqH}</h2></div>${faqs}</section>
+<section class="redcta"><h3>${m.ctaH}</h3><p>${m.ctaP}</p><a class="btn btn-main js-wa" href="${esc(ctx.waService(m.msg))}" rel="noopener" data-track="maintenance">${I.wa}${m.ctaBtn}</a></section>
+</div>`;
+  const ld = [orgLd(ctx), { '@context': 'https://schema.org', '@type': 'Service', name: m.h1a + ' ' + m.h1b, provider: { '@type': 'Organization', name: ctx.pick(ctx.site.name) } }];
+  return layout(ctx, { title: m.title, desc: m.desc, path: '/maintenance', cur: 'maintenance', preloadImg: '/img/poster-flame.webp', ld }, body);
+}
+
+function contact(ctx) {
+  const { t, site } = ctx, c = t.contact;
+  const card = (cls, icon, title, sub, href) => href
+    ? `<a class="c-card js-wa" href="${esc(href)}" rel="noopener" data-track="contact"><span class="ic ${cls}">${icon}</span><div><b>${title}</b><span class="ltr">${sub}</span></div></a>`
+    : `<div class="c-card off"><span class="ic ${cls}">${icon}</span><div><b>${title}</b><span>${sub}</span></div></div>`;
+  const body = `${innerHero(ctx, 'contact', t.nav.contact, c.h1a, c.h1b, c.p)}
+<div class="container"><div class="contact-list">
+${card('wa', I.wa, c.sales, site.phones[0].display, ctx.waSales(c.salesMsg))}
+${card('wa', I.wa, c.service, site.phones[1].display, ctx.waService(c.serviceMsg))}
+<a class="c-card" href="mailto:${esc(site.email)}"><span class="ic mail">${I.mail}</span><div><b>${c.mail}</b><span class="ltr">${esc(site.email)}</span></div></a>
+${site.facebook ? `<a class="c-card" href="${esc(site.facebook)}" rel="noopener"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span class="ltr">Facebook</span></div></a>` : `<div class="c-card off"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span>${c.fbSoon}</span></div></div>`}
+</div></div>`;
+  return layout(ctx, { title: c.title, desc: c.desc, path: '/contact', cur: 'contact', preloadImg: '/img/poster-flame.webp', ld: [orgLd(ctx)] }, body);
+}
+
+function notFound(ctx) {
+  const n = ctx.t.nf;
+  const body = `<div class="container notfound"><h1><span class="ltr">404</span></h1><h2>${n.h}</h2><p>${n.p}</p><p><a class="btn btn-red" href="${ctx.url('/')}">${n.back}</a></p></div>`;
+  return layout(ctx, { title: n.title, desc: n.p, path: '/', cur: '' }, body);
+}
+
+function orgLd(ctx) {
+  const s = ctx.site;
+  return {
+    '@context': 'https://schema.org', '@type': 'ComputerStore', name: ctx.pick(s.name),
+    telephone: '+' + s.phones[0].wa, email: s.email, url: ctx.siteUrl || undefined,
+    image: ctx.siteUrl ? ctx.siteUrl + '/img/logo-horizontal.webp' : undefined,
+    contactPoint: s.phones.map(p => ({ '@type': 'ContactPoint', telephone: '+' + p.wa, contactType: p.id === 'sales' ? 'sales' : 'customer support', availableLanguage: ['ar', 'en'] }))
+  };
+}
+
+module.exports = { makeCtx, home, listing, productPage, maintenance, contact, notFound, esc };

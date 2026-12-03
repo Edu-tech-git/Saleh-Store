@@ -1,0 +1,12 @@
+body{font-family:system-ui,'Tajawal',sans-serif;background:#FBF7F7;margin:0;color:#1A1B22}
+header{display:flex;justify-content:space-between;align-items:center;background:#D90429;color:#fff;padding:14px 20px}
+header a{color:#fff}h1{margin:0;font-size:20px}main{max-width:860px;margin:0 auto;padding:16px}
+section{background:#fff;border:1px solid #F1E4E6;border-radius:16px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:17px}label{display:block;margin:8px 0;font-weight:700;font-size:14px}
+input,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;font:inherit;box-sizing:border-box}
+textarea{font-family:ui-monospace,monospace;font-size:13px}
+button{background:#D90429;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+button.ghost{background:#fff;color:#D90429;border:1px solid #D90429}button.del{background:#555}
+.item{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F5ECED;flex-wrap:wrap}
+.item b{flex:1;min-width:160px}.row{display:flex;gap:8px}.hint{color:#6B7280;font-size:13px}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #F5ECED;text-align:start;font-size:14px}

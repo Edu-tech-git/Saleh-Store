@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم | الصالح للكمبيوتر</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/admin/admin.css"></head>
+<body>
+<header><h1>لوحة التحكم</h1><a href="/">فتح الموقع</a></header>
+<main>
+<section><h2>المنتجات</h2><div id="list"></div>
+<button id="new" type="button">+ منتج جديد (نسخة من أول منتج)</button></section>
+<section id="editor" hidden><h2 id="etitle"></h2>
+<p class="hint">عدّل بيانات المنتج (JSON) واضغط حفظ. الصور: ارفع الصورة من الأسفل وانسخ المسار إلى images.</p>
+<textarea id="json" dir="ltr" spellcheck="false" rows="24"></textarea>
+<div class="row"><button id="save" type="button">حفظ</button><button id="cancel" type="button" class="ghost">إلغاء</button></div>
+<p id="msg" role="status"></p></section>
+<section><h2>رفع صورة</h2><input type="file" id="file" accept="image/jpeg,image/png,image/webp"><p id="up" dir="ltr"></p></section>
+<section><h2>بيانات التواصل</h2>
+<label>البريد الإلكتروني <input id="email" dir="ltr"></label>
+<label>رابط فيسبوك <input id="fb" dir="ltr" placeholder="https://facebook.com/..."></label>
+<label>واتساب مبيعات (عرض) <input id="p0d" dir="ltr"></label><label>واتساب مبيعات (دولي بدون +) <input id="p0w" dir="ltr"></label>
+<label>واتساب صيانة (عرض) <input id="p1d" dir="ltr"></label><label>واتساب صيانة (دولي بدون +) <input id="p1w" dir="ltr"></label>
+<button id="saveSite" type="button">حفظ البيانات</button><p id="smsg" role="status"></p></section>
+<section><h2>ضغطات زر واتساب</h2><div id="clicks"></div></section>
+</main><script src="/admin/admin.js"></script></body></html>
