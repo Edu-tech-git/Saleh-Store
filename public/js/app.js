@@ -10,8 +10,9 @@
   });
   // decorative background videos (never shown with controls)
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var save = navigator.connection && navigator.connection.saveData;
-  // Respecting reduced-motion / saveData: no video is attached, the poster <img class="bgvid"> stays visible (never blank).
+  var cn = navigator.connection || {};
+  var save = !!cn.saveData, slow = /(^|-)2g$/.test(cn.effectiveType || '');
+  // Reduced-motion: no video is attached (saveData and slow links still play, with the small file), the poster <img class="bgvid"> stays visible (never blank).
   var vids = [];
   function kick(v) {
     if (!v || !v.__on) return;
@@ -20,8 +21,8 @@
   }
   function kickAll() { vids.forEach(kick); }
   function attach(el) {
-    if (el.__v || reduce || save) return; el.__v = 1;
-    var kind = el.getAttribute('data-vid'), big = window.innerWidth > 700;
+    if (el.__v || reduce) return; el.__v = 1;
+    var kind = el.getAttribute('data-vid'), big = window.innerWidth > 700 && !save && !slow;
     var base = BASE + '/video/' + (kind === 'hero' ? 'hero' : 'flame') + '-' + (big ? 'lg' : 'sm') + '.mp4';
     var v = d.createElement('video');
     v.className = 'bgvid'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
