@@ -27,6 +27,10 @@ const I = {
   bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>'
 };
 const CAT_ICON = { laptops: I.laptop, desktops: I.desktop, accessories: I.access, monitors: I.monitor };
+// Category links land on /products/?cat=... . This tiny script runs the moment the grid is parsed, so
+// the first paint is already filtered: no flash of every product, and the right state even when a
+// browser still holds an older listing.js. listing.js re-applies the same filter a moment later.
+const PRE_FILTER = String.raw`(function(){try{var p=new URLSearchParams(location.search),h=(location.hash||'').replace(/^#/,'');if(h.indexOf('=')>-1)new URLSearchParams(h.replace(/^\?/,'')).forEach(function(v,k){if(!p.has(k))p.append(k,v)});var cats=p.getAll('cat').filter(Boolean);if(!cats.length)return;var grid=document.querySelector('[data-grid]');if(!grid)return;var S=JSON.parse(document.getElementById('catalog').textContent).s;var shown=0;[].forEach.call(grid.querySelectorAll('[data-card]'),function(c){var ok=cats.indexOf(c.getAttribute('data-cat'))>-1;c.hidden=!ok;if(ok)shown++;});cats.forEach(function(v){var i=document.querySelector('#filter-form input[name="cat"][value="'+String(v).replace(/["\\]/g,'\\$&')+'"]');if(i){i.checked=true;if(i.parentNode&&i.parentNode.className.indexOf('off')>-1)i.parentNode.className='opt';}});var cnt=document.querySelector('[data-count]');if(cnt)cnt.innerHTML='<b>'+shown+'</b> '+(shown===1?S.count1:S.countN);var fc=document.querySelector('[data-fcount]');if(fc){fc.textContent=cats.length;fc.hidden=false;}var dn=document.querySelectorAll('[data-n]');[].forEach.call(dn,function(e){e.textContent=shown;});var empty=document.querySelector('[data-empty]');if(empty){empty.hidden=shown>0;grid.hidden=shown===0;}}catch(e){}})();`;
 
 // The site can live under a path prefix (GitHub project pages, e.g. /Saleh-Store).
 // Derived from SITE_URL's path, or set explicitly with BASE_PATH.
@@ -198,7 +202,7 @@ function productCard(ctx, p, i, lvl = 3) {
   const v = p.versions[0];
   const img = p.images[0];
   const href = ctx.url('/product/' + p.slug);
-  return `<article class="p-card" data-card="${esc(p.id)}" data-order="${i}">
+  return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}">
 <a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${ctx.asset(img.thumb)} 600w, ${ctx.asset(img.src.replace('.webp', '-800.webp'))} 800w, ${ctx.asset(img.src)} 1200w" sizes="(min-width:1024px) 380px, (min-width:768px) 45vw, 92vw" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="lazy" decoding="async">${p.isNew ? badges(ctx) : ''}</a>
 <div class="p-body">
 <span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
@@ -310,7 +314,8 @@ ${facet(tp.fCat, 'cat', cats)}${facet(tp.fBrand, 'brand', brands)}${facet(tp.fCp
 <div class="empty" data-empty hidden role="status"><b>${tp.emptyH}</b><span>${tp.empty}</span><button type="button" class="btn btn-red" data-empty-clear>${tp.clear}</button></div>
 ${ctaStrip(ctx)}
 </div></div></div>
-<script type="application/json" id="catalog">${JSON.stringify(catalog).replace(/</g, '\\u003c')}</script>`;
+<script type="application/json" id="catalog">${JSON.stringify(catalog).replace(/</g, '\\u003c')}</script>
+<script>${PRE_FILTER}</script>`;
   return layout(ctx, { title: tp.title, desc: tp.desc, path: '/products', cur: 'products', script: '/js/listing.js', preloadImg: '/img/poster-hero.webp', ld: [orgLd(ctx)] }, body);
 }
 
@@ -414,4 +419,4 @@ function orgLd(ctx) {
   };
 }
 
-module.exports = { makeCtx, basePath, home, listing, productPage, maintenance, contact, notFound, esc };
+module.exports = { makeCtx, basePath, home, listing, productPage, maintenance, contact, notFound, esc, PRE_FILTER };

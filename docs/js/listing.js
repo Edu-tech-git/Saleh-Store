@@ -113,11 +113,72 @@
   d.querySelector('[data-clear]').addEventListener('click', clearAll);
   var emptyClear = d.querySelector('[data-empty-clear]');
   if (emptyClear) emptyClear.addEventListener('click', clearAll);
-  function open(o) { sheet.classList.toggle('open', o); dim.classList.toggle('open', o); d.body.style.overflow = o ? 'hidden' : ''; }
+  var closeTimer = null, desktopMQ = window.matchMedia ? window.matchMedia('(min-width:1024px)') : null;
+  function open(o) {
+    clearTimeout(closeTimer);
+    sheet.classList.remove('dragging');
+    sheet.style.transform = '';
+    dim.style.opacity = '';
+    sheet.classList.toggle('open', o); dim.classList.toggle('open', o);
+    d.body.style.overflow = o ? 'hidden' : '';
+  }
   d.querySelector('[data-open]').addEventListener('click', function () { open(true); });
   d.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { open(false); }); });
   dim.addEventListener('click', function () { open(false); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+
+  // Drag the sheet down to close: the grab bar and the sheet header move with the finger, a short
+  // drag springs back, a long or fast one dismisses. Sheet layout only (below 1024px the sidebar
+  // becomes a sticky column, where dragging is off).
+  function sheetMode() {
+    if (desktopMQ && desktopMQ.matches) return false;
+    return !!sheet && window.getComputedStyle(sheet).position === 'fixed';
+  }
+  var drag = { on: false, id: null, el: null, y0: 0, x0: 0, dy: 0, t0: 0, moved: false };
+  function dragStart(e) {
+    if (drag.on || !sheetMode() || !sheet.classList.contains('open')) return;
+    if (e.target.closest && e.target.closest('button,a,input,label,select,textarea')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag.on = true; drag.id = e.pointerId; drag.el = e.currentTarget;
+    drag.y0 = e.clientY; drag.x0 = e.clientX; drag.dy = 0; drag.t0 = Date.now(); drag.moved = false;
+    sheet.classList.add('dragging');
+    try { drag.el.setPointerCapture(e.pointerId); } catch (_) {}
+  }
+  function dragMove(e) {
+    if (!drag.on || e.pointerId !== drag.id) return;
+    var dy = e.clientY - drag.y0, dx = e.clientX - drag.x0;
+    if (!drag.moved) {
+      if (Math.abs(dy) < 4 && Math.abs(dx) < 4) return;
+      if (Math.abs(dx) > Math.abs(dy) * 1.4) { dragEnd(e, true); return; }
+      drag.moved = true;
+    }
+    drag.dy = Math.max(0, dy);
+    if (e.cancelable) e.preventDefault();
+    sheet.style.transform = 'translateY(' + drag.dy + 'px)';
+    var h = sheet.offsetHeight || 420;
+    dim.style.opacity = String(Math.max(0, 1 - drag.dy / h));
+  }
+  function dragEnd(e, cancel) {
+    if (!drag.on || (e && e.pointerId !== drag.id)) return;
+    drag.on = false;
+    try { if (drag.el) drag.el.releasePointerCapture(drag.id); } catch (_) {}
+    sheet.classList.remove('dragging');
+    dim.style.opacity = '';
+    var h = sheet.offsetHeight || 420, dy = drag.dy;
+    var v = dy / Math.max(1, Date.now() - drag.t0);
+    var dismiss = !cancel && drag.moved && (dy > Math.min(150, h * 0.3) || (v > 0.5 && dy > 40));
+    drag.dy = 0; drag.moved = false; drag.el = null;
+    if (!dismiss) { sheet.style.transform = ''; return; }
+    sheet.style.transform = 'translateY(100%)';
+    closeTimer = setTimeout(function () { open(false); }, 200);
+  }
+  [d.querySelector('.grab'), d.querySelector('.sh-head')].forEach(function (h) {
+    if (!h) return;
+    h.addEventListener('pointerdown', dragStart);
+    h.addEventListener('pointermove', dragMove);
+    h.addEventListener('pointerup', dragEnd);
+    h.addEventListener('pointercancel', function (e) { dragEnd(e, true); });
+  });
   var hash = location.hash;
   readURL(); apply();
   if (hash === '#q') q.focus();

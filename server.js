@@ -9,10 +9,14 @@ const zlib = require('zlib');
 const crypto = require('crypto');
 const store = require('./src/store');
 const routes = require('./src/routes');
+const render = require('./src/render');
 
 const PORT = +process.env.PORT || 3000;
 const PUBLIC = path.join(__dirname, 'public');
 const VERSION = String(Date.now());
+// The products page carries one small inline script (pre-paint category filter); allow exactly that
+// script in the CSP by hash instead of opening script-src up to inline code.
+const PRE_FILTER_HASH = "'sha256-" + crypto.createHash('sha256').update(render.PRE_FILTER).digest('base64') + "'";
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
@@ -25,7 +29,7 @@ const SECURITY = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Frame-Options': 'DENY',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self' " + PRE_FILTER_HASH + "; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 };
 
 // ---------- helpers ----------
