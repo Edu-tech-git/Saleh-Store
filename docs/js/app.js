@@ -11,19 +11,40 @@
   // decorative background videos (never shown with controls)
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var save = navigator.connection && navigator.connection.saveData;
+  // Respecting reduced-motion / saveData: no video is attached, the poster <img class="bgvid"> stays visible (never blank).
+  var vids = [];
+  function kick(v) {
+    if (!v || !v.__on) return;
+    if (v.ended) { try { v.currentTime = 0; } catch (_) {} }
+    if (v.paused || v.ended) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  function kickAll() { vids.forEach(kick); }
   function attach(el) {
     if (el.__v || reduce || save) return; el.__v = 1;
     var kind = el.getAttribute('data-vid'), big = window.innerWidth > 700;
     var base = BASE + '/video/' + (kind === 'hero' ? 'hero' : 'flame') + '-' + (big ? 'lg' : 'sm') + '.mp4';
     var v = d.createElement('video');
-    v.className = 'bgvid'; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+    v.className = 'bgvid'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+    v.controls = false; v.disablePictureInPicture = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
     v.setAttribute('aria-hidden', 'true'); v.setAttribute('tabindex', '-1'); v.preload = 'auto';
     v.src = base;
     var img = el.querySelector('img.bgvid');
     if (img) v.poster = img.currentSrc || img.src;
     if (img) img.after(v); else el.prepend(v);
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    v.__on = 1; vids.push(v);
+    v.addEventListener('ended', function () { try { v.currentTime = 0; } catch (_) {} kick(v); });
+    v.addEventListener('pause', function () { if (!d.hidden && !v.ended) setTimeout(function () { if (!d.hidden) kick(v); }, 50); });
+    v.addEventListener('stalled', function () { kick(v); });
+    v.addEventListener('suspend', function () { if (v.paused) kick(v); });
+    v.addEventListener('canplay', function () { kick(v); });
+    kick(v);
   }
+  d.addEventListener('visibilitychange', function () { if (!d.hidden) kickAll(); });
+  window.addEventListener('focus', kickAll);
+  window.addEventListener('pageshow', kickAll);
+  window.addEventListener('online', kickAll);
+  ['touchstart', 'click', 'scroll'].forEach(function (t) { d.addEventListener(t, kickAll, { passive: true, once: true }); });
   var els = d.querySelectorAll('[data-vid]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
