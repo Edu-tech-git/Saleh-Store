@@ -70,8 +70,10 @@ function head(ctx, o) {
   const hre = ctx.siteUrl
     ? `<link rel="alternate" hreflang="ar" href="${esc(ctx.siteUrl + arUrl)}"><link rel="alternate" hreflang="en" href="${esc(ctx.siteUrl + enUrl)}"><link rel="alternate" hreflang="x-default" href="${esc(ctx.siteUrl + arUrl)}">`
     : '';
+  // Preload only the faces used above the fold: Cairo carries body + h1/h2 (primary), Tajawal the
+  // small UI text that shows in the first screen (hero stats, category labels/counts).
   const fonts = lang === 'ar'
-    ? ['cairo-arabic', 'cairo-latin', 'tajawal-arabic-400', 'tajawal-arabic-500', 'tajawal-arabic-700', 'tajawal-latin-700']
+    ? ['cairo-arabic', 'cairo-latin', 'tajawal-arabic-400', 'tajawal-arabic-500', 'tajawal-arabic-700']
     : ['cairo-latin', 'tajawal-latin-400', 'tajawal-latin-500', 'tajawal-latin-700'];
   return `<head>
 <meta charset="utf-8">
