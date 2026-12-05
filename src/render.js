@@ -107,8 +107,8 @@ function footer(ctx) {
   const fb = site.facebook
     ? `<a class="f-chip round fb" href="${esc(site.facebook)}" rel="noopener" aria-label="${f.fb}">${I.fb}</a>`
     : `<span class="f-chip round fb" role="img" aria-label="${f.fbSoon}">${I.fb}</span>`;
-  return `<footer class="footer" data-vid="flame">
-<img class="bgvid" src="/img/poster-flame.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+  return `<footer class="footer" data-vid="hero">
+<img class="bgvid" src="/img/poster-hero.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
 <span class="bgshade"></span>
 <div class="container">
   <div class="f-logo"><img src="/img/logo-footer.webp" width="400" height="212" alt="${esc(ctx.pick(site.name))}" loading="lazy"><div class="tagline"><span>${f.tag}</span></div></div>
@@ -206,12 +206,12 @@ function home(ctx) {
   }).join('') + '';
   const pills = [`<a class="f-pill on" href="${ctx.url('/products')}">${h.all} <span class="n">${ctx.products.length}</span></a>`]
     .concat(cats.filter(c => catCount(ctx, c)).map(c => `<a class="f-pill" href="${ctx.url('/products')}?cat=${c}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`)).join('');
-  const hero = mediaHero('hero', 'hero', `<div class="container"><div class="hero-copy">
+  const hero = mediaHero('flame', 'hero', `<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
 <p>${h.p}</p>
 <div class="hero-cta"><a class="btn btn-main" href="${ctx.url('/products')}">${h.shop}</a><a class="btn btn-ghost js-wa" href="${esc(ctx.waSales(t.cta.msg))}" rel="noopener" data-track="hero">${I.wa}${h.wa}</a></div>
 <div class="hero-stats"><div><b>${h.stat1}</b><span>${h.stat1s}</span></div><div><b>${h.stat2}</b><span>${h.stat2s}</span></div></div>
-</div></div>`, '/img/poster-hero.webp', true);
+</div></div>`, '/img/poster-flame.webp', true);
   const body = `${hero}
 <section class="section"><div class="container">
 <div class="sec-head"><h2>${h.catsH}</h2><a href="${ctx.url('/products')}">${h.allCats}</a></div>
@@ -225,7 +225,7 @@ function home(ctx) {
 <div class="srv"><span class="ic">${I.cart}</span><div><b>${h.srv2}</b><span>${h.srv2s}</span></div></div></div></section>
 ${ctaStrip(ctx)}</div>`;
   const ld = [orgLd(ctx)];
-  return layout(ctx, { title: h.title, desc: h.desc, path: '/', cur: 'home', preloadImg: '/img/poster-hero.webp', ld }, body);
+  return layout(ctx, { title: h.title, desc: h.desc, path: '/', cur: 'home', preloadImg: '/img/poster-flame.webp', ld }, body);
 }
 
 function ctaStrip(ctx) {
@@ -234,7 +234,7 @@ function ctaStrip(ctx) {
 }
 
 function innerHero(ctx, cur, crumb, h1a, h1b, p) {
-  return mediaHero('flame', 'ihero', `<div class="container"><div class="crumbs"><a href="${ctx.url('/')}">${ctx.t.nav.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${crumb}</b></div><h1>${h1a}<br><span class="hl">${h1b}</span></h1><p>${p}</p></div>`, '/img/poster-flame.webp', false).replace(' loading="lazy"', ' fetchpriority="high"');
+  return mediaHero('hero', 'ihero', `<div class="container"><div class="crumbs"><a href="${ctx.url('/')}">${ctx.t.nav.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${crumb}</b></div><h1>${h1a}<br><span class="hl">${h1b}</span></h1><p>${p}</p></div>`, '/img/poster-hero.webp', false).replace(' loading="lazy"', ' fetchpriority="high"');
 }
 
 function facet(title, name, opts) {
@@ -287,7 +287,7 @@ ${facet(tp.fCat, 'cat', cats)}${facet(tp.fBrand, 'brand', brands)}${facet(tp.fCp
 ${ctaStrip(ctx)}
 </div></div></div>
 <script type="application/json" id="catalog">${JSON.stringify(catalog).replace(/</g, '\\u003c')}</script>`;
-  return layout(ctx, { title: tp.title, desc: tp.desc, path: '/products', cur: 'products', script: '/js/listing.js', preloadImg: '/img/poster-flame.webp', ld: [orgLd(ctx)] }, body);
+  return layout(ctx, { title: tp.title, desc: tp.desc, path: '/products', cur: 'products', script: '/js/listing.js', preloadImg: '/img/poster-hero.webp', ld: [orgLd(ctx)] }, body);
 }
 
 function productPage(ctx, p) {
@@ -356,7 +356,7 @@ function maintenance(ctx) {
 <section class="redcta"><h3>${m.ctaH}</h3><p>${m.ctaP}</p><a class="btn btn-main js-wa" href="${esc(ctx.waService(m.msg))}" rel="noopener" data-track="maintenance">${I.wa}${m.ctaBtn}</a></section>
 </div>`;
   const ld = [orgLd(ctx), { '@context': 'https://schema.org', '@type': 'Service', name: m.h1a + ' ' + m.h1b, provider: { '@type': 'Organization', name: ctx.pick(ctx.site.name) } }];
-  return layout(ctx, { title: m.title, desc: m.desc, path: '/maintenance', cur: 'maintenance', preloadImg: '/img/poster-flame.webp', ld }, body);
+  return layout(ctx, { title: m.title, desc: m.desc, path: '/maintenance', cur: 'maintenance', preloadImg: '/img/poster-hero.webp', ld }, body);
 }
 
 function contact(ctx) {
@@ -371,7 +371,7 @@ ${card('wa', I.wa, c.service, site.phones[1].display, ctx.waService(c.serviceMsg
 <a class="c-card" href="mailto:${esc(site.email)}"><span class="ic mail">${I.mail}</span><div><b>${c.mail}</b><span class="ltr">${esc(site.email)}</span></div></a>
 ${site.facebook ? `<a class="c-card" href="${esc(site.facebook)}" rel="noopener"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span class="ltr">Facebook</span></div></a>` : `<div class="c-card off"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span>${c.fbSoon}</span></div></div>`}
 </div></div>`;
-  return layout(ctx, { title: c.title, desc: c.desc, path: '/contact', cur: 'contact', preloadImg: '/img/poster-flame.webp', ld: [orgLd(ctx)] }, body);
+  return layout(ctx, { title: c.title, desc: c.desc, path: '/contact', cur: 'contact', preloadImg: '/img/poster-hero.webp', ld: [orgLd(ctx)] }, body);
 }
 
 function notFound(ctx) {
