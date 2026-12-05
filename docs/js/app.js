@@ -1,6 +1,8 @@
 (function () {
   'use strict';
   var d = document;
+  var baseEl = d.querySelector('meta[name="al-base"]');
+  var BASE = baseEl ? (baseEl.getAttribute('content') || '') : '';
   // mobile drawer
   var mb = d.querySelector('.menu-btn'), dr = d.getElementById('drawer');
   if (mb && dr) mb.addEventListener('click', function () {
@@ -12,7 +14,7 @@
   function attach(el) {
     if (el.__v || reduce || save) return; el.__v = 1;
     var kind = el.getAttribute('data-vid'), big = window.innerWidth > 700;
-    var base = '/video/' + (kind === 'hero' ? 'hero' : 'flame') + '-' + (big ? 'lg' : 'sm') + '.mp4';
+    var base = BASE + '/video/' + (kind === 'hero' ? 'hero' : 'flame') + '-' + (big ? 'lg' : 'sm') + '.mp4';
     var v = d.createElement('video');
     v.className = 'bgvid'; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
     v.setAttribute('aria-hidden', 'true'); v.setAttribute('tabindex', '-1'); v.preload = 'auto';
@@ -49,6 +51,6 @@
   d.addEventListener('click', function (e) {
     var a = e.target.closest('.js-wa'); if (!a || !api || api.content !== '1' || !navigator.sendBeacon) return;
     var body = JSON.stringify({ product: a.getAttribute('data-track') || '', version: a.getAttribute('data-ver') || '', lang: d.documentElement.lang, page: location.pathname });
-    navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }));
+    navigator.sendBeacon(BASE + '/api/track', new Blob([body], { type: 'application/json' }));
   });
 })();

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
-Sitemap: https://edu-tech-git.github.io/sitemap.xml
+Sitemap: https://edu-tech-git.github.io/Saleh-Store/sitemap.xml

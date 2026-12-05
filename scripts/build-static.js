@@ -21,6 +21,6 @@ for (const p of routes.allPaths(products)) {
 fs.writeFileSync(path.join(dist, '404.html'), routes.render('/nope', site, products, { isStatic: true, v, siteUrl }).html);
 fs.writeFileSync(path.join(dist, 'robots.txt'), routes.robots(siteUrl));
 if (siteUrl) fs.writeFileSync(path.join(dist, 'sitemap.xml'), routes.sitemap(siteUrl, products));
-fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), routes.manifest(site));
+fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), routes.manifest(site, siteUrl));
 fs.writeFileSync(path.join(dist, '_headers'), `/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=31536000, immutable\n/video/*\n  Cache-Control: public, max-age=31536000, immutable\n/css/*\n  Cache-Control: public, max-age=31536000\n/js/*\n  Cache-Control: public, max-age=31536000\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 console.log('Static site written to', dist);

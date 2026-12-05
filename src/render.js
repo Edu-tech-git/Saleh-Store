@@ -28,14 +28,28 @@ const I = {
 };
 const CAT_ICON = { laptops: I.laptop, desktops: I.desktop, accessories: I.access, monitors: I.monitor };
 
+// The site can live under a path prefix (GitHub project pages, e.g. /Saleh-Store).
+// Derived from SITE_URL's path, or set explicitly with BASE_PATH.
+function basePath(siteUrl) {
+  const explicit = process.env.BASE_PATH;
+  if (explicit) return explicit === '/' ? '' : '/' + explicit.replace(/^\/+|\/+$/g, '');
+  if (!siteUrl) return '';
+  try {
+    const p = new URL(siteUrl).pathname.replace(/\/+$/, '');
+    return p === '' || p === '/' ? '' : p;
+  } catch (e) { return ''; }
+}
+
 function makeCtx(lang, site, products, opts = {}) {
   const t = T[lang];
   const pub = products.filter(p => p.published !== false);
   const siteUrl = (process.env.SITE_URL || opts.siteUrl || '').replace(/\/$/, '');
+  const base = basePath(siteUrl);
   const ctx = {
-    lang, t, site, products: pub, isStatic: !!opts.isStatic, siteUrl, v: opts.v || '1',
-    url: (p = '/') => (lang === 'en' ? (p === '/' ? '/en/' : '/en' + p) : p),
-    other: (p = '/') => (lang === 'en' ? p : (p === '/' ? '/en/' : '/en' + p)),
+    lang, t, site, products: pub, isStatic: !!opts.isStatic, siteUrl, v: opts.v || '1', base,
+    asset: (p = '/') => base + p,
+    url: (p = '/') => base + (lang === 'en' ? (p === '/' ? '/en/' : '/en' + p) : p),
+    other: (p = '/') => base + (lang === 'en' ? p : (p === '/' ? '/en/' : '/en' + p)),
     pick: o => (o && typeof o === 'object' ? (o[lang] ?? o.ar) : o),
     wa(num, msg) { return `https://wa.me/${num}` + (msg ? `?text=${encodeURIComponent(msg)}` : ''); },
     waSales(msg) { return ctx.wa(site.phones[0].wa, msg); },
@@ -66,6 +80,7 @@ function head(ctx, o) {
 <meta name="description" content="${esc(o.desc)}">
 <meta name="theme-color" content="#D90429">
 <meta name="al-api" content="${ctx.isStatic ? 0 : 1}">
+<meta name="al-base" content="${ctx.base}">
 ${canon}${hre}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(ctx.pick(ctx.site.name))}">
@@ -73,12 +88,12 @@ ${canon}${hre}
 <meta property="og:description" content="${esc(o.desc)}">
 <meta property="og:locale" content="${lang === 'ar' ? 'ar_EG' : 'en_US'}">
 ${ctx.siteUrl ? `<meta property="og:image" content="${esc(ctx.siteUrl + og)}">` : ''}
-<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
-<link rel="apple-touch-icon" href="/img/icon-180.png">
-<link rel="manifest" href="/manifest.webmanifest">
-${fonts.map(f => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
-<link rel="stylesheet" href="/css/style.css?v=${ctx.v}">
-${o.preloadImg ? `<link rel="preload" as="image" href="${o.preloadImg}" fetchpriority="high">` : ''}
+<link rel="icon" type="image/png" sizes="32x32" href="${ctx.asset('/img/icon-32.png')}">
+<link rel="apple-touch-icon" href="${ctx.asset('/img/icon-180.png')}">
+<link rel="manifest" href="${ctx.asset('/manifest.webmanifest')}">
+${fonts.map(f => `<link rel="preload" href="${ctx.asset('/fonts/' + f + '.woff2')}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+<link rel="stylesheet" href="${ctx.asset('/css/style.css')}?v=${ctx.v}">
+${o.preloadImg ? `<link rel="preload" as="image" href="${ctx.asset(o.preloadImg)}" fetchpriority="high">` : ''}
 ${(o.ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>`;
 }
@@ -89,7 +104,7 @@ function header(ctx, cur) {
   const a = (k, p, cls = '') => `<a href="${ctx.url(p)}"${cur === k ? ' aria-current="page"' : ''}>${t.nav[k]}</a>`;
   return `<header class="header">
 <div class="container">
-  <a class="logo" href="${ctx.url('/')}" aria-label="${esc(ctx.pick(ctx.site.name))}"><img src="/img/logo-horizontal.webp" width="360" height="111" alt="${esc(ctx.pick(ctx.site.name))}"></a>
+  <a class="logo" href="${ctx.url('/')}" aria-label="${esc(ctx.pick(ctx.site.name))}"><img src="${ctx.asset('/img/logo-horizontal.webp')}" width="360" height="111" alt="${esc(ctx.pick(ctx.site.name))}"></a>
   <nav class="nav" aria-label="${t.menu}">${links.map(([k, p]) => a(k, p)).join('')}</nav>
   <div class="h-actions">
     <a class="icon-btn" href="${ctx.url('/products')}#q" aria-label="${t.search}">${I.search}</a>
@@ -108,10 +123,10 @@ function footer(ctx) {
     ? `<a class="f-chip round fb" href="${esc(site.facebook)}" rel="noopener" aria-label="${f.fb}">${I.fb}</a>`
     : `<span class="f-chip round fb" role="img" aria-label="${f.fbSoon}">${I.fb}</span>`;
   return `<footer class="footer" data-vid="hero">
-<img class="bgvid" src="/img/poster-hero.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+<img class="bgvid" src="${ctx.asset('/img/poster-hero.webp')}" width="960" height="540" alt="" loading="lazy" decoding="async">
 <span class="bgshade"></span>
 <div class="container">
-  <div class="f-logo"><img src="/img/logo-footer.webp" width="400" height="212" alt="${esc(ctx.pick(site.name))}" loading="lazy"><div class="tagline"><span>${f.tag}</span></div></div>
+  <div class="f-logo"><img src="${ctx.asset('/img/logo-footer.webp')}" width="400" height="212" alt="${esc(ctx.pick(site.name))}" loading="lazy"><div class="tagline"><span>${f.tag}</span></div></div>
   <div class="f-cols">
     <div class="f-col"><h2>${f.pages}</h2>
       <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a></div>
@@ -141,15 +156,15 @@ ${header(ctx, o.cur)}
 ${body}
 </main>
 ${footer(ctx)}
-<script src="/js/app.js?v=${ctx.v}" defer></script>
-${o.script ? `<script src="${o.script}?v=${ctx.v}" defer></script>` : ''}
+<script src="${ctx.asset('/js/app.js')}?v=${ctx.v}" defer></script>
+${o.script ? `<script src="${ctx.asset(o.script)}?v=${ctx.v}" defer></script>` : ''}
 </body>
 </html>`;
 }
 
-function mediaHero(kind, cls, inner, poster, eager) {
+function mediaHero(ctx, kind, cls, inner, poster, eager) {
   return `<section class="${cls}" data-vid="${kind}">
-<img class="bgvid" src="${poster}" width="960" height="540" alt="" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>
+<img class="bgvid" src="${ctx.asset(poster)}" width="960" height="540" alt="" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>
 <span class="bgshade"></span>
 ${inner}
 </section>`;
@@ -179,7 +194,7 @@ function productCard(ctx, p, i, lvl = 3) {
   const img = p.images[0];
   const href = ctx.url('/product/' + p.slug);
   return `<article class="p-card" data-card="${esc(p.id)}" data-order="${i}">
-<a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${img.thumb || img.src}" srcset="${img.thumb} 600w, ${img.src.replace('.webp', '-800.webp')} 800w, ${img.src} 1200w" sizes="(min-width:1024px) 380px, (min-width:768px) 45vw, 92vw" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="lazy" decoding="async">${p.isNew ? badges(ctx) : ''}</a>
+<a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${ctx.asset(img.thumb)} 600w, ${ctx.asset(img.src.replace('.webp', '-800.webp'))} 800w, ${ctx.asset(img.src)} 1200w" sizes="(min-width:1024px) 380px, (min-width:768px) 45vw, 92vw" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="lazy" decoding="async">${p.isNew ? badges(ctx) : ''}</a>
 <div class="p-body">
 <span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
 <h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
@@ -206,7 +221,7 @@ function home(ctx) {
   }).join('') + '';
   const pills = [`<a class="f-pill on" href="${ctx.url('/products')}">${h.all} <span class="n">${ctx.products.length}</span></a>`]
     .concat(cats.filter(c => catCount(ctx, c)).map(c => `<a class="f-pill" href="${ctx.url('/products')}?cat=${c}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`)).join('');
-  const hero = mediaHero('flame', 'hero', `<div class="container"><div class="hero-copy">
+  const hero = mediaHero(ctx, 'flame', 'hero', `<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
 <p>${h.p}</p>
 <div class="hero-cta"><a class="btn btn-main" href="${ctx.url('/products')}">${h.shop}</a><a class="btn btn-ghost js-wa" href="${esc(ctx.waSales(t.cta.msg))}" rel="noopener" data-track="hero">${I.wa}${h.wa}</a></div>
@@ -234,7 +249,7 @@ function ctaStrip(ctx) {
 }
 
 function innerHero(ctx, cur, crumb, h1a, h1b, p) {
-  return mediaHero('hero', 'ihero', `<div class="container"><div class="crumbs"><a href="${ctx.url('/')}">${ctx.t.nav.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${crumb}</b></div><h1>${h1a}<br><span class="hl">${h1b}</span></h1><p>${p}</p></div>`, '/img/poster-hero.webp', false).replace(' loading="lazy"', ' fetchpriority="high"');
+  return mediaHero(ctx, 'hero', 'ihero', `<div class="container"><div class="crumbs"><a href="${ctx.url('/')}">${ctx.t.nav.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${crumb}</b></div><h1>${h1a}<br><span class="hl">${h1b}</span></h1><p>${p}</p></div>`, '/img/poster-hero.webp', false).replace(' loading="lazy"', ' fetchpriority="high"');
 }
 
 function facet(title, name, opts) {
@@ -307,8 +322,8 @@ function productPage(ctx, p) {
 <div class="gal" data-gallery>
 <div class="gal-main"><div class="g-badges">${p.isNew ? badges(ctx) : ''}</div>
 ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir="l" aria-label="${ctx.lang === 'ar' ? tp.next : tp.prev}">${I.left}</button><button type="button" class="g-arrow next" data-dir="r" aria-label="${ctx.lang === 'ar' ? tp.prev : tp.next}">${I.right}</button><span class="g-count" data-count>1 / ${galleryImgs.length}</span>` : ''}
-<img data-main src="${galleryImgs[0].src}" srcset="${galleryImgs[0].thumb} 600w, ${galleryImgs[0].src.replace('.webp', '-800.webp')} 800w, ${galleryImgs[0].src} 1200w" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async"></div>
-<div class="thumbs">${galleryImgs.map((im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-src="${im.src}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${im.thumb}" width="168" height="126" alt="" loading="lazy"></button>`).join('')}</div>
+<img data-main src="${ctx.asset(galleryImgs[0].src)}" srcset="${ctx.asset(galleryImgs[0].thumb)} 600w, ${ctx.asset(galleryImgs[0].src.replace('.webp', '-800.webp'))} 800w, ${ctx.asset(galleryImgs[0].src)} 1200w" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async"></div>
+<div class="thumbs">${galleryImgs.map((im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-src="${ctx.asset(im.src)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`).join('')}</div>
 </div>
 <div class="pt">
 <span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
@@ -390,4 +405,4 @@ function orgLd(ctx) {
   };
 }
 
-module.exports = { makeCtx, home, listing, productPage, maintenance, contact, notFound, esc };
+module.exports = { makeCtx, basePath, home, listing, productPage, maintenance, contact, notFound, esc };

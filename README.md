@@ -44,6 +44,14 @@ SITE_URL=https://alsaleh.com node scripts/build-static.js
 
 الناتج في مجلد `dist/`. ملاحظة: النسخة الثابتة لا تشمل لوحة التحكم ولا عدّاد الضغطات (يحتاجان خادم Node).
 
+لو الموقع هيستضاف على مسار فرعي (زي GitHub Pages لمشروع: `https://user.github.io/repo/`)، حط المسار جوه `SITE_URL`:
+
+```bash
+SITE_URL=https://user.github.io/repo node scripts/build-static.js
+```
+
+وقتها كل مسارات الملفات والروابط والـ canonical وhreflang والـ sitemap والـ manifest تتكتب بالمسار الفرعي الصح. تقدر تحدد المسار لوحده بـ `BASE_PATH=/repo` بدل ما تحطه في `SITE_URL`.
+
 ## الاستضافة
 
 - **الخيار الأفضل:** استضافة Node.js (مثل VPS أو Render أو Railway) وتشغيل `node server.js` — تدعم كل المزايا بما فيها لوحة التحكم.

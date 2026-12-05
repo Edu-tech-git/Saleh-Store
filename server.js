@@ -189,7 +189,10 @@ async function admin(req, res, url) {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
-    const p = url.pathname;
+    const siteUrl = (process.env.SITE_URL || '').replace(/\/$/, '');
+    const base = require('./src/render').basePath(siteUrl);
+    let p = url.pathname;
+    if (base && (p === base || p.startsWith(base + '/'))) p = p.slice(base.length) || '/';
     if (p === '/healthz') return json(res, 200, { ok: true });
     if (p === '/admin' || p.startsWith('/admin/') || p.startsWith('/api/admin/')) return admin(req, res, url);
     if (p === '/api/track' && req.method === 'POST') return track(req, res);
@@ -197,8 +200,8 @@ const server = http.createServer(async (req, res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { Allow: 'GET, HEAD' }, '');
     if (p === '/robots.txt') return send(res, 200, { 'Content-Type': MIME['.txt'] }, routes.robots(process.env.SITE_URL || ''));
     if (p === '/sitemap.xml') return send(res, 200, { 'Content-Type': MIME['.xml'] }, routes.sitemap(process.env.SITE_URL || store.site().siteUrl, store.products()));
-    if (p === '/manifest.webmanifest') return send(res, 200, { 'Content-Type': MIME['.webmanifest'], 'Cache-Control': 'public, max-age=86400' }, routes.manifest(store.site()));
-    if (p === '/favicon.ico') { res.writeHead(301, { Location: '/img/icon-32.png' }); return res.end(); }
+    if (p === '/manifest.webmanifest') return send(res, 200, { 'Content-Type': MIME['.webmanifest'], 'Cache-Control': 'public, max-age=86400' }, routes.manifest(store.site(), process.env.SITE_URL || ''));
+    if (p === '/favicon.ico') { res.writeHead(301, { Location: (base || '') + '/img/icon-32.png' }); return res.end(); }
     if (serveStatic(req, res, p)) return;
     if (/\.[a-z0-9]{2,5}$/i.test(p)) return send(res, 404, { 'Content-Type': MIME['.txt'] }, 'Not found');
     return servePage(req, res, p);

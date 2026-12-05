@@ -31,11 +31,12 @@ function allPaths(products) {
   return ar.concat(ar.map(x => (x === '/' ? '/en/' : '/en' + x)));
 }
 
-function manifest(site) {
+function manifest(site, siteUrl) {
+  const base = R.basePath((siteUrl || '').replace(/\/$/, ''));
   return JSON.stringify({
-    name: site.name.ar, short_name: site.name.ar, lang: 'ar', dir: 'rtl', start_url: '/', display: 'standalone',
+    name: site.name.ar, short_name: site.name.ar, lang: 'ar', dir: 'rtl', start_url: base + '/', display: 'standalone',
     background_color: '#FBF7F7', theme_color: '#D90429',
-    icons: [{ src: '/img/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' }]
+    icons: [{ src: base + '/img/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: base + '/img/icon-512.png', sizes: '512x512', type: 'image/png' }]
   });
 }
 function sitemap(siteUrl, products) {
