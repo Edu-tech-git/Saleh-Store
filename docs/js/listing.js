@@ -11,11 +11,43 @@
   var labels = {};
   form.querySelectorAll('.opt').forEach(function (o) { var i = o.querySelector('input'); labels[i.name + ':' + i.value] = o.childNodes[2] ? o.textContent.replace(/\d+\s*$/, '').trim() : i.value; });
 
-  function readURL() {
+  function escSel(s) { return String(s).replace(/["\\]/g, '\\$&'); }
+  function inputFor(k, v) { return form.querySelector('input[name="' + escSel(k) + '"][value="' + escSel(v) + '"]'); }
+  // A facet value can arrive from a link or a redirect even when the sidebar has no box for it
+  // (a category with no products, a stale link). Add the box so the filter still applies.
+  function ensureInput(k, v) {
+    if (inputFor(k, v)) return;
+    var peer = form.querySelector('input[name="' + escSel(k) + '"]');
+    var host = peer && peer.closest ? peer.closest('.fg') : null;
+    var text = (C.cats && C.cats[v]) || v;
+    var lab = d.createElement('label'); lab.className = 'opt';
+    var inp = d.createElement('input'); inp.type = 'checkbox'; inp.name = k; inp.value = v;
+    var em = d.createElement('em'); em.textContent = '0';
+    lab.appendChild(inp); lab.appendChild(d.createTextNode(' ' + text + ' ')); lab.appendChild(em);
+    (host || form).appendChild(lab);
+    labels[k + ':' + v] = text;
+  }
+  // Filters normally come from the query string; also read them from the hash so a #cat=... link works.
+  function params() {
     var p = new URLSearchParams(location.search);
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h.indexOf('=') > -1) new URLSearchParams(h.replace(/^\?/, '')).forEach(function (v, k) { if (!p.has(k)) p.append(k, v); });
+    return p;
+  }
+  function readURL() {
+    var p = params();
     q.value = p.get('q') || '';
     sortEl.value = p.get('sort') === 'name' ? 'name' : 'new';
-    form.querySelectorAll('input').forEach(function (i) { i.checked = p.getAll(i.name).indexOf(i.value) > -1; });
+    form.querySelectorAll('input').forEach(function (i) { i.checked = false; });
+    keys.forEach(function (k) {
+      p.getAll(k).forEach(function (v) {
+        if (!v) return;
+        ensureInput(k, v);
+        var i = inputFor(k, v); if (!i) return;
+        i.checked = true;
+        if (i.parentNode && i.parentNode.className.indexOf('off') > -1) i.parentNode.className = 'opt';
+      });
+    });
   }
   function state() {
     var s = { q: q.value.trim().toLowerCase(), sort: sortEl.value };
@@ -79,6 +111,8 @@
   d.getElementById('search-form').addEventListener('submit', function (e) { e.preventDefault(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   d.querySelector('[data-clear]').addEventListener('click', clearAll);
+  var emptyClear = d.querySelector('[data-empty-clear]');
+  if (emptyClear) emptyClear.addEventListener('click', clearAll);
   function open(o) { sheet.classList.toggle('open', o); dim.classList.toggle('open', o); d.body.style.overflow = o ? 'hidden' : ''; }
   d.querySelector('[data-open]').addEventListener('click', function () { open(true); });
   d.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { open(false); }); });
