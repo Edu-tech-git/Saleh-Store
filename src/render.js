@@ -51,6 +51,9 @@ function makeCtx(lang, site, products, opts = {}) {
     url: (p = '/') => base + (lang === 'en' ? (p === '/' ? '/en/' : '/en' + p) : p),
     other: (p = '/') => base + (lang === 'en' ? p : (p === '/' ? '/en/' : '/en' + p)),
     pick: o => (o && typeof o === 'object' ? (o[lang] ?? o.ar) : o),
+    // Canonical products URL with the trailing slash (the real file is /products/index.html) plus
+    // the category filter, so a category click lands in one hop with the filter intact.
+    catUrl: c => ctx.url('/products/') + '?cat=' + encodeURIComponent(c),
     wa(num, msg) { return `https://wa.me/${num}` + (msg ? `?text=${encodeURIComponent(msg)}` : ''); },
     waSales(msg) { return ctx.wa(site.phones[0].wa, msg); },
     waService(msg) { return ctx.wa(site.phones[1].wa, msg); }
@@ -133,7 +136,7 @@ function footer(ctx) {
     <div class="f-col"><h2>${f.pages}</h2>
       <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a></div>
     <div class="f-col"><h2>${f.cats}</h2>
-      ${site.categories.map(c => `<a href="${ctx.url('/products')}?cat=${c}">${t.cats[c]}</a>`).join('')}</div>
+      ${site.categories.map(c => `<a href="${ctx.catUrl(c)}">${t.cats[c]}</a>`).join('')}</div>
   </div>
   <div class="f-row">
     ${ph.map(p => `<a class="f-chip num" href="${ctx.wa(p.wa, '')}" rel="noopener" aria-label="${f.wa} ${p.display}">${I.wa}<span class="ltr">${p.display}</span></a>`).join('')}
@@ -219,10 +222,10 @@ function home(ctx) {
   const catCards = cats.map(c => {
     const n = catCount(ctx, c);
     const sub = n ? `${n} ${n === 1 ? t.count1 : t.countN}` : t.soon;
-    return `<a class="cat" href="${ctx.url('/products')}?cat=${c}"><span class="ic">${CAT_ICON[c]}</span><b>${t.cats[c]}</b><span>${sub}</span></a>`;
+    return `<a class="cat" href="${ctx.catUrl(c)}"><span class="ic">${CAT_ICON[c]}</span><b>${t.cats[c]}</b><span>${sub}</span></a>`;
   }).join('') + '';
   const pills = [`<a class="f-pill on" href="${ctx.url('/products')}">${h.all} <span class="n">${ctx.products.length}</span></a>`]
-    .concat(cats.filter(c => catCount(ctx, c)).map(c => `<a class="f-pill" href="${ctx.url('/products')}?cat=${c}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`)).join('');
+    .concat(cats.filter(c => catCount(ctx, c)).map(c => `<a class="f-pill" href="${ctx.catUrl(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`)).join('');
   const hero = mediaHero(ctx, 'flame', 'hero', `<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
 <p>${h.p}</p>
@@ -274,13 +277,17 @@ function listing(ctx) {
   const { t } = ctx, tp = t.products;
   const P = ctx.products;
   const uniq = (fn) => { const m = new Map(); P.forEach(p => fn(p).forEach(v => m.set(v, (m.get(v) || 0) + 1))); return [...m]; };
-  const cats = uniq(p => [p.category]).map(([v, n]) => ({ v, l: t.cats[v], n }));
+  // Category facet lists every category the shop has, including ones with no products yet, so a
+  // category link always has a box to check and the result reads 0 instead of silently showing all.
+  const catCounts = new Map();
+  P.forEach(p => catCounts.set(p.category, (catCounts.get(p.category) || 0) + 1));
+  const cats = ctx.site.categories.map(c => ({ v: c, l: t.cats[c], n: catCounts.get(c) || 0 }));
   const brands = uniq(p => [p.brand]).map(([v, n]) => ({ v, l: v, n }));
   const cpus = uniq(p => [p.cpuFamily]).map(([v, n]) => ({ v, l: v, n }));
   const rams = uniq(p => [...new Set(p.versions.map(v => v.ram))]).sort((a, b) => b[0] - a[0]).map(([v, n]) => ({ v: String(v), l: ctx.lang === 'ar' ? `${v} جيجا` : `${v}GB`, n }));
   const stor = uniq(p => [p.storage]).map(([v, n]) => ({ v, l: v, n }));
   const gpus = uniq(p => [...new Set(p.versions.map(v => v.gpu))]).map(([v, n]) => ({ v, l: v === 'none' ? tp.gpuNone : tp.gpuAmd2, n }));
-  const catalog = { lang: ctx.lang, items: catalogData(ctx), s: { count1: tp.countWord, countN: tp.countWords, show: tp.show, empty: tp.empty, clear: tp.clear, chips: t.js.chips, filter: tp.filter, gpu: { none: tp.gpuNone, amd2: tp.gpuAmd2 }, ram: ctx.lang === 'ar' ? ' جيجا' : 'GB' } };
+  const catalog = { lang: ctx.lang, cats: t.cats, items: catalogData(ctx), s: { count1: tp.countWord, countN: tp.countWords, show: tp.show, empty: tp.empty, clear: tp.clear, chips: t.js.chips, filter: tp.filter, gpu: { none: tp.gpuNone, amd2: tp.gpuAmd2 }, ram: ctx.lang === 'ar' ? ' جيجا' : 'GB' } };
   const body = `${innerHero(ctx, 'products', t.nav.products, tp.h1a, tp.h1b, tp.p)}
 <div class="container">
 <div class="listing">
@@ -300,7 +307,7 @@ ${facet(tp.fCat, 'cat', cats)}${facet(tp.fBrand, 'brand', brands)}${facet(tp.fCp
 <div class="chips" data-chips></div>
 <p class="count" aria-live="polite" data-count><b>${P.length}</b> ${P.length === 1 ? tp.countWord : tp.countWords}</p>
 <div class="pgrid" data-grid>${P.map((p, i) => productCard(ctx, p, i, 2)).join('')}</div>
-<p class="empty" data-empty hidden>${tp.empty}</p>
+<div class="empty" data-empty hidden role="status"><b>${tp.emptyH}</b><span>${tp.empty}</span><button type="button" class="btn btn-red" data-empty-clear>${tp.clear}</button></div>
 ${ctaStrip(ctx)}
 </div></div></div>
 <script type="application/json" id="catalog">${JSON.stringify(catalog).replace(/</g, '\\u003c')}</script>`;
@@ -319,7 +326,7 @@ function productPage(ctx, p) {
   const similar = others.length ? `<div class="pgrid">${others.map((o, i) => productCard(ctx, o, i)).join('')}</div>` : `<div class="similar">${soonCard}${soonCard}</div>`;
   const msg = ctx.pick(v.msg);
   const body = `<div class="container">
-<nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}?cat=${p.category}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.name)}</b></nav>
+<nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.catUrl(p.category)}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.name)}</b></nav>
 <div class="pp" data-product="${esc(p.id)}">
 <div class="gal" data-gallery>
 <div class="gal-main"><div class="g-badges">${p.isNew ? badges(ctx) : ''}</div>

@@ -32,6 +32,7 @@ const T = {
       fCat: 'القسم', fBrand: 'الماركة', fCpu: 'المعالج', fRam: 'الرام', fStorage: 'التخزين', fGpu: 'كارت الشاشة',
       gpuNone: 'مدمج', gpuAmd2: 'AMD منفصل 2GB',
       countOne: 'منتج (بنسختين)', countWord: 'منتج', countWords: 'منتجات',
+      emptyH: 'مفيش نتائج مطابقة',
       empty: 'مفيش منتجات بالمواصفات دي. جرب تمسح الفلاتر أو كلمنا على واتساب.'
     },
     product: {
@@ -115,6 +116,7 @@ const T = {
       fCat: 'Category', fBrand: 'Brand', fCpu: 'Processor', fRam: 'RAM', fStorage: 'Storage', fGpu: 'Graphics',
       gpuNone: 'Integrated', gpuAmd2: 'AMD 2GB dedicated',
       countOne: 'product (two versions)', countWord: 'product', countWords: 'products',
+      emptyH: 'No matching products',
       empty: 'No products match these filters. Clear the filters or message us on WhatsApp.'
     },
     product: {
