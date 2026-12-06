@@ -53,8 +53,13 @@ function manifest(site, siteUrl) {
   const base = R.basePath((siteUrl || '').replace(/\/$/, ''));
   return JSON.stringify({
     name: site.name.ar, short_name: site.name.ar, lang: 'ar', dir: 'rtl', start_url: base + '/', display: 'standalone',
-    background_color: '#FBF7F7', theme_color: '#D90429',
-    icons: [{ src: base + '/img/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: base + '/img/icon-512.png', sizes: '512x512', type: 'image/png' }]
+    background_color: '#A6031F', theme_color: '#A6031F',
+    scope: base + '/',
+    icons: [
+      { src: base + '/img/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: base + '/img/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: base + '/img/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+    ]
   });
 }
 // Every page is a directory with an index.html, so the address a visitor lands on ends in a slash.

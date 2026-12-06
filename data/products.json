@@ -1,166 +1,324 @@
 [
-  {
-    "id": "probook-650-g2",
-    "slug": "hp-probook-650-g2",
-    "published": true,
-    "category": "laptops",
-    "brand": "HP",
-    "name": "HP ProBook 650 G2",
-    "cpuFamily": "Core i5",
-    "cpu": "Intel Core i5-6300U",
-    "storage": "SSD 256",
-    "screen": "15.6",
-    "images": [
-      {
-        "src": "/img/probook-front.webp",
-        "thumb": "/img/probook-front-600.webp",
-        "alt": {
-          "ar": "لابتوب HP ProBook 650 G2 من الأمام",
-          "en": "HP ProBook 650 G2 laptop, front view"
-        }
-      },
-      {
-        "src": "/img/probook-lid.webp",
-        "thumb": "/img/probook-lid-600.webp",
-        "alt": {
-          "ar": "غطاء لابتوب HP ProBook 650 G2",
-          "en": "HP ProBook 650 G2 laptop lid"
-        }
-      }
-    ],
-    "versions": [
-      {
-        "id": "16",
-        "ram": 16,
-        "gpu": "none",
-        "label": {
-          "ar": "ذاكرة 16 جيجا",
-          "en": "16GB RAM"
-        },
-        "sub": {
-          "ar": "من غير كارت شاشة",
-          "en": "No dedicated card"
-        },
-        "msg": {
-          "ar": "عايز أسأل عن HP ProBook 650 G2 ذاكرة 16 جيجا من غير كارت منفصل",
-          "en": "Hi, I would like to ask about the HP ProBook 650 G2 (16GB RAM, no dedicated card)."
-        }
-      },
-      {
-        "id": "8",
-        "ram": 8,
-        "gpu": "amd2",
-        "label": {
-          "ar": "ذاكرة 8 جيجا",
-          "en": "8GB RAM"
-        },
-        "sub": {
-          "ar": "كارت AMD 2 جيجا",
-          "en": "AMD 2GB card"
-        },
-        "msg": {
-          "ar": "عايز أسأل عن HP ProBook 650 G2 ذاكرة 8 جيجا مع كارت AMD 2 جيجا",
-          "en": "Hi, I would like to ask about the HP ProBook 650 G2 (8GB RAM, AMD 2GB card)."
-        }
-      }
-    ],
-    "title": {
-      "ar": "لابتوب HP ProBook 650 G2 كور i5 جيل سادس، SSD 256",
-      "en": "HP ProBook 650 G2 laptop, Core i5 6th Gen, 256GB SSD"
+ {
+  "id": "probook-650-g2",
+  "slug": "hp-probook-650-g2",
+  "published": true,
+  "category": "laptops",
+  "brand": "HP",
+  "name": "HP ProBook 650 G2",
+  "cpuFamily": "Core i5",
+  "cpu": "Intel Core i5-6300U",
+  "storage": "SSD 256",
+  "screen": "15.6",
+  "images": [
+   {
+    "src": "/img/probook-front.webp",
+    "thumb": "/img/probook-front-600.webp",
+    "alt": {
+     "ar": "لابتوب HP ProBook 650 G2 من الأمام",
+     "en": "HP ProBook 650 G2 laptop, front view"
+    }
+   },
+   {
+    "src": "/img/probook-lid.webp",
+    "thumb": "/img/probook-lid-600.webp",
+    "alt": {
+     "ar": "غطاء لابتوب HP ProBook 650 G2",
+     "en": "HP ProBook 650 G2 laptop lid"
+    }
+   }
+  ],
+  "versions": [
+   {
+    "id": "16",
+    "ram": 16,
+    "gpu": "none",
+    "label": {
+     "ar": "RAM 16 جيجا",
+     "en": "16GB RAM"
     },
-    "short": {
-      "ar": "HP ProBook 650 G2 استعمال خارج، بمعالج Core i5-6300U من الجيل السادس وقرص SSD سعة 256 جيجا. متاح بنسختين: ذاكرة 16 جيجا من غير كارت شاشة، أو ذاكرة 8 جيجا مع كارت AMD 2 جيجا.",
-      "en": "A used imported HP ProBook 650 G2 with a 6th-gen Core i5-6300U and a 256GB SSD. Two versions: 16GB RAM with no dedicated card, or 8GB RAM with an AMD 2GB card."
+    "sub": {
+     "ar": "من غير كارت شاشة",
+     "en": "No dedicated card"
     },
-    "long": {
-      "ar": [
-        {
-          "h": "",
-          "p": "HP ProBook 650 G2 من سلسلة ProBook بتاعة HP، ومعمول للشغل. المعالج Core i5-6300U من الجيل السادس، والقرص SSD سعة 256 جيجا."
-        },
-        {
-          "h": "النسختين",
-          "p": "نسخة ذاكرة 16 جيجا من غير كارت منفصل، ونسخة ذاكرة 8 جيجا ومعاها كارت AMD سعة 2 جيجا. باقي المواصفات واحدة في الاتنين."
-        },
-        {
-          "h": "ينفع لإيه",
-          "p": "شغل مكتبي، دراسة، تصفح، اجتماعات على الإنترنت، واستخدام يومي."
-        },
-        {
-          "h": "الحالة",
-          "p": "استعمال خارج (استيراد)، ومتجرب ومتشيك عليه قبل ما يطلع من المحل. السعر على واتساب."
-        }
-      ],
-      "en": [
-        {
-          "h": "",
-          "p": "The HP ProBook 650 G2 is from HP's ProBook line, which is built for work. A 6th-generation Core i5-6300U and a 256GB SSD."
-        },
-        {
-          "h": "The two versions",
-          "p": "16GB RAM with no dedicated card, or 8GB RAM with an AMD 2GB card. Everything else is the same in both."
-        },
-        {
-          "h": "Good for",
-          "p": "Office work, study, browsing, online meetings and everyday use."
-        },
-        {
-          "h": "Condition",
-          "p": "Used and imported, and tested and checked before it leaves the shop. The price comes on WhatsApp."
-        }
-      ]
+    "msg": {
+     "ar": "عايز أسأل عن HP ProBook 650 G2 RAM 16 جيجا من غير كارت منفصل",
+     "en": "Hi, I would like to ask about the HP ProBook 650 G2 (16GB RAM, no dedicated card)."
+    }
+   },
+   {
+    "id": "8",
+    "ram": 8,
+    "gpu": "amd2",
+    "label": {
+     "ar": "RAM 8 جيجا",
+     "en": "8GB RAM"
     },
-    "seo": {
-      "ar": {
-        "title": "لابتوب HP ProBook 650 G2 استعمال خارج كور i5 | الصالح للكمبيوتر",
-        "desc": "HP ProBook 650 G2 استيراد استعمال خارج: معالج Core i5-6300U جيل سادس وSSD 256 جيجا، بنسختين ذاكرة 16 جيجا أو ذاكرة 8 جيجا مع كارت AMD 2GB. اسأل عن السعر على واتساب."
+    "sub": {
+     "ar": "كارت AMD 2 جيجا",
+     "en": "AMD 2GB card"
+    },
+    "msg": {
+     "ar": "عايز أسأل عن HP ProBook 650 G2 RAM 8 جيجا مع كارت AMD 2 جيجا",
+     "en": "Hi, I would like to ask about the HP ProBook 650 G2 (8GB RAM, AMD 2GB card)."
+    }
+   }
+  ],
+  "title": {
+   "ar": "لابتوب HP ProBook 650 G2 كور i5 جيل سادس، SSD 256",
+   "en": "HP ProBook 650 G2 laptop, Core i5 6th Gen, 256GB SSD"
+  },
+  "short": {
+   "ar": "HP ProBook 650 G2 استعمال خارج، بمعالج Core i5-6300U من الجيل السادس وSSD سعة 256 جيجا. متاح بنسختين: RAM 16 جيجا من غير كارت شاشة، أو RAM 8 جيجا مع كارت AMD 2 جيجا.",
+   "en": "A used imported HP ProBook 650 G2 with a 6th-gen Core i5-6300U and a 256GB SSD. Two versions: 16GB RAM with no dedicated card, or 8GB RAM with an AMD 2GB card."
+  },
+  "long": {
+   "ar": [
+    {
+     "h": "الجهاز",
+     "items": [
+      {
+       "i": "laptop",
+       "t": "من سلسلة ProBook بتاعة HP، ومعمول للشغل"
       },
-      "en": {
-        "title": "HP ProBook 650 G2 used laptop, Core i5 6th Gen, 256GB SSD | Al-Saleh Computer",
-        "desc": "Imported used HP ProBook 650 G2 with a 6th-gen Core i5-6300U and a 256GB SSD, in two versions: 16GB RAM, or 8GB RAM with AMD 2GB graphics. Ask the price on WhatsApp."
+      {
+       "i": "cpu",
+       "t": "معالج Core i5-6300U من الجيل السادس"
+      },
+      {
+       "i": "disk",
+       "t": "SSD سعة 256 جيجا"
       }
+     ]
     },
-    "faq": [
+    {
+     "h": "النسختين",
+     "items": [
       {
-        "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
-        },
-        "a": {
-          "ar": "السعر بنقوله على واتساب. دوس على زر اطلب على واتساب، والرسالة بتوصلنا ومعاها النسخة اللي اخترتها.",
-          "en": "We give you the price on WhatsApp. Tap the order button and the message reaches us with the version you picked."
-        }
+       "i": "ram",
+       "t": "نسخة RAM 16 جيجا من غير كارت منفصل"
       },
       {
-        "q": {
-          "ar": "حالة الجهاز إيه؟",
-          "en": "What condition is it in?"
-        },
-        "a": {
-          "ar": "استعمال خارج (استيراد)، درجة أولى.",
-          "en": "Used and imported, first grade."
-        }
+       "i": "gpu",
+       "t": "نسخة RAM 8 جيجا ومعاها كارت AMD سعة 2 جيجا"
       },
       {
-        "q": {
-          "ar": "إيه الفرق بين النسختين؟",
-          "en": "What is the difference between the versions?"
-        },
-        "a": {
-          "ar": "نفس اللابتوب ونفس المعالج Core i5-6300U وSSD 256. الفرق في الذاكرة وكارت الشاشة: نسخة ذاكرة 16 من غير كارت منفصل، ونسخة ذاكرة 8 معاها كارت AMD 2 جيجا.",
-          "en": "Same laptop, same Core i5-6300U and 256GB SSD. The difference is RAM and graphics: 16GB with no dedicated card, or 8GB with an AMD 2GB card."
-        }
-      },
-      {
-        "q": {
-          "ar": "إزاي أطلب؟",
-          "en": "How do I order?"
-        },
-        "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا النسخة اللي عايزها، ونكمل معاك.",
-          "en": "Use the button to message us on WhatsApp, tell us the version you want, and we take it from there."
-        }
+       "i": "check",
+       "t": "باقي المواصفات واحدة في الاتنين"
       }
-    ]
+     ]
+    },
+    {
+     "h": "ينفع لإيه",
+     "items": [
+      {
+       "i": "doc",
+       "t": "شغل مكتبي ودراسة"
+      },
+      {
+       "i": "globe",
+       "t": "تصفح واجتماعات على الإنترنت"
+      },
+      {
+       "i": "sun",
+       "t": "استخدام يومي"
+      }
+     ]
+    },
+    {
+     "h": "الحالة",
+     "items": [
+      {
+       "i": "check",
+       "t": "استعمال خارج (استيراد) · درجة أولى"
+      },
+      {
+       "i": "wrench",
+       "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+      },
+      {
+       "i": "chat",
+       "t": "السعر على واتساب"
+      }
+     ]
+    }
+   ],
+   "en": [
+    {
+     "h": "The machine",
+     "items": [
+      {
+       "i": "laptop",
+       "t": "From HP's ProBook line, built for work"
+      },
+      {
+       "i": "cpu",
+       "t": "6th-generation Core i5-6300U"
+      },
+      {
+       "i": "disk",
+       "t": "256GB SSD"
+      }
+     ]
+    },
+    {
+     "h": "The two versions",
+     "items": [
+      {
+       "i": "ram",
+       "t": "16GB RAM with no dedicated card"
+      },
+      {
+       "i": "gpu",
+       "t": "8GB RAM with an AMD 2GB card"
+      },
+      {
+       "i": "check",
+       "t": "Everything else is the same in both"
+      }
+     ]
+    },
+    {
+     "h": "Good for",
+     "items": [
+      {
+       "i": "doc",
+       "t": "Office work and study"
+      },
+      {
+       "i": "globe",
+       "t": "Browsing and online meetings"
+      },
+      {
+       "i": "sun",
+       "t": "Everyday use"
+      }
+     ]
+    },
+    {
+     "h": "Condition",
+     "items": [
+      {
+       "i": "check",
+       "t": "Used and imported, first grade"
+      },
+      {
+       "i": "wrench",
+       "t": "Tested and checked before it leaves the shop"
+      },
+      {
+       "i": "chat",
+       "t": "Price on WhatsApp"
+      }
+     ]
+    }
+   ]
+  },
+  "seo": {
+   "ar": {
+    "title": "لابتوب HP ProBook 650 G2 استعمال خارج كور i5 | الصالح للكمبيوتر",
+    "desc": "HP ProBook 650 G2 استيراد استعمال خارج: معالج Core i5-6300U جيل سادس وSSD 256 جيجا، بنسختين RAM 16 جيجا أو RAM 8 جيجا مع كارت AMD 2GB. اسأل عن السعر على واتساب."
+   },
+   "en": {
+    "title": "HP ProBook 650 G2 used laptop, Core i5 6th Gen, 256GB SSD | Al-Saleh Computer",
+    "desc": "Imported used HP ProBook 650 G2 with a 6th-gen Core i5-6300U and a 256GB SSD, in two versions: 16GB RAM, or 8GB RAM with AMD 2GB graphics. Ask the price on WhatsApp."
+   }
+  },
+  "faq": [
+   {
+    "q": {
+     "ar": "السعر كام؟",
+     "en": "How much is it?"
+    },
+    "a": {
+     "ar": "السعر بنقوله على واتساب. دوس على زر اطلب على واتساب، والرسالة بتوصلنا ومعاها النسخة اللي اخترتها.",
+     "en": "We give you the price on WhatsApp. Tap the order button and the message reaches us with the version you picked."
+    }
+   },
+   {
+    "q": {
+     "ar": "حالة الجهاز إيه؟",
+     "en": "What condition is it in?"
+    },
+    "a": {
+     "ar": "استعمال خارج (استيراد)، درجة أولى.",
+     "en": "Used and imported, first grade."
+    }
+   },
+   {
+    "q": {
+     "ar": "إيه الفرق بين النسختين؟",
+     "en": "What is the difference between the versions?"
+    },
+    "a": {
+     "ar": "نفس اللابتوب ونفس المعالج Core i5-6300U وSSD 256. الفرق في RAM وكارت الشاشة: نسخة RAM 16 من غير كارت منفصل، ونسخة RAM 8 معاها كارت AMD 2 جيجا.",
+     "en": "Same laptop, same Core i5-6300U and 256GB SSD. The difference is RAM and graphics: 16GB with no dedicated card, or 8GB with an AMD 2GB card."
+    }
+   },
+   {
+    "q": {
+     "ar": "إزاي أطلب؟",
+     "en": "How do I order?"
+    },
+    "a": {
+     "ar": "ابعتلنا على واتساب من الزرار، وقولنا النسخة اللي عايزها، ونكمل معاك.",
+     "en": "Use the button to message us on WhatsApp, tell us the version you want, and we take it from there."
+    }
+   }
+  ],
+  "points": {
+   "ar": [
+    {
+     "i": "tag",
+     "t": "HP ProBook 650 G2، استعمال خارج (استيراد) · درجة أولى"
+    },
+    {
+     "i": "cpu",
+     "t": "معالج Core i5-6300U من الجيل السادس"
+    },
+    {
+     "i": "ram",
+     "t": "RAM 16 جيجا أو 8 جيجا، حسب النسخة"
+    },
+    {
+     "i": "disk",
+     "t": "SSD سعة 256 جيجا"
+    },
+    {
+     "i": "gpu",
+     "t": "نسخة بكارت AMD 2 جيجا، ونسخة من غير كارت منفصل"
+    },
+    {
+     "i": "check",
+     "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+    }
+   ],
+   "en": [
+    {
+     "i": "tag",
+     "t": "HP ProBook 650 G2, used and imported, first grade"
+    },
+    {
+     "i": "cpu",
+     "t": "Intel Core i5-6300U, 6th generation"
+    },
+    {
+     "i": "ram",
+     "t": "16GB or 8GB RAM, depending on the version"
+    },
+    {
+     "i": "disk",
+     "t": "256GB SSD"
+    },
+    {
+     "i": "gpu",
+     "t": "One version with an AMD 2GB card, one with no dedicated card"
+    },
+    {
+     "i": "check",
+     "t": "Tested and checked before it leaves the shop"
+    }
+   ]
   }
+ }
 ]

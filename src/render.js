@@ -107,7 +107,10 @@ function head(ctx, o) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
-<meta name="theme-color" content="#D90429">
+<meta name="theme-color" content="#A6031F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="${esc(ctx.pick(ctx.site.name))}">
 <meta name="robots" content="${o.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
 <meta name="al-api" content="${ctx.isStatic ? 0 : 1}">
 <meta name="al-base" content="${ctx.base}">
@@ -122,6 +125,7 @@ ${ctx.siteUrl ? `<meta property="og:image" content="${esc(ctx.siteUrl + og)}">` 
 <link rel="icon" type="image/png" sizes="32x32" href="${ctx.asset('/img/icon-32.png')}">
 <link rel="apple-touch-icon" href="${ctx.asset('/img/icon-180.png')}">
 <link rel="manifest" href="${ctx.asset('/manifest.webmanifest')}">
+${o.splash ? `<script src="${ctx.asset('/js/intro.js')}?v=${ctx.v}"></script>` : ''}
 ${fonts.map(f => `<link rel="preload" href="${ctx.asset('/fonts/' + f + '.woff2')}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${ctx.asset('/css/style.css')}?v=${ctx.v}">
 ${o.preloadImg ? `<link rel="preload" as="image" href="${ctx.asset(o.preloadImg)}" fetchpriority="high">` : ''}
@@ -176,6 +180,16 @@ function footer(ctx) {
 </footer>`;
 }
 
+// ----- installed-app intro -----
+// The phone draws its own launch frame before any of our code runs; that frame can only be an image,
+// which is what the manifest icons and background_color are for. This is the part we control: a
+// full-screen brand frame with the flame video behind the logo, shown ONLY when the site is running
+// as an installed app (display-mode standalone/minimal-ui, or navigator.standalone on iOS). A normal
+// browser tab, on any screen size, never sees it.
+function splashHtml(ctx) {
+  return `<div id="intro" aria-hidden="true"><div class="in-plate"><img src="${ctx.asset('/img/logo-horizontal.webp')}" alt="" width="360" height="111" decoding="async"></div></div>`;
+}
+
 function layout(ctx, o, body) {
   ctx._path = o.path || '/';
   const { t } = ctx;
@@ -183,6 +197,7 @@ function layout(ctx, o, body) {
 <html lang="${t.htmlLang}" dir="${t.dir}">
 ${head(ctx, o)}
 <body>
+${o.splash ? splashHtml(ctx) : ''}
 <a class="skip" href="#main">${t.skip}</a>
 ${header(ctx, o.cur)}
 <main id="main">
@@ -226,9 +241,38 @@ function waBtn(ctx, msg, label, cls = '', track = '') {
 }
 
 // ----- product pieces -----
+// One small stroke icon per point, drawn inline so it renders the same on every device (emoji fonts
+// are not on every phone, and a missing glyph turns into an empty box). Decorative only.
+const psvg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const PICON = {
+  tag: psvg('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V4a1 1 0 0 1 1-1h8a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"/><circle cx="7.5" cy="7.5" r="1.2"/>'),
+  cpu: psvg('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/>'),
+  ram: psvg('<rect x="3" y="7" width="18" height="9" rx="2"/><path d="M7 16v3M12 16v3M17 16v3M7.5 10.5h2M11 10.5h2M14.5 10.5h2"/>'),
+  disk: psvg('<rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 15.2V18"/>'),
+  gpu: psvg('<rect x="2" y="6.5" width="20" height="11" rx="2"/><circle cx="8" cy="12" r="2.4"/><path d="M14 10h5M14 14h5"/>'),
+  check: psvg('<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/>'),
+  doc: psvg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'),
+  globe: psvg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 2.4 14.4 0 17M12 3.5c-2.4 2.6-2.4 14.4 0 17"/>'),
+  sun: psvg('<circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>'),
+  wrench: psvg('<path d="M15.2 8.8a3.6 3.6 0 0 1-4.9 4.9L5 19v-2.2l5.3-5.3a3.6 3.6 0 0 1 4.9-4.9l-2 2 1.9 1.9 2-2z"/>'),
+  chat: psvg('<path d="M20.5 12a8.5 8.5 0 0 1-8.5 8.5H8l-4 2.5v-6.4A8.5 8.5 0 0 1 12.5 3.5 8.5 8.5 0 0 1 20.5 12z"/>'),
+  screen: psvg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/>'),
+  laptop: psvg('<rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 18.5h20l-1.4-2H3.4z"/>')
+};
+
 function chipsFor(ctx, p, v) {
   const t = ctx.t.product;
   return [t.cpuChip, t.ramChip(v.ram), p.storage, t.screenChip, t.gpuChip[v.gpu]];
+}
+// Product copy as one short line per fact, each with its own icon. The icons are decorative and
+// marked aria-hidden, so a screen reader reads only the words. Falls back to the old paragraph if a
+// product has no points yet.
+function pointList(items) {
+  return `<ul class="plist">${items.map(x => `<li><span class="ic" aria-hidden="true">${PICON[x.i] || ''}</span><span>${esc(x.t)}</span></li>`).join('')}</ul>`;
+}
+function pointsHtml(ctx, p) {
+  const pts = (p.points && p.points[ctx.lang]) || null;
+  return pts ? pointList(pts) : `<p class="short">${esc(ctx.pick(p.short))}</p>`;
 }
 function versionButtons(ctx, p, idPrefix) {
   // Short spec cards only. The order message itself lives in the WhatsApp link (data-msg), never in
@@ -293,7 +337,7 @@ function home(ctx) {
 <div class="srv"><span class="ic">${I.cart}</span><div><b>${h.srv2}</b><span>${h.srv2s}</span></div></div></div></section>
 ${ctaStrip(ctx)}</div>`;
   const ld = [orgLd(ctx)];
-  return layout(ctx, { title: h.title, desc: h.desc, path: '/', cur: 'home', preloadImg: '/img/poster-flame.webp', ld }, body);
+  return layout(ctx, { title: h.title, desc: h.desc, path: '/', cur: 'home', preloadImg: '/img/poster-flame.webp', splash: true, ld }, body);
 }
 
 function ctaStrip(ctx) {
@@ -482,7 +526,7 @@ function productPage(ctx, p) {
   const title = ctx.pick(p.title);
   const galleryImgs = p.images;
   const faqs = p.faq.map((f, i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(ctx.pick(f.q))}${I.chev.replace('<svg', '<svg')}</summary><div class="a">${esc(ctx.pick(f.a))}</div></details>`).join('');
-  const long = ctx.pick(p.long).map(b => `${b.h ? `<h3>${esc(b.h)}</h3>` : ''}<p>${esc(b.p)}</p>`).join('');
+  const long = ctx.pick(p.long).map(b => `${b.h ? `<h3>${esc(b.h)}</h3>` : ''}${b.items ? pointList(b.items) : `<p>${esc(b.p)}</p>`}`).join('');
   const others = ctx.products.filter(x => x.id !== p.id && x.category === p.category).slice(0, 3);
   const soonCard = `<div class="soon-card"><span class="p-cat">${t.soon}</span><h3>${tp.similarSoon}</h3></div>`;
   const similar = others.length ? `<div class="pgrid">${others.map((o, i) => productCard(ctx, o, i)).join('')}</div>` : `<div class="similar">${soonCard}${soonCard}</div>`;
@@ -498,12 +542,13 @@ ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir=
 </div>
 <div class="pt">
 <span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
-<h1>${esc(title)}</h1>
+<h1>${esc(p.name)}</h1>
+<p class="p-sub">${esc(title)}</p>
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
 <div class="fg-h">${tp.chooseVersion}</div>
 ${versionButtons(ctx, p)}
 <div class="price-row"><b>${tp.price}</b><span>${tp.priceHint}</span></div>
-<p class="short">${esc(ctx.pick(p.short))}</p>
+${pointsHtml(ctx, p)}
 <div class="p-foot buy"><a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.order}</span></a></div>
 </div></div>
 <section class="sec2"><h2>${tp.specsH}</h2><div class="tbl">

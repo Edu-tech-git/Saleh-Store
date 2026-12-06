@@ -1,0 +1,10 @@
+import { launch, newPage, kill } from '/home/sandbox/work/cdp.mjs';
+await launch();
+const p = await newPage();
+await p.init(390, 844, 2);
+await p.goto('http://127.0.0.1:4175/', 400);
+const r = await p.eval("(function(){var s=document.querySelector('style');var out={len:s.textContent.length,rules:document.styleSheets[0].cssRules.length,txt:s.textContent};return JSON.stringify(out)})()");
+const o = JSON.parse(r);
+console.log('len', o.len, 'rules', o.rules);
+console.log(JSON.stringify(o.txt.slice(0, 400)));
+p.close(); kill();
