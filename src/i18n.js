@@ -116,7 +116,7 @@ const T = {
       sales: 'واتساب مبيعات', service: 'واتساب صيانة ودعم', mail: 'البريد الإلكتروني', fb: 'صفحة الفيسبوك', fbSoon: 'قريباً',
       salesMsg: 'عايز أسأل عن منتج', serviceMsg: 'عايز أسأل عن صيانة جهاز'
     },
-    footer: { pages: 'الصفحات', cats: 'الأقسام', rights: 'كل الحقوق محفوظة', wa: 'واتساب', email: 'البريد الإلكتروني', fb: 'فيسبوك', fbSoon: 'فيسبوك (قريباً)', tag: 'بيع • صيانة • شبكات' },
+    footer: { pages: 'الصفحات', cats: 'الأقسام', rights: 'كل الحقوق محفوظة', wa: 'واتساب', email: 'البريد الإلكتروني', fb: 'فيسبوك', fbSoon: 'فيسبوك (قريباً)', tag: 'بيع • صيانة' },
     nf: { title: 'الصفحة مش موجودة | الصالح للكمبيوتر', h: 'الصفحة مش موجودة', p: 'الرابط ده مش شغال. ارجع للرئيسية أو كلمنا على واتساب.', back: 'الرئيسية' },
     js: { chips: { cat: 'القسم', brand: 'الماركة', cpu: 'المعالج', ram: 'الرام', storage: 'التخزين', gpu: 'كارت الشاشة', q: 'بحث' }, ramWord: n => `${n} جيجا` }
   },
@@ -232,7 +232,7 @@ const T = {
       sales: 'Sales WhatsApp', service: 'Repairs and support WhatsApp', mail: 'Email', fb: 'Facebook page', fbSoon: 'Coming soon',
       salesMsg: 'Hi, I\'d like to ask about a product.', serviceMsg: 'Hi, I\'d like to ask about a device repair.'
     },
-    footer: { pages: 'Pages', cats: 'Categories', rights: 'All rights reserved', wa: 'WhatsApp', email: 'Email', fb: 'Facebook', fbSoon: 'Facebook (coming soon)', tag: 'SALES • SERVICE • NETWORKS' },
+    footer: { pages: 'Pages', cats: 'Categories', rights: 'All rights reserved', wa: 'WhatsApp', email: 'Email', fb: 'Facebook', fbSoon: 'Facebook (coming soon)', tag: 'SALES • SERVICE' },
     nf: { title: 'Page not found | Al-Saleh Computer', h: 'Page not found', p: 'This link does not work. Go back home or message us on WhatsApp.', back: 'Home' },
     js: { chips: { cat: 'Category', brand: 'Brand', cpu: 'Processor', ram: 'RAM', storage: 'Storage', gpu: 'Graphics', q: 'Search' }, ramWord: n => `${n}GB` }
   }
