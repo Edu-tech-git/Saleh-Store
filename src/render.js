@@ -288,6 +288,7 @@ function pointsHtml(ctx, p) {
 function versionButtons(ctx, p, idPrefix) {
   // Short spec cards only. The order message itself lives in the WhatsApp link (data-msg), never in
   // the visible text, so a card never grows into a wrapped sentence.
+  if (p.versions.length < 2) return '';
   return `<div class="vsel" role="group" aria-label="${ctx.t.product.chooseVersion}">${p.versions.map((v, i) =>
     `<button type="button" class="vopt" data-ver="${esc(v.id)}" aria-pressed="${i === 0}" data-msg="${esc(ctx.pick(v.msg))}" data-chips="${jsonAttr(chipsFor(ctx, p, v))}"${v.img ? ` data-img="${ctx.asset(v.img.thumb)}" data-imgset="${esc(imgSet(ctx, v.img))}"` : ''}><span class="vopt-dot" aria-hidden="true">${I.check}</span><span class="vopt-txt"><b>${esc(ctx.pick(v.label))}</b><small>${esc(ctx.pick(v.sub))}</small></span></button>`).join('')}</div>`;
 }
@@ -629,7 +630,7 @@ ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir=
 <h1>${esc(p.name)}</h1>
 <p class="p-sub">${esc(title)}</p>
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
-<div class="fg-h">${p.optLabel ? ctx.pick(p.optLabel) : tp.chooseVersion}</div>
+${p.versions.length > 1 ? `<div class="fg-h">${p.optLabel ? ctx.pick(p.optLabel) : tp.chooseVersion}</div>` : ''}
 ${versionButtons(ctx, p)}
 <div class="price-row"><b>${priceOf(ctx, p).main}</b><span>${priceOf(ctx, p).hint}</span></div>
 ${pointsHtml(ctx, p)}
