@@ -491,17 +491,20 @@ function addrFull(ctx) {
   if (!a) return '';
   return [ctx.pick(a.street), ctx.pick(a.city), ctx.pick(a.country)].filter(Boolean).join(ctx.lang === 'ar' ? '، ' : ', ');
 }
-// Google Maps search link built from the address text, so it opens in the phone's map app.
-function mapsHref(site) {
-  const q = (site.address && site.address.mapQuery) || addrFull({ site, lang: 'ar', pick: o => (o && (o.ar || o.en)) || '' });
-  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-}
+// The shop's own Google Maps listing, the short link Omar sent, so the pin opens on the real place
+// and not on a text search. The coordinates are the ones his listing carries.
+const MAPS_URL = 'https://maps.app.goo.gl/is7NWeWUYz8wLX9A7';
+const MAPS_GEO = { lat: 31.2283733, lng: 29.9789405 };
+const MAPS_NAME = 'Elsaleh For Computer Services';
+function mapsHref() { return MAPS_URL; }
 
 function orgLd(ctx) {
   const s = ctx.site, url = ctx.siteUrl;
+  // The name is the one on his Google listing, so the two records describe the same place; the
+  // Arabic shop name stays as the alternate name.
   const ld = {
-    '@context': 'https://schema.org', '@type': 'ComputerStore', name: ctx.pick(s.name),
-    alternateName: ctx.lang === 'ar' ? s.name.en : s.name.ar,
+    '@context': 'https://schema.org', '@type': 'ComputerStore', name: MAPS_NAME,
+    alternateName: s.name.ar,
     description: ctx.t.storeDesc,
     telephone: '+' + s.phones[0].wa, email: s.email,
     areaServed: { '@type': 'City', name: ctx.t.city },
@@ -515,6 +518,7 @@ function orgLd(ctx) {
       addressCountry: s.address.countryCode || 'EG'
     };
     ld.hasMap = mapsHref(s);
+    ld.geo = { '@type': 'GeoCoordinates', latitude: MAPS_GEO.lat, longitude: MAPS_GEO.lng };
   }
   if (url) {
     ld['@id'] = url + '/#store';
