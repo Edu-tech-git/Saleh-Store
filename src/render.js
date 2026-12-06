@@ -55,7 +55,8 @@ function makeCtx(lang, site, products, opts = {}) {
   const siteUrl = (process.env.SITE_URL || opts.siteUrl || '').replace(/\/$/, '');
   const base = basePath(siteUrl);
   const ctx = {
-    lang, t, site, products: pub, isStatic: !!opts.isStatic, siteUrl, v: opts.v || '1', base,
+    lang, t, site, products: pub, articles: (opts.articles || []).filter(a => a.published !== false),
+    isStatic: !!opts.isStatic, siteUrl, v: opts.v || '1', base,
     asset: (p = '/') => base + p,
     url: (p = '/') => base + (lang === 'en' ? (p === '/' ? '/en/' : '/en' + p) : p),
     other: (p = '/') => base + (lang === 'en' ? p : (p === '/' ? '/en/' : '/en' + p)),
@@ -159,7 +160,7 @@ function footer(ctx) {
   <div class="f-logo"><img src="${ctx.asset('/img/logo-footer.webp')}" width="400" height="232" alt="${esc(ctx.pick(site.name))}" loading="lazy"><div class="tagline"><span>${f.tag}</span></div></div>
   <div class="f-cols">
     <div class="f-col"><h2>${f.pages}</h2>
-      <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a></div>
+      <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a><a href="${ctx.url('/articles')}">${t.nav.articles}</a></div>
     <div class="f-col"><h2>${f.cats}</h2>
       ${site.categories.map(c => `<a href="${ctx.catLink(c)}">${t.cats[c]}</a>`).join('')}</div>
   </div>
@@ -373,6 +374,7 @@ function category(ctx, cat) {
 <section class="sec2"><div class="sec-head"><h2>${cp.listH}</h2><a href="${ctx.page('/products')}">${t.home.allProducts}</a></div>
 <div class="pgrid">${P.map((p, i) => productCard(ctx, p, i, 3)).join('')}</div></section>
 ${others.length ? `<div class="filters-row">${others.map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`).join('')}</div>` : ''}
+${artsBlock(ctx, cat)}
 ${ctaStrip(ctx)}
 </div>`;
   const ld = [orgLd(ctx), siteLd(ctx), {
@@ -383,6 +385,95 @@ ${ctaStrip(ctx)}
     }
   }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: t.cats[cat], path: '/' + cat }])];
   return layout(ctx, { title: cp.title, desc: cp.desc, path: '/' + cat, cur: 'products', preloadImg: '/img/poster-hero.webp', ld }, body);
+}
+
+// ----- articles -----
+// The blog is plain server-rendered pages like everything else: an index, one page per article,
+// its own title/description/canonical/hreflang, BreadcrumbList and Article structured data.
+const MONTHS = {
+  ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+};
+function fmtDate(ctx, iso) {
+  const d = new Date(String(iso) + 'T00:00:00Z');
+  if (isNaN(d.getTime())) return '';
+  return `${d.getUTCDate()} ${MONTHS[ctx.lang][d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+function artBody(a, lang) { return a.body[lang] || a.body.ar || []; }
+function readMins(ctx, a) {
+  const txt = artBody(a, ctx.lang).map(b => [b.h || '', b.p || '', (b.ul || []).join(' ')].join(' ')).join(' ');
+  const words = txt.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(2, Math.round(words / 180));
+}
+function artBlocks(ctx, a) {
+  return artBody(a, ctx.lang).map(b =>
+    `${b.h ? `<h2>${esc(b.h)}</h2>` : ''}${b.p ? `<p>${esc(b.p)}</p>` : ''}${b.ul ? `<ul>${b.ul.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`).join('\n');
+}
+function artCard(ctx, a) {
+  return `<a class="art-card" href="${ctx.page('/articles/' + a.slug)}">
+<span class="p-cat">${readMins(ctx, a)} ${ctx.t.art.mins}</span>
+<h3>${esc(ctx.pick(a.h1))}</h3>
+<p>${esc(ctx.pick(a.excerpt))}</p>
+<span class="art-more">${ctx.t.art.open} ${ctx.lang === 'ar' ? '←' : '→'}</span></a>`;
+}
+// Articles for the category page a reader just landed on.
+function artsBlock(ctx, cat) {
+  const list = ctx.articles.filter(a => a.cat === cat).slice(0, 3);
+  if (!list.length) return '';
+  return `<section class="sec2"><div class="sec-head"><h2>${ctx.t.art.catH}</h2><a href="${ctx.page('/articles')}">${ctx.t.art.all}</a></div><div class="art-grid">${list.map(a => artCard(ctx, a)).join('')}</div></section>`;
+}
+// Articles that belong to the device on the page.
+function readBlock(ctx, p) {
+  const list = ctx.articles.filter(a => a.product === p.id).slice(0, 2);
+  if (!list.length) return '';
+  return `<section class="sec2"><h2>${ctx.t.art.beforeBuy}</h2><div class="art-grid">${list.map(a => artCard(ctx, a)).join('')}</div></section>`;
+}
+function articlesIndex(ctx) {
+  const { t } = ctx, ar = t.art, list = ctx.articles;
+  const body = `${innerHero(ctx, 'articles', t.nav.articles, ar.h1a, ar.h1b, ar.p)}
+<div class="container">
+<section class="sec2"><div class="sec-head"><h2>${ar.listH}</h2><span class="count"><b>${list.length}</b> ${ar.count}</span></div>
+<div class="art-grid">${list.map(a => artCard(ctx, a)).join('')}</div></section>
+${ctaStrip(ctx)}
+</div>`;
+  const ld = [orgLd(ctx), siteLd(ctx), {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: ar.title, description: ar.desc, inLanguage: ctx.lang,
+    mainEntity: {
+      '@type': 'ItemList', numberOfItems: list.length,
+      itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: ctx.pick(a.h1), url: ctx.siteUrl ? ctx.siteUrl + ctx.langPath('/articles/' + a.slug) : undefined }))
+    }
+  }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.articles, path: '/articles' }])];
+  return layout(ctx, { title: ar.title, desc: ar.desc, path: '/articles', cur: 'articles', preloadImg: '/img/poster-hero.webp', ld }, body);
+}
+function article(ctx, a) {
+  const { t } = ctx, ar = t.art, path = '/articles/' + a.slug;
+  const others = ctx.articles.filter(x => x.slug !== a.slug).slice(0, 3);
+  const body = `<div class="container">
+<nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${t.product.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.page('/articles')}">${t.nav.articles}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(ctx.pick(a.h1))}</b></nav>
+<article class="art">
+<header class="art-head">
+<span class="p-cat">${t.cats[a.cat] || t.nav.articles}</span>
+<h1>${esc(ctx.pick(a.h1))}</h1>
+<p class="art-meta"><time datetime="${esc(a.date)}">${fmtDate(ctx, a.date)}</time> · ${readMins(ctx, a)} ${ar.mins}</p>
+<p class="art-lede">${esc(ctx.pick(a.excerpt))}</p>
+</header>
+<div class="art-body">${artBlocks(ctx, a)}</div>
+</article>
+${ctaStrip(ctx)}
+${others.length ? `<section class="sec2"><div class="sec-head"><h2>${ar.more}</h2><a href="${ctx.page('/articles')}">${ar.all}</a></div><div class="art-grid">${others.map(x => artCard(ctx, x)).join('')}</div></section>` : ''}
+</div>`;
+  const ld = [orgLd(ctx), siteLd(ctx), {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: ctx.pick(a.h1), description: ctx.pick(a.desc), inLanguage: ctx.lang === 'ar' ? 'ar' : 'en',
+    datePublished: a.date, dateModified: a.updated || a.date,
+    author: { '@type': 'Organization', name: ctx.pick(ctx.site.name), url: ctx.siteUrl || undefined },
+    publisher: { '@type': 'Organization', name: ctx.pick(ctx.site.name), logo: { '@type': 'ImageObject', url: ctx.siteUrl ? ctx.siteUrl + '/img/icon-512.png' : undefined } },
+    image: [ctx.siteUrl ? ctx.siteUrl + '/img/probook-front.webp' : '/img/probook-front.webp'],
+    articleSection: t.cats[a.cat] || t.nav.articles,
+    mainEntityOfPage: ctx.siteUrl ? { '@type': 'WebPage', '@id': ctx.siteUrl + ctx.langPath(path) } : undefined
+  }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.articles, path: '/articles' }, { name: ctx.pick(a.h1), path }])];
+  if (a.faq && a.faq.length) ld.push(faqLd(ctx, a.faq));
+  return layout(ctx, { title: ctx.pick(a.title), desc: ctx.pick(a.desc), path, cur: 'articles', preloadImg: '/img/poster-hero.webp', ld }, body);
 }
 
 function productPage(ctx, p) {
@@ -423,10 +514,11 @@ ${versionButtons(ctx, p)}
 <div><span>${tp.rGpu}</span><b>${tp.gpuBoth}</b></div>
 <div><span>${tp.rScreen}</span><b>${p.screen} ${tp.inch}</b></div>
 <div><span>${tp.rCond}</span><b>${tp.condUsed}</b></div></div></section>
-<section class="sec2"><h2>${tp.descH}</h2><div class="long">${long}</div></section>
-<section class="sec2"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>
+<section class="sec2"><h2>${tp.condH}</h2><div class="cond-box"><b>${tp.condUsed}</b><span>${tp.checked}</span><p>${tp.condP}</p></div></section>
 <section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>
-</div>
+${long ? `<section class="sec2"><h2>${tp.descH}</h2><details class="fold"><summary>${tp.longH}${I.chev}</summary><div class="long">${long}</div></details></section>` : ''}
+<section class="sec2"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>
+${readBlock(ctx, p)}</div>
 <div class="stickybar"><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.order}</span></a></div>`;
   const seo = (p.seo && p.seo[ctx.lang]) || {};
   const productLd = {
@@ -561,4 +653,4 @@ function faqLd(ctx, faq) {
   };
 }
 
-module.exports = { makeCtx, basePath, home, listing, category, productPage, maintenance, contact, notFound, esc, PRE_FILTER };
+module.exports = { makeCtx, basePath, home, listing, category, productPage, maintenance, contact, articlesIndex, article, notFound, esc, PRE_FILTER };

@@ -8,7 +8,7 @@ const T = {
     city: CITY.ar,
     storeDesc: `بيع وصيانة اللابتوبات وأجهزة الكمبيوتر الاستيراد في ${CITY.ar}. المواصفات مكتوبة لكل جهاز، والطلب والاستفسار على واتساب.`,
     skip: 'تخطي إلى المحتوى',
-    nav: { home: 'الرئيسية', products: 'المنتجات', maintenance: 'الصيانة', contact: 'تواصل معنا' },
+    nav: { home: 'الرئيسية', products: 'المنتجات', maintenance: 'الصيانة', contact: 'تواصل معنا', articles: 'مقالات' },
     menu: 'القائمة', search: 'بحث',
     cats: { laptops: 'لابتوبات', desktops: 'كمبيوتر مكتبي', accessories: 'إكسسوارات', monitors: 'شاشات' },
     // One page per category, built only when the category has at least one published product.
@@ -77,6 +77,9 @@ const T = {
       chooseVersion: 'اختار النسخة', price: 'السعر: تواصل معنا', priceHint: 'اسأل وهنقولك',
       order: 'اطلبه على واتساب', ask: 'اسأل عن السعر', details: 'التفاصيل',
       specsH: 'المواصفات', descH: 'عن الجهاز', similarH: 'أجهزة تانية', faqH: 'أسئلة بتتكرر',
+      condH: 'الحالة واللي اتشيك عليه', checked: 'متجرب ومتشيك عليه قبل ما يطلع من المحل',
+      condP: 'الجهاز استعمال خارج (استيراد) درجة أولى. لو محتاج تعرف حاجة معينة فيه قبل ما تقرر، اسألنا عليها على واتساب.',
+      longH: 'التفاصيل الكاملة',
       similarSoon: 'لسه فيه أجهزة جاية',
       cond: 'استعمال خارج · درجة أولى', condUsed: 'استعمال خارج (استيراد) · درجة أولى',
       inStore: 'متجرب ومتشيك عليه',
@@ -87,6 +90,13 @@ const T = {
       cpuChip: 'Core i5-6300U جيل سادس', ramChip: n => `رام ${n} جيجا`, screenChip: '15.6 بوصة',
       gpuChip: { none: 'من غير كارت شاشة', amd2: 'كارت AMD 2 جيجا' },
       prev: 'الصورة السابقة', next: 'الصورة التالية', viewPhoto: 'عرض الصورة'
+    },
+    art: {
+      title: `مقالات عن اللابتوب المستعمل والصيانة | الصالح للكمبيوتر`,
+      desc: 'مقالات عملية عن شراء لابتوب مستعمل في الإسكندرية، ومعنى استعمال خارج واستيراد ودرجة أولى، وإزاي تفحص الجهاز قبل ما تشتريه، والصيانة والتسريع.',
+      h1a: 'مقالات', h1b: 'من المحل', p: 'بنكتب هنا اللي بنقوله للزبون في المحل: إزاي تختار، إزاي تفحص، وإمتى تصلح وإمتى تغير.',
+      listH: 'المقالات', count: 'مقالات', mins: 'دقايق قراءة', open: 'اقرا المقال',
+      catH: 'مقالات تخص القسم ده', beforeBuy: 'اقرا قبل ما تقرر', more: 'اقرا كمان', all: 'كل المقالات'
     },
     maint: {
       title: `صيانة لابتوب وكمبيوتر في ${CITY.ar} | الصالح للكمبيوتر`,
@@ -128,7 +138,7 @@ const T = {
     city: CITY.en,
     storeDesc: `Sales and repairs of imported laptops and desktop PCs in ${CITY.en}. Every device's specs are written out, and orders and questions go through WhatsApp.`,
     skip: 'Skip to content',
-    nav: { home: 'Home', products: 'Products', maintenance: 'Repairs', contact: 'Contact' },
+    nav: { home: 'Home', products: 'Products', maintenance: 'Repairs', contact: 'Contact', articles: 'Articles' },
     menu: 'Menu', search: 'Search',
     cats: { laptops: 'Laptops', desktops: 'Desktop PCs', accessories: 'Accessories', monitors: 'Monitors' },
     catPage: {
@@ -196,6 +206,9 @@ const T = {
       chooseVersion: 'Choose the version', price: 'Price: contact us', priceHint: "Ask and we'll tell you",
       order: 'Order it on WhatsApp', ask: 'Ask the price', details: 'Details',
       specsH: 'Specs', descH: 'About this device', similarH: 'Other devices', faqH: 'Questions we get',
+      condH: 'Condition and what was checked', checked: 'Tested and checked before it leaves the shop',
+      condP: 'Used and imported, first grade. If you need to know something specific about this machine before you decide, ask us on WhatsApp.',
+      longH: 'The full description',
       similarSoon: 'More devices are on the way',
       cond: 'Used, imported · First grade', condUsed: 'Used, imported · First grade',
       inStore: 'Tested and checked',
@@ -206,6 +219,13 @@ const T = {
       cpuChip: 'Core i5-6300U, 6th gen', ramChip: n => `${n}GB RAM`, screenChip: '15.6" screen',
       gpuChip: { none: 'No dedicated card', amd2: 'AMD 2GB card' },
       prev: 'Previous photo', next: 'Next photo', viewPhoto: 'View photo'
+    },
+    art: {
+      title: 'Articles on used laptops and repairs | Al-Saleh Computer',
+      desc: 'Practical articles on buying a used laptop in Alexandria, what استعمال خارج, استيراد and درجة أولى actually mean, how to check a machine before you buy it, and when to repair or upgrade.',
+      h1a: 'Articles', h1b: 'from the shop', p: 'What we tell customers in the shop, written down: how to choose, how to check, and when to repair instead of replace.',
+      listH: 'The articles', count: 'articles', mins: 'min read', open: 'Read the article',
+      catH: 'Articles for this section', beforeBuy: 'Read before you decide', more: 'More to read', all: 'All articles'
     },
     maint: {
       title: `Laptop and desktop PC repairs in ${CITY.en} | Al-Saleh Computer`,

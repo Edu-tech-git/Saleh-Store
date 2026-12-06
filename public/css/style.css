@@ -374,3 +374,34 @@ a.f-addr:hover{background:rgba(255,255,255,.2)}
 
 
 @media (min-width:768px){.map-wrap{aspect-ratio:16/9}}
+
+/* ===== Articles ===== */
+.art-head{max-width:720px;margin:18px 0 6px}
+.art-head h1{font-size:24px;font-weight:900;line-height:1.5;margin:6px 0 8px}
+.art-meta{font-size:12px;color:var(--muted);font-weight:700;font-family:var(--font-alt)}
+.art-lede{font-size:15px;line-height:1.9;color:#3B3D47;font-weight:600;margin-top:10px}
+.art-body{max-width:720px;margin-top:8px}
+.art-body h2{font-size:18px;font-weight:900;margin:26px 0 8px;line-height:1.5}
+.art-body p{font-size:14.5px;line-height:2;color:#3B3D47;margin-bottom:10px;font-weight:500}
+.art-body ul{margin:0 0 12px;padding-inline-start:20px}
+.art-body li{font-size:14.5px;line-height:1.9;color:#3B3D47;margin-bottom:7px;font-weight:500}
+.art-grid{display:grid;gap:14px;margin-top:12px}
+.art-card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 8px 20px rgba(120,10,28,.05)}
+.art-card h3{font-size:16px;font-weight:900;line-height:1.6}
+.art-card p{font-size:13.5px;line-height:1.9;color:#4B5563;font-weight:500}
+.art-card .art-more{font-size:12.5px;font-weight:800;color:var(--red);margin-top:auto;font-family:var(--font-alt)}
+a.art-card:hover{transform:translateY(-2px)}
+/* condition block on the product page */
+.cond-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px}
+.cond-box b{display:block;font-size:14.5px;font-weight:900}
+.cond-box span{display:block;font-size:13px;color:var(--red-deep);font-weight:700;margin-top:3px}
+.cond-box p{font-size:13.5px;line-height:1.9;color:#4B5563;font-weight:500;margin-top:8px}
+.fold{background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden}
+.fold summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;font-size:14px;font-weight:800;font-family:var(--font-head);cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary svg{width:16px;height:16px;stroke:var(--red);fill:none;stroke-width:2.5;flex-shrink:0;transition:transform .2s}
+.fold[open] summary svg{transform:rotate(180deg)}
+.fold .long{padding:0 16px 14px;margin-top:0}
+@media (min-width:768px){.art-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.art-head h1{font-size:32px}}
+.crumb2{overflow:hidden}
+.crumb2 b{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}

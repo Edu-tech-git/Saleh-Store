@@ -11,7 +11,7 @@ const get = (port, p, h = {}) => new Promise((ok, no) => http.get({ port, path: 
 server.listen(0, async () => {
   const port = server.address().port; let fail = 0;
   const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (!ok) fail++; };
-  for (const p of routes.allPaths(store.products(), store.site()).concat(['/api/products', '/robots.txt', '/manifest.webmanifest', '/img/logo-horizontal.webp', '/css/style.css', '/js/app.js', '/healthz'])) {
+  for (const p of routes.allPaths(store.products(), store.site(), store.articles()).concat(['/api/products', '/robots.txt', '/manifest.webmanifest', '/img/logo-horizontal.webp', '/css/style.css', '/js/app.js', '/healthz'])) {
     const r = await get(port, p, { 'Accept-Encoding': 'br' }); check(`GET ${p} -> ${r.s}`, r.s === 200);
   }
   check('unknown page -> 404', (await get(port, '/nope')).s === 404);

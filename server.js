@@ -58,7 +58,7 @@ function servePage(req, res, pathname) {
   const key = pathname;
   let c = pageCache.get(key);
   if (!c) {
-    const out = routes.render(pathname, store.site(), store.products(), { v: VERSION });
+    const out = routes.render(pathname, store.site(), store.products(), { v: VERSION, articles: store.articles() });
     c = { status: out.status, buf: Buffer.from(out.html), enc: {} };
     pageCache.set(key, c);
   }
@@ -203,7 +203,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/products' && req.method === 'GET') return json(res, 200, store.products().filter(x => x.published !== false));
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { Allow: 'GET, HEAD' }, '');
     if (p === '/robots.txt') return send(res, 200, { 'Content-Type': MIME['.txt'] }, routes.robots(process.env.SITE_URL || ''));
-    if (p === '/sitemap.xml') return send(res, 200, { 'Content-Type': MIME['.xml'] }, routes.sitemap(process.env.SITE_URL || store.site().siteUrl, store.products(), store.site()));
+    if (p === '/sitemap.xml') return send(res, 200, { 'Content-Type': MIME['.xml'] }, routes.sitemap(process.env.SITE_URL || store.site().siteUrl, store.products(), store.site(), store.articles()));
     if (p === '/manifest.webmanifest') return send(res, 200, { 'Content-Type': MIME['.webmanifest'], 'Cache-Control': 'public, max-age=86400' }, routes.manifest(store.site(), process.env.SITE_URL || ''));
     if (p === '/favicon.ico') { res.writeHead(301, { Location: (base || '') + '/img/icon-32.png' }); return res.end(); }
     if (serveStatic(req, res, p)) return;

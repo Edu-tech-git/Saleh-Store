@@ -27,6 +27,12 @@ function render(pathname, site, products, opts) {
   if (/^[a-z0-9-]+$/.test(slug) && catSlugs(site, products).indexOf(slug) > -1) {
     return { status: 200, html: R.category(ctx, slug) };
   }
+  if (p === '/articles') return { status: 200, html: R.articlesIndex(ctx) };
+  const am = p.match(/^\/articles\/([a-z0-9-]+)$/);
+  if (am) {
+    const art = ctx.articles.find(x => x.slug === am[1]);
+    if (art) return { status: 200, html: R.article(ctx, art) };
+  }
   const m = p.match(/^\/product\/([a-z0-9-]+)$/);
   if (m) {
     const prod = ctx.products.find(x => x.slug === m[1]);
@@ -35,10 +41,11 @@ function render(pathname, site, products, opts) {
   return { status: 404, html: R.notFound(ctx) };
 }
 
-function allPaths(products, site) {
-  const base = ['/', '/products', '/maintenance', '/contact'].concat(catSlugs(site, products).map(c => '/' + c));
+function allPaths(products, site, articles) {
+  const base = ['/', '/products', '/maintenance', '/contact', '/articles'].concat(catSlugs(site, products).map(c => '/' + c));
   const prods = products.filter(p => p.published !== false).map(p => '/product/' + p.slug);
-  const ar = base.concat(prods);
+  const arts = (articles || []).filter(a => a.published !== false).map(a => '/articles/' + a.slug);
+  const ar = base.concat(prods, arts);
   return ar.concat(ar.map(x => (x === '/' ? '/en/' : '/en' + x)));
 }
 
@@ -51,8 +58,8 @@ function manifest(site, siteUrl) {
   });
 }
 // Every page is a directory with an index.html, so the address a visitor lands on ends in a slash.
-function sitemap(siteUrl, products, site) {
-  const u = allPaths(products, site).map(p => `<url><loc>${siteUrl}${p === '/' ? '/' : p.replace(/\/+$/, '') + '/'}</loc></url>`).join('');
+function sitemap(siteUrl, products, site, articles) {
+  const u = allPaths(products, site, articles).map(p => `<url><loc>${siteUrl}${p === '/' ? '/' : p.replace(/\/+$/, '') + '/'}</loc></url>`).join('');
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${u}</urlset>`;
 }
 function robots(siteUrl) {
