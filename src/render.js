@@ -10,6 +10,7 @@ const I = {
   search: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
   menu: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   mail: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
   fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>',
   chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
   left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
@@ -151,19 +152,21 @@ function footer(ctx) {
 <img class="bgvid" src="${ctx.asset('/img/poster-hero.webp')}" width="960" height="540" alt="" loading="lazy" decoding="async">
 <span class="bgshade"></span>
 <div class="container">
-  <div class="f-logo"><img src="${ctx.asset('/img/logo-footer.webp')}" width="400" height="212" alt="${esc(ctx.pick(site.name))}" loading="lazy"><div class="tagline"><span>${f.tag}</span></div></div>
+  <div class="f-logo"><img src="${ctx.asset('/img/logo-footer.webp')}" width="400" height="232" alt="${esc(ctx.pick(site.name))}" loading="lazy"><div class="tagline"><span>${f.tag}</span></div></div>
   <div class="f-cols">
     <div class="f-col"><h2>${f.pages}</h2>
       <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a></div>
     <div class="f-col"><h2>${f.cats}</h2>
       ${site.categories.map(c => `<a href="${ctx.catLink(c)}">${t.cats[c]}</a>`).join('')}</div>
   </div>
+  ${site.address ? `<a class="f-addr" href="${esc(mapsHref(site))}" target="_blank" rel="noopener">${I.pin}<span>${esc(addrFull(ctx))}</span></a>` : ''}
   <div class="f-row">
     ${ph.map(p => `<a class="f-chip num" href="${ctx.wa(p.wa, '')}" rel="noopener" aria-label="${f.wa} ${t.phoneRole[p.id] || ''} ${p.display}">${I.wa}<span class="ltr">${p.display}</span></a>`).join('')}
     <a class="f-chip round mail" href="mailto:${esc(site.email)}" aria-label="${f.email}">${I.mail}</a>
     ${fb}
   </div>
   <div class="f-copy">© ${new Date().getFullYear()} ${esc(ctx.pick(site.name))} | ${f.rights}</div>
+  ${site.credit && site.credit.email ? `<div class="f-credit">${f.credit} · <a href="mailto:${esc(site.credit.email)}">${esc(site.credit.email)}</a></div>` : ''}
 </div>
 </footer>`;
 }
@@ -458,6 +461,7 @@ function contact(ctx) {
     : `<div class="c-card off"><span class="ic ${cls}">${icon}</span><div><b>${title}</b><span>${sub}</span></div></div>`;
   const body = `${innerHero(ctx, 'contact', t.nav.contact, c.h1a, c.h1b, c.p)}
 <div class="container"><div class="contact-list">
+${site.address ? `<a class="c-card" href="${esc(mapsHref(site))}" target="_blank" rel="noopener"><span class="ic pin">${I.pin}</span><div><b>${c.address}</b><span>${esc(addrFull(ctx))}</span></div></a>` : ''}
 ${card('wa', I.wa, c.sales, ctx.phone('sales').display, ctx.waSales(c.salesMsg))}
 ${card('wa', I.wa, c.service, ctx.phone('service').display, ctx.waService(c.serviceMsg))}
 <a class="c-card" href="mailto:${esc(site.email)}"><span class="ic mail">${I.mail}</span><div><b>${c.mail}</b><span class="ltr">${esc(site.email)}</span></div></a>
@@ -481,6 +485,18 @@ function clip(s, n = 158) {
   return (i > 40 ? cut.slice(0, i) : cut).replace(/[\s،.]+$/, '') + '…';
 }
 
+// The shop's address as one line in the page's language, from data/site.json.
+function addrFull(ctx) {
+  const a = ctx.site.address;
+  if (!a) return '';
+  return [ctx.pick(a.street), ctx.pick(a.city), ctx.pick(a.country)].filter(Boolean).join(ctx.lang === 'ar' ? '، ' : ', ');
+}
+// Google Maps search link built from the address text, so it opens in the phone's map app.
+function mapsHref(site) {
+  const q = (site.address && site.address.mapQuery) || addrFull({ site, lang: 'ar', pick: o => (o && (o.ar || o.en)) || '' });
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+}
+
 function orgLd(ctx) {
   const s = ctx.site, url = ctx.siteUrl;
   const ld = {
@@ -491,6 +507,15 @@ function orgLd(ctx) {
     areaServed: { '@type': 'City', name: ctx.t.city },
     contactPoint: s.phones.map(p => ({ '@type': 'ContactPoint', telephone: '+' + p.wa, contactType: p.id === 'sales' ? 'sales' : 'customer support', availableLanguage: ['ar', 'en'] }))
   };
+  if (s.address) {
+    ld.address = {
+      '@type': 'PostalAddress',
+      streetAddress: ctx.pick(s.address.street),
+      addressLocality: ctx.pick(s.address.city),
+      addressCountry: s.address.countryCode || 'EG'
+    };
+    ld.hasMap = mapsHref(s);
+  }
   if (url) {
     ld['@id'] = url + '/#store';
     ld.url = url + '/';

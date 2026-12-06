@@ -1,7 +1,18 @@
 {
   "name": { "ar": "الصالح للكمبيوتر", "en": "Al-Saleh Computer" },
   "siteUrl": "https://example.com",
-  "email": "omaredutech@gmail.com",
+  "email": "salehlapstore@gmail.com",
+  "credit": { "email": "omaredutech@gmail.com" },
+  "address": {
+    "street": {
+      "ar": "شارع 20، متفرع من شارع أحمد أبو سليمان، بجوار كشري الحرمين",
+      "en": "Street 20, off Ahmed Abu Suleiman Street, next to Koshary El Haramain"
+    },
+    "city": { "ar": "الإسكندرية", "en": "Alexandria" },
+    "country": { "ar": "مصر", "en": "Egypt" },
+    "countryCode": "EG",
+    "mapQuery": "شارع 20، متفرع من شارع أحمد أبو سليمان، بجوار كشري الحرمين، الإسكندرية، مصر"
+  },
   "facebook": "",
   "phones": [
     { "id": "sales", "display": "0128 276 8275", "wa": "201282768275" },

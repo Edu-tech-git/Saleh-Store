@@ -115,10 +115,10 @@ const T = {
       title: 'تواصل معنا | الصالح للكمبيوتر',
       desc: 'تواصل مع الصالح للكمبيوتر على واتساب المبيعات أو واتساب الصيانة والدعم أو البريد الإلكتروني. بنرد على استفسارات الأسعار وحجز الصيانة.',
       h1a: 'كلمنا في', h1b: 'أي وقت', p: 'فريق الصالح جاهز يرد على استفسارك، يحجزلك صيانة، أو يرشحلك أنسب جهاز لميزانيتك.',
-      sales: 'واتساب مبيعات', service: 'واتساب صيانة ودعم', mail: 'البريد الإلكتروني', fb: 'صفحة الفيسبوك', fbSoon: 'قريباً',
+      address: 'العنوان', sales: 'واتساب مبيعات', service: 'واتساب صيانة ودعم', mail: 'البريد الإلكتروني', fb: 'صفحة الفيسبوك', fbSoon: 'قريباً',
       salesMsg: 'عايز أسأل عن منتج', serviceMsg: 'عايز أسأل عن صيانة جهاز'
     },
-    footer: { pages: 'الصفحات', cats: 'الأقسام', rights: 'كل الحقوق محفوظة', wa: 'واتساب', email: 'البريد الإلكتروني', fb: 'فيسبوك', fbSoon: 'فيسبوك (قريباً)', tag: 'بيع • صيانة' },
+    footer: { pages: 'الصفحات', cats: 'الأقسام', rights: 'كل الحقوق محفوظة', wa: 'واتساب', email: 'البريد الإلكتروني', fb: 'فيسبوك', fbSoon: 'فيسبوك (قريباً)', tag: 'بيع • صيانة', credit: 'الموقع من ايديوتك' },
     nf: { title: 'الصفحة مش موجودة | الصالح للكمبيوتر', h: 'الصفحة مش موجودة', p: 'الرابط ده مش شغال. ارجع للرئيسية أو كلمنا على واتساب.', back: 'الرئيسية' },
     js: { chips: { cat: 'القسم', brand: 'الماركة', cpu: 'المعالج', ram: 'الرام', storage: 'التخزين', gpu: 'كارت الشاشة', q: 'بحث' }, ramWord: n => `${n} جيجا` }
   },
@@ -233,10 +233,10 @@ const T = {
       title: 'Contact | Al-Saleh Computer',
       desc: 'Contact Al-Saleh Computer on the sales WhatsApp, the repairs and support WhatsApp, or by email. We answer price questions and book repairs.',
       h1a: 'Talk to us', h1b: 'any time', p: 'The Al-Saleh team is ready to answer your questions, book a repair, or suggest the best device for your budget.',
-      sales: 'Sales WhatsApp', service: 'Repairs and support WhatsApp', mail: 'Email', fb: 'Facebook page', fbSoon: 'Coming soon',
+      address: 'Address', sales: 'Sales WhatsApp', service: 'Repairs and support WhatsApp', mail: 'Email', fb: 'Facebook page', fbSoon: 'Coming soon',
       salesMsg: 'Hi, I\'d like to ask about a product.', serviceMsg: 'Hi, I\'d like to ask about a device repair.'
     },
-    footer: { pages: 'Pages', cats: 'Categories', rights: 'All rights reserved', wa: 'WhatsApp', email: 'Email', fb: 'Facebook', fbSoon: 'Facebook (coming soon)', tag: 'SALES • SERVICE' },
+    footer: { pages: 'Pages', cats: 'Categories', rights: 'All rights reserved', wa: 'WhatsApp', email: 'Email', fb: 'Facebook', fbSoon: 'Facebook (coming soon)', tag: 'SALES • SERVICE', credit: 'Created by Edu-tech' },
     nf: { title: 'Page not found | Al-Saleh Computer', h: 'Page not found', p: 'This link does not work. Go back home or message us on WhatsApp.', back: 'Home' },
     js: { chips: { cat: 'Category', brand: 'Brand', cpu: 'Processor', ram: 'RAM', storage: 'Storage', gpu: 'Graphics', q: 'Search' }, ramWord: n => `${n}GB` }
   }

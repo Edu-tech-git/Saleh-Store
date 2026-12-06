@@ -270,6 +270,7 @@ a.c-card:hover{transform:translateY(-2px)}
 .ic.wa{background:#E8F9EE;border:1px solid #BDE8CB}.ic.wa svg{fill:#17A34A}
 .ic.mail{background:#FFF0F1;border:1px solid #F6D7DA}.ic.mail svg{stroke:var(--red);fill:none;stroke-width:2}
 .ic.fb{background:#E8F0FE;border:1px solid #C7D8FA}.ic.fb svg{fill:#1877F2}
+.ic.pin{background:#FFF0F1;border:1px solid #F6D7DA}.ic.pin svg{stroke:var(--red);fill:none;stroke-width:2}
 .c-card b{font-size:16px;display:block}
 .c-card span{font-size:13px;color:var(--muted)}
 .c-card.off{opacity:.75}
@@ -282,7 +283,7 @@ a.c-card:hover{transform:translateY(-2px)}
 .footer .bgvid{object-position:50% 30%}
 .footer .container{text-shadow:0 1px 3px rgba(0,0,0,.38)}
 .f-logo{text-align:center;margin-bottom:16px}
-.f-logo img{height:96px;width:auto;margin-inline:auto}
+.f-logo img{height:102px;width:auto;margin-inline:auto}
 .tagline{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:2px}
 .tagline::before,.tagline::after{content:'';height:1px;flex:1;max-width:70px;background:rgba(255,255,255,.7)}
 .tagline span{text-shadow:none;background:#fff;color:var(--red);font-family:var(--font-alt);font-weight:800;font-size:10.5px;letter-spacing:.8px;padding:5px 16px;border-radius:999px;direction:ltr;white-space:nowrap}
@@ -301,6 +302,11 @@ a.f-chip:hover{background:rgba(255,255,255,.24)}
 .f-chip.mail svg{stroke:#fff;fill:none}
 .f-chip.fb svg{fill:#fff}
 .f-copy{border-top:1px solid rgba(255,255,255,.22);padding-top:12px;text-align:center;font-size:12px;color:rgba(255,255,255,.92)}
+.f-addr{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;padding:10px 14px;max-width:560px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12.5px;line-height:1.55;text-align:start;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.f-addr svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;flex-shrink:0}
+a.f-addr:hover{background:rgba(255,255,255,.2)}
+.f-credit{margin-top:10px;text-align:center;font-size:11px;color:rgba(255,255,255,.7);font-family:var(--font-alt);line-height:1.6}
+.f-credit a{color:rgba(255,255,255,.85);text-decoration:underline;text-underline-offset:2px}
 
 @media (prefers-reduced-motion:reduce){video.bgvid{display:none}html{scroll-behavior:auto}*{transition:none!important}}
 
