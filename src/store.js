@@ -51,6 +51,7 @@ module.exports = {
   saveSite: o => writeJSON('site.json', o),
   products: () => readJSON('products.json', []),
   articles: () => readJSON('articles.json', []),
+  accessories: () => readJSON('accessories.json', { categories: [] }),
   saveProducts: a => writeJSON('products.json', a),
   clicks: () => readJSON('clicks.json', { total: 0, byProduct: {}, byDay: {} }),
   saveClicks: o => writeJSON('clicks.json', o),

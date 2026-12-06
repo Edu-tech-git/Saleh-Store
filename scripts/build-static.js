@@ -11,14 +11,15 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 fs.cpSync(path.join(root, 'public'), dist, { recursive: true, filter: s => !s.includes(path.join('public', 'admin')) });
 const site = store.site(), products = store.products(), articles = store.articles();
+const accessories = store.accessories();
 const siteUrl = process.env.SITE_URL || '';
 const v = String(Date.now());
-for (const p of routes.allPaths(products, site, articles)) {
-  const out = routes.render(p, site, products, { isStatic: true, v, siteUrl, articles });
+for (const p of routes.allPaths(products, site, articles, accessories)) {
+  const out = routes.render(p, site, products, { isStatic: true, v, siteUrl, articles, accessories });
   const f = path.join(dist, p.endsWith('/') ? p : p + '/', 'index.html');
   fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, out.html);
 }
-fs.writeFileSync(path.join(dist, '404.html'), routes.render('/nope', site, products, { isStatic: true, v, siteUrl, articles }).html);
+fs.writeFileSync(path.join(dist, '404.html'), routes.render('/nope', site, products, { isStatic: true, v, siteUrl, articles, accessories }).html);
 fs.writeFileSync(path.join(dist, 'robots.txt'), routes.robots(siteUrl));
 if (siteUrl) fs.writeFileSync(path.join(dist, 'sitemap.xml'), routes.sitemap(siteUrl, products, site, articles));
 fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), routes.manifest(site, siteUrl));

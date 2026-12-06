@@ -11,20 +11,25 @@ function resolve(pathname) {
 
 // A category only gets a page of its own when it holds at least one published product, so the site
 // never ships an empty page for a search engine to crawl.
-function catSlugs(site, products) {
+function accSlugs(accessories) {
+  return ((accessories && accessories.categories) || []).map(c => c.slug);
+}
+function catSlugs(site, products, accessories) {
   const pub = products.filter(x => x.published !== false);
-  return site.categories.filter(c => pub.some(x => x.category === c));
+  return site.categories.filter(c => pub.some(x => x.category === c)).concat(accSlugs(accessories));
 }
 
 function render(pathname, site, products, opts) {
+  opts = opts || {};
   const { lang, p } = resolve(pathname);
   const ctx = R.makeCtx(lang, site, products, opts);
   if (p === '/' || p === '') return { status: 200, html: R.home(ctx) };
   if (p === '/products') return { status: 200, html: R.listing(ctx) };
+  if (p === '/accessories') return { status: 200, html: R.accessories(ctx) };
   if (p === '/maintenance') return { status: 200, html: R.maintenance(ctx) };
   if (p === '/contact') return { status: 200, html: R.contact(ctx) };
   const slug = p.slice(1);
-  if (/^[a-z0-9-]+$/.test(slug) && catSlugs(site, products).indexOf(slug) > -1) {
+  if (/^[a-z0-9-]+$/.test(slug) && catSlugs(site, products, opts.accessories).indexOf(slug) > -1) {
     return { status: 200, html: R.category(ctx, slug) };
   }
   if (p === '/articles') return { status: 200, html: R.articlesIndex(ctx) };
@@ -41,8 +46,8 @@ function render(pathname, site, products, opts) {
   return { status: 404, html: R.notFound(ctx) };
 }
 
-function allPaths(products, site, articles) {
-  const base = ['/', '/products', '/maintenance', '/contact', '/articles'].concat(catSlugs(site, products).map(c => '/' + c));
+function allPaths(products, site, articles, accessories) {
+  const base = ['/', '/products', '/accessories', '/maintenance', '/contact', '/articles'].concat(catSlugs(site, products, accessories).map(c => '/' + c));
   const prods = products.filter(p => p.published !== false).map(p => '/product/' + p.slug);
   const arts = (articles || []).filter(a => a.published !== false).map(a => '/articles/' + a.slug);
   const ar = base.concat(prods, arts);
@@ -63,8 +68,8 @@ function manifest(site, siteUrl) {
   });
 }
 // Every page is a directory with an index.html, so the address a visitor lands on ends in a slash.
-function sitemap(siteUrl, products, site, articles) {
-  const u = allPaths(products, site, articles).map(p => `<url><loc>${siteUrl}${p === '/' ? '/' : p.replace(/\/+$/, '') + '/'}</loc></url>`).join('');
+function sitemap(siteUrl, products, site, articles, accessories) {
+  const u = allPaths(products, site, articles, accessories).map(p => `<url><loc>${siteUrl}${p === '/' ? '/' : p.replace(/\/+$/, '') + '/'}</loc></url>`).join('');
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${u}</urlset>`;
 }
 function robots(siteUrl) {

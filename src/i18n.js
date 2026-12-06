@@ -72,6 +72,21 @@ const T = {
       emptyH: 'مفيش حاجة بالمواصفات دي',
       empty: 'جرّب تشيل الفلاتر، أو كلمنا على واتساب وقولنا بتدور على إيه.'
     },
+    acc: {
+      title: 'ملحقات اللابتوب والكمبيوتر في الإسكندرية | الصالح للكمبيوتر',
+      desc: 'كيبورد، ماوس، سماعات، كابلات، شواحن، فلاشات، هب وكاميرات ويب: أقسام الملحقات عندنا. اسأل عن المتوفر على واتساب.',
+      crumb: 'ملحقات',
+      h1a: 'ملحقات', h1b: 'الجهاز',
+      p: 'كل اللي بتوصله بجهازك: كيبورد وماوس وسماعات وكابلات وشواحن وتخزين. الموجود بيتغير كل يوم، فاسأل على واتساب عن المتوفر دلوقتي.',
+      listH: 'أقسام الملحقات',
+      coversH: 'اللي في القسم ده',
+      note: 'الصور توضيحية للقسم، مش صورة للمخزون. المتوفر بيتغير كل يوم، اسأل على واتساب عن الموجود دلوقتي.',
+      credit: 'صورة: ',
+      ask: 'اسأل عن المتوفر على واتساب',
+      waMsg: 'عايز أسأل عن المتوفر في قسم',
+      descTail: 'اسأل عن المتوفر على واتساب.',
+      footH: 'الملحقات'
+    },
     product: {
       home: 'الرئيسية', products: 'المنتجات',
       chooseVersion: 'اختار النسخة', price: 'السعر: تواصل معنا', priceHint: 'اسأل وهنقولك',
@@ -200,6 +215,21 @@ const T = {
       countOne: 'product (two versions)', countWord: 'product', countWords: 'products',
       emptyH: 'Nothing matches that',
       empty: "Try clearing the filters, or message us on WhatsApp and tell us what you're after."
+    },
+    acc: {
+      title: 'Laptop and computer accessories in Alexandria | Al-Saleh Computer',
+      desc: 'Keyboards, mice, headsets, cables, chargers, flash drives, hubs and webcams: our accessory categories. Ask what is in stock on WhatsApp.',
+      crumb: 'Accessories',
+      h1a: 'Accessories', h1b: 'for your machine',
+      p: 'Everything that plugs into your machine: keyboards, mice, headsets, cables, chargers and storage. What we have changes daily, so ask on WhatsApp what is in stock right now.',
+      listH: 'Accessory categories',
+      coversH: 'What is in this category',
+      note: 'The pictures show the kind of item, not our stock. What we have changes daily, so ask on WhatsApp what is available now.',
+      credit: 'Photo: ',
+      ask: 'Ask what is in stock',
+      waMsg: 'Hi, I would like to ask what is in stock in the category',
+      descTail: 'Ask what is in stock on WhatsApp.',
+      footH: 'Accessories'
     },
     product: {
       home: 'Home', products: 'Products',

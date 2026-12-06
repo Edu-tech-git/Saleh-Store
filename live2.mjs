@@ -1,0 +1,45 @@
+import { launch, newPage, kill } from '/home/sandbox/work/cdp.mjs';
+const B='https://edu-tech-git.github.io/Saleh-Store';
+const STUB="var mm=window.matchMedia;window.matchMedia=function(q){if(String(q).indexOf('display-mode')>-1)return{matches:String(q).indexOf('standalone')>-1,media:q,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){}};return mm.call(window,q)};";
+await launch();
+let p = await newPage();
+await p.init(390,844,2);
+for (const u of ['/product/hp-probook-650-g2/','/en/product/hp-probook-650-g2/','/products/','/articles/used-laptop-checklist/','/','/maintenance/']) {
+  await p.goto(B+u,500);
+  console.log(u, await p.eval("JSON.stringify({sw:document.documentElement.scrollWidth,win:innerWidth})"));
+}
+await p.goto(B+'/product/hp-probook-650-g2/',600);
+await p.eval("scrollTo(0,document.querySelector('.plist').getBoundingClientRect().top+scrollY-330)");
+await new Promise(r=>setTimeout(r,300));
+await p.shot('/downloads/p3d-live-product-top-ar.png');
+await p.goto(B+'/product/hp-probook-650-g2/',500);
+await p.eval("(function(){var fs=document.querySelectorAll('.fold');var d=fs[fs.length-1];d.open=true;scrollTo(0,d.getBoundingClientRect().top+scrollY-60)})()");
+await new Promise(r=>setTimeout(r,300));
+await p.shot('/downloads/p3d-live-product-long-ar.png');
+await p.goto(B+'/en/product/hp-probook-650-g2/',600);
+await p.eval("scrollTo(0,document.querySelector('.plist').getBoundingClientRect().top+scrollY-330)");
+await new Promise(r=>setTimeout(r,300));
+await p.shot('/downloads/p3d-live-product-top-en.png');
+await p.goto(B+'/en/product/hp-probook-650-g2/',500);
+await p.eval("(function(){var fs=document.querySelectorAll('.fold');var d=fs[fs.length-1];d.open=true;scrollTo(0,d.getBoundingClientRect().top+scrollY-60)})()");
+await new Promise(r=>setTimeout(r,300));
+await p.shot('/downloads/p3d-live-product-long-en.png');
+await p.goto(B+'/',600);
+console.log('normal tab', await p.eval("JSON.stringify({disp:getComputedStyle(document.getElementById('intro')).display,cls:document.documentElement.className})"));
+await p.shot('/downloads/p3d-live-normal-390.png');
+p.close();
+p = await newPage();
+await p.init(390,844,2);
+await p.send('Page.addScriptToEvaluateOnNewDocument',{source:STUB});
+const t0=Date.now();
+await p.send('Page.navigate',{url:B+'/'});
+await new Promise(r=>setTimeout(r,700));
+console.log('app', await p.eval("JSON.stringify({cls:document.documentElement.className,disp:getComputedStyle(document.getElementById('intro')).display,vid:!!document.querySelector('#intro video'),paused:(document.querySelector('#intro video')||{}).paused})"));
+await p.shot('/downloads/p3d-live-intro-mid.png');
+let gone=null;
+for(let i=0;i<90;i++){const st=await p.eval("!!document.getElementById('intro')");if(!st){gone=Date.now()-t0;break}await new Promise(r=>setTimeout(r,100))}
+console.log('intro gone at', gone,'ms');
+await p.shot('/downloads/p3d-live-intro-revealed.png');
+await p.goto(B+'/products/',500);
+console.log('second page', await p.eval("JSON.stringify({intro:!!document.getElementById('intro')})"));
+p.close(); kill();

@@ -424,3 +424,21 @@ html.app-intro #intro{display:flex}
 #intro.out .in-plate{animation:none;opacity:1;transform:none}
 @keyframes inLogo{to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){#intro .in-plate{animation:none;opacity:1;transform:none}#intro.out{transition:none}}
+
+/* accessories: category tiles and the category page */
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.acc-tile{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit}
+.acc-tile:hover{border-color:#F3C9CE}
+.acc-pic{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#FBF6F6;overflow:hidden}
+.acc-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.acc-pic-none{color:var(--red-deep)}
+.acc-pic-none svg{width:34px;height:34px}
+.acc-tile b{font-size:13.5px;font-weight:800;padding:10px 11px 2px}
+.acc-line{font-size:11.5px;line-height:1.7;color:var(--muted);padding:0 11px 12px;font-weight:600}
+.acc-hero{display:grid;gap:16px}
+.acc-hero-pic{background:#FBF6F6;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.acc-hero-pic img{width:100%;height:auto;display:block;object-fit:cover}
+.acc-hero-txt h2{font-size:16px;font-weight:900;margin-bottom:8px}
+.acc-note{font-size:12.5px;line-height:1.8;color:var(--muted);font-weight:600;margin-top:12px}
+.acc-credit{font-size:11px;color:#9A8E90;margin:6px 0 12px}
+@media (min-width:768px){.acc-hero{grid-template-columns:460px 1fr;align-items:start}}

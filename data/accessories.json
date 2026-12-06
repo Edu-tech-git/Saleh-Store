@@ -1,0 +1,324 @@
+{
+ "categories": [
+  {
+   "slug": "keyboards",
+   "name": {
+    "ar": "كيبورد",
+    "en": "Keyboards"
+   },
+   "intro": {
+    "ar": "كيبورد سلكي ووايرلس، عربي وإنجليزي، للمكتب وللابتوب.",
+    "en": "Wired and wireless keyboards, Arabic and English, for a desk or a laptop."
+   },
+   "bullets": {
+    "ar": [
+     "سلكي ووايرلس",
+     "عربي وإنجليزي",
+     "مقاسات كاملة ومصغرة",
+     "كيبورد للابتوب بخارجي"
+    ],
+    "en": [
+     "Wired and wireless",
+     "Arabic and English layouts",
+     "Full size and compact",
+     "External keyboards for laptops"
+    ]
+   },
+   "image": "/img/acc-keyboards.webp",
+   "thumb": "/img/acc-keyboards-600.webp",
+   "credit": {
+    "ar": "Solomon203 · CC BY-SA 4.0 · Wikimedia Commons",
+    "en": "Solomon203 · CC BY-SA 4.0 · Wikimedia Commons"
+   },
+   "representative": true
+  },
+  {
+   "slug": "mice",
+   "name": {
+    "ar": "ماوس",
+    "en": "Mice"
+   },
+   "intro": {
+    "ar": "ماوس سلكي ووايرلس، وماوس للابتوب بحجم صغير.",
+    "en": "Wired and wireless mice, plus compact ones for a laptop bag."
+   },
+   "bullets": {
+    "ar": [
+     "سلكي ووايرلس",
+     "Optical و Laser",
+     "ماوس صغير للسفر",
+     "ماوس باد"
+    ],
+    "en": [
+     "Wired and wireless",
+     "Optical and laser",
+     "Compact travel mice",
+     "Mouse pads"
+    ]
+   },
+   "image": "/img/acc-mice.webp",
+   "thumb": "/img/acc-mice-600.webp",
+   "credit": {
+    "ar": "TaurusEmerald · CC BY-SA 4.0 · Wikimedia Commons",
+    "en": "TaurusEmerald · CC BY-SA 4.0 · Wikimedia Commons"
+   },
+   "representative": true
+  },
+  {
+   "slug": "audio",
+   "name": {
+    "ar": "سماعات",
+    "en": "Headsets and audio"
+   },
+   "intro": {
+    "ar": "سماعات راس ومايك، وسبيكرات للمكتب.",
+    "en": "Headsets with a mic, and speakers for a desk."
+   },
+   "bullets": {
+    "ar": [
+     "سماعات راس بمايك",
+     "سبيكرات مكتب",
+     "سماعات للاجتماعات",
+     "وصلات صوت"
+    ],
+    "en": [
+     "Headsets with a microphone",
+     "Desktop speakers",
+     "Headsets for calls and meetings",
+     "Audio cables"
+    ]
+   },
+   "image": "/img/acc-audio.webp",
+   "thumb": "/img/acc-audio-600.webp",
+   "credit": {
+    "ar": "多多123 · CC BY 4.0 · Wikimedia Commons",
+    "en": "多多123 · CC BY 4.0 · Wikimedia Commons"
+   },
+   "representative": true
+  },
+  {
+   "slug": "cables",
+   "name": {
+    "ar": "كابلات ووصلات",
+    "en": "Cables and adapters"
+   },
+   "intro": {
+    "ar": "كابلات USB وHDMI وUSB-C، ومحولات بين المنافذ.",
+    "en": "USB, HDMI and USB-C cables, plus adapters between ports."
+   },
+   "bullets": {
+    "ar": [
+     "USB وUSB-C",
+     "HDMI وVGA",
+     "محولات منفذ",
+     "وصلات شحن"
+    ],
+    "en": [
+     "USB and USB-C",
+     "HDMI and VGA",
+     "Port adapters",
+     "Charging cables"
+    ]
+   },
+   "image": "/img/acc-cables.webp",
+   "thumb": "/img/acc-cables-600.webp",
+   "credit": {
+    "ar": "Tony Webster from Minneapolis, Minnesota, United States · CC BY 2.0 · Wikimedia Commons",
+    "en": "Tony Webster from Minneapolis, Minnesota, United States · CC BY 2.0 · Wikimedia Commons"
+   },
+   "representative": true
+  },
+  {
+   "slug": "power",
+   "name": {
+    "ar": "شواحن ومحولات",
+    "en": "Chargers and power"
+   },
+   "intro": {
+    "ar": "شواحن لابتوب ومحولات، ووصلات طاقة.",
+    "en": "Laptop chargers, adapters and power leads."
+   },
+   "bullets": {
+    "ar": [
+     "شواحن لابتوب",
+     "محولات 12V",
+     "وصلات طاقة",
+     "مشتركات كهربا"
+    ],
+    "en": [
+     "Laptop chargers",
+     "12V adapters",
+     "Power leads",
+     "Power strips"
+    ]
+   },
+   "image": "/img/acc-power.webp",
+   "thumb": "/img/acc-power-600.webp",
+   "credit": {
+    "ar": "Evan-Amos · Public domain · Wikimedia Commons",
+    "en": "Evan-Amos · Public domain · Wikimedia Commons"
+   },
+   "representative": true
+  },
+  {
+   "slug": "storage",
+   "name": {
+    "ar": "فلاشات وكروت",
+    "en": "Storage and flash drives"
+   },
+   "intro": {
+    "ar": "فلاشات USB وكروت ذاكرة وقارئات كروت.",
+    "en": "USB flash drives, memory cards and card readers."
+   },
+   "bullets": {
+    "ar": [
+     "فلاشات USB",
+     "كروت SD وmicroSD",
+     "قارئ كروت",
+     "هارد خارجي"
+    ],
+    "en": [
+     "USB flash drives",
+     "SD and microSD cards",
+     "Card readers",
+     "External drives"
+    ]
+   },
+   "image": "/img/acc-storage.webp",
+   "thumb": "/img/acc-storage-600.webp",
+   "credit": {
+    "ar": "Jacek Halicki · CC BY-SA 4.0 · Wikimedia Commons",
+    "en": "Jacek Halicki · CC BY-SA 4.0 · Wikimedia Commons"
+   },
+   "representative": true
+  },
+  {
+   "slug": "hubs",
+   "name": {
+    "ar": "هب ومنافذ",
+    "en": "Hubs and docks"
+   },
+   "intro": {
+    "ar": "هب USB بمنافذ زيادة، ودوك للابتوب.",
+    "en": "USB hubs that add ports, and laptop docks."
+   },
+   "bullets": {
+    "ar": [
+     "هب USB 2.0 و3.0",
+     "هب USB-C",
+     "دوك بمنافذ شاشة وشبكة",
+     "موزع طاقة"
+    ],
+    "en": [
+     "USB 2.0 and 3.0 hubs",
+     "USB-C hubs",
+     "Docks with display and network ports",
+     "Powered hubs"
+    ]
+   },
+   "image": "/img/acc-hubs.webp",
+   "thumb": "/img/acc-hubs-600.webp",
+   "credit": {
+    "ar": "Dieter1968 · CC BY-SA 4.0 · Wikimedia Commons",
+    "en": "Dieter1968 · CC BY-SA 4.0 · Wikimedia Commons"
+   },
+   "representative": true
+  },
+  {
+   "slug": "webcams",
+   "name": {
+    "ar": "كاميرات ويب",
+    "en": "Webcams"
+   },
+   "intro": {
+    "ar": "كاميرات ويب للاجتماعات والمذاكرة أونلاين.",
+    "en": "Webcams for meetings and online classes."
+   },
+   "bullets": {
+    "ar": [
+     "كاميرا بميك مدمج",
+     "تركيب على الشاشة",
+     "جودة HD",
+     "وصلات USB"
+    ],
+    "en": [
+     "Camera with built-in mic",
+     "Clips onto the screen",
+     "HD resolution",
+     "USB connection"
+    ]
+   },
+   "image": "/img/acc-webcams.webp",
+   "thumb": "/img/acc-webcams-600.webp",
+   "credit": {
+    "ar": "Hayden Schiff · CC BY 4.0 · Wikimedia Commons",
+    "en": "Hayden Schiff · CC BY 4.0 · Wikimedia Commons"
+   },
+   "representative": true
+  },
+  {
+   "slug": "cooling",
+   "name": {
+    "ar": "حوامل وتبريد",
+    "en": "Stands and cooling"
+   },
+   "intro": {
+    "ar": "حوامل لابتوب ومراوح تبريد للمكتب.",
+    "en": "Laptop stands and cooling pads for a desk."
+   },
+   "bullets": {
+    "ar": [
+     "حامل لابتوب",
+     "قاعدة تبريد بمراوح",
+     "حامل معدني قابل للطي",
+     "ارتفاع مريح للرقبة"
+    ],
+    "en": [
+     "Laptop stand",
+     "Cooling pad with fans",
+     "Foldable metal stand",
+     "A height that is easier on the neck"
+    ]
+   },
+   "image": "/img/acc-cooling.webp",
+   "thumb": "/img/acc-cooling-600.webp",
+   "credit": {
+    "ar": "Air fans · CC BY-SA 4.0 · Wikimedia Commons",
+    "en": "Air fans · CC BY-SA 4.0 · Wikimedia Commons"
+   },
+   "representative": true
+  },
+  {
+   "slug": "cleaning",
+   "name": {
+    "ar": "تنظيف وعناية",
+    "en": "Cleaning and care"
+   },
+   "intro": {
+    "ar": "حاجات تنظيف الشاشة والكيبورد والجهاز.",
+    "en": "Screen and keyboard cleaning, and care for the machine."
+   },
+   "bullets": {
+    "ar": [
+     "منظف شاشة وقطعة",
+     "فرشة كيبورد",
+     "هوا مضغوط",
+     "شنطة تنظيم"
+    ],
+    "en": [
+     "Screen cleaner and cloth",
+     "Keyboard brush",
+     "Compressed air",
+     "Cable organiser bag"
+    ]
+   },
+   "image": "",
+   "thumb": "",
+   "credit": {
+    "ar": "",
+    "en": ""
+   },
+   "representative": true
+  }
+ ]
+}

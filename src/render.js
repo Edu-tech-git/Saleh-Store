@@ -56,6 +56,7 @@ function makeCtx(lang, site, products, opts = {}) {
   const base = basePath(siteUrl);
   const ctx = {
     lang, t, site, products: pub, articles: (opts.articles || []).filter(a => a.published !== false),
+    accessories: (opts.accessories && opts.accessories.categories) || [],
     isStatic: !!opts.isStatic, siteUrl, v: opts.v || '1', base,
     asset: (p = '/') => base + p,
     url: (p = '/') => base + (lang === 'en' ? (p === '/' ? '/en/' : '/en' + p) : p),
@@ -71,7 +72,7 @@ function makeCtx(lang, site, products, opts = {}) {
     langPath: (p = '/', l = lang) => { const q = String(p).replace(/\/+$/, '') || '/'; return (l === 'en' ? (q === '/' ? '/en/' : '/en' + q + '/') : (q === '/' ? '/' : q + '/')); },
     page: (p = '/', l = lang) => base + ctx.langPath(p, l),
     // A category with at least one published product gets its own page; empty ones keep the filter link.
-    hasCatPage: c => pub.some(p => p.category === c),
+    hasCatPage: c => pub.some(p => p.category === c) || ctx.accessories.some(a => a.slug === c),
     catLink: c => (ctx.hasCatPage(c) ? ctx.page('/' + c) : ctx.catUrl(c)),
     wa(num, msg) { return `https://wa.me/${num}` + (msg ? `?text=${encodeURIComponent(msg)}` : ''); },
     // Numbers are looked up by role, never by position: sales takes orders, service takes repairs.
@@ -167,6 +168,8 @@ function footer(ctx) {
       <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a><a href="${ctx.url('/articles')}">${t.nav.articles}</a></div>
     <div class="f-col"><h2>${f.cats}</h2>
       ${site.categories.map(c => `<a href="${ctx.catLink(c)}">${t.cats[c]}</a>`).join('')}</div>
+    <div class="f-col"><h2>${t.acc.footH}</h2>
+      ${ctx.accessories.map(a => `<a href="${ctx.page('/' + a.slug)}">${ctx.pick(a.name)}</a>`).join('')}</div>
   </div>
   ${site.address ? `<a class="f-addr" href="${esc(mapsHref(site))}" target="_blank" rel="noopener">${I.pin}<span>${esc(addrFull(ctx))}</span></a>` : ''}
   <div class="f-row">
@@ -409,7 +412,63 @@ ${ctaStrip(ctx)}
 
 // One page per category that has something in it. The page is written out on the server so a
 // search engine sees the products without running any JavaScript.
+// ----- accessories -----
+// A category page, not a product page: the picture is a clean representative shot of the kind of
+// item we carry, never a claim that a specific model is on the shelf. Stock changes daily, so the
+// page asks the visitor to check on WhatsApp instead of listing things we may not have.
+function accTile(ctx, a) {
+  return `<a class="acc-tile" href="${ctx.page('/' + a.slug)}">
+${a.thumb ? `<span class="acc-pic"><img src="${ctx.asset(a.thumb)}" width="600" height="450" alt="${esc(ctx.pick(a.name))}" loading="lazy" decoding="async"></span>` : `<span class="acc-pic acc-pic-none" aria-hidden="true">${PICON.disk}</span>`}
+<b>${esc(ctx.pick(a.name))}</b><span class="acc-line">${esc(ctx.pick(a.intro))}</span></a>`;
+}
+
+function accessories(ctx) {
+  const { t } = ctx, a = t.acc;
+  const body = `${innerHero(ctx, 'products', t.nav.products, a.h1a, a.h1b, a.p)}
+<div class="container">
+<section class="sec2"><div class="sec-head"><h2>${a.listH}</h2></div>
+<div class="acc-grid">${ctx.accessories.map(x => accTile(ctx, x)).join('')}</div>
+<p class="acc-note">${a.note}</p></section>
+${ctaStrip(ctx)}
+</div>`;
+  const ld = [orgLd(ctx), siteLd(ctx), {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: a.title, description: a.desc, inLanguage: ctx.lang,
+    mainEntity: { '@type': 'ItemList', numberOfItems: ctx.accessories.length,
+      itemListElement: ctx.accessories.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: ctx.pick(x.name), url: ctx.siteUrl ? ctx.siteUrl + ctx.langPath('/' + x.slug) : undefined })) }
+  }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: a.crumb, path: '/accessories' }])];
+  return layout(ctx, { title: a.title, desc: a.desc, path: '/accessories', cur: 'products', preloadImg: '/img/poster-hero.webp', ld }, body);
+}
+
+function accessoryPage(ctx, acc) {
+  const { t } = ctx, a = t.acc, name = ctx.pick(acc.name);
+  const others = ctx.accessories.filter(x => x.slug !== acc.slug);
+  const msg = a.waMsg + ' ' + name;
+  const title = name + ' | ' + ctx.pick(ctx.site.name);
+  const desc = ctx.pick(acc.intro) + ' ' + a.descTail;
+  const body = `${innerHero(ctx, 'products', t.nav.products, name, '', ctx.pick(acc.intro))}
+<div class="container">
+<section class="sec2"><div class="acc-hero">
+${acc.image ? `<div class="acc-hero-pic"><img src="${ctx.asset(acc.image)}" srcset="${ctx.asset(acc.thumb)} 600w, ${ctx.asset(acc.image)} 1200w" sizes="(min-width:768px) 460px, 92vw" alt="${esc(name)}" width="1200" height="900" loading="lazy" decoding="async"></div>` : ''}
+<div class="acc-hero-txt"><h2>${a.coversH}</h2>
+<ul class="plist">${ctx.pick(acc.bullets).map(b => `<li><span class="ic" aria-hidden="true">${PICON.check}</span><span>${esc(b)}</span></li>`).join('')}</ul>
+<p class="acc-note">${a.note}</p>
+${acc.credit && ctx.pick(acc.credit) ? `<p class="acc-credit">${a.credit}${esc(ctx.pick(acc.credit))}</p>` : ''}
+<a class="btn btn-red" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(acc.slug)}">${I.wa}<span>${a.ask}</span></a>
+</div></div></section>
+${others.length ? `<div class="filters-row">${others.map(x => `<a class="f-pill" href="${ctx.page('/' + x.slug)}">${esc(ctx.pick(x.name))}</a>`).join('')}</div>` : ''}
+${ctaStrip(ctx)}
+</div>`;
+  const ld = [orgLd(ctx), siteLd(ctx), {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name, description: desc, inLanguage: ctx.lang,
+    mainEntity: { '@type': 'ItemList', numberOfItems: ctx.pick(acc.bullets).length,
+      itemListElement: ctx.pick(acc.bullets).map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b })) }
+  }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: a.crumb, path: '/accessories' }, { name, path: '/' + acc.slug }])];
+  return layout(ctx, { title, desc, path: '/' + acc.slug, cur: 'products', preloadImg: acc.image || '/img/poster-hero.webp', ld }, body);
+}
+
 function category(ctx, cat) {
+  const accCat = ctx.accessories.find(a => a.slug === cat);
+  if (accCat) return accessoryPage(ctx, accCat);
   const { t } = ctx, cp = t.catPage[cat];
   const P = ctx.products.filter(p => p.category === cat);
   const others = ctx.site.categories.filter(c => c !== cat && ctx.hasCatPage(c));
@@ -698,4 +757,4 @@ function faqLd(ctx, faq) {
   };
 }
 
-module.exports = { makeCtx, basePath, home, listing, category, productPage, maintenance, contact, articlesIndex, article, notFound, esc, PRE_FILTER };
+module.exports = { makeCtx, basePath, home, listing, category, accessories, productPage, maintenance, contact, articlesIndex, article, notFound, esc, PRE_FILTER };
