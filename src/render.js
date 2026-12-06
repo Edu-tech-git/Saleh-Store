@@ -33,7 +33,8 @@ const I = {
   bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>'
 };
 const MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1118.803263447063!2d29.977766061363297!3d31.227999516018066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5db80be8b1847%3A0x580e0282397c07d9!2sElsaleh%20For%20Computer%20Services!5e1!3m2!1sen!2seg!4v1796561889840!5m2!1sen!2seg';
-const CAT_ICON = { laptops: I.laptop, desktops: I.desktop, accessories: I.access, monitors: I.monitor, gamepad: psvg('<path d="M7.5 7h9a5 5 0 0 1 4.6 7l-1.3 3a2.6 2.6 0 0 1-4.3.9L13.6 16h-3.2l-1.9 1.9a2.6 2.6 0 0 1-4.3-.9l-1.3-3A5 5 0 0 1 7.5 7z"/><path d="M8.6 10.6v3M7.1 12.1h3M15.2 10.8h.01M17 12.6h.01"/>') };
+const GP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+'<path d="M7.5 7h9a5 5 0 0 1 4.6 7l-1.3 3a2.6 2.6 0 0 1-4.3.9L13.6 16h-3.2l-1.9 1.9a2.6 2.6 0 0 1-4.3-.9l-1.3-3A5 5 0 0 1 7.5 7z"/><path d="M8.6 10.6v3M7.1 12.1h3M15.2 10.8h.01M17 12.6h.01"/>'+'</svg>';
+const CAT_ICON = { laptops: I.laptop, desktops: I.desktop, accessories: I.access, monitors: I.monitor, gamepad: GP_SVG };
 // Category links land on /products/?cat=... . This tiny script runs the moment the grid is parsed, so
 // the first paint is already filtered: no flash of every product, and the right state even when a
 // browser still holds an older listing.js. listing.js re-applies the same filter a moment later.
