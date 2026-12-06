@@ -8,9 +8,9 @@ const T = {
     city: CITY.ar,
     storeDesc: `بيع وصيانة اللابتوبات وأجهزة الكمبيوتر الاستيراد في ${CITY.ar}. المواصفات مكتوبة لكل جهاز، والطلب والاستفسار على واتساب.`,
     skip: 'تخطي إلى المحتوى',
-    nav: { home: 'الرئيسية', products: 'المنتجات', maintenance: 'الصيانة', contact: 'تواصل معنا', articles: 'مقالات' },
+    nav: { home: 'الرئيسية', products: 'المنتجات', accessories: 'اكسسوارات', maintenance: 'الصيانة', contact: 'تواصل معنا', articles: 'مقالات' },
     menu: 'القائمة', search: 'بحث',
-    cats: { laptops: 'لابتوبات', desktops: 'كمبيوتر مكتبي', accessories: 'ملحقات', monitors: 'شاشات', gamepad: 'Gamepad', playstation: 'PlayStation' },
+    cats: { laptops: 'لابتوبات', desktops: 'كمبيوتر مكتبي', accessories: 'اكسسوارات', monitors: 'شاشات' },
     // One page per category, built only when the category has at least one published product.
     catPage: {
       laptops: {
@@ -20,13 +20,6 @@ const T = {
         p: 'لابتوبات استعمال خارج درجة أولى، وكل واحد مواصفاته مكتوبة تحت.',
         listH: 'اللابتوبات اللي عندنا',
       },
-      gamepad: {
-        title: `دراعات للكمبيوتر والبلايستيشن في ${CITY.ar} | الصالح للكمبيوتر`,
-        desc: 'دراعات سلكية للكمبيوتر واللابتوب، ودراعات بلايستيشن، ودراعات وايرلس. السعر مكتوب قدام كل واحد والطلب على واتساب.',
-        h1a: 'دراعات', h1b: 'بكل الأنواع',
-        p: 'دراعات سلكية للكمبيوتر، ودراعات بلايستيشن، ووايرلس. السعر قدام كل واحد، واطلب على واتساب.',
-        listH: 'الدراعات',
-      },
       desktops: {
         title: `كمبيوتر مكتبي استعمال خارج في ${CITY.ar} | الصالح للكمبيوتر`,
         desc: 'أجهزة كمبيوتر مكتبي استيراد استعمال خارج، بمواصفات مكتوبة وواضحة لكل جهاز. شوف المتاح دلوقتي واسأل عن السعر على واتساب.',
@@ -35,11 +28,11 @@ const T = {
         listH: 'الكمبيوترات اللي عندنا',
       },
       accessories: {
-        title: `إكسسوارات كمبيوتر ولابتوب في ${CITY.ar} | الصالح للكمبيوتر`,
-        desc: 'إكسسوارات ومستلزمات كمبيوتر ولابتوب متاحة في المحل. شوف المتاح دلوقتي واسأل عن السعر أو التوفر على واتساب.',
-        h1a: 'إكسسوارات', h1b: 'للكمبيوتر واللابتوب',
-        p: 'إكسسوارات ومستلزمات للكمبيوتر واللابتوب، والموجود دلوقتي تحت.',
-        listH: 'الإكسسوارات اللي عندنا',
+        title: `اكسسوارات ودراعات في ${CITY.ar} | الصالح للكمبيوتر`,
+        desc: 'دراعات سلكية للكمبيوتر واللابتوب، ودراعات بلايستيشن، ودراعات وايرلس. جديدة، والسعر قدام كل واحد والطلب على واتساب.',
+        h1a: 'اكسسوارات', h1b: 'ودراعات',
+        p: 'اكسسوارات جديدة. دراعات سلكية للكمبيوتر، وبلايستيشن، ووايرلس. السعر قدام كل واحد، واطلب على واتساب.',
+        listH: 'الاكسسوارات اللي عندنا',
       },
       monitors: {
         title: `شاشات كمبيوتر في ${CITY.ar} | الصالح للكمبيوتر`,
@@ -68,8 +61,8 @@ const T = {
     cta: { h: 'مش لاقي اللي بتدور عليه؟', p: 'ابعتلنا على واتساب وقولنا بتدور على إيه، وهنقولك لو عندنا.', btn: 'كلمنا على واتساب', msg: 'عايز أسأل عن حاجة مش لاقيها على الموقع' },
     products: {
       title: 'لابتوبات وأجهزة كمبيوتر استعمال خارج | الصالح للكمبيوتر',
-      desc: 'كل الأجهزة المتاحة عندنا: لابتوبات وأجهزة مكتبية وملحقات استيراد استعمال خارج، وتصفية حسب الماركة والمعالج والـRAM وHard. اسأل عن السعر على واتساب.',
-      h1a: 'الأجهزة اللي', h1b: 'عندنا دلوقتي', p: 'لابتوبات وكمبيوترات استعمال خارج وملحقات. المواصفات مكتوبة تحت كل جهاز، والسعر على واتساب.',
+      desc: 'كل الأجهزة المتاحة عندنا: لابتوبات وأجهزة مكتبية استيراد استعمال خارج، واكسسوارات جديدة، وتصفية حسب الماركة والمعالج والـRAM وHard. اسأل عن السعر على واتساب.',
+      h1a: 'الأجهزة اللي', h1b: 'عندنا دلوقتي', p: 'لابتوبات وكمبيوترات استعمال خارج، واكسسوارات جديدة. المواصفات مكتوبة تحت كل جهاز، والسعر على واتساب.',
       searchPh: 'دور على Model أو مواصفات', filter: 'تصفية', sort: 'ترتيب',
       sortNew: 'الأحدث', sortName: 'الاسم',
       filterH: 'تصفية المنتجات', clear: 'مسح الكل', cancel: 'إلغاء', show: 'عرض', resultsWord: 'منتج',
@@ -160,9 +153,9 @@ const T = {
     city: CITY.en,
     storeDesc: `Sales and repairs of imported laptops and desktop PCs in ${CITY.en}. Every device's specs are written out, and orders and questions go through WhatsApp.`,
     skip: 'Skip to content',
-    nav: { home: 'Home', products: 'Products', maintenance: 'Repairs', contact: 'Contact', articles: 'Articles' },
+    nav: { home: 'Home', products: 'Products', accessories: 'Accessories', maintenance: 'Repairs', contact: 'Contact', articles: 'Articles' },
     menu: 'Menu', search: 'Search',
-    cats: { laptops: 'Laptops', desktops: 'Desktop PCs', accessories: 'Accessories', monitors: 'Monitors', gamepad: 'Gamepad', playstation: 'PlayStation' },
+    cats: { laptops: 'Laptops', desktops: 'Desktop PCs', accessories: 'Accessories', monitors: 'Monitors' },
     catPage: {
       laptops: {
         title: `Used laptops in ${CITY.en} | Al-Saleh Computer`,
@@ -170,13 +163,6 @@ const T = {
         h1a: 'Used laptops', h1b: 'we have now',
         p: 'Used imported laptops, first grade, and every one has its specs written underneath.',
         listH: 'The laptops we have',
-      },
-      gamepad: {
-        title: `Gamepads and controllers in ${CITY.en} | Al-Saleh Computer`,
-        desc: 'Wired gamepads for a PC or laptop, PlayStation controllers, and wireless gamepads. The price is on every card and the order goes through WhatsApp.',
-        h1a: 'Gamepads', h1b: 'for every setup',
-        p: 'Wired gamepads for a PC, PlayStation controllers, and wireless ones. The price is on every card, and the order goes on WhatsApp.',
-        listH: 'Gamepads',
       },
       desktops: {
         title: `Used desktop PCs in ${CITY.en} | Al-Saleh Computer`,
@@ -186,10 +172,10 @@ const T = {
         listH: 'The desktops we have',
       },
       accessories: {
-        title: `Computer and laptop accessories in ${CITY.en} | Al-Saleh Computer`,
-        desc: 'Computer and laptop accessories available in the shop. See what is in stock and ask about price or availability on WhatsApp.',
-        h1a: 'Accessories', h1b: 'for laptops and desktops',
-        p: 'Accessories and parts for laptops and desktops. What we have is below.',
+        title: `Accessories and gamepads in ${CITY.en} | Al-Saleh Computer`,
+        desc: 'Wired gamepads for a PC or laptop, PlayStation controllers, and wireless gamepads. All new, the price is on every card and the order goes through WhatsApp.',
+        h1a: 'Accessories', h1b: 'and gamepads',
+        p: 'New accessories. Wired gamepads for a PC, PlayStation controllers, and wireless ones. The price is on every card.',
         listH: 'The accessories we have',
       },
       monitors: {
@@ -218,9 +204,9 @@ const T = {
     },
     cta: { h: 'Can\'t find what you\'re after?', p: "Message us on WhatsApp and tell us what you're looking for. If we have something close, we'll say so.", btn: 'Message us on WhatsApp', msg: 'Hi, I am looking for something I could not find on the site.' },
     products: {
-      title: 'Used laptops, desktop PCs and accessories | Al-Saleh Computer',
-      desc: 'Everything we have right now: imported used laptops, desktop PCs and accessories. Filter by brand, processor, RAM and storage, and ask for the price on WhatsApp.',
-      h1a: 'What we have', h1b: 'right now', p: 'Used imported laptops and desktops, plus accessories. Every device has its specs written underneath, and you get the price on WhatsApp.',
+      title: 'Laptops, desktop PCs and accessories | Al-Saleh Computer',
+      desc: 'Everything we have right now: imported used laptops and desktop PCs, plus new accessories. Filter by brand, processor, RAM and storage, and ask for the price on WhatsApp.',
+      h1a: 'What we have', h1b: 'right now', p: 'Used imported laptops and desktops, plus new accessories. Every device has its specs written underneath, and you get the price on WhatsApp.',
       searchPh: 'Search a model or a spec', filter: 'Filter', sort: 'Sort',
       sortNew: 'Latest', sortName: 'Name',
       filterH: 'Filter products', clear: 'Clear all', cancel: 'Cancel', show: 'Show', resultsWord: 'products',

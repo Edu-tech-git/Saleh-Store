@@ -39,10 +39,12 @@
  ],
  "categories": [
   "laptops",
-  "gamepad"
+  "desktops",
+  "accessories",
+  "monitors"
  ],
  "groups": {
-  "gamepad": [
+  "accessories": [
    {
     "id": "wired",
     "name": {
@@ -72,8 +74,8 @@
      "en": "Wireless"
     },
     "note": {
-     "ar": "2.4GHz، بتلات ألوان.",
-     "en": "2.4GHz, three colours."
+     "ar": "2.4GHz، بـ3 ألوان.",
+     "en": "2.4GHz, in three colours."
     }
    }
   ]

@@ -6,8 +6,6 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const jsonAttr = o => esc(JSON.stringify(o));
 // Every gallery photo ships the same width ladder. Switching the main photo has to swap srcset as
 // well as src: when only src changes the browser keeps painting the old srcset candidate.
-// Only widths that actually exist on disk: the browser otherwise picks a 404 candidate on a 2x
-// phone screen and paints an empty frame. Each product ships a 600 and a 1200.
 const imgSet = (ctx, im) => (im.thumb ? `${ctx.asset(im.thumb)} 600w, ${ctx.asset(im.src)} 1200w` : `${ctx.asset(im.src)} 1200w`);
 
 const I = {
@@ -33,8 +31,7 @@ const I = {
   bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>'
 };
 const MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1118.803263447063!2d29.977766061363297!3d31.227999516018066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5db80be8b1847%3A0x580e0282397c07d9!2sElsaleh%20For%20Computer%20Services!5e1!3m2!1sen!2seg!4v1796561889840!5m2!1sen!2seg';
-const GP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+'<path d="M7.5 7h9a5 5 0 0 1 4.6 7l-1.3 3a2.6 2.6 0 0 1-4.3.9L13.6 16h-3.2l-1.9 1.9a2.6 2.6 0 0 1-4.3-.9l-1.3-3A5 5 0 0 1 7.5 7z"/><path d="M8.6 10.6v3M7.1 12.1h3M15.2 10.8h.01M17 12.6h.01"/>'+'</svg>';
-const CAT_ICON = { laptops: I.laptop, desktops: I.desktop, accessories: I.access, monitors: I.monitor, gamepad: GP_SVG };
+const CAT_ICON = { laptops: I.laptop, desktops: I.desktop, accessories: I.access, monitors: I.monitor };
 // Category links land on /products/?cat=... . This tiny script runs the moment the grid is parsed, so
 // the first paint is already filtered: no flash of every product, and the right state even when a
 // browser still holds an older listing.js. listing.js re-applies the same filter a moment later.
@@ -139,22 +136,19 @@ ${(o.ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).
 
 function header(ctx, cur) {
   const { t } = ctx;
-  // Navigation is the categories and nothing else. No "all products" index, no per-product links:
-  // a visitor lands on a category, sees the cards with their prices and taps WhatsApp.
-  const links = [['home', '/', t.nav.home]]
-    .concat(ctx.site.categories.map(c => ['cat:' + c, '/' + c, t.cats[c]]))
-    .concat([['maintenance', '/maintenance', t.nav.maintenance], ['contact', '/contact', t.nav.contact]]);
-  const a = ([k, p, label]) => `<a href="${ctx.url(p)}"${cur === k ? ' aria-current="page"' : ''}>${label}</a>`;
+  const links = [['home', '/'], ['products', '/products'], ['accessories', '/accessories'], ['maintenance', '/maintenance'], ['contact', '/contact']];
+  const a = (k, p, cls = '') => `<a href="${ctx.url(p)}"${cur === k ? ' aria-current="page"' : ''}>${t.nav[k]}</a>`;
   return `<header class="header">
 <div class="container">
   <a class="logo" href="${ctx.url('/')}" aria-label="${esc(ctx.pick(ctx.site.name))}"><img src="${ctx.asset('/img/logo-horizontal.webp')}" width="360" height="111" alt="${esc(ctx.pick(ctx.site.name))}"></a>
-  <nav class="nav" aria-label="${t.menu}">${links.map(a).join('')}</nav>
+  <nav class="nav" aria-label="${t.menu}">${links.map(([k, p]) => a(k, p)).join('')}</nav>
   <div class="h-actions">
+    <a class="icon-btn" href="${ctx.url('/products')}#q" aria-label="${t.search}">${I.search}</a>
     <a class="icon-btn lang" href="${ctx.other(ctx._path || '/')}" hreflang="${ctx.lang === 'ar' ? 'en' : 'ar'}" lang="${ctx.lang === 'ar' ? 'en' : 'ar'}" aria-label="${t.langSwitchLabel}">${t.langSwitch}</a>
     <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="${t.menu}">${I.menu}</button>
   </div>
 </div>
-<nav class="drawer" id="drawer" aria-label="${t.menu}">${links.map(a).join('')}</nav>
+<nav class="drawer" id="drawer" aria-label="${t.menu}">${links.map(([k, p]) => a(k, p)).join('')}</nav>
 </header>`;
 }
 
@@ -164,13 +158,17 @@ function footer(ctx) {
   const fb = site.facebook
     ? `<a class="f-chip round fb" href="${esc(site.facebook)}" rel="noopener" aria-label="${f.fb}">${I.fb}</a>`
     : `<span class="f-chip round fb" role="img" aria-label="${f.fbSoon}">${I.fb}</span>`;
-  // Address, contact and credit only. The old footer carried a column of category links and a long
-  // list of every accessory page; it read as a maze, so it is gone.
   return `<footer class="footer" data-vid="hero">
 <img class="bgvid" src="${ctx.asset('/img/poster-hero.webp')}" width="960" height="540" alt="" loading="lazy" decoding="async">
 <span class="bgshade"></span>
 <div class="container">
   <div class="f-logo"><img src="${ctx.asset('/img/logo-footer.webp')}" width="400" height="232" alt="${esc(ctx.pick(site.name))}" loading="lazy"><div class="tagline"><span>${f.tag}</span></div></div>
+  <div class="f-cols">
+    <div class="f-col"><h2>${f.pages}</h2>
+      <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a><a href="${ctx.url('/articles')}">${t.nav.articles}</a></div>
+    <div class="f-col"><h2>${f.cats}</h2>
+      ${site.categories.map(c => `<a href="${ctx.catLink(c)}">${t.cats[c]}</a>`).join('')}</div>
+  </div>
   ${site.address ? `<a class="f-addr" href="${esc(mapsHref(site))}" target="_blank" rel="noopener">${I.pin}<span>${esc(addrFull(ctx))}</span></a>` : ''}
   <div class="f-row">
     ${ph.map(p => `<a class="f-chip num" href="${ctx.wa(p.wa, '')}" rel="noopener" aria-label="${f.wa} ${t.phoneRole[p.id] || ''} ${p.display}">${I.wa}<span class="ltr">${p.display}</span></a>`).join('')}
@@ -260,8 +258,7 @@ const PICON = {
   wrench: psvg('<path d="M15.2 8.8a3.6 3.6 0 0 1-4.9 4.9L5 19v-2.2l5.3-5.3a3.6 3.6 0 0 1 4.9-4.9l-2 2 1.9 1.9 2-2z"/>'),
   chat: psvg('<path d="M20.5 12a8.5 8.5 0 0 1-8.5 8.5H8l-4 2.5v-6.4A8.5 8.5 0 0 1 12.5 3.5 8.5 8.5 0 0 1 20.5 12z"/>'),
   screen: psvg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/>'),
-  laptop: psvg('<rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 18.5h20l-1.4-2H3.4z"/>'),
-  gamepad: psvg('<path d="M7.5 7h9a5 5 0 0 1 4.6 7l-1.3 3a2.6 2.6 0 0 1-4.3.9L13.6 16h-3.2l-1.9 1.9a2.6 2.6 0 0 1-4.3-.9l-1.3-3A5 5 0 0 1 7.5 7z"/><path d="M8.6 10.6v3M7.1 12.1h3M15.2 10.8h.01M17 12.6h.01"/>')
+  laptop: psvg('<rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 18.5h20l-1.4-2H3.4z"/>')
 };
 
 // One price rule for every page: a product with a price shows it, a product without one shows the
@@ -296,28 +293,27 @@ function versionButtons(ctx, p, idPrefix) {
 }
 // One badge only: the condition. Every device in the shop is used and imported, so a "just
 // arrived" badge would claim something that is not true.
-// The badge states the condition: everything he sells new says جديد, a laptop says used and imported.
 function badges(ctx, p) {
-  const tp = ctx.t.product;
-  return `<span class="p-cond">${p.condition === 'used' ? tp.cond : tp.condNew}</span>`;
+  return `<span class="p-cond">${p && p.condition === 'new' ? ctx.t.product.condNew : ctx.t.product.cond}</span>`;
 }
 
-// A card is the whole product on the site: photo, name, one spec line, the price, and one tap to
-// WhatsApp. There is no page behind it, so nothing here links anywhere except the order button.
-function productCard(ctx, p, i) {
-  const tp = ctx.t.product, price = priceOf(ctx, p);
+function productCard(ctx, p, i, lvl = 3) {
+  const t = ctx.t, tp = t.product;
+  const v = p.versions[0];
   const img = p.images[0];
-  const chips = p.chips ? ctx.pick(p.chips) : null;
-  const line = p.line ? ctx.pick(p.line) : (chips ? chips.slice(0, 3).join(' · ') : ctx.pick(p.short));
-  const multi = p.versions.length > 1;
-  const msg = ctx.pick(p.versions[0].msg);
+  const href = ctx.url('/product/' + p.slug);
   return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}">
-<div class="p-stage"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="(min-width:1024px) 380px, (min-width:768px) 45vw, 92vw" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="lazy" decoding="async">${badges(ctx, p)}</div>
+<a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="(min-width:1024px) 380px, (min-width:768px) 45vw, 92vw" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="lazy" decoding="async">${badges(ctx, p)}</a>
 <div class="p-body">
-<h3>${esc(p.name)}</h3>
-<p class="p-line">${esc(line)}</p>
-${multi ? `<div class="fg-h">${esc(ctx.pick(p.optLabel) || tp.chooseVersion)}</div>${versionButtons(ctx, p)}` : ''}
-<div class="p-buy"><b class="p-price">${esc(price.short)}</b><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>
+<span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
+<h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
+${versionButtons(ctx, p)}
+<div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
+<div class="p-foot">
+<a class="btn btn-wa js-wa" href="${esc(ctx.waSales(ctx.pick(v.msg)))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.ask}</span></a>
+<a class="btn btn-more" href="${href}">${tp.details}</a>
+</div>
+<div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>${tp.inStore}</span><span class="p-price">${priceOf(ctx, p).short}</span></div>
 </div>
 </article>`;
 }
@@ -330,22 +326,23 @@ function home(ctx) {
     const n = catCount(ctx, c);
     const sub = n ? `${n} ${n === 1 ? t.count1 : t.countN}` : t.soon;
     return `<a class="cat" href="${ctx.catLink(c)}"><span class="ic">${CAT_ICON[c]}</span><b>${t.cats[c]}</b><span>${sub}</span></a>`;
-  }).join('');
+  }).join('') + '';
+  const pills = [`<a class="f-pill on" href="${ctx.url('/products')}">${h.all} <span class="n">${ctx.products.length}</span></a>`]
+    .concat(cats.filter(c => catCount(ctx, c)).map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`)).join('');
   const hero = mediaHero(ctx, 'flame', 'hero', `<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
 <p>${h.p}</p>
-<div class="hero-cta"><a class="btn btn-main" href="#cats">${h.shop}</a><button type="button" class="btn btn-ghost" data-wa-choose aria-haspopup="dialog" aria-controls="wa-choose" aria-expanded="false">${I.wa}${h.wa}</button></div>
+<div class="hero-cta"><a class="btn btn-main" href="${ctx.url('/products')}">${h.shop}</a><button type="button" class="btn btn-ghost" data-wa-choose aria-haspopup="dialog" aria-controls="wa-choose" aria-expanded="false">${I.wa}${h.wa}</button></div>
 <div class="hero-stats"><div><b>${h.stat1}</b><span>${h.stat1s}</span></div><div><b>${h.stat2}</b><span>${h.stat2s}</span></div></div>
 </div></div>`, '/img/poster-flame.webp', true);
-  // Three newest cards, no filter bar and no "see everything" link: the categories are the way in.
-  const latest = ctx.products.slice(-3);
   const body = `${hero}
-<section class="section" id="cats"><div class="container">
-<div class="sec-head"><h2>${h.catsH}</h2></div>
+<section class="section"><div class="container">
+<div class="sec-head"><h2>${h.catsH}</h2><a href="${ctx.url('/products')}">${h.allCats}</a></div>
 <div class="cats">${catCards}</div></div></section>
 <section class="section"><div class="container">
-<div class="sec-head"><h2>${h.newH}</h2></div>
-<div class="pgrid">${latest.map((p, i) => productCard(ctx, p, i)).join('')}</div></div></section>
+<div class="sec-head"><h2>${h.newH}</h2><a href="${ctx.url('/products')}">${h.allProducts}</a></div>
+<div class="filters-row">${pills}</div>
+<div class="pgrid">${ctx.products.map((p, i) => productCard(ctx, p, i)).join('')}</div></div></section>
 <div class="container"><section class="services"><h2>${h.srvH}</h2><p>${h.srvP}</p><div class="srv-list">
 <div class="srv"><span class="ic">${I.wrench}</span><div><b>${h.srv1}</b><span>${h.srv1s}</span></div></div>
 <div class="srv"><span class="ic">${I.cart}</span><div><b>${h.srv2}</b><span>${h.srv2s}</span></div></div></div></section>
@@ -480,45 +477,32 @@ ${ctaStrip(ctx)}
   return layout(ctx, { title, desc, path: '/' + acc.slug, cur: 'products', preloadImg: acc.image || '/img/poster-hero.webp', ld }, body);
 }
 
-// One page per category, and inside it the groups he named (for gamepads: wired, PlayStation,
-// wireless). Cards only. Everything a visitor needs is on this one screen.
 function category(ctx, cat) {
-  const { t } = ctx;
-  const cp = t.catPage[cat] || {};
+  const accCat = ctx.accessories.find(a => a.slug === cat);
+  if (accCat) return accessoryPage(ctx, accCat, ctx.products.filter(p => p.category === cat));
+  const { t } = ctx, cp = t.catPage[cat];
   const P = ctx.products.filter(p => p.category === cat);
+  const others = ctx.site.categories.filter(c => c !== cat && ctx.hasCatPage(c));
   const groups = (ctx.site.groups && ctx.site.groups[cat]) || [];
-  const known = new Set(groups.map(g => g.id));
-  const grid = items => `<div class="pgrid">${items.map((p, i) => productCard(ctx, p, i)).join('')}</div>`;
-  let secs;
-  if (groups.length) {
-    secs = groups.map(g => {
-      const items = P.filter(p => p.group === g.id);
-      if (!items.length) return '';
-      return `<section class="sec2 grp"><div class="sec-head"><h2>${esc(ctx.pick(g.name))}</h2></div>
-${g.note ? `<p class="note">${esc(ctx.pick(g.note))}</p>` : ''}${grid(items)}</section>`;
-    }).join('');
-    const rest = P.filter(p => !known.has(p.group));
-    if (rest.length) secs += `<section class="sec2 grp"><div class="sec-head"><h2>${esc(cp.moreH || t.cats[cat])}</h2></div>${grid(rest)}</section>`;
-  } else {
-    secs = `<section class="sec2"><div class="sec-head"><h2>${esc(cp.listH || t.cats[cat])}</h2></div>${grid(P)}</section>`;
-  }
-  const body = `${innerHero(ctx, 'products', t.cats[cat], cp.h1a || t.cats[cat], cp.h1b || '', cp.p || '')}
-<div class="container">${secs}${ctaStrip(ctx)}</div>`;
+  const grid = items => `<div class="pgrid">${items.map((p, i) => productCard(ctx, p, i, 3)).join('')}</div>`;
+  const listing = groups.length
+    ? groups.map(g => { const items = P.filter(p => p.group === g.id); return items.length ? `<section class="sec2"><div class="sec-head"><h2>${esc(ctx.pick(g.name))}</h2></div>${g.note ? `<p class="grp-note">${esc(ctx.pick(g.note))}</p>` : ''}${grid(items)}</section>` : ''; }).join('')
+    : `<section class="sec2"><div class="sec-head"><h2>${cp.listH}</h2><a href="${ctx.page('/products')}">${t.home.allProducts}</a></div>${grid(P)}</section>`;
+  const body = `${innerHero(ctx, cat === 'accessories' ? 'accessories' : 'products', t.cats[cat], cp.h1a, cp.h1b, cp.p)}
+<div class="container">
+${listing}
+${others.length ? `<div class="filters-row">${others.map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`).join('')}</div>` : ''}
+${artsBlock(ctx, cat)}
+${ctaStrip(ctx)}
+</div>`;
   const ld = [orgLd(ctx), siteLd(ctx), {
-    '@context': 'https://schema.org', '@type': 'CollectionPage', name: cp.title || t.cats[cat], description: cp.desc || '', inLanguage: ctx.lang,
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: cp.title, description: cp.desc, inLanguage: ctx.lang,
     mainEntity: {
       '@type': 'ItemList', numberOfItems: P.length,
-      itemListElement: P.map((p, i) => ({
-        '@type': 'ListItem', position: i + 1, item: Object.assign({
-          '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand },
-          description: ctx.pick(p.short), image: p.images.map(im => (ctx.siteUrl || '') + im.src),
-          itemCondition: p.condition === 'used' ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
-          sku: p.id
-        }, p.price ? { offers: { '@type': 'Offer', price: String(p.price), priceCurrency: 'EGP', availability: 'https://schema.org/InStock' } } : {})
-      }))
+      itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: ctx.siteUrl ? ctx.siteUrl + ctx.langPath('/product/' + p.slug) : undefined }))
     }
-  }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.cats[cat], path: '/' + cat }])];
-  return layout(ctx, { title: cp.title || t.cats[cat], desc: cp.desc || cp.p || '', path: '/' + cat, cur: 'cat:' + cat, preloadImg: P.length ? P[0].images[0].src : '/img/poster-hero.webp', ld }, body);
+  }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: t.cats[cat], path: '/' + cat }])];
+  return layout(ctx, { title: cp.title, desc: cp.desc, path: '/' + cat, cur: cat === 'accessories' ? 'accessories' : 'products', preloadImg: '/img/poster-hero.webp', ld }, body);
 }
 
 // ----- articles -----
@@ -635,7 +619,7 @@ function productPage(ctx, p) {
 <nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.catLink(p.category)}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.name)}</b></nav>
 <div class="pp" data-product="${esc(p.id)}">
 <div class="gal" data-gallery>
-<div class="gal-main"><div class="g-badges">${badges(ctx)}</div>
+<div class="gal-main"><div class="g-badges">${badges(ctx, p)}</div>
 ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir="l" aria-label="${ctx.lang === 'ar' ? tp.next : tp.prev}">${I.left}</button><button type="button" class="g-arrow next" data-dir="r" aria-label="${ctx.lang === 'ar' ? tp.prev : tp.next}">${I.right}</button><span class="g-count" data-count>1 / ${galleryImgs.length}</span>` : ''}
 <img data-main src="${ctx.asset(galleryImgs[0].src)}" srcset="${imgSet(ctx, galleryImgs[0])}" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async"></div>
 <div class="thumbs">${galleryImgs.map((im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-src="${ctx.asset(im.src)}" data-srcset="${imgSet(ctx, im)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`).join('')}</div>
@@ -653,9 +637,9 @@ ${pointsHtml(ctx, p)}
 </div></div>
 <section class="sec2"><h2>${tp.specsH}</h2><div class="tbl">
 ${specRows(ctx, p, tp)}
-<div><span>${tp.rCond}</span><b>${tp.condUsed}</b></div></div></section>
-<section class="sec2"><h2>${tp.condH}</h2><div class="cond-box"><b>${tp.condUsed}</b><span>${tp.checked}</span><p>${tp.condP}</p></div></section>
-<section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>
+<div><span>${tp.rCond}</span><b>${p.condition === 'new' ? tp.condNew : tp.condUsed}</b></div></div></section>
+${p.condition === 'new' ? '' : `<section class="sec2"><h2>${tp.condH}</h2><div class="cond-box"><b>${tp.condUsed}</b><span>${tp.checked}</span><p>${tp.condP}</p></div></section>`}
+${faqs ? `<section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>` : ''}
 ${long ? `<section class="sec2"><h2>${tp.descH}</h2><details class="fold"><summary>${tp.longH}${I.chev}</summary><div class="long">${long}</div></details></section>` : ''}
 <section class="sec2"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>
 ${readBlock(ctx, p)}</div>
@@ -664,12 +648,12 @@ ${readBlock(ctx, p)}</div>
   const productLd = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand },
     description: ctx.pick(p.short), image: p.images.map(i => (ctx.siteUrl || '') + i.src), category: t.cats[p.category],
-    itemCondition: 'https://schema.org/UsedCondition', sku: p.id
+    itemCondition: p.condition === 'new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition', sku: p.id
   };
   if (ctx.siteUrl) productLd.url = ctx.siteUrl + ctx.langPath('/product/' + p.slug);
   const ld = [orgLd(ctx), siteLd(ctx), productLd,
     crumbsLd(ctx, [{ name: tp.home, path: '/' }, { name: tp.products, path: '/products' }, { name: t.cats[p.category], path: '/' + p.category }, { name: p.name, path: '/product/' + p.slug }]),
-    faqLd(ctx, p.faq)];
+    ...(p.faq.length ? [faqLd(ctx, p.faq)] : [])];
   return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', image: p.images[0].src, ld }, body);
 }
 
