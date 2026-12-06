@@ -317,5 +317,1563 @@
     }
    ]
   }
+ },
+ {
+  "id": "gamma-gt202",
+  "slug": "gamma-gt202",
+  "published": true,
+  "category": "gamepad",
+  "brand": "GAMMA",
+  "name": "GAMMA GT-202",
+  "price": 235,
+  "cpuFamily": "-",
+  "cpu": "-",
+  "storage": "-",
+  "screen": "0",
+  "images": [
+   {
+    "src": "/img/gamma-gt202-front.webp",
+    "thumb": "/img/gamma-gt202-front-600.webp",
+    "alt": {
+     "ar": "GAMMA GT-202 من قدام",
+     "en": "GAMMA GT-202 front"
+    }
+   },
+   {
+    "src": "/img/gamma-gt202-back.webp",
+    "thumb": "/img/gamma-gt202-back-600.webp",
+    "alt": {
+     "ar": "GAMMA GT-202 من ورا",
+     "en": "GAMMA GT-202 back"
+    }
+   }
+  ],
+  "versions": [
+   {
+    "id": "std",
+    "ram": 0,
+    "gpu": "none",
+    "label": {
+     "ar": "نسخة واحدة",
+     "en": "Single version"
+    },
+    "sub": {
+     "ar": "",
+     "en": ""
+    },
+    "msg": {
+     "ar": "عايز أسأل عن GAMMA GT-202",
+     "en": "Hi, I would like to ask about the GAMMA GT-202"
+    }
+   }
+  ],
+  "chips": {
+   "ar": [
+    "USB 2.0",
+    "Dual shock",
+    "12 زرار",
+    "Plug and play",
+    "Digital و Analog"
+   ],
+   "en": [
+    "USB 2.0",
+    "Dual shock",
+    "12 buttons",
+    "Plug and play",
+    "Digital and analog"
+   ]
+  },
+  "points": {
+   "ar": [
+    {
+     "i": "gamepad",
+     "t": "سلكي USB 2.0، للكمبيوتر واللابتوب"
+    },
+    {
+     "i": "check",
+     "t": "Dual shock، اهتزاز"
+    },
+    {
+     "i": "check",
+     "t": "12 زرار"
+    },
+    {
+     "i": "check",
+     "t": "Digital و Analog mode"
+    },
+    {
+     "i": "check",
+     "t": "Plug and play، من غير تعريف"
+    }
+   ],
+   "en": [
+    {
+     "i": "gamepad",
+     "t": "Wired USB 2.0, for a PC or laptop"
+    },
+    {
+     "i": "check",
+     "t": "Dual shock vibration"
+    },
+    {
+     "i": "check",
+     "t": "12 buttons"
+    },
+    {
+     "i": "check",
+     "t": "Digital and analog mode"
+    },
+    {
+     "i": "check",
+     "t": "Plug and play, no driver needed"
+    }
+   ]
+  },
+  "specs": [
+   {
+    "k": {
+     "ar": "Model",
+     "en": "GAMMA GT-202"
+    },
+    "v": {
+     "ar": "Model",
+     "en": "GAMMA GT-202"
+    }
+   },
+   {
+    "k": {
+     "ar": "Connection",
+     "en": "USB 2.0"
+    },
+    "v": {
+     "ar": "Connection",
+     "en": "USB 2.0"
+    }
+   },
+   {
+    "k": {
+     "ar": "Buttons",
+     "en": "12"
+    },
+    "v": {
+     "ar": "Buttons",
+     "en": "12"
+    }
+   },
+   {
+    "k": {
+     "ar": "Mode",
+     "en": "Digital و Analog"
+    },
+    "v": {
+     "ar": "Mode",
+     "en": "Digital and analog"
+    }
+   },
+   {
+    "k": {
+     "ar": "Vibration",
+     "en": "Dual shock"
+    },
+    "v": {
+     "ar": "Vibration",
+     "en": "Dual shock"
+    }
+   },
+   {
+    "k": {
+     "ar": "Works with",
+     "en": "USB، كمبيوتر ولابتوب (Windows)"
+    },
+    "v": {
+     "ar": "Works with",
+     "en": "USB, PC and laptop (Windows)"
+    }
+   }
+  ],
+  "title": {
+   "ar": "جيم باد GAMMA GT-202 سلكي USB",
+   "en": "GAMMA GT-202 wired USB gamepad"
+  },
+  "short": {
+   "ar": "جيم باد سلكي USB 2.0، Dual shock و12 زرار، للكمبيوتر واللابتوب.",
+   "en": "A wired USB 2.0 gamepad with dual shock and 12 buttons, for a PC or laptop."
+  },
+  "long": {
+   "ar": [
+    {
+     "h": "الجهاز",
+     "items": [
+      {
+       "i": "gamepad",
+       "t": "GAMMA GT-202 سلكي بوصلة USB 2.0"
+      },
+      {
+       "i": "check",
+       "t": "Dual shock"
+      },
+      {
+       "i": "check",
+       "t": "12 زرار"
+      },
+      {
+       "i": "check",
+       "t": "Digital و Analog mode"
+      }
+     ]
+    },
+    {
+     "h": "بيشتغل على إيه",
+     "items": [
+      {
+       "i": "laptop",
+       "t": "USB، للكمبيوتر واللابتوب (Windows)"
+      }
+     ]
+    },
+    {
+     "h": "السعر",
+     "items": [
+      {
+       "i": "chat",
+       "t": "235 ج.م، واطلبه على واتساب"
+      }
+     ]
+    }
+   ],
+   "en": [
+    {
+     "h": "The device",
+     "items": [
+      {
+       "i": "gamepad",
+       "t": "GAMMA GT-202, wired, USB 2.0"
+      },
+      {
+       "i": "check",
+       "t": "Dual shock"
+      },
+      {
+       "i": "check",
+       "t": "12 buttons"
+      },
+      {
+       "i": "check",
+       "t": "Digital and analog mode"
+      }
+     ]
+    },
+    {
+     "h": "What it works with",
+     "items": [
+      {
+       "i": "laptop",
+       "t": "USB, PC and laptop (Windows)"
+      }
+     ]
+    },
+    {
+     "h": "Price",
+     "items": [
+      {
+       "i": "chat",
+       "t": "EGP 235, order it on WhatsApp"
+      }
+     ]
+    }
+   ]
+  },
+  "seo": {
+   "ar": {
+    "title": "جيم باد GAMMA GT-202 سلكي USB | الصالح للكمبيوتر",
+    "desc": "جيم باد GAMMA GT-202 سلكي USB 2.0: Dual shock و12 زرار. السعر 235 ج.م، اطلبه على واتساب."
+   },
+   "en": {
+    "title": "GAMMA GT-202 wired USB gamepad | Al-Saleh Computer",
+    "desc": "GAMMA GT-202 wired USB 2.0 gamepad: dual shock and 12 buttons. EGP 235, order on WhatsApp."
+   }
+  },
+  "faq": [
+   {
+    "q": {
+     "ar": "السعر كام؟",
+     "en": "How much is it?"
+    },
+    "a": {
+     "ar": "235 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
+     "en": "EGP 235. Tap order on WhatsApp and the message reaches us with the device name."
+    }
+   },
+   {
+    "q": {
+     "ar": "بيشتغل على البلايستيشن؟",
+     "en": "Does it work on a PlayStation?"
+    },
+    "a": {
+     "ar": "لأ، ده USB للكمبيوتر واللابتوب.",
+     "en": "No. This one is USB, for a PC or laptop."
+    }
+   },
+   {
+    "q": {
+     "ar": "فيه اهتزاز؟",
+     "en": "Does it vibrate?"
+    },
+    "a": {
+     "ar": "أيوه، Dual shock.",
+     "en": "Yes, dual shock."
+    }
+   }
+  ]
+ },
+ {
+  "id": "cougar-2082",
+  "slug": "cougar-2082",
+  "published": true,
+  "category": "gamepad",
+  "brand": "COUGAR EGY",
+  "name": "Double Controller Gamepad 2082",
+  "price": 285,
+  "cpuFamily": "-",
+  "cpu": "-",
+  "storage": "-",
+  "screen": "0",
+  "images": [
+   {
+    "src": "/img/cougar-2082-front.webp",
+    "thumb": "/img/cougar-2082-front-600.webp",
+    "alt": {
+     "ar": "Double Controller Gamepad 2082 من قدام",
+     "en": "Double Controller Gamepad 2082 front"
+    }
+   },
+   {
+    "src": "/img/cougar-2082-back.webp",
+    "thumb": "/img/cougar-2082-back-600.webp",
+    "alt": {
+     "ar": "Double Controller Gamepad 2082 من ورا",
+     "en": "Double Controller Gamepad 2082 back"
+    }
+   },
+   {
+    "src": "/img/cougar-2082-white-front.webp",
+    "thumb": "/img/cougar-2082-white-front-600.webp",
+    "alt": {
+     "ar": "COUGAR 2082 اللون الأبيض",
+     "en": "COUGAR 2082 in white"
+    }
+   }
+  ],
+  "versions": [
+   {
+    "id": "black",
+    "ram": 0,
+    "gpu": "none",
+    "label": {
+     "ar": "أسود",
+     "en": "Black"
+    },
+    "sub": {
+     "ar": "",
+     "en": ""
+    },
+    "msg": {
+     "ar": "عايز أسأل عن Double Controller Gamepad 2082 من COUGAR EGY، اللون: أسود",
+     "en": "Hi, I would like to ask about the COUGAR EGY Double Controller Gamepad 2082, colour: Black"
+    }
+   },
+   {
+    "id": "white",
+    "ram": 0,
+    "gpu": "none",
+    "label": {
+     "ar": "أبيض",
+     "en": "White"
+    },
+    "sub": {
+     "ar": "",
+     "en": ""
+    },
+    "msg": {
+     "ar": "عايز أسأل عن Double Controller Gamepad 2082 من COUGAR EGY، اللون: أبيض",
+     "en": "Hi, I would like to ask about the COUGAR EGY Double Controller Gamepad 2082, colour: White"
+    }
+   },
+   {
+    "id": "blue",
+    "ram": 0,
+    "gpu": "none",
+    "label": {
+     "ar": "أزرق",
+     "en": "Blue"
+    },
+    "sub": {
+     "ar": "",
+     "en": ""
+    },
+    "msg": {
+     "ar": "عايز أسأل عن Double Controller Gamepad 2082 من COUGAR EGY، اللون: أزرق",
+     "en": "Hi, I would like to ask about the COUGAR EGY Double Controller Gamepad 2082, colour: Blue"
+    }
+   }
+  ],
+  "chips": {
+   "ar": [
+    "USB",
+    "Dual analog sticks",
+    "ABXY",
+    "Vibration",
+    "2 لاعبين"
+   ],
+   "en": [
+    "USB",
+    "Dual analog sticks",
+    "ABXY",
+    "Vibration",
+    "Two players"
+   ]
+  },
+  "points": {
+   "ar": [
+    {
+     "i": "gamepad",
+     "t": "اتنين كنترولر في باقة واحدة"
+    },
+    {
+     "i": "check",
+     "t": "Dual analog sticks"
+    },
+    {
+     "i": "check",
+     "t": "ABXY وزراير كتف"
+    },
+    {
+     "i": "check",
+     "t": "اهتزاز"
+    },
+    {
+     "i": "laptop",
+     "t": "USB، للكمبيوتر واللابتوب"
+    },
+    {
+     "i": "check",
+     "t": "متاح بـ3 ألوان: أسود وأبيض وأزرق"
+    }
+   ],
+   "en": [
+    {
+     "i": "gamepad",
+     "t": "Two controllers in one pack"
+    },
+    {
+     "i": "check",
+     "t": "Dual analog sticks"
+    },
+    {
+     "i": "check",
+     "t": "ABXY buttons and shoulder triggers"
+    },
+    {
+     "i": "check",
+     "t": "Vibration"
+    },
+    {
+     "i": "laptop",
+     "t": "USB, for a PC or laptop"
+    },
+    {
+     "i": "check",
+     "t": "Three colours: black, white and blue"
+    }
+   ]
+  },
+  "specs": [
+   {
+    "k": {
+     "ar": "Model",
+     "en": "2082"
+    },
+    "v": {
+     "ar": "Model",
+     "en": "2082"
+    }
+   },
+   {
+    "k": {
+     "ar": "Connection",
+     "en": "USB"
+    },
+    "v": {
+     "ar": "Connection",
+     "en": "USB"
+    }
+   },
+   {
+    "k": {
+     "ar": "Sticks",
+     "en": "Dual analog"
+    },
+    "v": {
+     "ar": "Sticks",
+     "en": "Dual analog"
+    }
+   },
+   {
+    "k": {
+     "ar": "Buttons",
+     "en": "ABXY وزراير كتف"
+    },
+    "v": {
+     "ar": "Buttons",
+     "en": "ABXY and shoulder triggers"
+    }
+   },
+   {
+    "k": {
+     "ar": "Vibration",
+     "en": "أيوه"
+    },
+    "v": {
+     "ar": "Vibration",
+     "en": "Yes"
+    }
+   },
+   {
+    "k": {
+     "ar": "Works with",
+     "en": "USB، كمبيوتر ولابتوب (Windows)"
+    },
+    "v": {
+     "ar": "Works with",
+     "en": "USB, PC and laptop (Windows)"
+    }
+   },
+   {
+    "k": {
+     "ar": "Colours",
+     "en": "Colours"
+    },
+    "v": {
+     "ar": "أسود، أبيض، أزرق",
+     "en": "Black, white, blue"
+    }
+   }
+  ],
+  "title": {
+   "ar": "جيم باد Double Controller 2082 من COUGAR EGY",
+   "en": "Double Controller Gamepad 2082 by COUGAR EGY"
+  },
+  "short": {
+   "ar": "باقة فيها كنترولرين USB، Dual analog sticks وABXY واهتزاز، للكمبيوتر واللابتوب.",
+   "en": "A pack with two USB controllers, dual analog sticks, ABXY buttons and vibration, for a PC or laptop."
+  },
+  "long": {
+   "ar": [
+    {
+     "h": "الباقة",
+     "items": [
+      {
+       "i": "gamepad",
+       "t": "كنترولرين في باقة واحدة"
+      },
+      {
+       "i": "check",
+       "t": "Dual analog sticks"
+      },
+      {
+       "i": "check",
+       "t": "ABXY وزراير كتف"
+      },
+      {
+       "i": "check",
+       "t": "اهتزاز"
+      },
+      {
+       "i": "check",
+       "t": "أسود وأبيض وأزرق"
+      }
+     ]
+    },
+    {
+     "h": "بيشتغل على إيه",
+     "items": [
+      {
+       "i": "laptop",
+       "t": "USB، للكمبيوتر واللابتوب (Windows)"
+      }
+     ]
+    },
+    {
+     "h": "السعر",
+     "items": [
+      {
+       "i": "chat",
+       "t": "285 ج.م، واطلبه على واتساب"
+      }
+     ]
+    }
+   ],
+   "en": [
+    {
+     "h": "In the pack",
+     "items": [
+      {
+       "i": "gamepad",
+       "t": "Two controllers in one pack"
+      },
+      {
+       "i": "check",
+       "t": "Dual analog sticks"
+      },
+      {
+       "i": "check",
+       "t": "ABXY buttons and shoulder triggers"
+      },
+      {
+       "i": "check",
+       "t": "Vibration"
+      }
+     ]
+    },
+    {
+     "h": "What it works with",
+     "items": [
+      {
+       "i": "laptop",
+       "t": "USB, PC and laptop (Windows)"
+      }
+     ]
+    },
+    {
+     "h": "Price",
+     "items": [
+      {
+       "i": "chat",
+       "t": "EGP 285, order it on WhatsApp"
+      }
+     ]
+    }
+   ]
+  },
+  "seo": {
+   "ar": {
+    "title": "جيم باد Double Controller 2082 من COUGAR EGY | الصالح للكمبيوتر",
+    "desc": "جيم باد بكنترولرين، Dual analog sticks وABXY واهتزاز. السعر 285 ج.م، اطلبه على واتساب."
+   },
+   "en": {
+    "title": "Double Controller Gamepad 2082 by COUGAR EGY | Al-Saleh Computer",
+    "desc": "A gamepad pack with two controllers, dual analog sticks, ABXY buttons and vibration. EGP 285, order on WhatsApp."
+   }
+  },
+  "faq": [
+   {
+    "q": {
+     "ar": "السعر كام؟",
+     "en": "How much is it?"
+    },
+    "a": {
+     "ar": "285 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
+     "en": "EGP 285. Tap order on WhatsApp and the message reaches us with the device name."
+    }
+   },
+   {
+    "q": {
+     "ar": "ينفع نتقاسمها؟",
+     "en": "Can two people play at once?"
+    },
+    "a": {
+     "ar": "أيوه، الباقة فيها كنترولرين.",
+     "en": "Yes, the pack has two controllers."
+    }
+   },
+   {
+    "q": {
+     "ar": "بيشتغل على الكونسول؟",
+     "en": "Does it work on a console?"
+    },
+    "a": {
+     "ar": "لأ، USB للكمبيوتر واللابتوب.",
+     "en": "No, it is USB for a PC or laptop."
+    }
+   },
+   {
+    "q": {
+     "ar": "فيه أي ألوان؟",
+     "en": "Which colours are there?"
+    },
+    "a": {
+     "ar": "أسود وأبيض وأزرق، بنفس السعر. اختار اللون فوق والرسالة على واتساب بتوصلنا ومعاها اللون.",
+     "en": "Black, white and blue, at the same price. Pick the colour above and the WhatsApp message reaches us with it."
+    }
+   }
+  ],
+  "optLabel": {
+   "ar": "اختار اللون",
+   "en": "Choose the colour"
+  }
+ },
+ {
+  "id": "point-pt600d",
+  "slug": "point-pt600d",
+  "published": true,
+  "category": "gamepad",
+  "brand": "Point",
+  "name": "Point PT-600D USB Double Gamepad",
+  "price": 450,
+  "cpuFamily": "-",
+  "cpu": "-",
+  "storage": "-",
+  "screen": "0",
+  "images": [
+   {
+    "src": "/img/point-pt600d-front.webp",
+    "thumb": "/img/point-pt600d-front-600.webp",
+    "alt": {
+     "ar": "Point PT-600D USB Double Gamepad من قدام",
+     "en": "Point PT-600D USB Double Gamepad front"
+    }
+   },
+   {
+    "src": "/img/point-pt600d-back.webp",
+    "thumb": "/img/point-pt600d-back-600.webp",
+    "alt": {
+     "ar": "Point PT-600D USB Double Gamepad من ورا",
+     "en": "Point PT-600D USB Double Gamepad back"
+    }
+   }
+  ],
+  "versions": [
+   {
+    "id": "std",
+    "ram": 0,
+    "gpu": "none",
+    "label": {
+     "ar": "نسخة واحدة",
+     "en": "Single version"
+    },
+    "sub": {
+     "ar": "",
+     "en": ""
+    },
+    "msg": {
+     "ar": "عايز أسأل عن Point PT-600D USB Double Gamepad",
+     "en": "Hi, I would like to ask about the Point PT-600D USB Double Gamepad"
+    }
+   }
+  ],
+  "chips": {
+   "ar": [
+    "USB",
+    "4 axis · 12 buttons",
+    "Analog و Digital",
+    "Turbo",
+    "2 موتور اهتزاز"
+   ],
+   "en": [
+    "USB",
+    "4 axis · 12 buttons",
+    "Analog and digital",
+    "Turbo",
+    "Two vibration motors"
+   ]
+  },
+  "points": {
+   "ar": [
+    {
+     "i": "gamepad",
+     "t": "جيم باد مزدوج USB"
+    },
+    {
+     "i": "check",
+     "t": "4 axis و12 زرار"
+    },
+    {
+     "i": "check",
+     "t": "Analog و Digital بمؤشر LED"
+    },
+    {
+     "i": "check",
+     "t": "Turbo function"
+    },
+    {
+     "i": "check",
+     "t": "2 موتور اهتزاز"
+    },
+    {
+     "i": "check",
+     "t": "D-pad بثمانية اتجاهات"
+    }
+   ],
+   "en": [
+    {
+     "i": "gamepad",
+     "t": "Double USB gamepad"
+    },
+    {
+     "i": "check",
+     "t": "4 axis and 12 buttons"
+    },
+    {
+     "i": "check",
+     "t": "Analog and digital mode with LED indicator"
+    },
+    {
+     "i": "check",
+     "t": "Turbo function"
+    },
+    {
+     "i": "check",
+     "t": "Two vibration feedback motors"
+    },
+    {
+     "i": "check",
+     "t": "8-way direction pad"
+    }
+   ]
+  },
+  "specs": [
+   {
+    "k": {
+     "ar": "Model",
+     "en": "PT-600D"
+    },
+    "v": {
+     "ar": "Model",
+     "en": "PT-600D"
+    }
+   },
+   {
+    "k": {
+     "ar": "Connection",
+     "en": "USB"
+    },
+    "v": {
+     "ar": "Connection",
+     "en": "USB"
+    }
+   },
+   {
+    "k": {
+     "ar": "Axes and buttons",
+     "en": "4 axis، 12 زرار"
+    },
+    "v": {
+     "ar": "Axes and buttons",
+     "en": "4 axis, 12 buttons"
+    }
+   },
+   {
+    "k": {
+     "ar": "Mode",
+     "en": "Analog و Digital بمؤشر LED"
+    },
+    "v": {
+     "ar": "Mode",
+     "en": "Analog and digital with LED indicator"
+    }
+   },
+   {
+    "k": {
+     "ar": "Turbo",
+     "en": "أيوه"
+    },
+    "v": {
+     "ar": "Turbo",
+     "en": "Yes"
+    }
+   },
+   {
+    "k": {
+     "ar": "Vibration",
+     "en": "2 موتور"
+    },
+    "v": {
+     "ar": "Vibration",
+     "en": "Two motors"
+    }
+   },
+   {
+    "k": {
+     "ar": "D-pad",
+     "en": "8 اتجاهات"
+    },
+    "v": {
+     "ar": "D-pad",
+     "en": "8-way"
+    }
+   },
+   {
+    "k": {
+     "ar": "Works with",
+     "en": "USB، كمبيوتر ولابتوب (Windows)"
+    },
+    "v": {
+     "ar": "Works with",
+     "en": "USB, PC and laptop (Windows)"
+    }
+   }
+  ],
+  "title": {
+   "ar": "جيم باد Point PT-600D مزدوج USB",
+   "en": "Point PT-600D USB Double Gamepad"
+  },
+  "short": {
+   "ar": "جيم باد مزدوج USB بـ4 axis و12 زرار وTurbo و2 موتور اهتزاز، للكمبيوتر واللابتوب.",
+   "en": "A double USB gamepad with 4 axis, 12 buttons, turbo and two vibration motors, for a PC or laptop."
+  },
+  "long": {
+   "ar": [
+    {
+     "h": "الباقة",
+     "items": [
+      {
+       "i": "gamepad",
+       "t": "جيم باد مزدوج بوصلة USB"
+      },
+      {
+       "i": "check",
+       "t": "4 axis و12 زرار"
+      },
+      {
+       "i": "check",
+       "t": "Analog و Digital بمؤشر LED"
+      },
+      {
+       "i": "check",
+       "t": "Turbo"
+      },
+      {
+       "i": "check",
+       "t": "2 موتور اهتزاز"
+      },
+      {
+       "i": "check",
+       "t": "D-pad بثمانية اتجاهات"
+      }
+     ]
+    },
+    {
+     "h": "بيشتغل على إيه",
+     "items": [
+      {
+       "i": "laptop",
+       "t": "USB، للكمبيوتر واللابتوب (Windows)"
+      }
+     ]
+    },
+    {
+     "h": "السعر",
+     "items": [
+      {
+       "i": "chat",
+       "t": "450 ج.م، واطلبه على واتساب"
+      }
+     ]
+    }
+   ],
+   "en": [
+    {
+     "h": "In the pack",
+     "items": [
+      {
+       "i": "gamepad",
+       "t": "Double gamepad with a USB connection"
+      },
+      {
+       "i": "check",
+       "t": "4 axis and 12 buttons"
+      },
+      {
+       "i": "check",
+       "t": "Analog and digital mode with LED indicator"
+      },
+      {
+       "i": "check",
+       "t": "Turbo"
+      },
+      {
+       "i": "check",
+       "t": "Two vibration motors"
+      },
+      {
+       "i": "check",
+       "t": "8-way direction pad"
+      }
+     ]
+    },
+    {
+     "h": "What it works with",
+     "items": [
+      {
+       "i": "laptop",
+       "t": "USB, PC and laptop (Windows)"
+      }
+     ]
+    },
+    {
+     "h": "Price",
+     "items": [
+      {
+       "i": "chat",
+       "t": "EGP 450, order it on WhatsApp"
+      }
+     ]
+    }
+   ]
+  },
+  "seo": {
+   "ar": {
+    "title": "جيم باد Point PT-600D مزدوج USB | الصالح للكمبيوتر",
+    "desc": "جيم باد مزدوج USB: 4 axis و12 زرار وTurbo و2 موتور اهتزاز. السعر 450 ج.م، اطلبه على واتساب."
+   },
+   "en": {
+    "title": "Point PT-600D USB Double Gamepad | Al-Saleh Computer",
+    "desc": "Double USB gamepad: 4 axis, 12 buttons, turbo and two vibration motors. EGP 450, order on WhatsApp."
+   }
+  },
+  "faq": [
+   {
+    "q": {
+     "ar": "السعر كام؟",
+     "en": "How much is it?"
+    },
+    "a": {
+     "ar": "450 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
+     "en": "EGP 450. Tap order on WhatsApp and the message reaches us with the device name."
+    }
+   },
+   {
+    "q": {
+     "ar": "فيه كام زرار؟",
+     "en": "How many buttons?"
+    },
+    "a": {
+     "ar": "12 زرار و4 axis، وD-pad بثمانية اتجاهات.",
+     "en": "12 buttons, 4 axis, and an 8-way D-pad."
+    }
+   },
+   {
+    "q": {
+     "ar": "بيشتغل على الكونسول؟",
+     "en": "Does it work on a console?"
+    },
+    "a": {
+     "ar": "لأ، USB للكمبيوتر واللابتوب.",
+     "en": "No, it is USB for a PC or laptop."
+    }
+   }
+  ]
+ },
+ {
+  "id": "point-p202",
+  "slug": "point-p202",
+  "published": true,
+  "category": "playstation",
+  "brand": "Point",
+  "name": "Analog Controller 2 P-202",
+  "price": null,
+  "cpuFamily": "-",
+  "cpu": "-",
+  "storage": "-",
+  "screen": "0",
+  "images": [
+   {
+    "src": "/img/p202-front.webp",
+    "thumb": "/img/p202-front-600.webp",
+    "alt": {
+     "ar": "Analog Controller 2 P-202 من قدام",
+     "en": "Analog Controller 2 P-202 front"
+    }
+   },
+   {
+    "src": "/img/p202-back.webp",
+    "thumb": "/img/p202-back-600.webp",
+    "alt": {
+     "ar": "Analog Controller 2 P-202 العلبة من ورا",
+     "en": "Analog Controller 2 P-202 back of the box"
+    }
+   }
+  ],
+  "versions": [
+   {
+    "id": "std",
+    "ram": 0,
+    "gpu": "none",
+    "label": {
+     "ar": "نسخة واحدة",
+     "en": "Single version"
+    },
+    "sub": {
+     "ar": "",
+     "en": ""
+    },
+    "msg": {
+     "ar": "عايز أسأل عن Analog Controller 2 P-202",
+     "en": "Hi, I would like to ask about the Analog Controller 2 P-202"
+    }
+   }
+  ],
+  "chips": {
+   "ar": [
+    "Wired",
+    "Analog mode",
+    "4 shoulder buttons",
+    "D-pad"
+   ],
+   "en": [
+    "Wired",
+    "Analog mode",
+    "4 shoulder buttons",
+    "D-pad"
+   ]
+  },
+  "points": {
+   "ar": [
+    {
+     "i": "gamepad",
+     "t": "كنترولر سلكي Analog Controller 2"
+    },
+    {
+     "i": "check",
+     "t": "بيتوصل ببورت الكنترولر في الجهاز"
+    },
+    {
+     "i": "check",
+     "t": "Analog mode بزراير SELECT وANALOG وSTART"
+    },
+    {
+     "i": "check",
+     "t": "4 زراير كتف"
+    },
+    {
+     "i": "check",
+     "t": "D-pad وزراير الأكشن"
+    }
+   ],
+   "en": [
+    {
+     "i": "gamepad",
+     "t": "Wired Analog Controller 2"
+    },
+    {
+     "i": "check",
+     "t": "Connects to the console controller port"
+    },
+    {
+     "i": "check",
+     "t": "Analog mode with SELECT, ANALOG and START"
+    },
+    {
+     "i": "check",
+     "t": "Four shoulder buttons"
+    },
+    {
+     "i": "check",
+     "t": "D-pad and action buttons"
+    }
+   ]
+  },
+  "specs": [
+   {
+    "k": {
+     "ar": "Model",
+     "en": "P-202"
+    },
+    "v": {
+     "ar": "Model",
+     "en": "P-202"
+    }
+   },
+   {
+    "k": {
+     "ar": "Name",
+     "en": "Analog Controller 2"
+    },
+    "v": {
+     "ar": "Name",
+     "en": "Analog Controller 2"
+    }
+   },
+   {
+    "k": {
+     "ar": "Connection",
+     "en": "سلكي، ببورت الكنترولر"
+    },
+    "v": {
+     "ar": "Connection",
+     "en": "Wired, to the controller port"
+    }
+   },
+   {
+    "k": {
+     "ar": "Mode",
+     "en": "Analog (SELECT / ANALOG / START)"
+    },
+    "v": {
+     "ar": "Mode",
+     "en": "Analog (SELECT / ANALOG / START)"
+    }
+   },
+   {
+    "k": {
+     "ar": "Shoulder buttons",
+     "en": "4"
+    },
+    "v": {
+     "ar": "Shoulder buttons",
+     "en": "4"
+    }
+   },
+   {
+    "k": {
+     "ar": "Layout",
+     "en": "D-pad وزراير الأكشن"
+    },
+    "v": {
+     "ar": "Layout",
+     "en": "D-pad and action buttons"
+    }
+   }
+  ],
+  "title": {
+   "ar": "كنترولر Analog Controller 2 P-202 سلكي",
+   "en": "Analog Controller 2 P-202 wired controller"
+  },
+  "short": {
+   "ar": "كنترولر سلكي بـ Analog mode و4 زراير كتف وD-pad.",
+   "en": "A wired controller with analog mode, four shoulder buttons and a D-pad."
+  },
+  "long": {
+   "ar": [
+    {
+     "h": "الجهاز",
+     "items": [
+      {
+       "i": "gamepad",
+       "t": "كنترولر سلكي Analog Controller 2"
+      },
+      {
+       "i": "gamepad",
+       "t": "بيتوصل ببورت الكنترولر في الجهاز"
+      },
+      {
+       "i": "gamepad",
+       "t": "Analog mode"
+      },
+      {
+       "i": "gamepad",
+       "t": "4 زراير كتف، D-pad وزراير الأكشن"
+      }
+     ]
+    },
+    {
+     "h": "السعر",
+     "items": [
+      {
+       "i": "chat",
+       "t": "تواصل معنا على واتساب للسعر"
+      }
+     ]
+    }
+   ],
+   "en": [
+    {
+     "h": "The device",
+     "items": [
+      {
+       "i": "gamepad",
+       "t": "Wired Analog Controller 2"
+      },
+      {
+       "i": "gamepad",
+       "t": "Connects to the console controller port"
+      },
+      {
+       "i": "gamepad",
+       "t": "Analog mode"
+      },
+      {
+       "i": "gamepad",
+       "t": "Four shoulder buttons, D-pad and action buttons"
+      }
+     ]
+    },
+    {
+     "h": "Price",
+     "items": [
+      {
+       "i": "chat",
+       "t": "Message us on WhatsApp for the price"
+      }
+     ]
+    }
+   ]
+  },
+  "seo": {
+   "ar": {
+    "title": "كنترولر Analog Controller 2 P-202 سلكي | الصالح للكمبيوتر",
+    "desc": "كنترولر Analog Controller 2 سلكي، موديل P-202، بـ Analog mode و4 زراير كتف. اسأل عن السعر على واتساب."
+   },
+   "en": {
+    "title": "Analog Controller 2 P-202 wired controller | Al-Saleh Computer",
+    "desc": "Wired Analog Controller 2, model P-202, with analog mode and four shoulder buttons. Ask the price on WhatsApp."
+   }
+  },
+  "faq": [
+   {
+    "q": {
+     "ar": "السعر كام؟",
+     "en": "How much is it?"
+    },
+    "a": {
+     "ar": "كلمنا على واتساب وهنقولك السعر. الرسالة بتوصلنا ومعاها اسم الجهاز.",
+     "en": "Message us on WhatsApp and we will tell you the price. The message reaches us with the device name."
+    }
+   },
+   {
+    "q": {
+     "ar": "سلكي ولا وايرلس؟",
+     "en": "Wired or wireless?"
+    },
+    "a": {
+     "ar": "سلكي.",
+     "en": "Wired."
+    }
+   }
+  ]
+ },
+ {
+  "id": "cougar-doubleshock-3",
+  "slug": "cougar-doubleshock-3",
+  "published": true,
+  "category": "playstation",
+  "brand": "COUGAR",
+  "name": "COUGAR DoubleShock III",
+  "price": null,
+  "cpuFamily": "-",
+  "cpu": "-",
+  "storage": "-",
+  "screen": "0",
+  "images": [
+   {
+    "src": "/img/ds3-front.webp",
+    "thumb": "/img/ds3-front-600.webp",
+    "alt": {
+     "ar": "COUGAR DoubleShock III علبة كاموفلاج",
+     "en": "COUGAR DoubleShock III camouflage pack"
+    }
+   }
+  ],
+  "versions": [
+   {
+    "id": "std",
+    "ram": 0,
+    "gpu": "none",
+    "label": {
+     "ar": "نسخة واحدة",
+     "en": "Single version"
+    },
+    "sub": {
+     "ar": "",
+     "en": ""
+    },
+    "msg": {
+     "ar": "عايز أسأل عن COUGAR DoubleShock III",
+     "en": "Hi, I would like to ask about the COUGAR DoubleShock III"
+    }
+   }
+  ],
+  "chips": {
+   "ar": [
+    "Wired",
+    "PS3",
+    "Camouflage"
+   ],
+   "en": [
+    "Wired",
+    "PS3",
+    "Camouflage"
+   ]
+  },
+  "points": {
+   "ar": [
+    {
+     "i": "gamepad",
+     "t": "كنترولر DoubleShock III سلكي"
+    },
+    {
+     "i": "check",
+     "t": "متوافق مع PS3"
+    },
+    {
+     "i": "check",
+     "t": "تصميم كاموفلاج"
+    }
+   ],
+   "en": [
+    {
+     "i": "gamepad",
+     "t": "Wired DoubleShock III controller"
+    },
+    {
+     "i": "check",
+     "t": "PS3 compatible"
+    },
+    {
+     "i": "check",
+     "t": "Camouflage design"
+    }
+   ]
+  },
+  "specs": [
+   {
+    "k": {
+     "ar": "Model",
+     "en": "DoubleShock III"
+    },
+    "v": {
+     "ar": "Model",
+     "en": "DoubleShock III"
+    }
+   },
+   {
+    "k": {
+     "ar": "Brand",
+     "en": "COUGAR"
+    },
+    "v": {
+     "ar": "Brand",
+     "en": "COUGAR"
+    }
+   },
+   {
+    "k": {
+     "ar": "Connection",
+     "en": "سلكي"
+    },
+    "v": {
+     "ar": "Connection",
+     "en": "Wired"
+    }
+   },
+   {
+    "k": {
+     "ar": "Works with",
+     "en": "PS3"
+    },
+    "v": {
+     "ar": "Works with",
+     "en": "PS3"
+    }
+   },
+   {
+    "k": {
+     "ar": "Design",
+     "en": "كاموفلاج"
+    },
+    "v": {
+     "ar": "Design",
+     "en": "Camouflage"
+    }
+   }
+  ],
+  "title": {
+   "ar": "كنترولر COUGAR DoubleShock III سلكي PS3",
+   "en": "COUGAR DoubleShock III wired PS3 controller"
+  },
+  "short": {
+   "ar": "كنترولر سلكي متوافق مع PS3 بتصميم كاموفلاج.",
+   "en": "A wired PS3 compatible controller in camouflage."
+  },
+  "long": {
+   "ar": [
+    {
+     "h": "الجهاز",
+     "items": [
+      {
+       "i": "gamepad",
+       "t": "كنترولر DoubleShock III سلكي"
+      },
+      {
+       "i": "gamepad",
+       "t": "متوافق مع PS3"
+      },
+      {
+       "i": "gamepad",
+       "t": "تصميم كاموفلاج"
+      }
+     ]
+    },
+    {
+     "h": "السعر",
+     "items": [
+      {
+       "i": "chat",
+       "t": "تواصل معنا على واتساب للسعر"
+      }
+     ]
+    }
+   ],
+   "en": [
+    {
+     "h": "The device",
+     "items": [
+      {
+       "i": "gamepad",
+       "t": "Wired DoubleShock III controller"
+      },
+      {
+       "i": "gamepad",
+       "t": "PS3 compatible"
+      },
+      {
+       "i": "gamepad",
+       "t": "Camouflage design"
+      }
+     ]
+    },
+    {
+     "h": "Price",
+     "items": [
+      {
+       "i": "chat",
+       "t": "Message us on WhatsApp for the price"
+      }
+     ]
+    }
+   ]
+  },
+  "seo": {
+   "ar": {
+    "title": "كنترولر COUGAR DoubleShock III سلكي PS3 | الصالح للكمبيوتر",
+    "desc": "كنترولر COUGAR DoubleShock III سلكي متوافق مع PS3، بتصميم كاموفلاج. اسأل عن السعر على واتساب."
+   },
+   "en": {
+    "title": "COUGAR DoubleShock III wired PS3 controller | Al-Saleh Computer",
+    "desc": "COUGAR DoubleShock III wired controller, PS3 compatible, camouflage design. Ask the price on WhatsApp."
+   }
+  },
+  "faq": [
+   {
+    "q": {
+     "ar": "السعر كام؟",
+     "en": "How much is it?"
+    },
+    "a": {
+     "ar": "كلمنا على واتساب وهنقولك السعر. الرسالة بتوصلنا ومعاها اسم الجهاز.",
+     "en": "Message us on WhatsApp and we will tell you the price. The message reaches us with the device name."
+    }
+   },
+   {
+    "q": {
+     "ar": "بيشتغل على PS3؟",
+     "en": "Does it work on PS3?"
+    },
+    "a": {
+     "ar": "أيوه، متوافق مع PS3 زي المكتوب على العلبة.",
+     "en": "Yes, it is PS3 compatible as printed on the pack."
+    }
+   }
+  ]
  }
 ]

@@ -263,7 +263,17 @@ const PICON = {
   laptop: psvg('<rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 18.5h20l-1.4-2H3.4z"/>')
 };
 
+// One price rule for every page: a product with a price shows it, a product without one shows the
+// contact line. Both go to the same WhatsApp button.
+function priceOf(ctx, p) {
+  const tp = ctx.t.product;
+  if (!p.price) return { main: tp.price, hint: tp.priceHint, short: tp.price };
+  const n = Number(p.price).toLocaleString('en-US');
+  const v = ctx.lang === 'ar' ? `${n} ج.م` : `EGP ${n}`;
+  return { main: tp.priceIs + v, hint: tp.priceSetHint, short: v };
+}
 function chipsFor(ctx, p, v) {
+  if (p.chips) return ctx.pick(p.chips);
   const t = ctx.t.product;
   return [t.cpuChip, t.ramChip(v.ram), p.storage, t.screenChip, t.gpuChip[v.gpu]];
 }
@@ -305,7 +315,7 @@ ${versionButtons(ctx, p)}
 <a class="btn btn-wa js-wa" href="${esc(ctx.waSales(ctx.pick(v.msg)))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.ask}</span></a>
 <a class="btn btn-more" href="${href}">${tp.details}</a>
 </div>
-<div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>${tp.inStore}</span><span>${tp.price}</span></div>
+<div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>${tp.inStore}</span><span class="p-price">${priceOf(ctx, p).short}</span></div>
 </div>
 </article>`;
 }
@@ -371,17 +381,18 @@ function catalogData(ctx) {
 function listing(ctx) {
   const { t } = ctx, tp = t.products;
   const P = ctx.products;
-  const uniq = (fn) => { const m = new Map(); P.forEach(p => fn(p).forEach(v => m.set(v, (m.get(v) || 0) + 1))); return [...m]; };
+  const PL = P.filter(p => p.cpuFamily && p.cpuFamily !== '-'); // spec facets only describe computers
+  const uniq = (fn, src = P) => { const m = new Map(); src.forEach(p => fn(p).forEach(v => m.set(v, (m.get(v) || 0) + 1))); return [...m]; };
   // Category facet lists every category the shop has, including ones with no products yet, so a
   // category link always has a box to check and the result reads 0 instead of silently showing all.
   const catCounts = new Map();
   P.forEach(p => catCounts.set(p.category, (catCounts.get(p.category) || 0) + 1));
   const cats = ctx.site.categories.map(c => ({ v: c, l: t.cats[c], n: catCounts.get(c) || 0 }));
   const brands = uniq(p => [p.brand]).map(([v, n]) => ({ v, l: v, n }));
-  const cpus = uniq(p => [p.cpuFamily]).map(([v, n]) => ({ v, l: v, n }));
-  const rams = uniq(p => [...new Set(p.versions.map(v => v.ram))]).sort((a, b) => b[0] - a[0]).map(([v, n]) => ({ v: String(v), l: ctx.lang === 'ar' ? `${v} جيجا` : `${v}GB`, n }));
-  const stor = uniq(p => [p.storage]).map(([v, n]) => ({ v, l: v, n }));
-  const gpus = uniq(p => [...new Set(p.versions.map(v => v.gpu))]).map(([v, n]) => ({ v, l: v === 'none' ? tp.gpuNone : tp.gpuAmd2, n }));
+  const cpus = uniq(p => [p.cpuFamily], PL).map(([v, n]) => ({ v, l: v, n }));
+  const rams = uniq(p => [...new Set(p.versions.map(v => v.ram))], PL).sort((a, b) => b[0] - a[0]).map(([v, n]) => ({ v: String(v), l: ctx.lang === 'ar' ? `${v} جيجا` : `${v}GB`, n }));
+  const stor = uniq(p => [p.storage], PL).map(([v, n]) => ({ v, l: v, n }));
+  const gpus = uniq(p => [...new Set(p.versions.map(v => v.gpu))], PL).map(([v, n]) => ({ v, l: v === 'none' ? tp.gpuNone : tp.gpuAmd2, n }));
   const catalog = { lang: ctx.lang, cats: t.cats, items: catalogData(ctx), s: { count1: tp.countWord, countN: tp.countWords, show: tp.show, empty: tp.empty, clear: tp.clear, chips: t.js.chips, filter: tp.filter, gpu: { none: tp.gpuNone, amd2: tp.gpuAmd2 }, ram: ctx.lang === 'ar' ? ' جيجا' : 'GB' } };
   const body = `${innerHero(ctx, 'products', t.nav.products, tp.h1a, tp.h1b, tp.p)}
 <div class="container">
@@ -439,7 +450,7 @@ ${ctaStrip(ctx)}
   return layout(ctx, { title: a.title, desc: a.desc, path: '/accessories', cur: 'products', preloadImg: '/img/poster-hero.webp', ld }, body);
 }
 
-function accessoryPage(ctx, acc) {
+function accessoryPage(ctx, acc, P = []) {
   const { t } = ctx, a = t.acc, name = ctx.pick(acc.name);
   const others = ctx.accessories.filter(x => x.slug !== acc.slug);
   const msg = a.waMsg + ' ' + name;
@@ -455,12 +466,14 @@ ${acc.image ? `<div class="acc-hero-pic"><img src="${ctx.asset(acc.image)}" srcs
 ${acc.credit && ctx.pick(acc.credit) ? `<p class="acc-credit">${a.credit}${esc(ctx.pick(acc.credit))}</p>` : ''}
 <a class="btn btn-red" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(acc.slug)}">${I.wa}<span>${a.ask}</span></a>
 </div></div></section>
+${P.length ? `<section class="sec2"><div class="sec-head"><h2>${a.productsH}</h2></div><div class="pgrid">${P.map((p, i) => productCard(ctx, p, i, 3)).join('')}</div></section>` : ''}
 ${others.length ? `<div class="filters-row">${others.map(x => `<a class="f-pill" href="${ctx.page('/' + x.slug)}">${esc(ctx.pick(x.name))}</a>`).join('')}</div>` : ''}
 ${ctaStrip(ctx)}
 </div>`;
   const ld = [orgLd(ctx), siteLd(ctx), {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name, description: desc, inLanguage: ctx.lang,
-    mainEntity: { '@type': 'ItemList', numberOfItems: ctx.pick(acc.bullets).length,
+    mainEntity: P.length ? { '@type': 'ItemList', numberOfItems: P.length,
+      itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: ctx.siteUrl ? ctx.siteUrl + ctx.langPath('/product/' + p.slug) : undefined })) } : { '@type': 'ItemList', numberOfItems: ctx.pick(acc.bullets).length,
       itemListElement: ctx.pick(acc.bullets).map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b })) }
   }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: a.crumb, path: '/accessories' }, { name, path: '/' + acc.slug }])];
   return layout(ctx, { title, desc, path: '/' + acc.slug, cur: 'products', preloadImg: acc.image || '/img/poster-hero.webp', ld }, body);
@@ -468,7 +481,7 @@ ${ctaStrip(ctx)}
 
 function category(ctx, cat) {
   const accCat = ctx.accessories.find(a => a.slug === cat);
-  if (accCat) return accessoryPage(ctx, accCat);
+  if (accCat) return accessoryPage(ctx, accCat, ctx.products.filter(p => p.category === cat));
   const { t } = ctx, cp = t.catPage[cat];
   const P = ctx.products.filter(p => p.category === cat);
   const others = ctx.site.categories.filter(c => c !== cat && ctx.hasCatPage(c));
@@ -579,6 +592,16 @@ ${others.length ? `<section class="sec2"><div class="sec-head"><h2>${ar.more}</h
   return layout(ctx, { title: ctx.pick(a.title), desc: ctx.pick(a.desc), path, cur: 'articles', preloadImg: '/img/poster-hero.webp', ld }, body);
 }
 
+function specRows(ctx, p, tp) {
+  if (p.specs) return p.specs.map(r => `<div><span>${esc(ctx.pick(r.k))}</span><b>${esc(ctx.pick(r.v))}</b></div>`).join('\n');
+  return `<div><span>${tp.rModel}</span><b>${esc(p.name)}</b></div>
+<div><span>${tp.rCpu}</span><b>${esc(p.cpu)} (${tp.gen6})</b></div>
+<div><span>${tp.rRam}</span><b>${tp.ramBoth}</b></div>
+<div><span>${tp.rStorage}</span><b>${esc(p.storage)}</b></div>
+<div><span>${tp.rGpu}</span><b>${tp.gpuBoth}</b></div>
+<div><span>${tp.rScreen}</span><b>${p.screen} ${tp.inch}</b></div>`;
+}
+
 function productPage(ctx, p) {
   const { t } = ctx, tp = t.product;
   const v = p.versions[0];
@@ -604,19 +627,14 @@ ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir=
 <h1>${esc(p.name)}</h1>
 <p class="p-sub">${esc(title)}</p>
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
-<div class="fg-h">${tp.chooseVersion}</div>
+<div class="fg-h">${p.optLabel ? ctx.pick(p.optLabel) : tp.chooseVersion}</div>
 ${versionButtons(ctx, p)}
-<div class="price-row"><b>${tp.price}</b><span>${tp.priceHint}</span></div>
+<div class="price-row"><b>${priceOf(ctx, p).main}</b><span>${priceOf(ctx, p).hint}</span></div>
 ${pointsHtml(ctx, p)}
 <div class="p-foot buy"><a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.order}</span></a></div>
 </div></div>
 <section class="sec2"><h2>${tp.specsH}</h2><div class="tbl">
-<div><span>${tp.rModel}</span><b>${esc(p.name)}</b></div>
-<div><span>${tp.rCpu}</span><b>${esc(p.cpu)} (${tp.gen6})</b></div>
-<div><span>${tp.rRam}</span><b>${tp.ramBoth}</b></div>
-<div><span>${tp.rStorage}</span><b>${esc(p.storage)}</b></div>
-<div><span>${tp.rGpu}</span><b>${tp.gpuBoth}</b></div>
-<div><span>${tp.rScreen}</span><b>${p.screen} ${tp.inch}</b></div>
+${specRows(ctx, p, tp)}
 <div><span>${tp.rCond}</span><b>${tp.condUsed}</b></div></div></section>
 <section class="sec2"><h2>${tp.condH}</h2><div class="cond-box"><b>${tp.condUsed}</b><span>${tp.checked}</span><p>${tp.condP}</p></div></section>
 <section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>

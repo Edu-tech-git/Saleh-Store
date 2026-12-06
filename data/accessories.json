@@ -27,8 +27,8 @@
    "image": "/img/acc-keyboards.webp",
    "thumb": "/img/acc-keyboards-600.webp",
    "credit": {
-    "ar": "Solomon203 · CC BY-SA 4.0 · Wikimedia Commons",
-    "en": "Solomon203 · CC BY-SA 4.0 · Wikimedia Commons"
+    "ar": "Pixloom · CC BY-SA 4.0 · Wikimedia Commons",
+    "en": "Pixloom · CC BY-SA 4.0 · Wikimedia Commons"
    },
    "representative": true
   },
@@ -59,8 +59,8 @@
    "image": "/img/acc-mice.webp",
    "thumb": "/img/acc-mice-600.webp",
    "credit": {
-    "ar": "TaurusEmerald · CC BY-SA 4.0 · Wikimedia Commons",
-    "en": "TaurusEmerald · CC BY-SA 4.0 · Wikimedia Commons"
+    "ar": "Pixloom · CC BY-SA 4.0 · Wikimedia Commons",
+    "en": "Pixloom · CC BY-SA 4.0 · Wikimedia Commons"
    },
    "representative": true
   },
@@ -123,8 +123,8 @@
    "image": "/img/acc-cables.webp",
    "thumb": "/img/acc-cables-600.webp",
    "credit": {
-    "ar": "Tony Webster from Minneapolis, Minnesota, United States · CC BY 2.0 · Wikimedia Commons",
-    "en": "Tony Webster from Minneapolis, Minnesota, United States · CC BY 2.0 · Wikimedia Commons"
+    "ar": "9MKR · CC BY-SA 4.0 · Wikimedia Commons",
+    "en": "9MKR · CC BY-SA 4.0 · Wikimedia Commons"
    },
    "representative": true
   },
@@ -319,6 +319,70 @@
     "en": ""
    },
    "representative": true
+  },
+  {
+   "slug": "gamepad",
+   "name": {
+    "ar": "Gamepad",
+    "en": "Gamepad"
+   },
+   "intro": {
+    "ar": "جيم باد (Joypad) سلكي USB للكمبيوتر واللابتوب، مش للكونسول.",
+    "en": "Wired USB gamepads for a PC or laptop, not for consoles."
+   },
+   "bullets": {
+    "ar": [
+     "جيم باد سلكي USB",
+     "Dual analog sticks",
+     "اهتزاز في بعض الموديلات",
+     "زراير ABXY وD-pad",
+     "للكمبيوتر واللابتوب، مش كونسول"
+    ],
+    "en": [
+     "Wired USB gamepads",
+     "Dual analog sticks",
+     "Vibration on some models",
+     "ABXY buttons and a D-pad",
+     "For a PC or laptop, not a console"
+    ]
+   },
+   "image": "/img/gamma-gt202-front.webp",
+   "thumb": "/img/gamma-gt202-front-600.webp",
+   "credit": {
+    "ar": "",
+    "en": ""
+   },
+   "representative": false
+  },
+  {
+   "slug": "playstation",
+   "name": {
+    "ar": "PlayStation",
+    "en": "PlayStation"
+   },
+   "intro": {
+    "ar": "كنترولرات سلكية للبلايستيشن.",
+    "en": "Wired controllers for PlayStation."
+   },
+   "bullets": {
+    "ar": [
+     "كنترولر Analog Controller 2 سلكي",
+     "كنترولر DoubleShock III متوافق مع PS3",
+     "الأسعار على واتساب"
+    ],
+    "en": [
+     "Wired Analog Controller 2",
+     "DoubleShock III, PS3 compatible",
+     "Prices on WhatsApp"
+    ]
+   },
+   "image": "/img/p202-front.webp",
+   "thumb": "/img/p202-front-600.webp",
+   "credit": {
+    "ar": "",
+    "en": ""
+   },
+   "representative": false
   }
  ]
 }

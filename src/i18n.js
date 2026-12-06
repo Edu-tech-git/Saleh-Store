@@ -10,7 +10,7 @@ const T = {
     skip: 'تخطي إلى المحتوى',
     nav: { home: 'الرئيسية', products: 'المنتجات', maintenance: 'الصيانة', contact: 'تواصل معنا', articles: 'مقالات' },
     menu: 'القائمة', search: 'بحث',
-    cats: { laptops: 'لابتوبات', desktops: 'كمبيوتر مكتبي', accessories: 'ملحقات', monitors: 'شاشات' },
+    cats: { laptops: 'لابتوبات', desktops: 'كمبيوتر مكتبي', accessories: 'ملحقات', monitors: 'شاشات', gamepad: 'Gamepad', playstation: 'PlayStation' },
     // One page per category, built only when the category has at least one published product.
     catPage: {
       laptops: {
@@ -79,7 +79,7 @@ const T = {
       h1a: 'ملحقات', h1b: 'الجهاز',
       p: 'كل اللي بتوصله بجهازك: كيبورد وماوس وسماعات وكابلات وشواحن وتخزين. الموجود بيتغير كل يوم، فاسأل على واتساب عن المتوفر دلوقتي.',
       listH: 'أقسام الملحقات',
-      coversH: 'اللي في القسم ده',
+      coversH: 'اللي في القسم ده', productsH: 'المنتجات المتاحة',
       note: 'الصور توضيحية للقسم، مش صورة للمخزون. المتوفر بيتغير كل يوم، اسأل على واتساب عن الموجود دلوقتي.',
       credit: 'صورة: ',
       ask: 'اسأل عن المتوفر على واتساب',
@@ -89,7 +89,7 @@ const T = {
     },
     product: {
       home: 'الرئيسية', products: 'المنتجات',
-      chooseVersion: 'اختار النسخة', price: 'السعر: تواصل معنا', priceHint: 'اسأل وهنقولك',
+      chooseVersion: 'اختار النسخة', price: 'السعر: تواصل معنا', priceHint: 'اسأل وهنقولك', priceIs: 'السعر: ', priceSetHint: 'اطلب على واتساب',
       order: 'اطلبه على واتساب', ask: 'اسأل عن السعر', details: 'التفاصيل',
       specsH: 'المواصفات', descH: 'عن الجهاز', similarH: 'أجهزة تانية', faqH: 'أسئلة بتتكرر',
       condH: 'الحالة واللي اتشيك عليه', checked: 'متجرب ومتشيك عليه قبل ما يطلع من المحل',
@@ -155,7 +155,7 @@ const T = {
     skip: 'Skip to content',
     nav: { home: 'Home', products: 'Products', maintenance: 'Repairs', contact: 'Contact', articles: 'Articles' },
     menu: 'Menu', search: 'Search',
-    cats: { laptops: 'Laptops', desktops: 'Desktop PCs', accessories: 'Accessories', monitors: 'Monitors' },
+    cats: { laptops: 'Laptops', desktops: 'Desktop PCs', accessories: 'Accessories', monitors: 'Monitors', gamepad: 'Gamepad', playstation: 'PlayStation' },
     catPage: {
       laptops: {
         title: `Used laptops in ${CITY.en} | Al-Saleh Computer`,
@@ -223,7 +223,7 @@ const T = {
       h1a: 'Accessories', h1b: 'for your machine',
       p: 'Everything that plugs into your machine: keyboards, mice, headsets, cables, chargers and storage. What we have changes daily, so ask on WhatsApp what is in stock right now.',
       listH: 'Accessory categories',
-      coversH: 'What is in this category',
+      coversH: 'What is in this category', productsH: 'Products in this category',
       note: 'The pictures show the kind of item, not our stock. What we have changes daily, so ask on WhatsApp what is available now.',
       credit: 'Photo: ',
       ask: 'Ask what is in stock',
@@ -233,7 +233,7 @@ const T = {
     },
     product: {
       home: 'Home', products: 'Products',
-      chooseVersion: 'Choose the version', price: 'Price: contact us', priceHint: "Ask and we'll tell you",
+      chooseVersion: 'Choose the version', price: 'Price: contact us', priceHint: "Ask and we'll tell you", priceIs: 'Price: ', priceSetHint: 'Order on WhatsApp',
       order: 'Order it on WhatsApp', ask: 'Ask the price', details: 'Details',
       specsH: 'Specs', descH: 'About this device', similarH: 'Other devices', faqH: 'Questions we get',
       condH: 'Condition and what was checked', checked: 'Tested and checked before it leaves the shop',
