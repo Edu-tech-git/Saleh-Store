@@ -333,11 +333,11 @@
   "screen": "0",
   "images": [
    {
-    "src": "/img/gamma-gt202-pair.webp",
-    "thumb": "/img/gamma-gt202-pair-600.webp",
+    "src": "/img/gamma-gt202-front.webp",
+    "thumb": "/img/gamma-gt202-front-600.webp",
     "alt": {
-     "ar": "GAMMA GT-202 من قدام ومن ورا",
-     "en": "GAMMA GT-202 front and back"
+     "ar": "GAMMA GT-202 من قدام",
+     "en": "GAMMA GT-202 front"
     }
    },
    {
@@ -643,11 +643,11 @@
   "screen": "0",
   "images": [
    {
-    "src": "/img/cougar-2082-pair.webp",
-    "thumb": "/img/cougar-2082-pair-600.webp",
+    "src": "/img/cougar-2082-front.webp",
+    "thumb": "/img/cougar-2082-front-600.webp",
     "alt": {
-     "ar": "Double Controller Gamepad 2082 من قدام ومن ورا",
-     "en": "Double Controller Gamepad 2082 front and back"
+     "ar": "Double Controller Gamepad 2082 من قدام",
+     "en": "Double Controller Gamepad 2082 front"
     }
    },
    {
@@ -1022,11 +1022,11 @@
   "screen": "0",
   "images": [
    {
-    "src": "/img/point-pt600d-pair.webp",
-    "thumb": "/img/point-pt600d-pair-600.webp",
+    "src": "/img/point-pt600d-front.webp",
+    "thumb": "/img/point-pt600d-front-600.webp",
     "alt": {
-     "ar": "Point PT-600D USB Double Gamepad من قدام ومن ورا",
-     "en": "Point PT-600D USB Double Gamepad front and back"
+     "ar": "Point PT-600D USB Double Gamepad من قدام",
+     "en": "Point PT-600D USB Double Gamepad front"
     }
    },
    {
@@ -1376,11 +1376,11 @@
   "screen": "0",
   "images": [
    {
-    "src": "/img/p202-pair.webp",
-    "thumb": "/img/p202-pair-600.webp",
+    "src": "/img/p202-front.webp",
+    "thumb": "/img/p202-front-600.webp",
     "alt": {
-     "ar": "Analog Controller 2 P-202 من قدام ومن ورا",
-     "en": "Analog Controller 2 P-202 front and back"
+     "ar": "Analog Controller 2 P-202 من قدام",
+     "en": "Analog Controller 2 P-202 front"
     }
    },
    {

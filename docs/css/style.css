@@ -443,3 +443,5 @@ html.app-intro #intro{display:flex}
 .acc-credit{font-size:11px;color:#9A8E90;margin:6px 0 12px}
 @media (min-width:768px){.acc-hero{grid-template-columns:460px 1fr;align-items:start}}
 .grp-note{font-size:13px;color:var(--muted);margin:-6px 0 14px;font-weight:600}
+.p-priceline{margin:0 0 12px}.p-priceline .p-price{font-size:24px;font-weight:900;color:var(--red-deep);font-family:var(--font-alt)}
+.price-row.has b{font-size:26px;color:var(--red-deep)}

@@ -310,11 +310,12 @@ function productCard(ctx, p, i, lvl = 3) {
 <h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
 ${versionButtons(ctx, p)}
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
+${p.condition === 'new' ? `<div class="p-priceline"><b class="p-price">${esc(priceOf(ctx, p).short)}</b></div>` : ''}
 <div class="p-foot">
-<a class="btn btn-wa js-wa" href="${esc(ctx.waSales(ctx.pick(v.msg)))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.ask}</span></a>
+<a class="btn btn-wa js-wa" href="${esc(ctx.waSales(ctx.pick(v.msg)))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a>
 <a class="btn btn-more" href="${href}">${tp.details}</a>
 </div>
-<div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>${tp.inStore}</span><span class="p-price">${priceOf(ctx, p).short}</span></div>
+${p.condition === 'new' ? '' : `<div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>${tp.inStore}</span><span class="p-price">${priceOf(ctx, p).short}</span></div>`}
 </div>
 </article>`;
 }
@@ -632,9 +633,9 @@ ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir=
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
 ${p.versions.length > 1 ? `<div class="fg-h">${p.optLabel ? ctx.pick(p.optLabel) : tp.chooseVersion}</div>` : ''}
 ${versionButtons(ctx, p)}
-<div class="price-row"><b>${priceOf(ctx, p).main}</b><span>${priceOf(ctx, p).hint}</span></div>
+<div class="price-row${p.price ? ' has' : ''}"><b>${priceOf(ctx, p).main}</b><span>${priceOf(ctx, p).hint}</span></div>
 ${pointsHtml(ctx, p)}
-<div class="p-foot buy"><a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.order}</span></a></div>
+<div class="p-foot buy"><a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>
 </div></div>
 <section class="sec2"><h2>${tp.specsH}</h2><div class="tbl">
 ${specRows(ctx, p, tp)}
@@ -644,7 +645,7 @@ ${faqs ? `<section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div
 ${long ? `<section class="sec2"><h2>${tp.descH}</h2><details class="fold"><summary>${tp.longH}${I.chev}</summary><div class="long">${long}</div></details></section>` : ''}
 <section class="sec2"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>
 ${readBlock(ctx, p)}</div>
-<div class="stickybar"><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.order}</span></a></div>`;
+<div class="stickybar"><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>`;
   const seo = (p.seo && p.seo[ctx.lang]) || {};
   const productLd = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand },
