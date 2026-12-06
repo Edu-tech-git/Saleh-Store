@@ -6,7 +6,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const jsonAttr = o => esc(JSON.stringify(o));
 // Every gallery photo ships the same width ladder. Switching the main photo has to swap srcset as
 // well as src: when only src changes the browser keeps painting the old srcset candidate.
-const imgSet = (ctx, im) => `${ctx.asset(im.thumb || im.src)} 600w, ${ctx.asset(im.src.replace('.webp', '-800.webp'))} 800w, ${ctx.asset(im.src)} 1200w`;
+// Only widths that actually exist on disk: the browser otherwise picks a 404 candidate on a 2x
+// phone screen and paints an empty frame. Each product ships a 600 and a 1200.
+const imgSet = (ctx, im) => (im.thumb ? `${ctx.asset(im.thumb)} 600w, ${ctx.asset(im.src)} 1200w` : `${ctx.asset(im.src)} 1200w`);
 
 const I = {
   wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.5z"/></svg>',
@@ -31,7 +33,7 @@ const I = {
   bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>'
 };
 const MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1118.803263447063!2d29.977766061363297!3d31.227999516018066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5db80be8b1847%3A0x580e0282397c07d9!2sElsaleh%20For%20Computer%20Services!5e1!3m2!1sen!2seg!4v1796561889840!5m2!1sen!2seg';
-const CAT_ICON = { laptops: I.laptop, desktops: I.desktop, accessories: I.access, monitors: I.monitor };
+const CAT_ICON = { laptops: I.laptop, desktops: I.desktop, accessories: I.access, monitors: I.monitor, gamepad: psvg('<path d="M7.5 7h9a5 5 0 0 1 4.6 7l-1.3 3a2.6 2.6 0 0 1-4.3.9L13.6 16h-3.2l-1.9 1.9a2.6 2.6 0 0 1-4.3-.9l-1.3-3A5 5 0 0 1 7.5 7z"/><path d="M8.6 10.6v3M7.1 12.1h3M15.2 10.8h.01M17 12.6h.01"/>') };
 // Category links land on /products/?cat=... . This tiny script runs the moment the grid is parsed, so
 // the first paint is already filtered: no flash of every product, and the right state even when a
 // browser still holds an older listing.js. listing.js re-applies the same filter a moment later.
@@ -257,7 +259,8 @@ const PICON = {
   wrench: psvg('<path d="M15.2 8.8a3.6 3.6 0 0 1-4.9 4.9L5 19v-2.2l5.3-5.3a3.6 3.6 0 0 1 4.9-4.9l-2 2 1.9 1.9 2-2z"/>'),
   chat: psvg('<path d="M20.5 12a8.5 8.5 0 0 1-8.5 8.5H8l-4 2.5v-6.4A8.5 8.5 0 0 1 12.5 3.5 8.5 8.5 0 0 1 20.5 12z"/>'),
   screen: psvg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/>'),
-  laptop: psvg('<rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 18.5h20l-1.4-2H3.4z"/>')
+  laptop: psvg('<rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2 18.5h20l-1.4-2H3.4z"/>'),
+  gamepad: psvg('<path d="M7.5 7h9a5 5 0 0 1 4.6 7l-1.3 3a2.6 2.6 0 0 1-4.3.9L13.6 16h-3.2l-1.9 1.9a2.6 2.6 0 0 1-4.3-.9l-1.3-3A5 5 0 0 1 7.5 7z"/><path d="M8.6 10.6v3M7.1 12.1h3M15.2 10.8h.01M17 12.6h.01"/>')
 };
 
 // One price rule for every page: a product with a price shows it, a product without one shows the
