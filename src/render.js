@@ -458,14 +458,14 @@ function accessoryPage(ctx, acc, P = []) {
   const desc = ctx.pick(acc.intro) + ' ' + a.descTail;
   const body = `${innerHero(ctx, 'products', t.nav.products, name, '', ctx.pick(acc.intro))}
 <div class="container">
-<section class="sec2"><div class="acc-hero">
+${P.length ? '' : `<section class="sec2"><div class="acc-hero">
 ${acc.image ? `<div class="acc-hero-pic"><img src="${ctx.asset(acc.image)}" srcset="${ctx.asset(acc.thumb)} 600w, ${ctx.asset(acc.image)} 1200w" sizes="(min-width:768px) 460px, 92vw" alt="${esc(name)}" width="1200" height="900" loading="lazy" decoding="async"></div>` : ''}
 <div class="acc-hero-txt"><h2>${a.coversH}</h2>
 <ul class="plist">${ctx.pick(acc.bullets).map(b => `<li><span class="ic" aria-hidden="true">${PICON.check}</span><span>${esc(b)}</span></li>`).join('')}</ul>
 <p class="acc-note">${a.note}</p>
 ${acc.credit && ctx.pick(acc.credit) ? `<p class="acc-credit">${a.credit}${esc(ctx.pick(acc.credit))}</p>` : ''}
 <a class="btn btn-red" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(acc.slug)}">${I.wa}<span>${a.ask}</span></a>
-</div></div></section>
+</div></div></section>`}
 ${P.length ? `<section class="sec2"><div class="sec-head"><h2>${a.productsH}</h2></div><div class="pgrid">${P.map((p, i) => productCard(ctx, p, i, 3)).join('')}</div></section>` : ''}
 ${others.length ? `<div class="filters-row">${others.map(x => `<a class="f-pill" href="${ctx.page('/' + x.slug)}">${esc(ctx.pick(x.name))}</a>`).join('')}</div>` : ''}
 ${ctaStrip(ctx)}
