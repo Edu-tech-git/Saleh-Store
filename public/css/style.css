@@ -252,6 +252,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .redcta{margin:22px 0 0;border-radius:24px;padding:22px 18px;color:#fff;text-align:center;background:radial-gradient(100% 120% at 100% 0%,rgba(255,190,195,.35),transparent 55%),linear-gradient(140deg,#F0304A,#D90429 55%,#B00320)}
 .redcta h3{font-size:17px;font-weight:900;margin-bottom:4px}
 .redcta p{font-size:13px;color:rgba(255,255,255,.9);margin-bottom:14px;line-height:1.8}
+/* WhatsApp chooser (hero button): bottom sheet on phones, centred card on wider screens */
+.wa-sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.wa-sheet[hidden]{display:none}
+.wa-sheet-bd{position:absolute;inset:0;background:rgba(26,27,34,.45)}
+.wa-sheet-card{position:relative;width:100%;max-width:480px;background:#fff;border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(120,10,28,.2);display:grid;gap:12px;max-height:92vh;overflow:auto}
+.wa-sheet-card h2{font-size:17px;font-weight:900}
+.wa-sheet-card p{font-size:13px;color:var(--muted);margin-top:-6px;line-height:1.7}
+.wa-cancel{background:#FFF0F1;color:var(--red);font-size:14px;padding:13px;border-radius:14px;width:100%}
+body.wa-open{overflow:hidden}
+@media(min-width:768px){.wa-sheet{align-items:center;padding:20px}.wa-sheet-card{border-radius:24px;padding:24px}}
 .contact-list{display:grid;gap:12px;padding-top:20px}
 .c-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 8px 20px rgba(120,10,28,.05);transition:transform .15s}
 a.c-card:hover{transform:translateY(-2px)}

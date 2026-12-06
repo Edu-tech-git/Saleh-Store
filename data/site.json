@@ -4,8 +4,8 @@
   "email": "omaredutech@gmail.com",
   "facebook": "",
   "phones": [
-    { "id": "sales", "display": "0122 998 2512", "wa": "201229982512" },
-    { "id": "service", "display": "0128 276 8275", "wa": "201282768275" }
+    { "id": "sales", "display": "0128 276 8275", "wa": "201282768275" },
+    { "id": "service", "display": "0122 998 2512", "wa": "201229982512" }
   ],
   "categories": ["laptops", "desktops", "accessories", "monitors"]
 }

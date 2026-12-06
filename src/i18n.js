@@ -42,6 +42,8 @@ const T = {
         listH: 'الشاشات المتاحة دلوقتي',
       }
     },
+    phoneRole: { sales: 'مبيعات', service: 'صيانة ودعم' },
+    waChoose: { h: 'تكلم مين؟', p: 'اختار القسم اللي محتاجه، والرسالة بتوصل عليه على واتساب.', sales: 'المبيعات', service: 'الصيانة والدعم', cancel: 'إلغاء' },
     maintCat: 'صيانة', bookCheck: 'احجز كشف',
     count1: 'منتج', countN: 'منتجات', soon: 'قريباً',
     home: {
@@ -158,6 +160,8 @@ const T = {
         listH: 'Monitors available now',
       }
     },
+    phoneRole: { sales: 'sales', service: 'repairs and support' },
+    waChoose: { h: 'Who do you want to message?', p: 'Pick the right team and the message reaches them on WhatsApp.', sales: 'Sales', service: 'Repairs and support', cancel: 'Cancel' },
     maintCat: 'Repairs', bookCheck: 'Book a check-up',
     count1: 'product', countN: 'products', soon: 'Coming soon',
     home: {

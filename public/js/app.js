@@ -68,6 +68,26 @@
       var u = new URL(a.href); u.searchParams.set('text', msg); a.href = u.toString(); a.setAttribute('data-ver', b.getAttribute('data-ver'));
     });
   });
+  // WhatsApp chooser: the hero button opens a small sheet with sales and repairs
+  var ws = d.getElementById('wa-choose'), wb = d.querySelector('[data-wa-choose]');
+  if (ws && wb) {
+    var back = null;
+    var wclose = function () {
+      ws.hidden = true; d.body.classList.remove('wa-open');
+      wb.setAttribute('aria-expanded', 'false');
+      if (back && back.focus) back.focus();
+    };
+    wb.addEventListener('click', function () {
+      back = d.activeElement; ws.hidden = false; d.body.classList.add('wa-open');
+      wb.setAttribute('aria-expanded', 'true');
+      var first = ws.querySelector('a,button'); if (first) first.focus();
+    });
+    ws.addEventListener('click', function (e) { if (e.target.closest('[data-wa-close]')) wclose(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ws.hidden) wclose(); });
+    ws.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (l) {
+      l.addEventListener('click', function () { setTimeout(wclose, 250); });
+    });
+  }
   // WhatsApp click counter (only when the Node server is running)
   var api = d.querySelector('meta[name="al-api"]');
   d.addEventListener('click', function (e) {

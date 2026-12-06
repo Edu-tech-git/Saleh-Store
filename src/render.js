@@ -68,8 +68,10 @@ function makeCtx(lang, site, products, opts = {}) {
     hasCatPage: c => pub.some(p => p.category === c),
     catLink: c => (ctx.hasCatPage(c) ? ctx.page('/' + c) : ctx.catUrl(c)),
     wa(num, msg) { return `https://wa.me/${num}` + (msg ? `?text=${encodeURIComponent(msg)}` : ''); },
-    waSales(msg) { return ctx.wa(site.phones[0].wa, msg); },
-    waService(msg) { return ctx.wa(site.phones[1].wa, msg); }
+    // Numbers are looked up by role, never by position: sales takes orders, service takes repairs.
+    phone: id => site.phones.find(p => p.id === id) || site.phones[0],
+    waSales(msg) { return ctx.wa(ctx.phone('sales').wa, msg); },
+    waService(msg) { return ctx.wa(ctx.phone('service').wa, msg); }
   };
   return ctx;
 }
@@ -157,7 +159,7 @@ function footer(ctx) {
       ${site.categories.map(c => `<a href="${ctx.catLink(c)}">${t.cats[c]}</a>`).join('')}</div>
   </div>
   <div class="f-row">
-    ${ph.map(p => `<a class="f-chip num" href="${ctx.wa(p.wa, '')}" rel="noopener" aria-label="${f.wa} ${p.display}">${I.wa}<span class="ltr">${p.display}</span></a>`).join('')}
+    ${ph.map(p => `<a class="f-chip num" href="${ctx.wa(p.wa, '')}" rel="noopener" aria-label="${f.wa} ${t.phoneRole[p.id] || ''} ${p.display}">${I.wa}<span class="ltr">${p.display}</span></a>`).join('')}
     <a class="f-chip round mail" href="mailto:${esc(site.email)}" aria-label="${f.email}">${I.mail}</a>
     ${fb}
   </div>
@@ -179,10 +181,28 @@ ${header(ctx, o.cur)}
 ${body}
 </main>
 ${footer(ctx)}
+${waSheet(ctx)}
 <script src="${ctx.asset('/js/app.js')}?v=${ctx.v}" defer></script>
 ${o.script ? `<script src="${ctx.asset(o.script)}?v=${ctx.v}" defer></script>` : ''}
 </body>
 </html>`;
+}
+
+// The hero's WhatsApp button asks which team the visitor wants first, so an order never lands in
+// the repairs inbox and a repair never lands in sales.
+function waSheet(ctx) {
+  const { t } = ctx, w = t.waChoose;
+  const card = (cls, href, title, num, track) =>
+    `<a class="c-card js-wa ${cls}" href="${esc(href)}" rel="noopener" data-track="${track}"><span class="ic wa">${I.wa}</span><div><b>${title}</b><span class="ltr">${esc(num)}</span></div></a>`;
+  return `<div class="wa-sheet" id="wa-choose" role="dialog" aria-modal="true" aria-labelledby="wa-choose-h" hidden>
+<div class="wa-sheet-bd" data-wa-close></div>
+<div class="wa-sheet-card">
+<h2 id="wa-choose-h">${w.h}</h2>
+<p>${w.p}</p>
+${card('sales', ctx.waSales(t.contact.salesMsg), w.sales, ctx.phone('sales').display, 'choose-sales')}
+${card('service', ctx.waService(t.contact.serviceMsg), w.service, ctx.phone('service').display, 'choose-service')}
+<button type="button" class="btn wa-cancel" data-wa-close>${w.cancel}</button>
+</div></div>`;
 }
 
 function mediaHero(ctx, kind, cls, inner, poster, eager) {
@@ -247,7 +267,7 @@ function home(ctx) {
   const hero = mediaHero(ctx, 'flame', 'hero', `<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
 <p>${h.p}</p>
-<div class="hero-cta"><a class="btn btn-main" href="${ctx.url('/products')}">${h.shop}</a><a class="btn btn-ghost js-wa" href="${esc(ctx.waSales(t.cta.msg))}" rel="noopener" data-track="hero">${I.wa}${h.wa}</a></div>
+<div class="hero-cta"><a class="btn btn-main" href="${ctx.url('/products')}">${h.shop}</a><button type="button" class="btn btn-ghost" data-wa-choose aria-haspopup="dialog" aria-controls="wa-choose" aria-expanded="false">${I.wa}${h.wa}</button></div>
 <div class="hero-stats"><div><b>${h.stat1}</b><span>${h.stat1s}</span></div><div><b>${h.stat2}</b><span>${h.stat2s}</span></div></div>
 </div></div>`, '/img/poster-flame.webp', true);
   const body = `${hero}
@@ -438,8 +458,8 @@ function contact(ctx) {
     : `<div class="c-card off"><span class="ic ${cls}">${icon}</span><div><b>${title}</b><span>${sub}</span></div></div>`;
   const body = `${innerHero(ctx, 'contact', t.nav.contact, c.h1a, c.h1b, c.p)}
 <div class="container"><div class="contact-list">
-${card('wa', I.wa, c.sales, site.phones[0].display, ctx.waSales(c.salesMsg))}
-${card('wa', I.wa, c.service, site.phones[1].display, ctx.waService(c.serviceMsg))}
+${card('wa', I.wa, c.sales, ctx.phone('sales').display, ctx.waSales(c.salesMsg))}
+${card('wa', I.wa, c.service, ctx.phone('service').display, ctx.waService(c.serviceMsg))}
 <a class="c-card" href="mailto:${esc(site.email)}"><span class="ic mail">${I.mail}</span><div><b>${c.mail}</b><span class="ltr">${esc(site.email)}</span></div></a>
 ${site.facebook ? `<a class="c-card" href="${esc(site.facebook)}" rel="noopener"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span class="ltr">Facebook</span></div></a>` : `<div class="c-card off"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span>${c.fbSoon}</span></div></div>`}
 </div></div>`;
