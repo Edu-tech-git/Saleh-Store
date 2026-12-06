@@ -37,7 +37,6 @@
      "ar": "RAM 16 جيجا",
      "en": "16GB RAM"
     },
-   
     "msg": {
      "ar": "عايز أسأل عن HP ProBook 650 G2 RAM 16 جيجا من غير كارت منفصل",
      "en": "Hi, I would like to ask about the HP ProBook 650 G2 (16GB RAM, no dedicated card)."
@@ -316,7 +315,9 @@
      "t": "Tested and checked before it leaves the shop"
     }
    ]
-  }
+  },
+  "condition": "used",
+  "group": ""
  },
  {
   "id": "gamma-gt202",
@@ -624,7 +625,9 @@
      "en": "Yes, dual shock."
     }
    }
-  ]
+  ],
+  "group": "wired",
+  "condition": "new"
  },
  {
   "id": "cougar-2082",
@@ -697,6 +700,14 @@
     "msg": {
      "ar": "عايز أسأل عن Double Controller Gamepad 2082 من COUGAR EGY، اللون: أبيض",
      "en": "Hi, I would like to ask about the COUGAR EGY Double Controller Gamepad 2082, colour: White"
+    },
+    "img": {
+     "src": "/img/cougar-2082-white-front.webp",
+     "thumb": "/img/cougar-2082-white-front-600.webp",
+     "alt": {
+      "ar": "COUGAR 2082 اللون الأبيض",
+      "en": "COUGAR 2082 in white"
+     }
     }
    },
    {
@@ -1010,7 +1021,9 @@
   "optLabel": {
    "ar": "اختار اللون",
    "en": "Choose the colour"
-  }
+  },
+  "group": "wired",
+  "condition": "new"
  },
  {
   "id": "point-pt600d",
@@ -1362,13 +1375,15 @@
      "en": "No, it is USB for a PC or laptop."
     }
    }
-  ]
+  ],
+  "group": "wired",
+  "condition": "new"
  },
  {
   "id": "point-p202",
   "slug": "point-p202",
   "published": true,
-  "category": "playstation",
+  "category": "gamepad",
   "brand": "Point",
   "name": "Analog Controller 2 P-202",
   "price": null,
@@ -1640,16 +1655,18 @@
      "en": "Wired."
     }
    }
-  ]
+  ],
+  "group": "playstation",
+  "condition": "new"
  },
  {
   "id": "cougar-doubleshock-3",
   "slug": "cougar-doubleshock-3",
   "published": true,
-  "category": "playstation",
+  "category": "gamepad",
   "brand": "COUGAR",
   "name": "COUGAR DoubleShock III",
-  "price": null,
+  "price": 475,
   "cpuFamily": "-",
   "cpu": "-",
   "storage": "-",
@@ -1874,6 +1891,279 @@
      "en": "Yes, it is PS3 compatible as printed on the pack."
     }
    }
-  ]
+  ],
+  "group": "playstation",
+  "condition": "new"
+ },
+ {
+  "id": "zero-7in1",
+  "slug": "zero-7in1",
+  "published": true,
+  "category": "gamepad",
+  "brand": "Zero",
+  "name": "Zero 2.4G Wireless Controller 7 in 1",
+  "price": 650,
+  "cpuFamily": "-",
+  "cpu": "-",
+  "storage": "-",
+  "screen": "0",
+  "images": [
+   {
+    "src": "/img/zero-7in1-red.webp",
+    "thumb": "/img/zero-7in1-red-600.webp",
+    "alt": {
+     "ar": "Zero 7 في 1 اللون أحمر",
+     "en": "Zero 7 in 1 in Red"
+    }
+   },
+   {
+    "src": "/img/zero-7in1-white.webp",
+    "thumb": "/img/zero-7in1-white-600.webp",
+    "alt": {
+     "ar": "Zero 7 في 1 اللون أبيض",
+     "en": "Zero 7 in 1 in White"
+    }
+   },
+   {
+    "src": "/img/zero-7in1-blue.webp",
+    "thumb": "/img/zero-7in1-blue-600.webp",
+    "alt": {
+     "ar": "Zero 7 في 1 اللون أزرق",
+     "en": "Zero 7 in 1 in Blue"
+    }
+   }
+  ],
+  "versions": [
+   {
+    "id": "red",
+    "ram": 0,
+    "gpu": "none",
+    "label": {
+     "ar": "أحمر",
+     "en": "Red"
+    },
+    "sub": {
+     "ar": "",
+     "en": ""
+    },
+    "img": {
+     "src": "/img/zero-7in1-red.webp",
+     "thumb": "/img/zero-7in1-red-600.webp",
+     "alt": {
+      "ar": "Zero 7 في 1 اللون أحمر",
+      "en": "Zero 7 in 1 in Red"
+     }
+    },
+    "msg": {
+     "ar": "عايز أسأل عن دراع Zero 2.4G Wireless 7 في 1، اللون: أحمر",
+     "en": "Hi, I would like to ask about the Zero 2.4G Wireless 7-in-1 controller, colour: Red"
+    }
+   },
+   {
+    "id": "white",
+    "ram": 0,
+    "gpu": "none",
+    "label": {
+     "ar": "أبيض",
+     "en": "White"
+    },
+    "sub": {
+     "ar": "",
+     "en": ""
+    },
+    "img": {
+     "src": "/img/zero-7in1-white.webp",
+     "thumb": "/img/zero-7in1-white-600.webp",
+     "alt": {
+      "ar": "Zero 7 في 1 اللون أبيض",
+      "en": "Zero 7 in 1 in White"
+     }
+    },
+    "msg": {
+     "ar": "عايز أسأل عن دراع Zero 2.4G Wireless 7 في 1، اللون: أبيض",
+     "en": "Hi, I would like to ask about the Zero 2.4G Wireless 7-in-1 controller, colour: White"
+    }
+   },
+   {
+    "id": "blue",
+    "ram": 0,
+    "gpu": "none",
+    "label": {
+     "ar": "أزرق",
+     "en": "Blue"
+    },
+    "sub": {
+     "ar": "",
+     "en": ""
+    },
+    "img": {
+     "src": "/img/zero-7in1-blue.webp",
+     "thumb": "/img/zero-7in1-blue-600.webp",
+     "alt": {
+      "ar": "Zero 7 في 1 اللون أزرق",
+      "en": "Zero 7 in 1 in Blue"
+     }
+    },
+    "msg": {
+     "ar": "عايز أسأل عن دراع Zero 2.4G Wireless 7 في 1، اللون: أزرق",
+     "en": "Hi, I would like to ask about the Zero 2.4G Wireless 7-in-1 controller, colour: Blue"
+    }
+   }
+  ],
+  "chips": {
+   "ar": [
+    "وايرلس 2.4GHz",
+    "7 في 1",
+    "Digital و Analog",
+    "2 موتور اهتزاز",
+    "PC · PS3 · Android"
+   ],
+   "en": [
+    "2.4GHz wireless",
+    "7-in-1",
+    "Digital and analog",
+    "Two vibration motors",
+    "PC · PS3 · Android"
+   ]
+  },
+  "points": {
+   "ar": [
+    {
+     "i": "gamepad",
+     "t": "دراع وايرلس 2.4GHz، 7 في 1"
+    }
+   ],
+   "en": [
+    {
+     "i": "gamepad",
+     "t": "2.4GHz wireless controller, 7-in-1"
+    }
+   ]
+  },
+  "specs": [
+   {
+    "k": {
+     "ar": "Model",
+     "en": "Model"
+    },
+    "v": {
+     "ar": "Zero 2.4G Wireless 7 في 1",
+     "en": "Zero 2.4G Wireless 7-in-1"
+    }
+   },
+   {
+    "k": {
+     "ar": "Connection",
+     "en": "Connection"
+    },
+    "v": {
+     "ar": "2.4GHz وايرلس",
+     "en": "2.4GHz wireless"
+    }
+   },
+   {
+    "k": {
+     "ar": "Mode",
+     "en": "Mode"
+    },
+    "v": {
+     "ar": "Digital و Analog",
+     "en": "Digital and analog"
+    }
+   },
+   {
+    "k": {
+     "ar": "Vibration",
+     "en": "Vibration"
+    },
+    "v": {
+     "ar": "2 موتور اهتزاز",
+     "en": "Two vibration motors"
+    }
+   },
+   {
+    "k": {
+     "ar": "Batteries",
+     "en": "Batteries"
+    },
+    "v": {
+     "ar": "2 AA (غير مرفقة)، أكتر من 10 ساعات",
+     "en": "2 AA (not included), over 10 hours"
+    }
+   },
+   {
+    "k": {
+     "ar": "Range",
+     "en": "Range"
+    },
+    "v": {
+     "ar": "8-10 متر (لحد 14 متر)",
+     "en": "8-10 m (up to 14 m)"
+    }
+   },
+   {
+    "k": {
+     "ar": "Multi-channel",
+     "en": "Multi-channel"
+    },
+    "v": {
+     "ar": "أكتر من دراع مع بعض (لحد 20 سيت)",
+     "en": "Several controllers at once (up to 20 sets)"
+    }
+   },
+   {
+    "k": {
+     "ar": "Works with",
+     "en": "Works with"
+    },
+    "v": {
+     "ar": "PC, PS1, PS2, PS3, PC360, TV, TV Box, Android, Windows 10",
+     "en": "PC, PS1, PS2, PS3, PC360, TV, TV Box, Android, Windows 10"
+    }
+   },
+   {
+    "k": {
+     "ar": "Colours",
+     "en": "Colours"
+    },
+    "v": {
+     "ar": "أحمر، أبيض، أزرق",
+     "en": "Red, white, blue"
+    }
+   }
+  ],
+  "title": {
+   "ar": "دراع Zero وايرلس 7 في 1",
+   "en": "Zero 2.4G wireless controller 7-in-1"
+  },
+  "short": {
+   "ar": "دراع وايرلس 7 في 1، Digital و Analog و2 موتور اهتزاز.",
+   "en": "A 7-in-1 wireless controller with digital and analog modes and two vibration motors."
+  },
+  "long": {
+   "ar": [],
+   "en": []
+  },
+  "seo": {
+   "ar": {
+    "title": "دراع Zero وايرلس 7 في 1 | الصالح للكمبيوتر",
+    "desc": "دراع Zero وايرلس 2.4GHz 7 في 1. السعر 650 ج.م."
+   },
+   "en": {
+    "title": "Zero 2.4G wireless controller 7-in-1 | Al-Saleh Computer",
+    "desc": "Zero 2.4GHz wireless 7-in-1 controller. EGP 650."
+   }
+  },
+  "faq": [],
+  "group": "wireless",
+  "condition": "new",
+  "optLabel": {
+   "ar": "اختار اللون",
+   "en": "Choose the colour"
+  },
+  "line": {
+   "ar": "وايرلس 2.4GHz · Digital و Analog · 2 موتور اهتزاز",
+   "en": "2.4GHz wireless · digital and analog · two vibration motors"
+  }
  }
 ]

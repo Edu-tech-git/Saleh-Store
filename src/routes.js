@@ -14,9 +14,9 @@ function resolve(pathname) {
 function accSlugs(accessories) {
   return ((accessories && accessories.categories) || []).map(c => c.slug);
 }
-function catSlugs(site, products, accessories) {
+function catSlugs(site, products) {
   const pub = products.filter(x => x.published !== false);
-  return site.categories.filter(c => pub.some(x => x.category === c)).concat(accSlugs(accessories));
+  return site.categories.filter(c => pub.some(x => x.category === c));
 }
 
 function render(pathname, site, products, opts) {
@@ -32,25 +32,12 @@ function render(pathname, site, products, opts) {
   if (/^[a-z0-9-]+$/.test(slug) && catSlugs(site, products, opts.accessories).indexOf(slug) > -1) {
     return { status: 200, html: R.category(ctx, slug) };
   }
-  if (p === '/articles') return { status: 200, html: R.articlesIndex(ctx) };
-  const am = p.match(/^\/articles\/([a-z0-9-]+)$/);
-  if (am) {
-    const art = ctx.articles.find(x => x.slug === am[1]);
-    if (art) return { status: 200, html: R.article(ctx, art) };
-  }
-  const m = p.match(/^\/product\/([a-z0-9-]+)$/);
-  if (m) {
-    const prod = ctx.products.find(x => x.slug === m[1]);
-    if (prod) return { status: 200, html: R.productPage(ctx, prod) };
-  }
   return { status: 404, html: R.notFound(ctx) };
 }
 
 function allPaths(products, site, articles, accessories) {
-  const base = ['/', '/products', '/accessories', '/maintenance', '/contact', '/articles'].concat(catSlugs(site, products, accessories).map(c => '/' + c));
-  const prods = products.filter(p => p.published !== false).map(p => '/product/' + p.slug);
-  const arts = (articles || []).filter(a => a.published !== false).map(a => '/articles/' + a.slug);
-  const ar = base.concat(prods, arts);
+  // Category pages, the two static pages and the home page. No product pages, no article pages.
+  const ar = ['/', '/maintenance', '/contact'].concat(catSlugs(site, products, accessories).map(c => '/' + c));
   return ar.concat(ar.map(x => (x === '/' ? '/en/' : '/en' + x)));
 }
 

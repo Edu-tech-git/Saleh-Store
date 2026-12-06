@@ -60,6 +60,8 @@
     root.querySelectorAll('.vsel button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     var msg = b.getAttribute('data-msg'), chips = [];
     try { chips = JSON.parse(b.getAttribute('data-chips')); } catch (_) {}
+    var pic = b.getAttribute('data-img'), st = root.querySelector('.p-stage img');
+    if (pic && st) { st.src = pic; st.srcset = b.getAttribute('data-imgset') || ''; }
     var sp = root.querySelector('[data-specs]');
     if (sp && chips.length) { sp.textContent = ''; chips.forEach(function (c) { var s = d.createElement('span'); s.className = 'spec'; s.textContent = c; sp.appendChild(s); }); }
     d.querySelectorAll('[data-wa-link]').forEach(function (a) {

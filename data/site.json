@@ -39,10 +39,43 @@
  ],
  "categories": [
   "laptops",
-  "desktops",
-  "accessories",
-  "monitors",
-  "gamepad",
-  "playstation"
- ]
+  "gamepad"
+ ],
+ "groups": {
+  "gamepad": [
+   {
+    "id": "wired",
+    "name": {
+     "ar": "سلكي للكمبيوتر",
+     "en": "Wired for PC"
+    },
+    "note": {
+     "ar": "USB، للكمبيوتر واللابتوب.",
+     "en": "USB, for a PC or laptop."
+    }
+   },
+   {
+    "id": "playstation",
+    "name": {
+     "ar": "PlayStation",
+     "en": "PlayStation"
+    },
+    "note": {
+     "ar": "دراعات بلايستيشن ٢ و٣.",
+     "en": "Controllers for PlayStation 2 and 3."
+    }
+   },
+   {
+    "id": "wireless",
+    "name": {
+     "ar": "وايرلس",
+     "en": "Wireless"
+    },
+    "note": {
+     "ar": "2.4GHz، بتلات ألوان.",
+     "en": "2.4GHz, three colours."
+    }
+   }
+  ]
+ }
 }

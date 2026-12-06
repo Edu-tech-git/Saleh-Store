@@ -442,3 +442,7 @@ html.app-intro #intro{display:flex}
 .acc-note{font-size:12.5px;line-height:1.8;color:var(--muted);font-weight:600;margin-top:12px}
 .acc-credit{font-size:11px;color:#9A8E90;margin:6px 0 12px}
 @media (min-width:768px){.acc-hero{grid-template-columns:460px 1fr;align-items:start}}
+.p-line{font-size:13px;color:var(--muted);font-weight:600;margin:-4px 0 12px;line-height:1.5}
+.p-buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.p-buy .p-price{font-size:17px;font-weight:900;color:var(--red-deep)}
+.grp .note{font-size:13px;color:var(--muted);margin:-6px 0 14px;font-weight:600}
