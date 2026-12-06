@@ -58,6 +58,15 @@ function makeCtx(lang, site, products, opts = {}) {
     // Canonical products URL with the trailing slash (the real file is /products/index.html) plus
     // the category filter, so a category click lands in one hop with the filter intact.
     catUrl: c => ctx.url('/products/') + '?cat=' + encodeURIComponent(c),
+    // Canonical address of a page. Every page is a directory holding an index.html, so the URL the
+    // host actually serves ends in a slash (GitHub Pages 301s the bare path). Used for canonical,
+    // hreflang, og:url, the sitemap and the category links.
+    // Path part of a page address (no host, no base path), for canonical, hreflang and structured data.
+    langPath: (p = '/', l = lang) => { const q = String(p).replace(/\/+$/, '') || '/'; return (l === 'en' ? (q === '/' ? '/en/' : '/en' + q + '/') : (q === '/' ? '/' : q + '/')); },
+    page: (p = '/', l = lang) => base + ctx.langPath(p, l),
+    // A category with at least one published product gets its own page; empty ones keep the filter link.
+    hasCatPage: c => pub.some(p => p.category === c),
+    catLink: c => (ctx.hasCatPage(c) ? ctx.page('/' + c) : ctx.catUrl(c)),
     wa(num, msg) { return `https://wa.me/${num}` + (msg ? `?text=${encodeURIComponent(msg)}` : ''); },
     waSales(msg) { return ctx.wa(site.phones[0].wa, msg); },
     waService(msg) { return ctx.wa(site.phones[1].wa, msg); }
@@ -71,10 +80,13 @@ function head(ctx, o) {
   const { t, lang } = ctx;
   const path = o.path || '/';
   const og = o.image || '/img/probook-front.webp';
-  const canon = ctx.siteUrl ? `<link rel="canonical" href="${esc(ctx.siteUrl + (lang === 'en' ? '/en' + (path === '/' ? '/' : path) : path))}">` : '';
-  const arUrl = path;
-  const enUrl = path === '/' ? '/en/' : '/en' + path;
-  const hre = ctx.siteUrl
+  // Canonical and hreflang point at the address the host actually serves (trailing slash), so the
+  // two language versions of a page never compete as duplicates of each other.
+  const canonPath = ctx.langPath(path);
+  const canon = ctx.siteUrl && !o.noCanon ? `<link rel="canonical" href="${esc(ctx.siteUrl + canonPath)}">` : '';
+  const arUrl = ctx.langPath(path, 'ar');
+  const enUrl = ctx.langPath(path, 'en');
+  const hre = ctx.siteUrl && !o.noCanon
     ? `<link rel="alternate" hreflang="ar" href="${esc(ctx.siteUrl + arUrl)}"><link rel="alternate" hreflang="en" href="${esc(ctx.siteUrl + enUrl)}"><link rel="alternate" hreflang="x-default" href="${esc(ctx.siteUrl + arUrl)}">`
     : '';
   // Preload only the faces used above the fold: Cairo carries body + h1/h2 (primary), Tajawal the
@@ -88,11 +100,13 @@ function head(ctx, o) {
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
 <meta name="theme-color" content="#D90429">
+<meta name="robots" content="${o.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
 <meta name="al-api" content="${ctx.isStatic ? 0 : 1}">
 <meta name="al-base" content="${ctx.base}">
 ${canon}${hre}
-<meta property="og:type" content="website">
+<meta property="og:type" content="${o.ogType || 'website'}">
 <meta property="og:site_name" content="${esc(ctx.pick(ctx.site.name))}">
+${ctx.siteUrl && !o.noCanon ? `<meta property="og:url" content="${esc(ctx.siteUrl + canonPath)}">` : ''}
 <meta property="og:title" content="${esc(o.title)}">
 <meta property="og:description" content="${esc(o.desc)}">
 <meta property="og:locale" content="${lang === 'ar' ? 'ar_EG' : 'en_US'}">
@@ -140,7 +154,7 @@ function footer(ctx) {
     <div class="f-col"><h2>${f.pages}</h2>
       <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a></div>
     <div class="f-col"><h2>${f.cats}</h2>
-      ${site.categories.map(c => `<a href="${ctx.catUrl(c)}">${t.cats[c]}</a>`).join('')}</div>
+      ${site.categories.map(c => `<a href="${ctx.catLink(c)}">${t.cats[c]}</a>`).join('')}</div>
   </div>
   <div class="f-row">
     ${ph.map(p => `<a class="f-chip num" href="${ctx.wa(p.wa, '')}" rel="noopener" aria-label="${f.wa} ${p.display}">${I.wa}<span class="ltr">${p.display}</span></a>`).join('')}
@@ -226,10 +240,10 @@ function home(ctx) {
   const catCards = cats.map(c => {
     const n = catCount(ctx, c);
     const sub = n ? `${n} ${n === 1 ? t.count1 : t.countN}` : t.soon;
-    return `<a class="cat" href="${ctx.catUrl(c)}"><span class="ic">${CAT_ICON[c]}</span><b>${t.cats[c]}</b><span>${sub}</span></a>`;
+    return `<a class="cat" href="${ctx.catLink(c)}"><span class="ic">${CAT_ICON[c]}</span><b>${t.cats[c]}</b><span>${sub}</span></a>`;
   }).join('') + '';
   const pills = [`<a class="f-pill on" href="${ctx.url('/products')}">${h.all} <span class="n">${ctx.products.length}</span></a>`]
-    .concat(cats.filter(c => catCount(ctx, c)).map(c => `<a class="f-pill" href="${ctx.catUrl(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`)).join('');
+    .concat(cats.filter(c => catCount(ctx, c)).map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`)).join('');
   const hero = mediaHero(ctx, 'flame', 'hero', `<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
 <p>${h.p}</p>
@@ -319,6 +333,30 @@ ${ctaStrip(ctx)}
   return layout(ctx, { title: tp.title, desc: tp.desc, path: '/products', cur: 'products', script: '/js/listing.js', preloadImg: '/img/poster-hero.webp', ld: [orgLd(ctx)] }, body);
 }
 
+// One page per category that has something in it. The page is written out on the server so a
+// search engine sees the products without running any JavaScript.
+function category(ctx, cat) {
+  const { t } = ctx, cp = t.catPage[cat];
+  const P = ctx.products.filter(p => p.category === cat);
+  const others = ctx.site.categories.filter(c => c !== cat && ctx.hasCatPage(c));
+  const body = `${innerHero(ctx, 'products', t.cats[cat], cp.h1a, cp.h1b, cp.p)}
+<div class="container">
+<section class="sec2"><div class="sec-head"><h2>${cp.listH}</h2><a href="${ctx.page('/products')}">${t.home.allProducts}</a></div>
+<div class="pgrid">${P.map((p, i) => productCard(ctx, p, i, 3)).join('')}</div></section>
+<section class="sec2"><div class="long">${cp.intro.map(x => `<p>${esc(x)}</p>`).join('')}</div></section>
+${others.length ? `<div class="filters-row">${others.map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`).join('')}</div>` : ''}
+${ctaStrip(ctx)}
+</div>`;
+  const ld = [orgLd(ctx), siteLd(ctx), {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: cp.title, description: cp.desc, inLanguage: ctx.lang,
+    mainEntity: {
+      '@type': 'ItemList', numberOfItems: P.length,
+      itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: ctx.siteUrl ? ctx.siteUrl + ctx.langPath('/product/' + p.slug) : undefined }))
+    }
+  }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: t.cats[cat], path: '/' + cat }])];
+  return layout(ctx, { title: cp.title, desc: cp.desc, path: '/' + cat, cur: 'products', preloadImg: '/img/poster-hero.webp', ld }, body);
+}
+
 function productPage(ctx, p) {
   const { t } = ctx, tp = t.product;
   const v = p.versions[0];
@@ -331,7 +369,7 @@ function productPage(ctx, p) {
   const similar = others.length ? `<div class="pgrid">${others.map((o, i) => productCard(ctx, o, i)).join('')}</div>` : `<div class="similar">${soonCard}${soonCard}</div>`;
   const msg = ctx.pick(v.msg);
   const body = `<div class="container">
-<nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.catUrl(p.category)}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.name)}</b></nav>
+<nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.catLink(p.category)}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.name)}</b></nav>
 <div class="pp" data-product="${esc(p.id)}">
 <div class="gal" data-gallery>
 <div class="gal-main"><div class="g-badges">${p.isNew ? badges(ctx) : ''}</div>
@@ -363,11 +401,17 @@ ${versionButtons(ctx, p)}
 <section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>
 </div>
 <div class="stickybar"><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.order}</span></a></div>`;
-  const ld = [orgLd(ctx), {
+  const seo = (p.seo && p.seo[ctx.lang]) || {};
+  const productLd = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand },
-    description: ctx.pick(p.short), image: p.images.map(i => (ctx.siteUrl || '') + i.src), category: t.cats[p.category], itemCondition: 'https://schema.org/UsedCondition'
-  }];
-  return layout(ctx, { title: `${p.name} | ${ctx.pick(ctx.site.name)}`, desc: ctx.pick(p.short).slice(0, 200), path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', image: p.images[0].src, ld }, body);
+    description: ctx.pick(p.short), image: p.images.map(i => (ctx.siteUrl || '') + i.src), category: t.cats[p.category],
+    itemCondition: 'https://schema.org/UsedCondition', sku: p.id
+  };
+  if (ctx.siteUrl) productLd.url = ctx.siteUrl + ctx.langPath('/product/' + p.slug);
+  const ld = [orgLd(ctx), siteLd(ctx), productLd,
+    crumbsLd(ctx, [{ name: tp.home, path: '/' }, { name: tp.products, path: '/products' }, { name: t.cats[p.category], path: '/' + p.category }, { name: p.name, path: '/product/' + p.slug }]),
+    faqLd(ctx, p.faq)];
+  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', image: p.images[0].src, ld }, body);
 }
 
 function maintenance(ctx) {
@@ -406,17 +450,59 @@ ${site.facebook ? `<a class="c-card" href="${esc(site.facebook)}" rel="noopener"
 function notFound(ctx) {
   const n = ctx.t.nf;
   const body = `<div class="container notfound"><h1><span class="ltr">404</span></h1><h2>${n.h}</h2><p>${n.p}</p><p><a class="btn btn-red" href="${ctx.url('/')}">${n.back}</a></p></div>`;
-  return layout(ctx, { title: n.title, desc: n.p, path: '/', cur: '' }, body);
+  return layout(ctx, { title: n.title, desc: n.p, path: '/', cur: '', noindex: true, noCanon: true }, body);
+}
+
+// Trims a sentence to a length search results show, on a word boundary.
+function clip(s, n = 158) {
+  const str = String(s || '').trim();
+  if (str.length <= n) return str;
+  const cut = str.slice(0, n);
+  const i = Math.max(cut.lastIndexOf(' '), cut.lastIndexOf('،'), cut.lastIndexOf('.'));
+  return (i > 40 ? cut.slice(0, i) : cut).replace(/[\s،.]+$/, '') + '…';
 }
 
 function orgLd(ctx) {
-  const s = ctx.site;
-  return {
+  const s = ctx.site, url = ctx.siteUrl;
+  const ld = {
     '@context': 'https://schema.org', '@type': 'ComputerStore', name: ctx.pick(s.name),
-    telephone: '+' + s.phones[0].wa, email: s.email, url: ctx.siteUrl || undefined,
-    image: ctx.siteUrl ? ctx.siteUrl + '/img/logo-horizontal.webp' : undefined,
+    alternateName: ctx.lang === 'ar' ? s.name.en : s.name.ar,
+    description: ctx.t.storeDesc,
+    telephone: '+' + s.phones[0].wa, email: s.email,
+    areaServed: { '@type': 'City', name: ctx.t.city },
     contactPoint: s.phones.map(p => ({ '@type': 'ContactPoint', telephone: '+' + p.wa, contactType: p.id === 'sales' ? 'sales' : 'customer support', availableLanguage: ['ar', 'en'] }))
+  };
+  if (url) {
+    ld['@id'] = url + '/#store';
+    ld.url = url + '/';
+    ld.image = url + '/img/logo-horizontal.webp';
+    ld.logo = url + '/img/logo-horizontal.webp';
+  }
+  return ld;
+}
+
+function siteLd(ctx) {
+  const url = ctx.siteUrl;
+  const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: ctx.pick(ctx.site.name), inLanguage: ['ar', 'en'] };
+  if (url) { ld['@id'] = url + '/#website'; ld.url = url + '/'; ld.publisher = { '@id': url + '/#store' }; }
+  return ld;
+}
+
+function crumbsLd(ctx, items) {
+  return {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem', position: i + 1, name: it.name,
+      item: ctx.siteUrl ? ctx.siteUrl + ctx.langPath(it.path) : undefined
+    }))
   };
 }
 
-module.exports = { makeCtx, basePath, home, listing, productPage, maintenance, contact, notFound, esc, PRE_FILTER };
+function faqLd(ctx, faq) {
+  return {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map(f => ({ '@type': 'Question', name: ctx.pick(f.q), acceptedAnswer: { '@type': 'Answer', text: ctx.pick(f.a) } }))
+  };
+}
+
+module.exports = { makeCtx, basePath, home, listing, category, productPage, maintenance, contact, notFound, esc, PRE_FILTER };

@@ -9,6 +9,13 @@ function resolve(pathname) {
   return { lang, p };
 }
 
+// A category only gets a page of its own when it holds at least one published product, so the site
+// never ships an empty page for a search engine to crawl.
+function catSlugs(site, products) {
+  const pub = products.filter(x => x.published !== false);
+  return site.categories.filter(c => pub.some(x => x.category === c));
+}
+
 function render(pathname, site, products, opts) {
   const { lang, p } = resolve(pathname);
   const ctx = R.makeCtx(lang, site, products, opts);
@@ -16,6 +23,10 @@ function render(pathname, site, products, opts) {
   if (p === '/products') return { status: 200, html: R.listing(ctx) };
   if (p === '/maintenance') return { status: 200, html: R.maintenance(ctx) };
   if (p === '/contact') return { status: 200, html: R.contact(ctx) };
+  const slug = p.slice(1);
+  if (/^[a-z0-9-]+$/.test(slug) && catSlugs(site, products).indexOf(slug) > -1) {
+    return { status: 200, html: R.category(ctx, slug) };
+  }
   const m = p.match(/^\/product\/([a-z0-9-]+)$/);
   if (m) {
     const prod = ctx.products.find(x => x.slug === m[1]);
@@ -24,8 +35,8 @@ function render(pathname, site, products, opts) {
   return { status: 404, html: R.notFound(ctx) };
 }
 
-function allPaths(products) {
-  const base = ['/', '/products', '/maintenance', '/contact'];
+function allPaths(products, site) {
+  const base = ['/', '/products', '/maintenance', '/contact'].concat(catSlugs(site, products).map(c => '/' + c));
   const prods = products.filter(p => p.published !== false).map(p => '/product/' + p.slug);
   const ar = base.concat(prods);
   return ar.concat(ar.map(x => (x === '/' ? '/en/' : '/en' + x)));
@@ -39,11 +50,12 @@ function manifest(site, siteUrl) {
     icons: [{ src: base + '/img/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: base + '/img/icon-512.png', sizes: '512x512', type: 'image/png' }]
   });
 }
-function sitemap(siteUrl, products) {
-  const u = allPaths(products).map(p => `<url><loc>${siteUrl}${p}</loc></url>`).join('');
+// Every page is a directory with an index.html, so the address a visitor lands on ends in a slash.
+function sitemap(siteUrl, products, site) {
+  const u = allPaths(products, site).map(p => `<url><loc>${siteUrl}${p === '/' ? '/' : p.replace(/\/+$/, '') + '/'}</loc></url>`).join('');
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${u}</urlset>`;
 }
 function robots(siteUrl) {
   return `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n${siteUrl ? `Sitemap: ${siteUrl}/sitemap.xml\n` : ''}`;
 }
-module.exports = { render, allPaths, manifest, sitemap, robots, resolve };
+module.exports = { render, allPaths, manifest, sitemap, robots, resolve, catSlugs };

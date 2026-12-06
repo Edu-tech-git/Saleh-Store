@@ -47,6 +47,16 @@
         { "h": "Condition", "p": "The device is imported and used. Message us on WhatsApp for the price or any details." }
       ]
     },
+    "seo": {
+      "ar": {
+        "title": "لابتوب HP ProBook 650 G2 استعمال خارج كور i5 | الصالح للكمبيوتر",
+        "desc": "HP ProBook 650 G2 استيراد استعمال خارج: معالج Core i5-6300U جيل سادس وSSD 256 جيجا، بنسختين رام 16 جيجا أو رام 8 جيجا مع كارت AMD 2GB. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "HP ProBook 650 G2 used laptop, Core i5 6th Gen, 256GB SSD | Al-Saleh Computer",
+        "desc": "Imported used HP ProBook 650 G2 with a 6th-gen Core i5-6300U and a 256GB SSD, in two versions: 16GB RAM, or 8GB RAM with AMD 2GB graphics. Ask the price on WhatsApp."
+      }
+    },
     "faq": [
       { "q": { "ar": "السعر كام؟", "en": "How much is it?" }, "a": { "ar": "السعر بنحدده معاك على واتساب. دوس على زر اطلب عبر واتساب وهتوصلنا رسالة جاهزة بالنسخة اللي اخترتها.", "en": "We confirm the price with you on WhatsApp. Tap the WhatsApp button and a ready message with your chosen version reaches us." } },
       { "q": { "ar": "الجهاز جديد ولا استعمال؟", "en": "Is it new or used?" }, "a": { "ar": "كل أجهزتنا استعمال خارج (استيراد).", "en": "It is imported and used." } },
