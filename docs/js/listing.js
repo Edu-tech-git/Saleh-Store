@@ -37,7 +37,7 @@
   function readURL() {
     var p = params();
     q.value = p.get('q') || '';
-    sortEl.value = p.get('sort') === 'name' ? 'name' : 'new';
+    sortEl.value = p.get('sort') === 'name' ? 'name' : 'recent';
     form.querySelectorAll('input').forEach(function (i) { i.checked = false; });
     keys.forEach(function (k) {
       p.getAll(k).forEach(function (v) {
@@ -57,7 +57,7 @@
   function writeURL(s) {
     var p = new URLSearchParams();
     if (q.value.trim()) p.set('q', q.value.trim());
-    if (s.sort !== 'new') p.set('sort', s.sort);
+    if (s.sort !== 'recent') p.set('sort', s.sort);
     keys.forEach(function (k) { s[k].forEach(function (v) { p.append(k, v); }); });
     var qs = p.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
   }

@@ -117,16 +117,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .p-cat{font-size:11px;font-weight:800;color:var(--red);font-family:var(--font-alt)}
 .p-body h2,.p-body h3{font-size:17px;font-weight:900;margin:3px 0 10px}
 .p-body h2 a:hover,.p-body h3 a:hover{color:var(--red)}
-.vsel{display:flex;gap:8px;margin:0 0 12px}
-.vsel button{flex:1;text-align:center;border:1.5px solid #E7DCDE;border-radius:14px;padding:8px 4px;font-size:13px;font-weight:800;font-family:var(--font-head);background:#fff;line-height:1.4;transition:border-color .15s,background .15s}
-.vsel button small{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
-.vsel button[aria-pressed="true"]{border-color:var(--red);background:#FFF5F6;color:var(--red-deep);box-shadow:0 4px 12px rgba(200,16,46,.12)}
-.vsel button[aria-pressed="true"] small{color:var(--red)}
+.vsel{display:flex;gap:8px;margin:0 0 14px;align-items:stretch}
+.vsel .vopt{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:7px;text-align:start;border:1.5px solid #E7DCDE;border-radius:14px;padding:9px 10px;background:#fff;font-family:var(--font-head);line-height:1.25;transition:border-color .15s,background .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.vopt-dot{width:16px;height:16px;border-radius:50%;border:1.5px solid #D8CBCD;flex:0 0 16px;display:flex;align-items:center;justify-content:center;background:#fff;transition:background .15s,border-color .15s}
+.vopt-dot svg{width:10px;height:10px;stroke:#fff;fill:none;stroke-width:3.5;opacity:0;transition:opacity .15s}
+.vopt-txt{min-width:0;display:block;flex:1}
+.vopt-txt b,.vopt-txt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vopt-txt b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.vopt-txt small{font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px}
+.vsel .vopt[aria-pressed="true"]{border-color:var(--red);background:#FFF5F6;box-shadow:0 4px 12px rgba(200,16,46,.12)}
+.vsel .vopt[aria-pressed="true"] .vopt-dot{background:var(--red);border-color:var(--red)}
+.vsel .vopt[aria-pressed="true"] .vopt-dot svg{opacity:1}
+.vsel .vopt[aria-pressed="true"] .vopt-txt b{color:var(--red-deep)}
+.vsel .vopt[aria-pressed="true"] .vopt-txt small{color:var(--red)}
 .specs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .spec{font-size:11.5px;font-weight:700;color:#4B5563;background:#F7F3F3;border:1px solid #EFE3E4;padding:4px 10px;border-radius:8px}
 .p-foot{display:flex;align-items:center;gap:10px;margin-top:auto}
-.msgprev{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.8;background:#F7FBF8;border:1px dashed #BFE5CB;border-radius:12px;padding:8px 11px;font-weight:600}
-.msgprev b{color:#17803F}
 .p-meta{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:11px;border-top:1px dashed #F0E2E3;flex-wrap:wrap}
 .p-meta span{font-size:11.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:5px}
 .p-meta svg{width:13px;height:13px;stroke:var(--red);fill:none;stroke-width:2}
@@ -262,7 +268,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wa-cancel{background:#FFF0F1;color:var(--red);font-size:14px;padding:13px;border-radius:14px;width:100%}
 body.wa-open{overflow:hidden}
 @media(min-width:768px){.wa-sheet{align-items:center;padding:20px}.wa-sheet-card{border-radius:24px;padding:24px}}
-.contact-list{display:grid;gap:12px;padding-top:20px}
+.map-wrap{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#EEE9EA;box-shadow:0 8px 20px rgba(120,10,28,.05);aspect-ratio:4/3;margin-top:18px}
+.map{display:block;width:100%;height:100%;border:0}
+.contact-list{display:grid;gap:12px;padding-top:16px}
 .c-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 8px 20px rgba(120,10,28,.05);transition:transform .15s}
 a.c-card:hover{transform:translateY(-2px)}
 .c-card .ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -364,3 +372,5 @@ a.f-addr:hover{background:rgba(255,255,255,.2)}
 .hero p,.hero-stats{margin-right:auto}
 [dir=rtl] .hero-cta{justify-content:flex-end}
 
+
+@media (min-width:768px){.map-wrap{aspect-ratio:16/9}}

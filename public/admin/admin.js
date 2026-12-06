@@ -25,7 +25,7 @@
     var tb = el('table'); Object.keys(c.byProduct).forEach(function (k) { var tr = el('tr'); tr.appendChild(el('td', k)); tr.appendChild(el('td', String(c.byProduct[k].total))); tr.appendChild(el('td', JSON.stringify(c.byProduct[k].byVersion))); tb.appendChild(tr); });
     box.appendChild(tb);
   }
-  function edit(p, isNew) { editing = isNew ? null : p.id; $('editor').hidden = false; $('etitle').textContent = isNew ? 'منتج جديد' : p.name; $('json').value = JSON.stringify(p, null, 2); $('msg').textContent = ''; $('editor').scrollIntoView(); }
+  function edit(p, isNew) { editing = isNew ? null : p.id; $('editor').hidden = false; $('etitle').textContent = isNew ? 'إضافة منتج' : p.name; $('json').value = JSON.stringify(p, null, 2); $('msg').textContent = ''; $('editor').scrollIntoView(); }
   function save(p) {
     var req = editing || (p && state.products.some(function (x) { return x.id === p.id; })) ? api('PUT', '/api/admin/products/' + (editing || p.id), p) : api('POST', '/api/admin/products', p);
     return req.then(function () { $('msg').textContent = 'تم الحفظ'; $('editor').hidden = true; load(); }).catch(function (e) { $('msg').textContent = (e.errors || [e.error]).join(' | '); });

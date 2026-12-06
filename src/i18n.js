@@ -17,7 +17,7 @@ const T = {
         title: `لابتوب استعمال خارج في ${CITY.ar} | الصالح للكمبيوتر`,
         desc: 'لابتوبات استيراد استعمال خارج متاحة دلوقتي، ومواصفات كل جهاز مكتوبة بالتفصيل: المعالج والرام والتخزين والشاشة. شوف المتاح واسأل عن السعر على واتساب.',
         h1a: 'لابتوبات', h1b: 'استعمال خارج',
-        p: 'لابتوبات استعمال خارج، وكل واحد مواصفاته مكتوبة تحت.',
+        p: 'لابتوبات استعمال خارج درجة أولى، وكل واحد مواصفاته مكتوبة تحت.',
         listH: 'اللابتوبات اللي عندنا',
       },
       desktops: {
@@ -75,17 +75,17 @@ const T = {
     product: {
       home: 'الرئيسية', products: 'المنتجات',
       chooseVersion: 'اختار النسخة', price: 'السعر: تواصل معنا', priceHint: 'اسأل وهنقولك',
-      order: 'اطلبه على واتساب', ask: 'اسأل عن السعر', details: 'التفاصيل', readyMsg: 'الرسالة اللي هتتبعت:', readyHint: '(بتتغير على حسب النسخة)',
+      order: 'اطلبه على واتساب', ask: 'اسأل عن السعر', details: 'التفاصيل',
       specsH: 'المواصفات', descH: 'عن الجهاز', similarH: 'أجهزة تانية', faqH: 'أسئلة بتتكرر',
       similarSoon: 'لسه فيه أجهزة جاية',
-      new: 'وصل جديد', cond: 'استعمال خارج', condUsed: 'استعمال خارج (استيراد)',
+      cond: 'استعمال خارج · درجة أولى', condUsed: 'استعمال خارج (استيراد) · درجة أولى',
       inStore: 'متجرب ومتشيك عليه',
       rModel: 'الموديل', rCpu: 'المعالج', rRam: 'الرام', rStorage: 'التخزين', rGpu: 'كارت الشاشة', rScreen: 'الشاشة', rCond: 'الحالة',
       gen6: 'الجيل السادس', inch: 'بوصة', gb: 'جيجا',
       ramBoth: '16 جيجا أو 8 جيجا، حسب النسخة',
       gpuBoth: 'النسخة 16: مدمج فقط<br>النسخة 8: AMD 2 جيجا',
       cpuChip: 'Core i5-6300U جيل سادس', ramChip: n => `رام ${n} جيجا`, screenChip: '15.6 بوصة',
-      gpuChip: { none: 'من غير كارت منفصل', amd2: 'كارت AMD 2 جيجا' },
+      gpuChip: { none: 'من غير كارت شاشة', amd2: 'كارت AMD 2 جيجا' },
       prev: 'الصورة السابقة', next: 'الصورة التالية', viewPhoto: 'عرض الصورة'
     },
     maint: {
@@ -116,6 +116,7 @@ const T = {
       desc: 'تواصل مع الصالح للكمبيوتر على واتساب المبيعات أو واتساب الصيانة والدعم أو البريد الإلكتروني. بنرد على استفسارات الأسعار وحجز الصيانة.',
       h1a: 'كلمنا', h1b: 'على واتساب', p: 'سؤال عن جهاز، أو محتاج صيانة، أو مش عارف تختار؟ ابعتلنا على واتساب.',
       address: 'العنوان', sales: 'واتساب المبيعات', service: 'واتساب الصيانة', mail: 'البريد الإلكتروني', fb: 'الفيسبوك', fbSoon: 'قريباً',
+      mapTitle: 'موقع المحل على خريطة جوجل', openMaps: 'افتح في جوجل ماب',
       salesMsg: 'عايز أسأل عن منتج', serviceMsg: 'عايز أسأل عن صيانة جهاز'
     },
     footer: { pages: 'الصفحات', cats: 'الأقسام', rights: 'كل الحقوق محفوظة', wa: 'واتساب', email: 'البريد الإلكتروني', fb: 'فيسبوك', fbSoon: 'فيسبوك (قريباً)', tag: 'بيع • صيانة', credit: 'الموقع من ايديوتك' },
@@ -135,7 +136,7 @@ const T = {
         title: `Used laptops in ${CITY.en} | Al-Saleh Computer`,
         desc: 'Imported used laptops in stock now, with the specs written for each one: processor, RAM, storage and screen. See what is available and ask the price on WhatsApp.',
         h1a: 'Used laptops', h1b: 'we have now',
-        p: 'Used imported laptops, and every one has its specs written underneath.',
+        p: 'Used imported laptops, first grade, and every one has its specs written underneath.',
         listH: 'The laptops we have',
       },
       desktops: {
@@ -171,7 +172,7 @@ const T = {
       p: "Used imported laptops and desktops, and every one is tested and checked before it leaves the shop. If your machine is acting up, we'll repair it too.",
       shop: 'See what we have', wa: 'Message us on WhatsApp',
       stat1: 'Sales', stat1s: 'Laptops and desktops', stat2: 'Repairs', stat2s: 'In the shop',
-      catsH: 'What are you after?', allCats: 'All categories', newH: 'Just arrived', allProducts: 'See everything', all: 'All',
+      catsH: 'What are you after?', allCats: 'All categories', newH: 'Latest in the shop', allProducts: 'See everything', all: 'All',
       srvH: 'We repair too', srvP: "We don't just sell. If your machine has a problem, bring it in and we'll look at it.",
       srv1: 'Laptop and desktop repairs', srv1s: 'Cracked screen, dead keyboard, a battery that dies fast, overheating, slow, or it will not turn on.',
       srv2: 'We help you pick, within your budget', srv2s: "Tell us the budget and what you use it for, and we'll tell you what fits."
@@ -182,7 +183,7 @@ const T = {
       desc: 'Everything we have right now: imported used laptops, desktop PCs and accessories. Filter by brand, processor, RAM and storage, and ask for the price on WhatsApp.',
       h1a: 'What we have', h1b: 'right now', p: 'Used imported laptops and desktops, plus accessories. Every device has its specs written underneath, and you get the price on WhatsApp.',
       searchPh: 'Search a model or a spec', filter: 'Filter', sort: 'Sort',
-      sortNew: 'Newest', sortName: 'Name',
+      sortNew: 'Latest', sortName: 'Name',
       filterH: 'Filter products', clear: 'Clear all', cancel: 'Cancel', show: 'Show', resultsWord: 'products',
       fCat: 'Category', fBrand: 'Brand', fCpu: 'Processor', fRam: 'RAM', fStorage: 'Storage', fGpu: 'Graphics',
       gpuNone: 'Integrated', gpuAmd2: 'AMD 2GB dedicated',
@@ -193,10 +194,10 @@ const T = {
     product: {
       home: 'Home', products: 'Products',
       chooseVersion: 'Choose the version', price: 'Price: contact us', priceHint: "Ask and we'll tell you",
-      order: 'Order it on WhatsApp', ask: 'Ask the price', details: 'Details', readyMsg: 'Message that will be sent:', readyHint: '(changes with the version)',
+      order: 'Order it on WhatsApp', ask: 'Ask the price', details: 'Details',
       specsH: 'Specs', descH: 'About this device', similarH: 'Other devices', faqH: 'Questions we get',
       similarSoon: 'More devices are on the way',
-      new: 'Just arrived', cond: 'Used, imported', condUsed: 'Used, imported',
+      cond: 'Used, imported · First grade', condUsed: 'Used, imported · First grade',
       inStore: 'Tested and checked',
       rModel: 'Model', rCpu: 'Processor', rRam: 'RAM', rStorage: 'Storage', rGpu: 'Graphics', rScreen: 'Screen', rCond: 'Condition',
       gen6: '6th generation', inch: 'inch', gb: 'GB',
@@ -234,6 +235,7 @@ const T = {
       desc: 'Contact Al-Saleh Computer on the sales WhatsApp, the repairs and support WhatsApp, or by email. We answer price questions and book repairs.',
       h1a: 'Message us', h1b: 'on WhatsApp', p: 'A question about a device, a repair, or not sure what to pick? Send us a message on WhatsApp.',
       address: 'Address', sales: 'Sales WhatsApp', service: 'Repairs WhatsApp', mail: 'Email', fb: 'Facebook page', fbSoon: 'Coming soon',
+      mapTitle: 'Shop location on Google Maps', openMaps: 'Open in Google Maps',
       salesMsg: 'Hi, I would like to ask about a product.', serviceMsg: 'Hi, I would like to ask about a repair.'
     },
     footer: { pages: 'Pages', cats: 'Categories', rights: 'All rights reserved', wa: 'WhatsApp', email: 'Email', fb: 'Facebook', fbSoon: 'Facebook (coming soon)', tag: 'SALES • SERVICE', credit: 'Site by Edu-tech' },

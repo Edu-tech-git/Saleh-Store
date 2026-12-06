@@ -4,6 +4,9 @@ const T = require('./i18n');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const jsonAttr = o => esc(JSON.stringify(o));
+// Every gallery photo ships the same width ladder. Switching the main photo has to swap srcset as
+// well as src: when only src changes the browser keeps painting the old srcset candidate.
+const imgSet = (ctx, im) => `${ctx.asset(im.thumb || im.src)} 600w, ${ctx.asset(im.src.replace('.webp', '-800.webp'))} 800w, ${ctx.asset(im.src)} 1200w`;
 
 const I = {
   wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.5z"/></svg>',
@@ -27,6 +30,7 @@ const I = {
   reset: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>',
   bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>'
 };
+const MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1118.803263447063!2d29.977766061363297!3d31.227999516018066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5db80be8b1847%3A0x580e0282397c07d9!2sElsaleh%20For%20Computer%20Services!5e1!3m2!1sen!2seg!4v1796561889840!5m2!1sen!2seg';
 const CAT_ICON = { laptops: I.laptop, desktops: I.desktop, accessories: I.access, monitors: I.monitor };
 // Category links land on /products/?cat=... . This tiny script runs the moment the grid is parsed, so
 // the first paint is already filtered: no flash of every product, and the right state even when a
@@ -226,12 +230,15 @@ function chipsFor(ctx, p, v) {
   return [t.cpuChip, t.ramChip(v.ram), p.storage, t.screenChip, t.gpuChip[v.gpu]];
 }
 function versionButtons(ctx, p, idPrefix) {
+  // Short spec cards only. The order message itself lives in the WhatsApp link (data-msg), never in
+  // the visible text, so a card never grows into a wrapped sentence.
   return `<div class="vsel" role="group" aria-label="${ctx.t.product.chooseVersion}">${p.versions.map((v, i) =>
-    `<button type="button" data-ver="${esc(v.id)}" aria-pressed="${i === 0}" data-msg="${esc(ctx.pick(v.msg))}" data-chips="${jsonAttr(chipsFor(ctx, p, v))}">${esc(ctx.pick(v.label))}<small>${esc(ctx.pick(v.sub))}</small></button>`).join('')}</div>`;
+    `<button type="button" class="vopt" data-ver="${esc(v.id)}" aria-pressed="${i === 0}" data-msg="${esc(ctx.pick(v.msg))}" data-chips="${jsonAttr(chipsFor(ctx, p, v))}"><span class="vopt-dot" aria-hidden="true">${I.check}</span><span class="vopt-txt"><b>${esc(ctx.pick(v.label))}</b><small>${esc(ctx.pick(v.sub))}</small></span></button>`).join('')}</div>`;
 }
-function badges(ctx, cls) {
-  const t = ctx.t.product;
-  return `<span class="p-badge">${t.new}</span><span class="p-cond">${t.cond}</span>`;
+// One badge only: the condition. Every device in the shop is used and imported, so a "just
+// arrived" badge would claim something that is not true.
+function badges(ctx) {
+  return `<span class="p-cond">${ctx.t.product.cond}</span>`;
 }
 
 function productCard(ctx, p, i, lvl = 3) {
@@ -240,7 +247,7 @@ function productCard(ctx, p, i, lvl = 3) {
   const img = p.images[0];
   const href = ctx.url('/product/' + p.slug);
   return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}">
-<a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${ctx.asset(img.thumb)} 600w, ${ctx.asset(img.src.replace('.webp', '-800.webp'))} 800w, ${ctx.asset(img.src)} 1200w" sizes="(min-width:1024px) 380px, (min-width:768px) 45vw, 92vw" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="lazy" decoding="async">${p.isNew ? badges(ctx) : ''}</a>
+<a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="(min-width:1024px) 380px, (min-width:768px) 45vw, 92vw" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="lazy" decoding="async">${badges(ctx)}</a>
 <div class="p-body">
 <span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
 <h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
@@ -250,7 +257,6 @@ ${versionButtons(ctx, p)}
 <a class="btn btn-wa js-wa" href="${esc(ctx.waSales(ctx.pick(v.msg)))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.ask}</span></a>
 <a class="btn btn-more" href="${href}">${tp.details}</a>
 </div>
-<div class="msgprev">${tp.readyMsg} <b data-msg>"${esc(ctx.pick(v.msg))}"</b></div>
 <div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>${tp.inStore}</span><span>${tp.price}</span></div>
 </div>
 </article>`;
@@ -344,7 +350,7 @@ ${facet(tp.fCat, 'cat', cats)}${facet(tp.fBrand, 'brand', brands)}${facet(tp.fCp
 <div class="results">
 <form class="search" role="search" id="search-form"><svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><label class="sr-only" for="q">${t.search}</label><input id="q" name="q" type="search" placeholder="${tp.searchPh}" autocomplete="off"></form>
 <div class="toolbar"><button type="button" class="tb on filter-open" data-open aria-controls="filters">${I.filt}${tp.filter} <span class="cnt" data-fcount hidden>0</span></button>
-<label class="tb">${I.sort}<span class="sr-only">${tp.sort}</span><select id="sort" aria-label="${tp.sort}"><option value="new">${tp.sort}: ${tp.sortNew}</option><option value="name">${tp.sort}: ${tp.sortName}</option></select></label></div>
+<label class="tb">${I.sort}<span class="sr-only">${tp.sort}</span><select id="sort" aria-label="${tp.sort}"><option value="recent">${tp.sort}: ${tp.sortNew}</option><option value="name">${tp.sort}: ${tp.sortName}</option></select></label></div>
 <div class="chips" data-chips></div>
 <p class="count" aria-live="polite" data-count><b>${P.length}</b> ${P.length === 1 ? tp.countWord : tp.countWords}</p>
 <div class="pgrid" data-grid>${P.map((p, i) => productCard(ctx, p, i, 2)).join('')}</div>
@@ -394,10 +400,10 @@ function productPage(ctx, p) {
 <nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.catLink(p.category)}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.name)}</b></nav>
 <div class="pp" data-product="${esc(p.id)}">
 <div class="gal" data-gallery>
-<div class="gal-main"><div class="g-badges">${p.isNew ? badges(ctx) : ''}</div>
+<div class="gal-main"><div class="g-badges">${badges(ctx)}</div>
 ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir="l" aria-label="${ctx.lang === 'ar' ? tp.next : tp.prev}">${I.left}</button><button type="button" class="g-arrow next" data-dir="r" aria-label="${ctx.lang === 'ar' ? tp.prev : tp.next}">${I.right}</button><span class="g-count" data-count>1 / ${galleryImgs.length}</span>` : ''}
-<img data-main src="${ctx.asset(galleryImgs[0].src)}" srcset="${ctx.asset(galleryImgs[0].thumb)} 600w, ${ctx.asset(galleryImgs[0].src.replace('.webp', '-800.webp'))} 800w, ${ctx.asset(galleryImgs[0].src)} 1200w" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async"></div>
-<div class="thumbs">${galleryImgs.map((im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-src="${ctx.asset(im.src)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`).join('')}</div>
+<img data-main src="${ctx.asset(galleryImgs[0].src)}" srcset="${imgSet(ctx, galleryImgs[0])}" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async"></div>
+<div class="thumbs">${galleryImgs.map((im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-src="${ctx.asset(im.src)}" data-srcset="${imgSet(ctx, im)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`).join('')}</div>
 </div>
 <div class="pt">
 <span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
@@ -408,7 +414,6 @@ ${versionButtons(ctx, p)}
 <div class="price-row"><b>${tp.price}</b><span>${tp.priceHint}</span></div>
 <p class="short">${esc(ctx.pick(p.short))}</p>
 <div class="p-foot buy"><a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${tp.order}</span></a></div>
-<div class="msgprev">${tp.readyMsg} <b data-msg>"${esc(msg)}"</b> ${tp.readyHint}</div>
 </div></div>
 <section class="sec2"><h2>${tp.specsH}</h2><div class="tbl">
 <div><span>${tp.rModel}</span><b>${esc(p.name)}</b></div>
@@ -459,8 +464,11 @@ function contact(ctx) {
   const card = (cls, icon, title, sub, href) => href
     ? `<a class="c-card js-wa" href="${esc(href)}" rel="noopener" data-track="contact"><span class="ic ${cls}">${icon}</span><div><b>${title}</b><span class="ltr">${sub}</span></div></a>`
     : `<div class="c-card off"><span class="ic ${cls}">${icon}</span><div><b>${title}</b><span>${sub}</span></div></div>`;
+  // The owner's own Google Maps embed for the shop, above the address card. Lazy so it never delays
+  // the first paint of the page; the address card below still opens the Maps app in one tap.
+  const map = `<div class="map-wrap"><iframe class="map" src="${MAP_EMBED}" width="600" height="450" title="${esc(c.mapTitle)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
   const body = `${innerHero(ctx, 'contact', t.nav.contact, c.h1a, c.h1b, c.p)}
-<div class="container"><div class="contact-list">
+<div class="container">${map}<div class="contact-list">
 ${site.address ? `<a class="c-card" href="${esc(mapsHref(site))}" target="_blank" rel="noopener"><span class="ic pin">${I.pin}</span><div><b>${c.address}</b><span>${esc(addrFull(ctx))}</span></div></a>` : ''}
 ${card('wa', I.wa, c.sales, ctx.phone('sales').display, ctx.waSales(c.salesMsg))}
 ${card('wa', I.wa, c.service, ctx.phone('service').display, ctx.waService(c.serviceMsg))}

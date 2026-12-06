@@ -5,6 +5,9 @@
   function show(n) {
     i = (n + th.length) % th.length;
     main.src = th[i].getAttribute('data-src'); main.alt = th[i].getAttribute('data-alt');
+    // A browser keeps painting the previous srcset candidate when only src changes, so swap both.
+    var ss = th[i].getAttribute('data-srcset');
+    if (ss) main.setAttribute('srcset', ss); else main.removeAttribute('srcset');
     th.forEach(function (t, k) { t.setAttribute('aria-current', k === i ? 'true' : 'false'); });
     if (cnt) cnt.textContent = (i + 1) + ' / ' + th.length;
   }

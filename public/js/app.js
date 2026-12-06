@@ -62,7 +62,6 @@
     try { chips = JSON.parse(b.getAttribute('data-chips')); } catch (_) {}
     var sp = root.querySelector('[data-specs]');
     if (sp && chips.length) { sp.textContent = ''; chips.forEach(function (c) { var s = d.createElement('span'); s.className = 'spec'; s.textContent = c; sp.appendChild(s); }); }
-    var m = root.querySelector('[data-msg]'); if (m) m.textContent = '"' + msg + '"';
     d.querySelectorAll('[data-wa-link]').forEach(function (a) {
       if (!(root.contains(a) || (root.hasAttribute('data-product') && a.closest('.stickybar')))) return;
       var u = new URL(a.href); u.searchParams.set('text', msg); a.href = u.toString(); a.setAttribute('data-ver', b.getAttribute('data-ver'));
