@@ -434,60 +434,60 @@
    {
     "k": {
      "ar": "Model",
-     "en": "GAMMA GT-202"
+     "en": "Model"
     },
     "v": {
-     "ar": "Model",
+     "ar": "GAMMA GT-202",
      "en": "GAMMA GT-202"
     }
    },
    {
     "k": {
-     "ar": "Connection",
-     "en": "USB 2.0"
+     "ar": "الوصلة",
+     "en": "Connection"
     },
     "v": {
-     "ar": "Connection",
+     "ar": "USB 2.0",
      "en": "USB 2.0"
     }
    },
    {
     "k": {
-     "ar": "Buttons",
-     "en": "12"
+     "ar": "الزراير",
+     "en": "Buttons"
     },
     "v": {
-     "ar": "Buttons",
+     "ar": "12",
      "en": "12"
     }
    },
    {
     "k": {
      "ar": "Mode",
-     "en": "Digital و Analog"
+     "en": "Mode"
     },
     "v": {
-     "ar": "Mode",
+     "ar": "Digital و Analog",
      "en": "Digital and analog"
     }
    },
    {
     "k": {
-     "ar": "Vibration",
-     "en": "Dual shock"
+     "ar": "الاهتزاز",
+     "en": "Vibration"
     },
     "v": {
-     "ar": "Vibration",
+     "ar": "Dual shock",
      "en": "Dual shock"
     }
    },
    {
     "k": {
-     "ar": "Works with",
-     "en": "USB، كمبيوتر ولابتوب (Windows)"
+     "ar": "بيشتغل على",
+     "en": "Works with"
     },
     "v": {
-     "ar": "Works with",
+     "ar": "USB، كمبيوتر ولابتوب (Windows)",
      "en": "USB, PC and laptop (Windows)"
     }
    }
@@ -785,70 +785,70 @@
    {
     "k": {
      "ar": "Model",
+     "en": "Model"
+    },
+    "v": {
+     "ar": "2082",
      "en": "2082"
-    },
-    "v": {
-     "ar": "Model",
-     "en": "2082"
     }
    },
    {
     "k": {
-     "ar": "Connection",
-     "en": "USB"
+     "ar": "الوصلة",
+     "en": "Connection"
     },
     "v": {
-     "ar": "Connection",
+     "ar": "USB",
      "en": "USB"
     }
    },
    {
     "k": {
-     "ar": "Sticks",
-     "en": "Dual analog"
+     "ar": "العصايات",
+     "en": "Sticks"
     },
     "v": {
-     "ar": "Sticks",
+     "ar": "Dual analog",
      "en": "Dual analog"
     }
    },
    {
     "k": {
-     "ar": "Buttons",
-     "en": "ABXY وزراير كتف"
+     "ar": "الزراير",
+     "en": "Buttons"
     },
     "v": {
-     "ar": "Buttons",
+     "ar": "ABXY وزراير كتف",
      "en": "ABXY and shoulder triggers"
     }
    },
    {
     "k": {
-     "ar": "Vibration",
-     "en": "أيوه"
+     "ar": "الاهتزاز",
+     "en": "Vibration"
     },
     "v": {
-     "ar": "Vibration",
+     "ar": "أيوه",
      "en": "Yes"
     }
    },
    {
     "k": {
-     "ar": "Works with",
-     "en": "USB، كمبيوتر ولابتوب (Windows)"
+     "ar": "بيشتغل على",
+     "en": "Works with"
     },
     "v": {
-     "ar": "Works with",
+     "ar": "USB، كمبيوتر ولابتوب (Windows)",
      "en": "USB, PC and laptop (Windows)"
     }
    },
    {
     "k": {
-     "ar": "Colours",
-     "en": "Colours"
+     "ar": "الألوان",
+     "en": "أسود، أبيض"
     },
     "v": {
-     "ar": "أسود، أبيض",
+     "ar": "Colours",
      "en": "Black, white"
     }
    }
@@ -1131,80 +1131,80 @@
    {
     "k": {
      "ar": "Model",
-     "en": "PT-600D"
+     "en": "Model"
     },
     "v": {
-     "ar": "Model",
+     "ar": "PT-600D",
      "en": "PT-600D"
     }
    },
    {
     "k": {
-     "ar": "Connection",
-     "en": "USB"
+     "ar": "الوصلة",
+     "en": "Connection"
     },
     "v": {
-     "ar": "Connection",
+     "ar": "USB",
      "en": "USB"
     }
    },
    {
     "k": {
-     "ar": "Axes and buttons",
-     "en": "4 axis، 12 زرار"
+     "ar": "Axis والزراير",
+     "en": "Axes and buttons"
     },
     "v": {
-     "ar": "Axes and buttons",
+     "ar": "4 axis، 12 زرار",
      "en": "4 axis, 12 buttons"
     }
    },
    {
     "k": {
      "ar": "Mode",
-     "en": "Analog و Digital بمؤشر LED"
+     "en": "Mode"
     },
     "v": {
-     "ar": "Mode",
+     "ar": "Analog و Digital بمؤشر LED",
      "en": "Analog and digital with LED indicator"
     }
    },
    {
     "k": {
      "ar": "Turbo",
-     "en": "أيوه"
+     "en": "Turbo"
     },
     "v": {
-     "ar": "Turbo",
+     "ar": "أيوه",
      "en": "Yes"
     }
    },
    {
     "k": {
-     "ar": "Vibration",
-     "en": "2 موتور"
+     "ar": "الاهتزاز",
+     "en": "Vibration"
     },
     "v": {
-     "ar": "Vibration",
+     "ar": "2 موتور",
      "en": "Two motors"
     }
    },
    {
     "k": {
      "ar": "D-pad",
-     "en": "8 اتجاهات"
+     "en": "D-pad"
     },
     "v": {
-     "ar": "D-pad",
+     "ar": "8 اتجاهات",
      "en": "8-way"
     }
    },
    {
     "k": {
-     "ar": "Works with",
-     "en": "USB، كمبيوتر ولابتوب (Windows)"
+     "ar": "بيشتغل على",
+     "en": "Works with"
     },
     "v": {
-     "ar": "Works with",
+     "ar": "USB، كمبيوتر ولابتوب (Windows)",
      "en": "USB, PC and laptop (Windows)"
     }
    }
@@ -1475,60 +1475,60 @@
    {
     "k": {
      "ar": "Model",
-     "en": "P-202"
+     "en": "Model"
     },
     "v": {
-     "ar": "Model",
+     "ar": "P-202",
      "en": "P-202"
     }
    },
    {
     "k": {
-     "ar": "Name",
-     "en": "Analog Controller 2"
+     "ar": "الاسم",
+     "en": "Name"
     },
     "v": {
-     "ar": "Name",
+     "ar": "Analog Controller 2",
      "en": "Analog Controller 2"
     }
    },
    {
     "k": {
-     "ar": "Connection",
-     "en": "سلكي، ببورت الكنترولر"
+     "ar": "الوصلة",
+     "en": "Connection"
     },
     "v": {
-     "ar": "Connection",
+     "ar": "سلكي، ببورت الكنترولر",
      "en": "Wired, to the controller port"
     }
    },
    {
     "k": {
      "ar": "Mode",
-     "en": "Analog (SELECT / ANALOG / START)"
+     "en": "Mode"
     },
     "v": {
-     "ar": "Mode",
+     "ar": "Analog (SELECT / ANALOG / START)",
      "en": "Analog (SELECT / ANALOG / START)"
     }
    },
    {
     "k": {
-     "ar": "Shoulder buttons",
-     "en": "4"
+     "ar": "زراير الكتف",
+     "en": "Shoulder buttons"
     },
     "v": {
-     "ar": "Shoulder buttons",
+     "ar": "4",
      "en": "4"
     }
    },
    {
     "k": {
-     "ar": "Layout",
-     "en": "D-pad وزراير الأكشن"
+     "ar": "ترتيب الزراير",
+     "en": "Layout"
     },
     "v": {
-     "ar": "Layout",
+     "ar": "D-pad وزراير الأكشن",
      "en": "D-pad and action buttons"
     }
    }
@@ -1729,50 +1729,50 @@
    {
     "k": {
      "ar": "Model",
-     "en": "DoubleShock III"
+     "en": "Model"
     },
     "v": {
-     "ar": "Model",
+     "ar": "DoubleShock III",
      "en": "DoubleShock III"
     }
    },
    {
     "k": {
-     "ar": "Brand",
-     "en": "COUGAR"
+     "ar": "الماركة",
+     "en": "Brand"
     },
     "v": {
-     "ar": "Brand",
+     "ar": "COUGAR",
      "en": "COUGAR"
     }
    },
    {
     "k": {
-     "ar": "Connection",
-     "en": "سلكي"
+     "ar": "الوصلة",
+     "en": "Connection"
     },
     "v": {
-     "ar": "Connection",
+     "ar": "سلكي",
      "en": "Wired"
     }
    },
    {
     "k": {
-     "ar": "Works with",
-     "en": "PS3"
+     "ar": "بيشتغل على",
+     "en": "Works with"
     },
     "v": {
-     "ar": "Works with",
+     "ar": "PS3",
      "en": "PS3"
     }
    },
    {
     "k": {
-     "ar": "Design",
-     "en": "كاموفلاج"
+     "ar": "التصميم",
+     "en": "Design"
     },
     "v": {
-     "ar": "Design",
+     "ar": "كاموفلاج",
      "en": "Camouflage"
     }
    }
@@ -2036,7 +2036,7 @@
    },
    {
     "k": {
-     "ar": "Connection",
+     "ar": "الوصلة",
      "en": "Connection"
     },
     "v": {
@@ -2056,7 +2056,7 @@
    },
    {
     "k": {
-     "ar": "Vibration",
+     "ar": "الاهتزاز",
      "en": "Vibration"
     },
     "v": {
@@ -2066,7 +2066,7 @@
    },
    {
     "k": {
-     "ar": "Batteries",
+     "ar": "البطاريات",
      "en": "Batteries"
     },
     "v": {
@@ -2076,7 +2076,7 @@
    },
    {
     "k": {
-     "ar": "Range",
+     "ar": "المدى",
      "en": "Range"
     },
     "v": {
@@ -2096,7 +2096,7 @@
    },
    {
     "k": {
-     "ar": "Works with",
+     "ar": "بيشتغل على",
      "en": "Works with"
     },
     "v": {
@@ -2106,7 +2106,7 @@
    },
    {
     "k": {
-     "ar": "Colours",
+     "ar": "الألوان",
      "en": "Colours"
     },
     "v": {
