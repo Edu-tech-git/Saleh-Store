@@ -343,7 +343,6 @@ function category(ctx, cat) {
 <div class="container">
 <section class="sec2"><div class="sec-head"><h2>${cp.listH}</h2><a href="${ctx.page('/products')}">${t.home.allProducts}</a></div>
 <div class="pgrid">${P.map((p, i) => productCard(ctx, p, i, 3)).join('')}</div></section>
-<section class="sec2"><div class="long">${cp.intro.map(x => `<p>${esc(x)}</p>`).join('')}</div></section>
 ${others.length ? `<div class="filters-row">${others.map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`).join('')}</div>` : ''}
 ${ctaStrip(ctx)}
 </div>`;

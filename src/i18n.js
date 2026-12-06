@@ -19,10 +19,6 @@ const T = {
         h1a: 'لابتوبات', h1b: 'استعمال خارج',
         p: 'لابتوبات استيراد استعمال خارج، وكل جهاز بمواصفاته المكتوبة.',
         listH: 'اللابتوبات المتاحة دلوقتي',
-        intro: [
-          'كل اللابتوبات عندنا استيراد استعمال خارج. بنكتب مواصفات كل جهاز زي ما هي: المعالج، الرام، التخزين، كارت الشاشة، ومقاس الشاشة، وأي حاجة مش متأكدين منها بنسيبها برة الصفحة.',
-          'لو الموديل اللي بتدور عليه مش موجود، ابعتلنا على واتساب وقولنا الجهاز محتاجه لإيه وميزانيتك، وهنقولك المتاح والبديل.'
-        ]
       },
       desktops: {
         title: `كمبيوتر مكتبي استعمال خارج في ${CITY.ar} | الصالح للكمبيوتر`,
@@ -30,10 +26,6 @@ const T = {
         h1a: 'كمبيوتر مكتبي', h1b: 'استعمال خارج',
         p: 'أجهزة مكتبية استيراد استعمال خارج، بمواصفاتها المكتوبة.',
         listH: 'الأجهزة المكتبية المتاحة دلوقتي',
-        intro: [
-          'الأجهزة المكتبية عندنا استيراد استعمال خارج، وبنكتب مواصفات كل جهاز زي ما هي: المعالج، الرام، التخزين، وكارت الشاشة.',
-          'لو محتاج جهاز لشغل معين أو تجميعة معينة، ابعتلنا على واتساب وقولنا إنت محتاجه لإيه.'
-        ]
       },
       accessories: {
         title: `إكسسوارات كمبيوتر ولابتوب في ${CITY.ar} | الصالح للكمبيوتر`,
@@ -41,10 +33,6 @@ const T = {
         h1a: 'إكسسوارات', h1b: 'للكمبيوتر واللابتوب',
         p: 'إكسسوارات ومستلزمات للكمبيوتر واللابتوب.',
         listH: 'الإكسسوارات المتاحة دلوقتي',
-        intro: [
-          'بنكتب كل إكسسوار متاح باسمه وصورته، ولو حاجة مش موجودة على الموقع اسألنا عليها على واتساب.',
-          'لو بتدور على حاجة معينة مش لاقيها، ابعتلنا اسمها وهنقولك متوفرة ولا لأ.'
-        ]
       },
       monitors: {
         title: `شاشات كمبيوتر في ${CITY.ar} | الصالح للكمبيوتر`,
@@ -52,10 +40,6 @@ const T = {
         h1a: 'شاشات', h1b: 'كمبيوتر',
         p: 'شاشات كمبيوتر بمقاساتها ومواصفاتها.',
         listH: 'الشاشات المتاحة دلوقتي',
-        intro: [
-          'بنكتب مقاس كل شاشة ومواصفاتها زي ما هي، ولو محتاج مقاس معين اسألنا عليه على واتساب.',
-          'لو الشاشة اللي بتدور عليها مش موجودة، ابعتلنا المقاس والاستخدام وهنقولك المتاح.'
-        ]
       }
     },
     maintCat: 'صيانة', bookCheck: 'احجز كشف',
@@ -151,10 +135,6 @@ const T = {
         h1a: 'Used laptops', h1b: 'in stock',
         p: 'Imported used laptops, each with its specs written out.',
         listH: 'Laptops available now',
-        intro: [
-          'Every laptop here is imported and used. We write each device\u2019s specs as they are: processor, RAM, storage, graphics and screen size, and anything we are not sure of stays off the page.',
-          'If the model you want is not listed, message us on WhatsApp with what you need the machine for and your budget, and we will tell you what is available.'
-        ]
       },
       desktops: {
         title: `Used desktop PCs in ${CITY.en} | Al-Saleh Computer`,
@@ -162,10 +142,6 @@ const T = {
         h1a: 'Desktop PCs', h1b: 'imported and used',
         p: 'Imported used desktop PCs, with their specs written out.',
         listH: 'Desktop PCs available now',
-        intro: [
-          'Our desktop PCs are imported and used, and we write each machine\u2019s specs as they are: processor, RAM, storage and graphics.',
-          'If you need a machine for particular work, message us on WhatsApp with what it is for.'
-        ]
       },
       accessories: {
         title: `Computer and laptop accessories in ${CITY.en} | Al-Saleh Computer`,
@@ -173,10 +149,6 @@ const T = {
         h1a: 'Accessories', h1b: 'for computers and laptops',
         p: 'Accessories and parts for computers and laptops.',
         listH: 'Accessories available now',
-        intro: [
-          'Each accessory is listed with its name and photo, and if something is not on the site, ask us about it on WhatsApp.',
-          'Looking for something specific that is not listed? Send us its name and we will tell you whether we have it.'
-        ]
       },
       monitors: {
         title: `Computer monitors in ${CITY.en} | Al-Saleh Computer`,
@@ -184,10 +156,6 @@ const T = {
         h1a: 'Computer', h1b: 'monitors',
         p: 'Computer monitors, with their sizes and specs.',
         listH: 'Monitors available now',
-        intro: [
-          'We write each monitor\u2019s size and specs as they are. If you need a particular size, ask us on WhatsApp.',
-          'If the monitor you want is not listed, send us the size and what you will use it for and we will tell you what we have.'
-        ]
       }
     },
     maintCat: 'Repairs', bookCheck: 'Book a check-up',
