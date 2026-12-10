@@ -269,10 +269,17 @@ const PICON = {
 // contact line. Both go to the same WhatsApp button.
 function priceOf(ctx, p) {
   const tp = ctx.t.product;
-  if (!p.price) return { main: tp.price, hint: tp.priceHint, short: tp.price };
-  const n = Number(p.price).toLocaleString('en-US');
-  const v = ctx.lang === 'ar' ? `${n} ج.م` : `EGP ${n}`;
-  return { main: tp.priceIs + v, hint: tp.priceSetHint, short: v };
+  // Versions can carry their own price (8GB vs 16GB). The headline then reads "from" the
+  // lowest one, and each version button shows its own price.
+  const vp = (p.versions || []).map(v => v.price).filter(n => Number.isFinite(n) && n > 0);
+  const lo = vp.length ? Math.min.apply(null, vp) : null;
+  const hi = vp.length ? Math.max.apply(null, vp) : null;
+  const base = p.price || lo;
+  if (!base) return { main: tp.price, hint: tp.priceHint, short: tp.price, multi: false };
+  const fmt = n => (ctx.lang === 'ar' ? `${Number(n).toLocaleString('en-US')} ج.م` : `EGP ${Number(n).toLocaleString('en-US')}`);
+  const multi = !!(lo && hi && hi > lo);
+  const from = multi ? (tp.priceFrom || '') : '';
+  return { main: tp.priceIs + from + fmt(base), hint: tp.priceSetHint, short: from + fmt(base), multi };
 }
 function chipsFor(ctx, p, v) {
   if (p.chips) return ctx.pick(p.chips);
@@ -637,7 +644,7 @@ ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir=
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
 ${p.versions.length > 1 ? `<div class="fg-h">${p.optLabel ? ctx.pick(p.optLabel) : tp.chooseVersion}</div>` : ''}
 ${versionButtons(ctx, p)}
-<div class="price-row${p.price ? ' has' : ''}"><b>${priceOf(ctx, p).main}</b><span>${priceOf(ctx, p).hint}</span></div>
+<div class="price-row${p.price ? ' has' : ''}${priceOf(ctx, p).multi ? ' long' : ''}"><b>${priceOf(ctx, p).main}</b><span>${priceOf(ctx, p).hint}</span></div>
 ${pointsHtml(ctx, p)}
 <div class="p-foot buy"><a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>
 </div></div>
@@ -660,13 +667,18 @@ ${readBlock(ctx, p)}</div>
   // Priced items only. An Offer with no price is invalid schema, and a product without a price says
   // "ask on WhatsApp" on the page, so it must not claim a price here either.
   if (p.price) {
-    productLd.offers = {
-      '@type': 'Offer',
-      price: Number(p.price),
-      priceCurrency: 'EGP',
-      availability: 'https://schema.org/InStock',
-      itemCondition: p.condition === 'new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition'
-    };
+    const vp = (p.versions || []).map(v => v.price).filter(n => Number.isFinite(n) && n > 0);
+    const lo = vp.length ? Math.min.apply(null, vp) : Number(p.price);
+    const hi = vp.length ? Math.max.apply(null, vp) : Number(p.price);
+    productLd.offers = hi > lo
+      ? { '@type': 'AggregateOffer', lowPrice: lo, highPrice: hi, offerCount: vp.length || 1, priceCurrency: 'EGP', availability: 'https://schema.org/InStock' }
+      : {
+        '@type': 'Offer',
+        price: Number(p.price),
+        priceCurrency: 'EGP',
+        availability: 'https://schema.org/InStock',
+        itemCondition: p.condition === 'new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition'
+      };
     if (ctx.siteUrl) {
       productLd.offers.url = ctx.siteUrl + ctx.langPath('/product/' + p.slug);
       productLd.offers.seller = { '@id': ctx.siteUrl + '/#store' };

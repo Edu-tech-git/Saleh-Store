@@ -4,19 +4,30 @@
 
 Repeatable pipeline (same every run):
   1. parse  saleh_products.txt  -> one record per product
-  2. map    each product to its photos in assets/products/ by slug prefix
+  2. map    each product to the photos it names in assets/products/
   3. cut    the product off its background, plate it on the shop backdrop
-            (#EAEAEA, 1200x900, fit 1080x820 from y=48, soft shadow),
+            (#EAEAEA, 1200x900, fit 1080x820, centred, soft shadow),
             export <name>.webp + <name>-600.webp
   4. diff   against the live data/products.json and print what changes
   5. write  only with --accept
+
+The txt format is the one the owner has in his guide:
+  - keys are English and lowercase, one per line
+  - blocks are separated by a blank line
+  - values are Arabic
+  - specs:    النوع = سلكي | الماركة = GAMMA
+  - chips:    USB 2.0, Dual shock, 12 زرار
+  - variants: 8GB = 450 | 16GB = 550
+  - photos:   gamma-gt-202-1.jpg, gamma-gt-202-2.jpg
+  - a line that is not one of the keys below belongs to the value above it, so a long
+    description can run over as many lines as it likes
 
 Usage:
   python3 scripts/ingest-products.py                      # dry run, no writes
   python3 scripts/ingest-products.py --accept             # write data + images
   python3 scripts/ingest-products.py --dir /tmp/fixture --out /tmp/out --accept
 
-Exit codes: 0 ok / dry run, 2 input problems (nothing written), 3 photo needs a manual cut.
+Exit codes: 0 ok / dry run, 2 input problems (nothing written), 3 a photo needs a manual cut.
 """
 import argparse, json, os, re, sys, unicodedata
 import numpy as np
@@ -28,7 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CANVAS = (1200, 900)
 BACKDROP = (234, 234, 234)
 FIT = (1080, 820)      # max product box
-TOP = 48               # product top edge
+TOP = 48               # unused for centring, kept for reference
 SHADOW_OFFSET = 4
 SHADOW_BLUR = 16
 SHADOW_ALPHA = 0.13
@@ -36,32 +47,52 @@ WEBP_QUALITY = 82
 THUMB_W = 600
 IMG_EXTS = ('.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.avif')
 
-# ---------------------------------------------------------------- txt format
-# key aliases, Arabic or English. value may be inline or a "|" block.
+# ---------------------------------------------------------------- txt keys
+# The guide's keys are the English ones. The Arabic spellings stay accepted so a block typed
+# in Arabic still lands on the right field instead of being swallowed as prose.
 KEYS = {
-    'name':      ['name', 'product', 'الاسم', 'اسم المنتج', 'اسم'],
-    'slug':      ['slug', 'الرابط', 'السلج', 'الاسم-بالانجليزي'],
-    'price':     ['price', 'السعر', 'سعر'],
-    'short':     ['short', 'short_description', 'shortdesc', 'الوصف القصير', 'وصف قصير', 'الوصف-القصير'],
-    'long':      ['long', 'long_description', 'description', 'الوصف', 'الوصف الطويل', 'التفاصيل'],
-    'category':  ['category', 'الفئة', 'القسم', 'section'],
-    'group':     ['group', 'المجموعة', 'مجموعة'],
-    'variants':  ['variants', 'colors', 'colours', 'الألوان', 'الالوان', 'ألوان'],
+    'name':     ['name', 'الاسم', 'اسم المنتج', 'اسم'],
+    'slug':     ['slug', 'الرابط'],
+    'price':    ['price', 'السعر', 'سعر'],
+    'category': ['category', 'الفئة', 'القسم'],
+    'group':    ['group', 'المجموعة'],
+    'short':    ['short', 'الوصف القصير', 'وصف قصير'],
+    'long':     ['long', 'الوصف', 'الوصف الطويل', 'التفاصيل'],
+    'chips':    ['chips', 'المميزات', 'مميزات'],
+    'specs':    ['specs', 'المواصفات'],
+    'variants': ['variants', 'الألوان', 'الالوان', 'النسخ'],
+    'photos':   ['photos', 'الصور', 'صور'],
     'condition': ['condition', 'الحالة'],
-    'images':    ['images', 'photos', 'الصور', 'صور'],
-    'chips':     ['chips', 'chip', 'المميزات', 'مميزات', 'نقاط'],
-    'chips_en':  ['chips_en'],
-    'specs':     ['specs', 'spec', 'المواصفات', 'مواصفات'],
-    'points':    ['points', 'points_list', 'النقاط'],
-    'title':     ['title', 'العنوان'],
-    'brand':     ['brand', 'الماركة', 'ماركة'],
-    'name_en':   ['name_en', 'name-en', 'english_name'],
-    'short_en':  ['short_en', 'short-en'],
-    'long_en':   ['long_en', 'long-en'],
+    'title':    ['title', 'العنوان'],
+    'brand':    ['brand', 'الماركة'],
+    # not in the guide, accepted silently if they ever appear
+    'name_en':  ['name_en', 'english_name'],
+    'short_en': ['short_en'],
+    'long_en':  ['long_en'],
 }
 ALIAS = {a.lower(): k for k, al in KEYS.items() for a in al}
-# keys that start a new block when they repeat inside one chunk
-BLOCK_START = ('name', 'slug')
+KEYISH = re.compile(r'^([a-z][a-z_]{0,20})\s*:\s*(.*)$')   # guide keys are lowercase English
+
+CATS = {
+    'لابتوب': 'laptops', 'لاب توب': 'laptops', 'laptop': 'laptops', 'laptops': 'laptops',
+    'كمبيوتر': 'desktops', 'كمبيوتر مكتبي': 'desktops', 'desktop': 'desktops', 'desktops': 'desktops', 'pc': 'desktops',
+    'شاشة': 'monitors', 'شاشه': 'monitors', 'monitor': 'monitors', 'monitors': 'monitors',
+    'إكسسوار': 'accessories', 'اكسسوار': 'accessories', 'إكسسوارات': 'accessories', 'اكسسوارات': 'accessories',
+    'accessory': 'accessories', 'accessories': 'accessories',
+}
+# variant names are Arabic, photo files are named in English, so a colour has to be translated
+# before the two can meet
+COLOR_EN = {
+    'أحمر': 'red', 'حمراء': 'red', 'أبيض': 'white', 'بيضاء': 'white', 'أزرق': 'blue', 'زرقاء': 'blue',
+    'أسود': 'black', 'سوداء': 'black', 'أخضر': 'green', 'خضراء': 'green', 'أصفر': 'yellow',
+    'رمادي': 'grey', 'رصاصي': 'grey', 'بنفسجي': 'purple', 'وردي': 'pink', 'برتقالي': 'orange',
+    'فضي': 'silver', 'ذهبي': 'gold', 'بيج': 'beige',
+}
+GROUPS = {
+    'سلكي': 'wired', 'سلكى': 'wired', 'ويرد': 'wired', 'wired': 'wired', 'للpc': 'wired',
+    'بلايستيشن': 'playstation', 'playstation': 'playstation', 'ps': 'playstation',
+    'لاسلكي': 'wireless', 'وايرلس': 'wireless', 'wireless': 'wireless',
+}
 
 AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 AR2LAT = {
@@ -74,7 +105,7 @@ AR2LAT = {
 
 
 def norm(s):
-    """lowercase, keep latin+digits only -> used to match his slug to the live one."""
+    """lowercase, latin+digits only -> used to match his slug to the live one."""
     s = unicodedata.normalize('NFKD', str(s or ''))
     return re.sub(r'[^a-z0-9]', '', s.lower())
 
@@ -101,37 +132,36 @@ def read_text(path):
 
 
 def split_blocks(text):
-    chunks, cur = [], []
+    """One block per product, separated by a blank line (a --- line is tolerated too)."""
+    blocks, cur = [], []
     for raw in text.splitlines():
         line = raw.rstrip()
         if re.match(r'^\s*(-{3,}|={3,}|\*{3,})\s*$', line):
             if cur:
-                chunks.append(cur)
+                blocks.append(cur)
             cur = []
             continue
         if not line.strip():
             if cur:
-                chunks.append(cur)
+                blocks.append(cur)
             cur = []
             continue
         if line.lstrip().startswith('#'):
             continue
         cur.append(raw)
     if cur:
-        chunks.append(cur)
-    # a chunk may still hold several products when there were no blank lines
+        blocks.append(cur)
+    # if he forgets the blank line, a second "name:" still starts a new product
     out = []
-    for ch in chunks:
-        seen, part = set(), []
-        for line in ch:
-            m = re.match(r'^\s*([^:：]{1,30})\s*[:：]\s*(.*)$', line)
-            key = ALIAS.get(m.group(1).strip().lower()) if m else None
-            if key in BLOCK_START and key in seen and part:
+    for b in blocks:
+        seen, part = False, []
+        for line in b:
+            m = KEYISH.match(line.strip())
+            if m and ALIAS.get(m.group(1)) == 'name' and seen and part:
                 out.append(part)
                 part = []
-                seen = set()
-            if key:
-                seen.add(key)
+            if m and ALIAS.get(m.group(1)) == 'name':
+                seen = True
             part.append(line)
         if part:
             out.append(part)
@@ -140,29 +170,39 @@ def split_blocks(text):
 
 def parse_block(lines, idx):
     rec, warn = {}, []
+    last = None
     i = 0
     while i < len(lines):
         line = lines[i]
-        m = re.match(r'^\s*([^:：]{1,30})\s*[:：]\s*(.*)$', line)
-        if not m:
-            if rec.get('_last'):
-                rec[rec['_last']] += '\n' + line.strip()
-            else:
-                warn.append('line ignored (no "key: value"): ' + line.strip()[:60])
+        m = KEYISH.match(line.strip())
+        key = ALIAS.get(m.group(1)) if m else None
+        if m and key is None and not m.group(1).startswith(('ال', 'ا')) and m.group(1) not in ('اسم',):
+            # a lowercase English key we do not know: report it, do not guess
+            warn.append('unknown key "%s" ignored' % m.group(1))
+            last = None
             i += 1
             continue
-        raw_key, val = m.group(1).strip().lower(), m.group(2).strip()
-        key = ALIAS.get(raw_key)
-        if not key:
-            warn.append('unknown key "%s" ignored' % raw_key)
+        if not m or (key is None and not KEYISH.match(line.strip())):
+            # not a key line: this is a continuation of the value above it
+            if last:
+                rec[last] = (rec.get(last, '') + '\n' + line.strip()).strip()
+            elif line.strip():
+                warn.append('line ignored, no key above it: ' + line.strip()[:50])
             i += 1
             continue
+        if key is None:
+            if last:
+                rec[last] = (rec.get(last, '') + '\n' + line.strip()).strip()
+            i += 1
+            continue
+        val = m.group(2).strip()
         if val in ('|', '>', '|-'):
             buf = []
             i += 1
             while i < len(lines):
                 nxt = lines[i]
-                if re.match(r'^\s*([^:：]{1,30})\s*[:：]\s*', nxt) and ALIAS.get(re.match(r'^\s*([^:：]{1,30})\s*[:：]', nxt).group(1).strip().lower()):
+                nm = KEYISH.match(nxt.strip())
+                if nm and ALIAS.get(nm.group(1)):
                     break
                 if not nxt.strip():
                     if buf:
@@ -174,12 +214,11 @@ def parse_block(lines, idx):
                 buf.append(nxt.strip())
                 i += 1
             rec[key] = '\n'.join(buf).strip()
-            rec['_last'] = key
+            last = key
             continue
         rec[key] = val
-        rec['_last'] = key
+        last = key
         i += 1
-    rec.pop('_last', None)
     rec['_block'] = idx
     rec['_warnings'] = warn
     return rec
@@ -203,10 +242,62 @@ def parse_price(raw):
     return (int(v) if v == int(v) else v), None
 
 
-def parse_list(raw):
+def parse_list(raw, seps=r'[,\n،]+'):
     if not raw:
         return []
-    return [x.strip() for x in re.split(r'[,\n،]+', str(raw)) if x.strip()]
+    return [x.strip() for x in re.split(seps, str(raw)) if x.strip()]
+
+
+def variants_from(raw):
+    """'8GB = 450 | 16GB = 550' -> [{'label','price'}]. A plain list of names also works."""
+    if not raw:
+        return []
+    parts = re.split(r'\|', raw) if '|' in raw else re.split(r'[,\n،]+', raw)
+    out = []
+    for part in parts:
+        part = part.strip()
+        if not part:
+            continue
+        if '=' in part:
+            lab, _, pr = part.partition('=')
+            price, _w = parse_price(pr)
+            out.append({'label': lab.strip(), 'price': price})
+        else:
+            out.append({'label': part, 'price': None})
+    return out
+
+
+def cat_from(raw, name, warn):
+    if raw:
+        key = re.sub(r'\s+', ' ', raw.strip().lower())
+        if key in CATS:
+            return CATS[key]
+        if raw.strip() in CATS:
+            return CATS[raw.strip()]
+        warn.append('category "%s" is not one of لابتوب / كمبيوتر / شاشة / إكسسوار' % raw)
+        return None
+    guess = 'laptops' if re.search(r'laptop|لابتوب|notebook', name, re.I) else \
+        'desktops' if re.search(r'desktop|كمبيوتر مكتبي', name, re.I) else 'accessories'
+    warn.append('no category line - guessed "%s" from the name' % guess)
+    return guess
+
+
+def group_from(raw, name, cat, warn):
+    if cat != 'accessories':
+        return ''
+    if raw:
+        g = GROUPS.get(raw.strip().lower()) or GROUPS.get(raw.strip())
+        if g:
+            return g
+        warn.append('group "%s" is not one of سلكي / بلايستيشن / لاسلكي' % raw)
+    if re.search(r'playstation|ps[234]|بلايستيشن', name, re.I):
+        g = 'playstation'
+    elif re.search(r'wireless|لاسلكي|2\.4', name, re.I):
+        g = 'wireless'
+    else:
+        g = 'wired'
+    warn.append('no group line - guessed "%s"' % g)
+    return g
 
 
 # ---------------------------------------------------------------- photo mapping
@@ -217,11 +308,17 @@ def list_assets(adir):
 
 
 def photos_for(slug, files, explicit=None):
-    """Deterministic: <slug>-1.jpg, <slug>-2.jpg ... or any file whose stem starts with <slug>-"""
+    """The photos line names the files. Without it, fall back to <slug>-1.jpg, <slug>-2.jpg ..."""
+    by_lower = {f.lower(): f for f in files}
     if explicit:
-        want = [w.lower() for w in explicit]
-        hits = [f for f in files if f.lower() in want]
-        missing = [w for w in want if w not in [h.lower() for h in hits]]
+        hits, missing = [], []
+        for w in explicit:
+            name = os.path.basename(str(w).strip().replace('\\', '/'))
+            hit = by_lower.get(name.lower())
+            if hit:
+                hits.append(hit)
+            else:
+                missing.append(name)
         return hits, missing, []
     stem_of = lambda f: os.path.splitext(f)[0].lower()
     exact = [f for f in files if stem_of(f) == slug.lower()]
@@ -247,10 +344,9 @@ def view_token(fname):
 def border_pixels(rgb, w=6):
     a = np.asarray(rgb).astype(np.int16)
     h, wd, _ = a.shape
-    ring = np.concatenate([
+    return np.concatenate([
         a[:w].reshape(-1, 3), a[h - w:].reshape(-1, 3),
         a[:, :w].reshape(-1, 3), a[:, wd - w:].reshape(-1, 3)])
-    return ring
 
 
 def cut_out(path):
@@ -341,9 +437,7 @@ def plate(rgba):
     shadow_layer = Image.new('RGBA', (sw, shh), (0, 0, 0, 0))
     shadow_layer.putalpha(Image.fromarray((sarr * 255).astype(np.uint8), 'L'))
     canvas = Image.new('RGBA', CANVAS, BACKDROP + (255,))
-    sx = (CANVAS[0] - sw) // 2
-    sy = y + nh - int(shh * 0.35) + SHADOW_OFFSET
-    canvas.alpha_composite(shadow_layer, (sx, sy))
+    canvas.alpha_composite(shadow_layer, ((CANVAS[0] - sw) // 2, y + nh - int(shh * 0.35) + SHADOW_OFFSET))
     layer = Image.new('RGBA', CANVAS, (0, 0, 0, 0))
     layer.paste(prod, (x, y), prod)
     return Image.alpha_composite(canvas, layer).convert('RGB')
@@ -353,9 +447,9 @@ def write_image(img, outdir, stem):
     os.makedirs(outdir, exist_ok=True)
     full = os.path.join(outdir, stem + '.webp')
     img.save(full, 'WEBP', quality=WEBP_QUALITY, method=6)
-    tw = THUMB_W
-    th = max(1, int(round(img.size[1] * tw / float(img.size[0]))))
-    img.resize((tw, th), Image.LANCZOS).save(os.path.join(outdir, stem + '-%d.webp' % tw), 'WEBP', quality=WEBP_QUALITY, method=6)
+    th = max(1, int(round(img.size[1] * THUMB_W / float(img.size[0]))))
+    img.resize((THUMB_W, th), Image.LANCZOS).save(os.path.join(outdir, stem + '-%d.webp' % THUMB_W),
+                                                 'WEBP', quality=WEBP_QUALITY, method=6)
     return os.path.getsize(full)
 
 
@@ -369,13 +463,12 @@ def icon_for(text):
     return 'check'
 
 
-def chips_from(short, explicit, explicit_en):
+def chips_from(short, explicit):
+    """Comma-separated words. Without a chips line, the short description's own phrases are used."""
     if explicit:
-        ar = parse_list(explicit)
-        en = parse_list(explicit_en) if explicit_en else ar
-        return {'ar': ar[:5], 'en': en[:5]}
-    # his own words, split on the separators Arabic copy actually uses
-    frags = [f.strip(' .،') for f in re.split(r'[،,·]| و(?=\S)', short or '') if f.strip(' .،')]
+        items = parse_list(explicit)[:5]
+        return {'ar': items, 'en': items} if items else None
+    frags = [f.strip(' .،') for f in re.split(r'[،,]', short or '') if f.strip(' .،')]
     frags = [f for f in frags if len(f) <= 28][:4]
     if not frags and short and short.strip():
         frags = [short.strip()[:28]]
@@ -383,24 +476,21 @@ def chips_from(short, explicit, explicit_en):
 
 
 def specs_from(block):
+    """'النوع = سلكي | الماركة = GAMMA' -> the specs table. One pair per line also works."""
     out = []
-    for line in (block or '').splitlines():
-        line = line.strip()
-        if not line or '=' not in line:
+    for chunk in re.split(r'\n|\|', block or ''):
+        chunk = chunk.strip()
+        if not chunk or '=' not in chunk:
             continue
-        left, right = line.split('=', 1)
-        k_ar, _, k_en = left.partition('|')
-        v_ar, _, v_en = right.partition('|')
-        k_ar, v_ar = k_ar.strip(), v_ar.strip()
-        out.append({'k': {'ar': k_ar, 'en': (k_en.strip() or k_ar)},
-                    'v': {'ar': v_ar, 'en': (v_en.strip() or v_ar)}})
+        k, v = chunk.split('=', 1)
+        k, v = k.strip(), v.strip()
+        if k:
+            out.append({'k': {'ar': k, 'en': k}, 'v': {'ar': v, 'en': v}})
     return out
 
 
-def points_from(block, short, lang):
+def points_from(block):
     lines = [l.strip() for l in (block or '').splitlines() if l.strip()]
-    if not lines:
-        return []
     out = []
     for l in lines:
         b = re.match(r'^([-•*–]|\d+[.)])\s*', l)
@@ -410,29 +500,51 @@ def points_from(block, short, lang):
     return out
 
 
+def price_text(n, lang):
+    s = '{:,}'.format(n)
+    return '%s ج.م' % s if lang == 'ar' else 'EGP %s' % s
+
+
 def versions_for(prod, variants, live):
-    """One version per colour when colours are given, else the single standard version."""
+    """One version per variant. A variant with a price shows it; a variant with a matching
+    photo switches the gallery image. Nothing is dropped for lacking a photo, because a
+    version can carry the only price we have."""
     name = prod['name']
     if variants:
         out = []
-        for v in variants:
-            key = slugify(v) or v
-            img = next((im for im in prod['images'] if ('-' + key + '-') in (im['src'] + '-')), None)
-            if not img:
-                continue            # a colour with no photo stays out of the picker
-            out.append({'id': key, 'ram': 0, 'gpu': 'none',
-                        'label': {'ar': v, 'en': v},
-                        'sub': {'ar': '', 'en': ''},
-                        'img': {'src': img['src'], 'thumb': img['thumb'],
-                                'alt': {'ar': '%s اللون %s' % (name, v), 'en': '%s in %s' % (name, v)}},
-                        'msg': {'ar': 'عايز أسأل عن %s، اللون: %s' % (name, v),
-                                'en': 'Hi, I would like to ask about the %s, colour: %s' % (name, v)}})
-        if out:
-            return out
+        for i, v in enumerate(variants):
+            lab = v['label']
+            key = slugify(lab) or ('v%d' % (i + 1))
+            wants = [key] + ([COLOR_EN[lab.strip()]] if lab.strip() in COLOR_EN else [])
+            img = None
+            for im in prod['images']:
+                stem = im['src'].rsplit('/', 1)[-1].rsplit('.', 1)[0].lower()
+                if any(w and len(w) > 2 and w in stem for w in wants):
+                    img = im
+                    break
+            price = v.get('price')
+            ver = {
+                'id': key[:20] or 'v%d' % (i + 1), 'ram': 0, 'gpu': 'none',
+                'label': {'ar': lab, 'en': lab},
+                'sub': {'ar': price_text(price, 'ar') if price else '', 'en': price_text(price, 'en') if price else ''},
+                'msg': {'ar': 'عايز أسأل عن %s، نسخة %s' % (name, lab),
+                        'en': 'Hi, I would like to ask about the %s, version: %s' % (name, lab)},
+            }
+            if price:
+                ver['price'] = price
+            if img:
+                ver['img'] = {'src': img['src'], 'thumb': img['thumb'],
+                              'alt': {'ar': '%s نسخة %s' % (name, lab), 'en': '%s, %s version' % (name, lab)}}
+            out.append(ver)
+        if len(out) == 1:
+            out[0]['sub'] = {'ar': '', 'en': ''}
+        return out
     live_v = (live or {}).get('versions') or []
     if live_v and len(live_v) == 1 and not live_v[0].get('img'):
         v = json.loads(json.dumps(live_v[0]))
         v['msg'] = {'ar': 'عايز أسأل عن %s' % name, 'en': 'Hi, I would like to ask about the %s' % name}
+        if prod.get('price'):
+            v['sub'] = {'ar': price_text(prod['price'], 'ar'), 'en': price_text(prod['price'], 'en')}
         return [v]
     return [{'id': 'std', 'ram': 0, 'gpu': 'none',
              'label': {'ar': 'نسخة واحدة', 'en': 'Single version'},
@@ -443,23 +555,21 @@ def versions_for(prod, variants, live):
 def faq_for(price, live):
     if (live or {}).get('faq'):
         return live['faq']
-    if price is None:
+    if not price:
         return []
-    n = '{:,}'.format(price)
     return [{'q': {'ar': 'السعر كام؟', 'en': 'How much is it?'},
-             'a': {'ar': '%s ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم المنتج.' % n,
-                   'en': 'EGP %s. Tap order on WhatsApp and the message reaches us with the product name.' % n}}]
+             'a': {'ar': '%s. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم المنتج.' % price_text(price, 'ar'),
+                   'en': '%s. Tap order on WhatsApp and the message reaches us with the product name.' % price_text(price, 'en')}}]
 
 
 def long_sections(text, lang):
-    """Free text -> the renderer's [{h, items:[{i,t}]}] shape without inventing facts."""
-    lines = [l.strip() for l in (text or '').splitlines()]
+    """Free Arabic prose -> the renderer's [{h, items:[{i,t}]}] shape, without inventing facts."""
     items = []
-    for l in lines:
+    for l in [x.strip() for x in (text or '').splitlines()]:
         if not l:
             continue
-        bullet = re.match(r'^([-•*–]|\d+[.)])\s*', l)
-        t = l[bullet.end():].strip() if bullet else l
+        b = re.match(r'^([-•*–]|\d+[.)])\s*', l)
+        t = l[b.end():].strip() if b else l
         if t:
             items.append({'i': icon_for(t), 't': t})
     if not items:
@@ -467,62 +577,46 @@ def long_sections(text, lang):
     return [{'h': 'التفاصيل' if lang == 'ar' else 'Details', 'items': items}]
 
 
-def seo_for(name, short, lang, brand=None):
-    if lang == 'ar':
-        title = ('%s | الصالح للكمبيوتر' % name)[:70]
-        desc = re.sub(r'\s+', ' ', short or '')[:158]
-    else:
-        title = ('%s | Al-Saleh Computer' % name)[:70]
-        desc = re.sub(r'\s+', ' ', short or '')[:158]
-    return {'title': title, 'desc': desc}
+def seo_for(name, short, lang):
+    title = ('%s | الصالح للكمبيوتر' % name)[:70] if lang == 'ar' else ('%s | Al-Saleh Computer' % name)[:70]
+    return {'title': title, 'desc': re.sub(r'\s+', ' ', short or '')[:158]}
 
 
 def build_record(rec, photos, live, site):
-    """Merge his record over the live product (keeps URLs/ids stable)."""
+    """Merge his record over the live product (keeps URLs and ids stable)."""
     warn = list(rec['_warnings'])
-    name = rec.get('name', '').strip()
+    name = (rec.get('name') or '').strip()
     if not name:
-        raise ValueError('block %d has no name' % rec['_block'])
+        raise ValueError('block %d has no name line' % rec['_block'])
     slug_in = (rec.get('slug') or '').strip()
-    live_by_norm = {norm(p.get('name')): p for p in live}
     match = None
     if slug_in:
         match = next((p for p in live if p.get('slug') == slug_in or p.get('id') == slug_in), None)
     if not match:
-        match = live_by_norm.get(norm(name))
+        match = next((p for p in live if norm(p.get('name')) == norm(name)), None)
     if not match and photos:
-        stem = os.path.splitext(photos[0])[0]
-        for p in live:
-            if stem.lower().startswith(p.get('slug', 'x').lower()):
-                match = p
-                break
+        stem = os.path.splitext(photos[0])[0].lower()
+        match = next((p for p in live if stem.startswith((p.get('slug') or 'x').lower())), None)
     base = json.loads(json.dumps(match)) if match else None
     slug = (base or {}).get('slug') or slug_in or slugify(name)
     if slug_in and base and norm(slug_in) != norm(base['slug']):
         warn.append('his slug "%s" maps to the live URL slug "%s" (kept, so the page URL does not change)' % (slug_in, base['slug']))
+    cat = cat_from(rec.get('category'), name, warn) or (base or {}).get('category') or 'accessories'
+    if cat not in site.get('categories', []):
+        warn.append('category "%s" is not on the site (%s)' % (cat, ', '.join(site.get('categories', []))))
+    grp = group_from(rec.get('group'), name, cat, warn) or (base or {}).get('group', '')
     price, pw = parse_price(rec.get('price'))
     if pw:
         warn.append(pw)
-    cat = (rec.get('category') or '').strip().lower()
-    if cat:
-        cat = 'laptops' if re.search(r'laptop|لابتوب', cat) else ('accessories' if re.search(r'access|اكسسوار|أكسسوار', cat) else cat)
-    elif base:
-        cat = base.get('category')
-    else:
-        cat = 'laptops' if re.search(r'laptop|لابتوب|notebook', name, re.I) else 'accessories'
-        warn.append('category not given - guessed "%s" from the name' % cat)
-    if cat not in site.get('categories', []):
-        warn.append('category "%s" is not one of %s' % (cat, site.get('categories')))
-    grp = (rec.get('group') or '').strip().lower() or (base or {}).get('group', '')
-    if cat == 'accessories' and not grp:
-        if re.search(r'playstation|ps[234]|بلايستيشن', name, re.I):
-            grp = 'playstation'
-        elif re.search(r'wireless|لاسلكي|2\.4', name, re.I):
-            grp = 'wireless'
-        else:
-            grp = 'wired'
-        warn.append('group not given - guessed "%s"' % grp)
-    variants = parse_list(rec.get('variants')) or (base or {}).get('variants') or []
+    variants = variants_from(rec.get('variants'))
+    vprices = [v['price'] for v in variants if v.get('price')]
+    if vprices:
+        lo = min(vprices)
+        if price is not None and price != lo:
+            warn.append('the price line (%s) disagrees with the variant prices (lowest %s) - the variant prices win' % (price, lo))
+        price = lo
+        if len(variants) > 1 and max(vprices) > lo:
+            warn.append('versions carry different prices: the card and the page say "من %s"' % lo)
     rec_out = {
         'id': (base or {}).get('id') or slug,
         'slug': slug,
@@ -540,14 +634,14 @@ def build_record(rec, photos, live, site):
         'points': {'ar': [], 'en': []},
         'faq': [],
         'versions': [],
-        'variants': variants,
+        'variants': None,
     }
-    rec_out['chips'] = chips_from(rec.get('short'), rec.get('chips'), rec.get('chips_en'))
+    rec_out['chips'] = chips_from(rec.get('short'), rec.get('chips'))
     rec_out['specs'] = specs_from(rec.get('specs'))
     for k in ('cpuFamily', 'cpu', 'storage', 'screen', 'sort'):
         if base and k in base:
             rec_out[k] = base[k]
-    if cat == 'accessories':
+    if cat != 'laptops':
         rec_out.setdefault('cpuFamily', '-')
         rec_out.setdefault('cpu', '-')
         rec_out.setdefault('storage', '-')
@@ -556,28 +650,20 @@ def build_record(rec, photos, live, site):
         warn.append('short description is empty')
     if not rec_out['long']['ar']:
         warn.append('long description is empty')
-    if not rec_out['short']['en']:
-        warn.append('no English short description - the EN page needs one before it goes live')
-    if not rec_out['long']['en']:
-        warn.append('no English long description - the EN page needs one before it goes live')
     if price is not None:
         rec_out['price'] = price
-    return rec_out, match, warn
+    return rec_out, match, warn, variants, price
 
 
-def finalize(prod, rec, match, price):
+def finalize(prod, rec, match, variants, price):
     """Fill the fields that depend on the finished photo list."""
-    prod['versions'] = versions_for(prod, parse_list(rec.get('variants')) or (match or {}).get('variants') or [], match)
+    prod['versions'] = versions_for(prod, variants, match)
     prod['faq'] = faq_for(price, match)
-    pts_ar = points_from(rec.get('points'), rec.get('short'), 'ar')
+    pts_ar = points_from(rec.get('long'))
     if not pts_ar:
-        for sec in prod['long']['ar']:
-            pts_ar.extend(sec['items'][:5])
+        pts_ar = [{'i': 'check', 't': prod['short']['ar']}] if prod['short']['ar'] else []
     prod['points']['ar'] = pts_ar[:6]
-    prod['points']['en'] = (points_from(rec.get('points'), rec.get('short'), 'en') or prod['points']['ar'])[:6]
-    if not prod['points']['ar']:
-        prod['points']['ar'] = [{'i': 'check', 't': prod['short']['ar']}] if prod['short']['ar'] else []
-        prod['points']['en'] = [{'i': 'check', 't': prod['short']['en']}] if prod['short']['en'] else []
+    prod['points']['en'] = pts_ar[:6]
     return prod
 
 
@@ -616,35 +702,30 @@ def main():
     recs = [parse_block(b, i) for i, b in enumerate(split_blocks(read_text(txt)))]
     print('%d product block(s) in %s' % (len(recs), os.path.basename(txt)))
     print('%d photo file(s) in %s' % (len(files), assets))
-    used = set()
-    fatal = False
-    built = []          # records that are safe to write
+    used, fatal, built = set(), False, []
     for rec in recs:
-        explicit = parse_list(rec.get('images'))
-        name = rec.get('name', '').strip()
+        name = (rec.get('name') or '').strip()
         slug_in = (rec.get('slug') or '').strip() or slugify(name)
+        explicit = parse_list(rec.get('photos'))
         photos, missing, _ = photos_for(slug_in, files, explicit)
         used.update(photos)
         row = {'slug_in': slug_in, 'name': name, 'photos': photos, 'warnings': list(rec['_warnings']), 'images': []}
         print('\n- %s  [%s]' % (name or '(no name)', slug_in))
         if missing:
-            row['warnings'].append('listed photos not found: %s' % ', '.join(missing))
+            row['warnings'].append('photos line names files that are not in assets/products: %s' % ', '.join(missing))
         if not photos:
-            row['warnings'].append('no photos match %s-* in assets/products' % slug_in)
+            row['warnings'].append('no photos for this product (add a photos line, or name them %s-1.jpg)' % slug_in)
         print('  photos: %s' % (', '.join(photos) if photos else 'NONE'))
         try:
-            prod, match, warn = build_record(rec, photos, live, site)
+            prod, match, warn, variants, price = build_record(rec, photos, live, site)
         except ValueError as e:
             row['warnings'].append(str(e))
             report['products'].append(row)
             fatal = True
             continue
         row['warnings'].extend(warn)
-        # English is written from his Arabic and goes to the owner for review before it publishes,
-        # so a product whose EN copy is still to be written is flagged, never filled silently.
         row['needs_en'] = not (prod['short']['en'] and prod['long']['en'])
-        row['slug'] = prod['slug']
-        row['price'] = prod.get('price')
+        row['slug'], row['price'] = prod['slug'], prod.get('price')
         row['live'] = None
         if match:
             row['live'] = {'slug': match.get('slug'), 'price': match.get('price'), 'name': match.get('name')}
@@ -658,10 +739,10 @@ def main():
         else:
             row['diff'] = ['new product']
             print('  live: NEW')
-        # images
+        if variants:
+            print('  versions: %s' % ', '.join('%s%s' % (v['label'], (' = %s' % v['price']) if v.get('price') else '') for v in variants))
         for i, f in enumerate(photos):
-            src = os.path.join(assets, f)
-            rgba, meta = cut_out(src)
+            rgba, meta = cut_out(os.path.join(assets, f))
             tok = view_token(f)
             row['images'].append({'file': f, 'cut': bool(rgba), 'meta': meta})
             if not rgba:
@@ -669,10 +750,7 @@ def main():
                 row['warnings'].append('%s needs a manual cut: %s' % (f, meta.get('why')))
                 continue
             img = plate(rgba)
-            if i == 0:
-                stem = prod['slug'] + ('-' + tok if tok else '')
-            else:
-                stem = '%s-%d' % (prod['slug'], i + 1)
+            stem = prod['slug'] + ('-' + tok if tok and i == 0 else '') if i == 0 else '%s-%d' % (prod['slug'], i + 1)
             alt_ar = prod['name'] + (' من قدام' if tok == 'front' else ' من ورا' if tok == 'back' else ' - صورة %d' % (i + 1))
             alt_en = prod['name'] + (' front' if tok == 'front' else ' back' if tok == 'back' else ' - photo %d' % (i + 1))
             prod['images'].append({'src': '/img/%s.webp' % stem, 'thumb': '/img/%s-%d.webp' % (stem, THUMB_W),
@@ -680,9 +758,8 @@ def main():
             row['images'][-1]['out'] = stem
             print('    %s -> /img/%s.webp  (%s)' % (f, stem, 'ok' if meta.get('flat') else 'check'))
             if args.accept:
-                size = write_image(img, outdir, stem)
-                row['images'][-1]['bytes'] = size
-        prod = finalize(prod, rec, match, prod.get('price'))
+                row['images'][-1]['bytes'] = write_image(img, outdir, stem)
+        prod = finalize(prod, rec, match, variants, price)
         if not prod['images']:
             row['warnings'].append('no usable photo - product not written')
         if prod['images'] and all(i['cut'] for i in row['images']):
@@ -691,19 +768,19 @@ def main():
             row['warnings'].append('held back: not every photo passed the cut check')
             fatal = True
         report['products'].append(row)
+
     en_todo = [r['slug'] for r in report['products'] if r.get('needs_en')]
     if en_todo:
         print('\nEN copy still to be written and sent for review: %s' % ', '.join(en_todo))
     orphans = [f for f in files if f not in used]
     if orphans:
         report['orphans'] = orphans
-        print('\n%d photo(s) in assets/products match no product: %s' % (len(orphans), ', '.join(orphans[:12])))
+        print('%d photo(s) in assets/products are not named by any product: %s' % (len(orphans), ', '.join(orphans[:12])))
     for row in report['products']:
         for w in row['warnings']:
             print('WARN %s: %s' % (row['slug_in'], w))
 
     if args.accept:
-        # replace matched products in place (order kept), append the new ones at the end
         by_slug = {p['slug']: p for p in built}
         live_slugs = {p.get('slug') for p in live}
         rebuilt = [by_slug.get(p.get('slug'), p) for p in live]
@@ -713,7 +790,8 @@ def main():
         json.dump(rebuilt, open(lf, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
         print('\nwrote %s (%d products: %d updated, %d new, %d untouched)' % (
             lf, len(rebuilt), len([p for p in built if p['slug'] in live_slugs]),
-            len([p for p in built if p['slug'] not in live_slugs]), len(live) - len([p for p in built if p['slug'] in live_slugs])))
+            len([p for p in built if p['slug'] not in live_slugs]),
+            len(live) - len([p for p in built if p['slug'] in live_slugs])))
     else:
         print('\ndry run - nothing written. Re-run with --accept to write.')
     if args.report:

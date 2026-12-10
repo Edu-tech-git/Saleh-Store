@@ -89,7 +89,7 @@ const T = {
     },
     product: {
       home: 'الرئيسية', products: 'المنتجات',
-      chooseVersion: 'اختار النسخة', price: 'السعر: تواصل معنا', priceHint: 'اسأل وهنقولك', priceIs: 'السعر: ', priceSetHint: 'اطلب على واتساب',
+      chooseVersion: 'اختار النسخة', price: 'السعر: تواصل معنا', priceHint: 'اسأل وهنقولك', priceIs: 'السعر: ', priceFrom: 'من ', priceSetHint: 'اطلب على واتساب',
       order: 'اطلبه على واتساب', ask: 'اسأل عن السعر', details: 'التفاصيل',
       specsH: 'المواصفات', descH: 'عن الجهاز', similarH: 'أجهزة تانية', faqH: 'أسئلة بتتكرر',
       condNew: 'جديد', condH: 'الحالة واللي اتشيك عليه', checked: 'متجرب ومتشيك عليه قبل ما يطلع من المحل',
@@ -233,7 +233,7 @@ const T = {
     },
     product: {
       home: 'Home', products: 'Products',
-      chooseVersion: 'Choose the version', price: 'Price: contact us', priceHint: "Ask and we'll tell you", priceIs: 'Price: ', priceSetHint: 'Order on WhatsApp',
+      chooseVersion: 'Choose the version', price: 'Price: contact us', priceHint: "Ask and we'll tell you", priceIs: 'Price: ', priceFrom: 'from ', priceSetHint: 'Order on WhatsApp',
       order: 'Order it on WhatsApp', ask: 'Ask the price', details: 'Details',
       specsH: 'Specs', descH: 'About this device', similarH: 'Other devices', faqH: 'Questions we get',
       condNew: 'New', condH: 'Condition and what was checked', checked: 'Tested and checked before it leaves the shop',

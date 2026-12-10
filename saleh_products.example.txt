@@ -1,52 +1,52 @@
 # saleh_products.example.txt
-# -----------------------------------------------------------------------------
-# مثال لشكل الملف. الملف الحقيقي اسمه saleh_products.txt في جذر الريبو.
+# ---------------------------------------------------------------------------
+# ده مثال لشكل الملف. الملف الحقيقي اسمه saleh_products.txt في جذر الريبو.
 # This is the shape of the file. The real file is saleh_products.txt at the repo root.
 #
-# كل منتج بلوك لوحده، والبلوكس بتفصلها سطر فاضي أو سطر فيه ---
-# One block per product; separate blocks with a blank line or a --- line.
+# المفاتيح إنجليزي وحروف صغيرة، كل واحد في سطر، والقيم عربي.
+# Keys are English and lowercase, one per line. Values are Arabic.
+# كل منتج بلوك لوحده، والبلوكس بينها سطر فاضي.
+# One block per product, blocks separated by a blank line.
+# أي سطر مش مفتاح بيبقى تكملة للقيمة اللي فوقه، فالوصف الطويل ممكن يمشي على كذا سطر.
+# A line that is not one of the keys belongs to the value above it, so a long
+# description can run over as many lines as it likes.
 #
-# الصور: assets/products/<slug>-1.jpg و <slug>-2.jpg ... والصورة رقم 1 هي اللي تظهر في الكارت.
-# Photos: assets/products/<slug>-1.jpg, <slug>-2.jpg ... photo 1 is the card image.
-# -----------------------------------------------------------------------------
+# specs:    الاسم = القيمة | الاسم = القيمة
+# chips:    كلمة, كلمة, كلمة
+# variants: اسم النسخة = سعرها | اسم النسخة = سعرها
+# photos:   اسم-الملف.jpg, اسم-الملف-2.jpg   (الملفات في assets/products/)
+# category: لابتوب / كمبيوتر / شاشة / إكسسوار
+# ---------------------------------------------------------------------------
 
-الاسم: GAMMA GT-202
+name: GAMMA GT-202
 slug: gamma-gt-202
-السعر: 235
-الفئة: اكسسوارات
-المجموعة: wired
-الوصف القصير: جيم باد سلكي USB 2.0، Dual shock و12 زرار، للكمبيوتر واللابتوب.
-الوصف: |
-  جيم باد سلكي بوصلة USB 2.0
-  Dual shock و12 زرار
-  Digital و Analog mode
-  Plug and play، من غير تعريف
-المميزات: USB 2.0، Dual shock، 12 زرار، Plug and play
-المواصفات: |
-  Model = GAMMA GT-202
-  الوصلة | Connection = USB 2.0
-  الزراير | Buttons = 12
-  Mode = Digital و Analog
-  الاهتزاز | Vibration = Dual shock
-
----
+price: 235
+category: إكسسوار
+group: سلكي
+short: جيم باد سلكي USB 2.0، Dual shock و12 زرار، للكمبيوتر واللابتوب.
+long: جيم باد سلكي بوصلة USB 2.0، فيه Dual shock و12 زرار، وبشتغل على الكمبيوتر واللابتوب من غير تعريف.
+chips: USB 2.0, Dual shock, 12 زرار, Plug and play
+specs: النوع = سلكي | الماركة = GAMMA | الوصلة = USB 2.0 | الزراير = 12 | Mode = Digital و Analog
+photos: gamma-gt-202-1.jpg, gamma-gt-202-2.jpg
 
 name: Zero 2.4G Wireless 7-in-1
 slug: zero-7in1
 price: 650
-category: accessories
-group: wireless
-variants: أحمر، أبيض، أزرق
+category: إكسسوار
+group: لاسلكي
 short: دراع لاسلكي 2.4GHz بـ7 في 1، بيشتغل على PC وPS3 وAndroid.
-long: |
-  - وايرلس 2.4GHz
-  - 7 في 1
-  - موتورين اهتزاز
-  - PC و PS3 و Android
-name_en: Zero 2.4G Wireless 7-in-1 controller
-short_en: A 2.4GHz wireless 7-in-1 controller for PC, PS3 and Android.
-long_en: |
-  - 2.4GHz wireless
-  - 7-in-1
-  - Two vibration motors
-  - PC, PS3 and Android
+long: دراع لاسلكي 2.4GHz بـ7 في 1، فيه موتورين اهتزاز، وبيشتغل على PC وPS3 وAndroid.
+chips: وايرلس 2.4GHz, 7 في 1, Digital و Analog, 2 موتور اهتزاز
+specs: النوع = لاسلكي | الماركة = Zero | الوصلة = 2.4GHz | الزراير = 7 في 1
+variants: أحمر = 650 | أبيض = 650 | أزرق = 650
+photos: zero-7in1-red-1.jpg, zero-7in1-white-1.jpg, zero-7in1-blue-1.jpg
+
+name: HP ProBook 650 G2
+slug: hp-probook-650-g2
+category: لابتوب
+short: لابتوب HP ProBook 650 G2 استعمال خارج، Core i5-6300U جيل سادس وSSD 256 جيجا.
+long: لابتوب HP ProBook 650 G2 استيراد استعمال خارج درجة أولى، بمعالج Core i5-6300U من الجيل السادس وSSD سعة 256 جيجا، والشاشة 15.6 بوصة.
+chips: Core i5-6300U, SSD 256, شاشة 15.6
+specs: Model = HP ProBook 650 G2 | المعالج = Core i5-6300U | Hard = SSD 256 | الشاشة = 15.6 بوصة
+variants: 8GB = 4500 | 16GB = 5200
+photos: hp-probook-650-g2-1.jpg, hp-probook-650-g2-2.jpg
