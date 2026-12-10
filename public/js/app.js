@@ -48,8 +48,10 @@
   ['touchstart', 'click', 'scroll'].forEach(function (t) { d.addEventListener(t, kickAll, { passive: true, once: true }); });
   // The poster <img> is the element that paints first on every page, so the video is only attached
   // once the page has fully loaded (images and fonts done). It never competes with the LCP image.
+  var started = false;
   function startVids() {
-    if (!('IntersectionObserver' in window)) return;
+    if (started || !('IntersectionObserver' in window)) return;
+    started = true;
     var els = d.querySelectorAll('[data-vid]');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { attach(e.target); io.unobserve(e.target); } });
@@ -58,6 +60,8 @@
   }
   if (d.readyState === 'complete') setTimeout(startVids, 250);
   else d.addEventListener('load', function () { setTimeout(startVids, 250); });
+  // safety net: if the load event stalls on a slow resource, the hero still gets its video
+  setTimeout(startVids, 6000);
   // version selector (card + product page)
   d.addEventListener('click', function (e) {
     var b = e.target.closest('.vsel button'); if (!b) return;
