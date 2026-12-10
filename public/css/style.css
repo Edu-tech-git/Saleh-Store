@@ -282,6 +282,8 @@ body.wa-open{overflow:hidden}
 @media(min-width:768px){.wa-sheet{align-items:center;padding:20px}.wa-sheet-card{border-radius:24px;padding:24px}}
 .map-wrap{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#EEE9EA;box-shadow:0 8px 20px rgba(120,10,28,.05);aspect-ratio:4/3;margin-top:18px}
 .map{display:block;width:100%;height:100%;border:0}
+.map-open{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;border:0;background:none;cursor:pointer;color:var(--red);font-family:var(--font-alt);font-weight:700;font-size:14px}
+.map-open svg{width:34px;height:34px}
 .contact-list{display:grid;gap:12px;padding-top:16px}
 .c-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 8px 20px rgba(120,10,28,.05);transition:transform .15s}
 a.c-card:hover{transform:translateY(-2px)}

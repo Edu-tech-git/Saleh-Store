@@ -753,7 +753,9 @@ function contact(ctx) {
     : `<div class="c-card off"><span class="ic ${cls}">${icon}</span><div><b>${title}</b><span>${sub}</span></div></div>`;
   // The owner's own Google Maps embed for the shop, above the address card. Lazy so it never delays
   // the first paint of the page; the address card below still opens the Maps app in one tap.
-  const map = `<div class="map-wrap"><iframe class="map" src="${MAP_EMBED}" width="600" height="450" title="${esc(c.mapTitle)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  // The map is a third-party embed, so it is not loaded until it is asked for: the page paints
+  // without Google's scripts, and one tap swaps the placeholder for the real map.
+  const map = `<div class="map-wrap" data-map-src="${esc(MAP_EMBED)}" data-map-title="${esc(c.mapTitle)}"><button type="button" class="map-open" data-map-open aria-label="${esc(c.mapOpen)}">${I.pin}<span>${esc(c.mapOpen)}</span></button></div>`;
   const body = `${innerHero(ctx, 'contact', t.nav.contact, c.h1a, c.h1b, c.p)}
 <div class="container">${map}<div class="contact-list">
 ${site.address ? `<a class="c-card" href="${esc(mapsHref(site))}" target="_blank" rel="noopener"><span class="ic pin">${I.pin}</span><div><b>${c.address}</b><span>${esc(addrFull(ctx))}</span></div></a>` : ''}

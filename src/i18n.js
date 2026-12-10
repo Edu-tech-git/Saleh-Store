@@ -142,7 +142,7 @@ const T = {
       desc: 'تواصل مع الصالح للكمبيوتر على واتساب المبيعات أو واتساب الصيانة والدعم أو البريد الإلكتروني. بنرد على استفسارات الأسعار وحجز الصيانة.',
       h1a: 'كلمنا', h1b: 'على واتساب', p: 'سؤال عن جهاز، أو محتاج صيانة، أو مش عارف تختار؟ ابعتلنا على واتساب.',
       address: 'العنوان', sales: 'واتساب المبيعات', service: 'واتساب الصيانة', mail: 'البريد الإلكتروني', fb: 'الفيسبوك', fbSoon: 'قريباً',
-      mapTitle: 'موقع المحل على خريطة جوجل', openMaps: 'افتح في جوجل ماب',
+      mapTitle: 'موقع المحل على خريطة جوجل', mapOpen: 'افتح الخريطة', openMaps: 'افتح في جوجل ماب',
       salesMsg: 'عايز أسأل عن منتج', serviceMsg: 'عايز أسأل عن صيانة جهاز'
     },
     footer: { pages: 'الصفحات', cats: 'الأقسام', rights: 'كل الحقوق محفوظة', wa: 'واتساب', email: 'البريد الإلكتروني', fb: 'فيسبوك', fbSoon: 'فيسبوك (قريباً)', tag: 'بيع • صيانة', credit: 'الموقع من ايديوتك' },
@@ -287,7 +287,7 @@ const T = {
       desc: 'Contact Al-Saleh Computer on the sales WhatsApp, the repairs and support WhatsApp, or by email. We answer price questions and book repairs.',
       h1a: 'Message us', h1b: 'on WhatsApp', p: 'A question about a device, a repair, or not sure what to pick? Send us a message on WhatsApp.',
       address: 'Address', sales: 'Sales WhatsApp', service: 'Repairs WhatsApp', mail: 'Email', fb: 'Facebook page', fbSoon: 'Coming soon',
-      mapTitle: 'Shop location on Google Maps', openMaps: 'Open in Google Maps',
+      mapTitle: 'Shop location on Google Maps', mapOpen: 'Open the map', openMaps: 'Open in Google Maps',
       salesMsg: 'Hi, I would like to ask about a product.', serviceMsg: 'Hi, I would like to ask about a repair.'
     },
     footer: { pages: 'Pages', cats: 'Categories', rights: 'All rights reserved', wa: 'WhatsApp', email: 'Email', fb: 'Facebook', fbSoon: 'Facebook (coming soon)', tag: 'SALES • SERVICE', credit: 'Site by Edu-tech' },

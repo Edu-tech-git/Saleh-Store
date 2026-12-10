@@ -187,3 +187,24 @@
     }
   });
 })();
+
+// The contact map loads on tap, never with the page.
+(function () {
+  var d = document;
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-map-open]') : null;
+    if (!b) return;
+    var w = b.parentNode;
+    if (!w || !w.getAttribute) return;
+    var f = d.createElement('iframe');
+    f.className = 'map';
+    f.src = w.getAttribute('data-map-src');
+    f.width = 600; f.height = 450;
+    f.title = w.getAttribute('data-map-title') || '';
+    f.setAttribute('loading', 'lazy');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    w.textContent = '';
+    w.appendChild(f);
+  });
+})();
