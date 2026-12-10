@@ -85,6 +85,18 @@ function makeCtx(lang, site, products, opts = {}) {
     url: (p = '/') => base + (lang === 'en' ? (p === '/' ? '/en/' : '/en' + p) : p),
     other: (p = '/') => base + (lang === 'en' ? p : (p === '/' ? '/en/' : '/en' + p)),
     pick: o => (o && typeof o === 'object' ? (o[lang] ?? o.ar) : o),
+    // A category label the owner can rename in the dashboard. Falls back to the built-in text.
+    catLabel: c => {
+      const o = (site.categoryLabels && site.categoryLabels[c]) || null;
+      return (o && (o[lang] || o.ar)) || t.cats[c] || c;
+    },
+    // The maintenance page text he can edit, with the built-in copy as the fallback.
+    maint: () => {
+      const o = (site.maintenance && site.maintenance[lang]) || {};
+      const m = t.maint, out = {};
+      Object.keys(m).forEach(k => { out[k] = (typeof o[k] === 'string' && o[k].trim()) ? o[k] : m[k]; });
+      return out;
+    },
     // Canonical products URL with the trailing slash (the real file is /products/index.html) plus
     // the category filter, so a category click lands in one hop with the filter intact.
     catUrl: c => ctx.url('/products/') + '?cat=' + encodeURIComponent(c),
@@ -199,7 +211,7 @@ function footer(ctx) {
     <div class="f-col"><h2>${f.pages}</h2>
       <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a></div>
     <div class="f-col"><h2>${f.cats}</h2>
-      ${site.categories.map(c => `<a href="${ctx.catLink(c)}">${t.cats[c]}</a>`).join('')}</div>
+      ${site.categories.map(c => `<a href="${ctx.catLink(c)}">${ctx.catLabel(c)}</a>`).join('')}</div>
   </div>
   ${site.address ? `<a class="f-addr" href="${esc(mapsHref(site))}" target="_blank" rel="noopener">${I.pin}<span>${esc(addrFull(ctx))}</span></a>` : ''}
   <div class="f-row">
@@ -346,7 +358,7 @@ function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES, prio = false) {
   return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}">
 <a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="${prio ? 'eager' : 'lazy'}"${prio ? ' fetchpriority="high"' : ''} decoding="async">${badges(ctx, p)}</a>
 <div class="p-body">
-<span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
+<span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span>
 <h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
 ${versionButtons(ctx, p)}
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
@@ -367,7 +379,7 @@ function home(ctx) {
   const catCards = cats.map(c => {
     const n = catCount(ctx, c);
     const sub = n ? `${n} ${n === 1 ? t.count1 : t.countN}` : t.soon;
-    return `<a class="cat" href="${ctx.catLink(c)}"><span class="ic">${CAT_ICON[c]}</span><b>${t.cats[c]}</b><span>${sub}</span></a>`;
+    return `<a class="cat" href="${ctx.catLink(c)}"><span class="ic">${CAT_ICON[c]}</span><b>${ctx.catLabel(c)}</b><span>${sub}</span></a>`;
   }).join('') + '';
   const hero = mediaHero(ctx, 'flame', 'hero', `<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
@@ -381,7 +393,7 @@ function home(ctx) {
 ${cats.map(c => {
     const items = ctx.products.filter(p => p.category === c);
     if (!items.length) return '';
-    return `<section class="section"><div class="container"><h2 class="rail-h">${t.cats[c]}</h2>${soloOrRail(ctx, items)}</div></section>`;
+    return `<section class="section"><div class="container"><h2 class="rail-h">${ctx.catLabel(c)}</h2>${soloOrRail(ctx, items)}</div></section>`;
   }).join('')}
 <div class="container"><section class="services"><h2>${h.srvH}</h2><p>${h.srvP}</p><div class="srv-list">
 <div class="srv"><span class="ic">${I.wrench}</span><div><b>${h.srv1}</b><span>${h.srv1s}</span></div></div>
@@ -425,7 +437,7 @@ function listing(ctx) {
   // category link always has a box to check and the result reads 0 instead of silently showing all.
   const catCounts = new Map();
   P.forEach(p => catCounts.set(p.category, (catCounts.get(p.category) || 0) + 1));
-  const cats = ctx.site.categories.map(c => ({ v: c, l: t.cats[c], n: catCounts.get(c) || 0 }));
+  const cats = ctx.site.categories.map(c => ({ v: c, l: ctx.catLabel(c), n: catCounts.get(c) || 0 }));
   const brands = uniq(p => [p.brand]).map(([v, n]) => ({ v, l: v, n }));
   const cpus = uniq(p => [p.cpuFamily], PL).map(([v, n]) => ({ v, l: v, n }));
   const rams = uniq(p => [...new Set(p.versions.map(v => v.ram))], PL).sort((a, b) => b[0] - a[0]).map(([v, n]) => ({ v: String(v), l: ctx.lang === 'ar' ? `${v} جيجا` : `${v}GB`, n }));
@@ -544,10 +556,10 @@ function category(ctx, cat) {
   const listing = groups.length
     ? groups.map(g => { const items = P.filter(p => p.group === g.id); return items.length ? `<section class="sec2"><div class="sec-head"><h2>${esc(ctx.pick(g.name))}</h2></div>${g.note ? `<p class="grp-note">${esc(ctx.pick(g.note))}</p>` : ''}${grid(items)}</section>` : ''; }).join('')
     : `<section class="sec2">${grid(P)}</section>`;
-  const body = `${innerHero(ctx, cat === 'accessories' ? 'accessories' : 'products', t.cats[cat], cp.h1a, cp.h1b, cp.p)}
+  const body = `${innerHero(ctx, cat === 'accessories' ? 'accessories' : 'products', ctx.catLabel(cat), cp.h1a, cp.h1b, cp.p)}
 <div class="container">
 ${listing}
-${others.length ? `<div class="filters-row">${others.map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`).join('')}</div>` : ''}
+${others.length ? `<div class="filters-row">${others.map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${ctx.catLabel(c)} <span class="n">${catCount(ctx, c)}</span></a>`).join('')}</div>` : ''}
 ${artsBlock(ctx, cat)}
 ${ctaStrip(ctx)}
 </div>`;
@@ -557,7 +569,7 @@ ${ctaStrip(ctx)}
       '@type': 'ItemList', numberOfItems: P.length,
       itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: ctx.siteUrl ? ctx.siteUrl + ctx.langPath('/product/' + p.slug) : undefined }))
     }
-  }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: t.cats[cat], path: '/' + cat }])];
+  }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: ctx.catLabel(cat), path: '/' + cat }])];
   return layout(ctx, { title: cp.title, desc: cp.desc, path: '/' + cat, cur: cat === 'accessories' ? 'accessories' : 'products', ...preloadFirst(ctx, P[0]), ld }, body);
 }
 
@@ -681,7 +693,7 @@ ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir=
 <div class="thumbs">${galleryImgs.map((im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-src="${ctx.asset(im.src)}" data-srcset="${imgSet(ctx, im)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`).join('')}</div>
 </div>
 <div class="pt">
-<span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
+<span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span>
 <h1>${esc(p.name)}</h1>
 <p class="p-sub">${esc(title)}</p>
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
@@ -734,7 +746,7 @@ ${readBlock(ctx, p)}</div>
 }
 
 function maintenance(ctx) {
-  const { t } = ctx, m = t.maint;
+  const { t } = ctx, m = ctx.maint();
   const svc = [[I.laptop, m.s1, m.s1s], [I.desktop, m.s2, m.s2s], [I.reset, m.s3, m.s3s], [I.bolt, m.s4, m.s4s]]
     .map(([ic, a, b]) => `<div class="svc"><span class="ic">${ic}</span><div><b>${a}</b><span>${b}</span></div></div>`).join('');
   const steps = [[m.st1, m.st1s], [m.st2, m.st2s], [m.st3, m.st3s], [m.st4, m.st4s]]

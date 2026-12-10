@@ -1,6 +1,7 @@
 'use strict';
 // Exports the whole site as plain HTML files into ./dist so it can be hosted on any static host
-// (Netlify, Cloudflare Pages, GitHub Pages, a shared hosting plan...). The /admin panel and click counter need the Node server.
+// (Netlify, Cloudflare Pages, GitHub Pages, a shared hosting plan...). The dashboard in /admin
+// is static too: it commits through the GitHub API, so no server is needed anywhere.
 //   SITE_URL=https://your-domain.com node scripts/build-static.js
 const fs = require('fs');
 const path = require('path');
@@ -10,7 +11,9 @@ const routes = require('../src/routes');
 const root = path.join(__dirname, '..'), dist = path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-fs.cpSync(path.join(root, 'public'), dist, { recursive: true, filter: s => !s.includes(path.join('public', 'admin')) });
+// public/admin is the dashboard. It ships as a plain static page: it talks to the GitHub API
+// directly and holds no data of its own, so there is nothing on the server side of it.
+fs.cpSync(path.join(root, 'public'), dist, { recursive: true });
 const site = store.site(), products = store.products(), articles = store.articles();
 const accessories = store.accessories();
 const siteUrl = process.env.SITE_URL || '';
@@ -64,4 +67,11 @@ fs.writeFileSync(path.join(dist, 'robots.txt'), routes.robots(siteUrl));
 if (siteUrl) fs.writeFileSync(path.join(dist, 'sitemap.xml'), routes.sitemap(siteUrl, products, site, articles, accessories, lastmod));
 fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), routes.manifest(site, siteUrl));
 fs.writeFileSync(path.join(dist, '_headers'), `/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=31536000, immutable\n/video/*\n  Cache-Control: public, max-age=31536000, immutable\n/css/*\n  Cache-Control: public, max-age=31536000\n/js/*\n  Cache-Control: public, max-age=31536000\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
+// The dashboard shows the site's current labels and page copy so he edits real text, not blanks.
+const T = require('../src/i18n');
+const defaults = {
+  cats: Object.keys(T.ar.cats).reduce((o, c) => { o[c] = { ar: T.ar.cats[c], en: T.en.cats[c] }; return o; }, {}),
+  maint: { ar: T.ar.maint, en: T.en.maint }
+};
+fs.writeFileSync(path.join(dist, 'admin', 'defaults.json'), JSON.stringify(defaults));
 console.log('Static site written to', dist);
