@@ -670,6 +670,60 @@ def finalize(prod, rec, match, variants, price):
     return prod
 
 
+# ---------------------------------------------------------------- claim checks
+# Descriptions come drafted by ChatGPT from the owner's notes, so every concrete claim is treated
+# as proposed, not verified. Anything his own data and photos do not support holds the product and
+# goes to one batch for review instead of publishing or asking one question at a time.
+PLATFORMS = {
+    'PlayStation': ['playstation', 'بلايستيشن', 'بلاى ستيشن'],
+    'PS2': ['ps2', 'ps 2'], 'PS3': ['ps3', 'ps 3'], 'PS4': ['ps4'], 'PS5': ['ps5'],
+    'Xbox': ['xbox', 'إكس بوكس'], 'Switch': ['switch', 'سويتش'],
+    'Android': ['android', 'أندرويد'], 'iOS': ['ios', 'iphone', 'آيفون'],
+}
+NEVER = [('ضمان', 'warranty'), ('شبكات', 'networks'), ('متوفر', 'availability'),
+         ('متوفرة', 'availability'), ('الكمية محدودة', 'scarcity'), ('آخر قطعة', 'scarcity'),
+         ('مضمون', 'guarantee')]
+STYLE = [('أفضل', 'superlative'), ('الأقوى', 'superlative'), ('أرخص', 'superlative'),
+         ('أصلي', 'authenticity claim'), ('100%', 'absolute claim'), ('١٠٠٪', 'absolute claim')]
+
+
+def claims_check(prod, price, variants, specs):
+    """-> (blocking claims, notes). Blocking ones hold the product."""
+    block, notes = [], []
+    text = ' '.join([prod['short']['ar']] + [i['t'] for sec in prod['long']['ar'] for i in sec['items']])
+    low = text.lower()
+    known = set()
+    if price:
+        known.add(int(price))
+    for v in variants:
+        if v.get('price'):
+            known.add(int(v['price']))
+    for m in re.finditer(r'(\d[\d,\.]*)\s*(?:ج\.م|جنيه|جنية|EGP|LE)', text, re.I):
+        try:
+            n = int(re.sub(r'[,.]', '', m.group(1)))
+        except ValueError:
+            continue
+        if known and n not in known:
+            block.append('the description says %r but the price data says %s' % (
+                m.group(0).strip(), ' / '.join(str(k) for k in sorted(known))))
+    if prod['condition'] == 'used' and re.search(r'جديد|زيرو', text):
+        block.append('the description says new, this product is used')
+    if prod['condition'] == 'new' and re.search(r'مستعمل|استعمال', text):
+        block.append('the description says used, this product is new')
+    hay = ' '.join([prod['name']] + [x['k']['ar'] + ' ' + x['v']['ar'] + ' ' + x['v']['en'] for x in specs] +
+                   ((prod.get('chips') or {}).get('ar') or [])).lower()
+    for plat, words in PLATFORMS.items():
+        if any(w in low for w in words) and not any(w in hay for w in words):
+            block.append('the description claims %s, his specs and photos do not show it' % plat)
+    for word, why in NEVER:
+        if word in text:
+            block.append('the description mentions %s (%s) - we never say that' % (why, word))
+    for word, why in STYLE:
+        if word in text:
+            notes.append('%s (%s)' % (why, word))
+    return block, notes
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
@@ -679,6 +733,8 @@ def main():
     ap.add_argument('--data', default=None, help='data folder (default <dir>/data)')
     ap.add_argument('--accept', action='store_true', help='write data and images')
     ap.add_argument('--report', default=None, help='write a JSON report here')
+    ap.add_argument('--new-only', action='store_true',
+                    help='hold any product that already exists live and report the conflict instead of touching it')
     args = ap.parse_args()
 
     txt = os.path.join(args.dir, 'saleh_products.txt')
@@ -744,6 +800,21 @@ def main():
             print('  live: NEW')
         if variants:
             print('  versions: %s' % ', '.join('%s%s' % (v['label'], (' = %s' % v['price']) if v.get('price') else '') for v in variants))
+        row['held'] = []
+        if args.new_only and match:
+            row['held'].append('already live as %s - left exactly as it is, nothing written' % match['slug'])
+            print('  CONFLICT: %s exists live, held for review' % match['slug'])
+        claims, notes = claims_check(prod, price, variants, prod['specs'])
+        row['claims'], row['notes'] = claims, notes
+        for c in claims:
+            row['held'].append(c)
+            print('  HOLD: %s' % c)
+        for n in notes:
+            print('  note: %s' % n)
+        if row['held']:
+            report['products'].append(row)
+            fatal = True
+            continue
         for i, f in enumerate(photos):
             rgba, meta = cut_out(os.path.join(assets, f))
             tok = view_token(f)
