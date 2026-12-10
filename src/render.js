@@ -115,7 +115,7 @@ function head(ctx, o) {
   // and it is the font whose swap moves the hero. Tajawal is the small UI text and can arrive after
   // the first paint without anything jumping.
   const fonts = lang === 'ar'
-    ? ['cairo-arabic', 'cairo-latin']
+    ? ['cairo-arabic', 'cairo-latin', 'tajawal-arabic-400']
     : ['cairo-latin'];
   return `<head>
 <meta charset="utf-8">
