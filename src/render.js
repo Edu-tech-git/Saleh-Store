@@ -22,6 +22,11 @@ function soloOrRail(ctx, items, lvl = 3) {
   const cards = items.map((p, i) => productCard(ctx, p, i, lvl, RAIL_SIZES)).join('');
   return items.length === 1 ? `<div class="solo">${cards}</div>` : rail(ctx, cards);
 }
+function preloadFirst(ctx, first, sizes = GRID_SIZES) {
+  const im = first && first.images && first.images[0];
+  if (!im) return { preloadImg: '' };
+  return { preloadImg: im.thumb || im.src, preloadSrcset: imgSet(ctx, im), preloadSizes: sizes };
+}
 const imgSet = (ctx, im) => (im.thumb
   ? `${ctx.asset(im.thumb)} 600w, ${ctx.asset(im.src.replace(/\.webp$/, '-800.webp'))} 800w, ${ctx.asset(im.src)} 1200w`
   : `${ctx.asset(im.src)} 1200w`);
@@ -156,7 +161,7 @@ ${ctx.siteUrl ? `<meta name="twitter:image" content="${esc(ctx.siteUrl + og)}">`
 ${o.splash ? `<script src="${ctx.asset('/js/intro.js')}?v=${ctx.v}"></script>` : ''}
 ${fonts.map(f => `<link rel="preload" href="${ctx.asset('/fonts/' + f + '.woff2')}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${ctx.asset('/css/style.css')}?v=${ctx.v}">
-${o.preloadImg ? `<link rel="preload" as="image" href="${ctx.asset(o.preloadImg)}" fetchpriority="high">` : ''}
+${o.preloadImg ? `<link rel="preload" as="image" href="${ctx.asset(o.preloadImg)}"${o.preloadSrcset ? ` imagesrcset="${o.preloadSrcset}" imagesizes="${o.preloadSizes}"` : ''} fetchpriority="high">` : ''}
 ${(o.ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>`;
 }
@@ -451,7 +456,7 @@ ${ctaStrip(ctx)}
 </div></div></div>
 <script type="application/json" id="catalog">${JSON.stringify(catalog).replace(/</g, '\\u003c')}</script>
 <script>${PRE_FILTER}</script>`;
-  return layout(ctx, { title: tp.title, desc: tp.desc, path: '/products', cur: 'products', script: '/js/listing.js', preloadImg: '/img/poster-hero.webp', ld: [orgLd(ctx)] }, body);
+  return layout(ctx, { title: tp.title, desc: tp.desc, path: '/products', cur: 'products', script: '/js/listing.js', ...preloadFirst(ctx, P[0]), ld: [orgLd(ctx)] }, body);
 }
 
 // One page per category that has something in it. The page is written out on the server so a
@@ -496,7 +501,7 @@ ${ctaStrip(ctx)}
     mainEntity: { '@type': 'ItemList', numberOfItems: ctx.accessories.length,
       itemListElement: ctx.accessories.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: ctx.pick(x.name), url: ctx.siteUrl ? ctx.siteUrl + ctx.langPath('/' + x.slug) : undefined })) }
   }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: a.crumb, path: '/accessories' }])];
-  return layout(ctx, { title: a.title, desc: a.desc, path: '/accessories', cur: 'products', preloadImg: '/img/poster-hero.webp', ld }, body);
+  return layout(ctx, { title: a.title, desc: a.desc, path: '/accessories', cur: 'products', ...preloadFirst(ctx, (byType(first)[0]) || P[0]), ld }, body);
 }
 
 function accessoryPage(ctx, acc, P = []) {
@@ -553,7 +558,7 @@ ${ctaStrip(ctx)}
       itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: ctx.siteUrl ? ctx.siteUrl + ctx.langPath('/product/' + p.slug) : undefined }))
     }
   }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: t.cats[cat], path: '/' + cat }])];
-  return layout(ctx, { title: cp.title, desc: cp.desc, path: '/' + cat, cur: cat === 'accessories' ? 'accessories' : 'products', preloadImg: '/img/poster-hero.webp', ld }, body);
+  return layout(ctx, { title: cp.title, desc: cp.desc, path: '/' + cat, cur: cat === 'accessories' ? 'accessories' : 'products', ...preloadFirst(ctx, P[0]), ld }, body);
 }
 
 // ----- articles -----
@@ -743,7 +748,7 @@ function maintenance(ctx) {
 <section class="redcta"><h3>${m.ctaH}</h3><p>${m.ctaP}</p><a class="btn btn-main js-wa" href="${esc(ctx.waService(m.msg))}" rel="noopener" data-track="maintenance">${I.wa}${m.ctaBtn}</a></section>
 </div>`;
   const ld = [orgLd(ctx), { '@context': 'https://schema.org', '@type': 'Service', name: m.h1a + ' ' + m.h1b, provider: { '@type': 'Organization', name: ctx.pick(ctx.site.name) } }];
-  return layout(ctx, { title: m.title, desc: m.desc, path: '/maintenance', cur: 'maintenance', preloadImg: '/img/poster-hero.webp', ld }, body);
+  return layout(ctx, { title: m.title, desc: m.desc, path: '/maintenance', cur: 'maintenance', ld }, body);
 }
 
 function contact(ctx) {
@@ -764,7 +769,7 @@ ${card('wa', I.wa, c.service, ctx.phone('service').display, ctx.waService(c.serv
 <a class="c-card" href="mailto:${esc(site.email)}"><span class="ic mail">${I.mail}</span><div><b>${c.mail}</b><span class="ltr">${esc(site.email)}</span></div></a>
 ${site.facebook ? `<a class="c-card" href="${esc(site.facebook)}" rel="noopener"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span class="ltr">Facebook</span></div></a>` : `<div class="c-card off"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span>${c.fbSoon}</span></div></div>`}
 </div></div>`;
-  return layout(ctx, { title: c.title, desc: c.desc, path: '/contact', cur: 'contact', preloadImg: '/img/poster-hero.webp', ld: [orgLd(ctx)] }, body);
+  return layout(ctx, { title: c.title, desc: c.desc, path: '/contact', cur: 'contact', ld: [orgLd(ctx)] }, body);
 }
 
 function notFound(ctx) {
