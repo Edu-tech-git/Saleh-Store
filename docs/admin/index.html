@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم | الصالح للكمبيوتر</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="admin.css"></head>
+<body>
+
+<!-- البوابة: كلمة سر واحدة. دي مجرد سدّ للطريق، مش حماية. القفل الحقيقي هو التوكن. -->
+<section id="gate" class="pane">
+  <div class="box">
+    <h1>لوحة التحكم</h1>
+    <p class="note">ادخل كلمة السر.</p>
+    <p class="note small">كلمة السر دي باب بس، مش حماية: أي حد يفتح الصفحة يشوف الكود. اللي بيمنع أي تعديل على الموقع فعلاً هو التوكن اللي بيتحفظ في متصفحك، ومن غيره الصفحة مش بتقدر تغيّر حاجة.</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="pw" type="password" inputmode="text" placeholder="كلمة السر" autocomplete="current-password">
+      <button type="submit">دخول</button>
+    </form>
+    <p id="gateMsg" class="msg" role="status"></p>
+  </div>
+</section>
+
+<!-- التوكن: ده اللي بيفتح المخزن فعلاً. من غيره الصفحة مش بتقدر تقرا ولا تكتب حاجة. -->
+<section id="setup" class="pane" hidden>
+  <div class="box">
+    <h1>التوكن</h1>
+    <p class="note">الصفحة دي مش بتقدر تعمل حاجة من غير توكن جيت هاب. التوكن بيتحفظ في المتصفح ده بس، ومش بيتبعت لحد.</p>
+    <form id="tokForm" autocomplete="off">
+      <label>التوكن <input id="tok" type="password" dir="ltr" placeholder="github_pat_..." autocomplete="off"></label>
+      <label>تاريخ انتهاء التوكن <input id="tokExp" type="date" dir="ltr"></label>
+      <button type="submit">حفظ وفتح اللوحة</button>
+    </form>
+    <p id="tokMsg" class="msg" role="status"></p>
+  </div>
+</section>
+
+<!-- اللوحة -->
+<div id="app" hidden>
+  <header>
+    <b>لوحة التحكم</b>
+    <nav>
+      <button type="button" data-tab="products" class="on">المنتجات</button>
+      <button type="button" data-tab="articles">المقالات</button>
+      <button type="button" data-tab="cats">الأقسام</button>
+      <button type="button" data-tab="pages">الصفحات</button>
+      <button type="button" data-tab="history">السجل</button>
+      <button type="button" data-tab="settings">الإعدادات</button>
+    </nav>
+    <a href="../" target="_blank" rel="noopener">الموقع ↗</a>
+  </header>
+
+  <div id="warn" class="warn" hidden></div>
+
+  <main>
+    <section id="tab-products">
+      <div class="row">
+        <input id="q" type="search" placeholder="دوّر باسم المنتج">
+        <button type="button" id="add">+ منتج جديد</button>
+      </div>
+      <div id="list" class="list"></div>
+    </section>
+
+    <section id="tab-articles" hidden>
+      <div class="row"><button type="button" id="addArt">+ مقال جديد</button></div>
+      <div id="artList" class="list"></div>
+      <div id="artEditor" hidden>
+        <div class="ed-head"><h2 id="artTitle"></h2><button type="button" id="artClose" class="ghost">إغلاق</button></div>
+        <form id="artForm" autocomplete="off">
+          <div class="grid2">
+            <label>الرابط (إنجليزي، من غير مسافات) <input name="slug" dir="ltr"></label>
+            <label>التاريخ <input name="date" type="date" dir="ltr"></label>
+            <label>القسم <select name="cat"></select></label>
+            <label>ظاهر؟
+              <select name="published"><option value="true">ظاهر</option><option value="false">مسودة</option></select>
+            </label>
+          </div>
+          <label>العنوان (عربي) <input name="title_ar"></label>
+          <label>العنوان (إنجليزي) <input name="title_en" dir="ltr"></label>
+          <label>المقدمة القصيرة (عربي) <textarea name="excerpt_ar" rows="2"></textarea></label>
+          <label>المقدمة القصيرة (إنجليزي) <textarea name="excerpt_en" rows="2" dir="ltr"></textarea></label>
+          <label>النص (عربي) <textarea name="body_ar" rows="14"></textarea></label>
+          <label>النص (إنجليزي) <textarea name="body_en" rows="14" dir="ltr"></textarea></label>
+          <p class="note">في النص: سطر فاضي بين كل فقرة، وابدأ السطر بـ <code dir="ltr">## </code> لو عايز عنوان فرعي.</p>
+          <div class="row"><button type="submit">حفظ المقال</button><button type="button" id="artDel" class="danger">حذف المقال</button></div>
+          <p id="artMsg" class="msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-cats" hidden>
+      <div class="box">
+        <h2>الأقسام</h2>
+        <p class="note">الترتيب هنا هو ترتيب الأقسام في الموقع. الاسم اللي تكتبه هو اللي يظهر للزباين.</p>
+        <div id="catList"></div>
+      </div>
+      <div class="box">
+        <h2>أقسام الإكسسوارات</h2>
+        <p class="note">دي الفلاتر اللي تحت عنوان صفحة الإكسسوارات.</p>
+        <div id="subList"></div>
+        <button type="button" id="addSub" class="ghost">+ قسم إكسسوار</button>
+      </div>
+      <div class="row"><button type="button" id="saveCats">حفظ الأقسام</button></div>
+      <p id="catsMsg" class="msg" role="status"></p>
+    </section>
+
+    <section id="tab-pages" hidden>
+      <div class="box">
+        <h2>صفحة الصيانة</h2>
+        <p class="note">الكلام اللي في صفحة الصيانة. سيب أي خانة فاضية وهياخد النص الأصلي.</p>
+        <h3>عربي</h3>
+        <div id="mAr"></div>
+        <h3>إنجليزي</h3>
+        <div id="mEn"></div>
+        <button type="button" id="savePages">حفظ الصفحة</button>
+        <p id="pagesMsg" class="msg" role="status"></p>
+      </div>
+    </section>
+
+    <section id="tab-history" hidden>
+      <p class="note">كل حفظ هو تعديل واحد في المخزن. تقدر ترجع أي تعديل من هنا.</p>
+      <div id="history" class="list"></div>
+    </section>
+
+    <section id="tab-settings" hidden>
+      <div class="box">
+        <h2>التوكن</h2>
+        <p id="tokState" class="note"></p>
+        <button type="button" id="forget">امسح التوكن من المتصفح</button>
+      </div>
+      <div class="box">
+        <h2>كلمة السر</h2>
+        <p class="note">كلمة السر دي سدّ للطريق بس. أي حد يفتح الصفحة يشوف الكود، فمتعتمدش عليها. اللي بيمنع التعديل فعلاً هو التوكن.</p>
+      </div>
+    </section>
+
+    <!-- المحرر -->
+    <section id="editor" hidden>
+      <div class="ed-head"><h2 id="etitle"></h2><button type="button" id="close" class="ghost">إغلاق</button></div>
+      <form id="form" autocomplete="off">
+        <div class="grid2">
+          <label>الاسم <input name="name" dir="ltr"></label>
+          <label>الماركة <input name="brand" dir="ltr"></label>
+          <label>القسم
+            <select name="category"></select>
+          </label>
+          <label>القسم الفرعي (للإكسسوارات)
+            <select name="subcat"></select>
+          </label>
+          <label>السعر (ج.م) <input name="price" type="number" min="0" step="1" dir="ltr" placeholder="سيبها فاضية لو من غير سعر"></label>
+          <label>الحالة
+            <select name="condition"><option value="used">استعمال خارج</option><option value="new">جديد</option></select>
+          </label>
+          <label>ظاهر في الموقع؟
+            <select name="published"><option value="true">ظاهر</option><option value="false">مخفي</option></select>
+          </label>
+        </div>
+        <label>الوصف المختصر (عربي) <textarea name="short_ar" rows="3"></textarea></label>
+        <label>الوصف المختصر (إنجليزي) <textarea name="short_en" rows="3" dir="ltr"></textarea></label>
+        <details>
+          <summary>باقي البيانات (JSON) — للتفاصيل زي المقاسات والنسخ والأسئلة</summary>
+          <textarea id="json" dir="ltr" spellcheck="false" rows="18"></textarea>
+        </details>
+        <div class="row">
+          <button type="submit">حفظ</button>
+          <button type="button" id="del" class="danger">حذف المنتج</button>
+        </div>
+        <p id="fmsg" class="msg" role="status"></p>
+      </form>
+
+      <div class="box">
+        <h3>الصور</h3>
+        <p class="note">ارفع صورة جديدة للمنتج. بتروح للمخزن، والبناء بيعمل منها المقاسات لوحده.</p>
+        <input id="photo" type="file" accept="image/*">
+        <p id="pmsg" class="msg" role="status"></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- تأكيد الحذف: خطوة واحدة زيادة، عشان الغلطة على الموبايل -->
+<div id="modal" class="modal" hidden>
+  <div class="box">
+    <h2 id="mTitle"></h2>
+    <p id="mBody" class="note"></p>
+    <div class="row">
+      <button type="button" id="mYes" class="danger">احذف</button>
+      <button type="button" id="mNo" class="ghost">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body></html>
