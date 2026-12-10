@@ -1,0 +1,52 @@
+# saleh_products.example.txt
+# -----------------------------------------------------------------------------
+# مثال لشكل الملف. الملف الحقيقي اسمه saleh_products.txt في جذر الريبو.
+# This is the shape of the file. The real file is saleh_products.txt at the repo root.
+#
+# كل منتج بلوك لوحده، والبلوكس بتفصلها سطر فاضي أو سطر فيه ---
+# One block per product; separate blocks with a blank line or a --- line.
+#
+# الصور: assets/products/<slug>-1.jpg و <slug>-2.jpg ... والصورة رقم 1 هي اللي تظهر في الكارت.
+# Photos: assets/products/<slug>-1.jpg, <slug>-2.jpg ... photo 1 is the card image.
+# -----------------------------------------------------------------------------
+
+الاسم: GAMMA GT-202
+slug: gamma-gt-202
+السعر: 235
+الفئة: اكسسوارات
+المجموعة: wired
+الوصف القصير: جيم باد سلكي USB 2.0، Dual shock و12 زرار، للكمبيوتر واللابتوب.
+الوصف: |
+  جيم باد سلكي بوصلة USB 2.0
+  Dual shock و12 زرار
+  Digital و Analog mode
+  Plug and play، من غير تعريف
+المميزات: USB 2.0، Dual shock، 12 زرار، Plug and play
+المواصفات: |
+  Model = GAMMA GT-202
+  الوصلة | Connection = USB 2.0
+  الزراير | Buttons = 12
+  Mode = Digital و Analog
+  الاهتزاز | Vibration = Dual shock
+
+---
+
+name: Zero 2.4G Wireless 7-in-1
+slug: zero-7in1
+price: 650
+category: accessories
+group: wireless
+variants: أحمر، أبيض، أزرق
+short: دراع لاسلكي 2.4GHz بـ7 في 1، بيشتغل على PC وPS3 وAndroid.
+long: |
+  - وايرلس 2.4GHz
+  - 7 في 1
+  - موتورين اهتزاز
+  - PC و PS3 و Android
+name_en: Zero 2.4G Wireless 7-in-1 controller
+short_en: A 2.4GHz wireless 7-in-1 controller for PC, PS3 and Android.
+long_en: |
+  - 2.4GHz wireless
+  - 7-in-1
+  - Two vibration motors
+  - PC, PS3 and Android
