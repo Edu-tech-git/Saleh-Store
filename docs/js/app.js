@@ -22,7 +22,7 @@
   function kickAll() { vids.forEach(kick); }
   function attach(el) {
     if (el.__v || reduce) return; el.__v = 1;
-    var kind = el.getAttribute('data-vid'), big = window.innerWidth > 700 && !save && !slow;
+    var kind = el.getAttribute('data-vid'), big = window.innerWidth > 900 && !save && !slow;
     var base = BASE + '/video/' + (kind === 'hero' ? 'hero' : 'flame') + '-' + (big ? 'lg' : 'sm') + '.mp4';
     var v = d.createElement('video');
     v.className = 'bgvid'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
