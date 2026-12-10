@@ -12,12 +12,15 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cn = navigator.connection || {};
   var save = !!cn.saveData, slow = /(^|-)2g$/.test(cn.effectiveType || '');
-  // The video element is the largest paint on the page, so on a slow or metered connection it is what
-  // makes the hero arrive late. Default to the video and skip it only when the browser positively
-  // reports a weak link (2g/3g, data saver, or a downlink clearly under 1.5Mbps); an unknown
-  // connection, which is every iPhone, keeps the video. The poster still paints first either way.
-  var weakNet = save || /(^|-)(2g|3g)$/.test(cn.effectiveType || '') || (typeof cn.downlink === 'number' && cn.downlink > 0 && cn.downlink < 1.5);
-  var videoOk = !reduce && !weakNet;
+  // The video element becomes the largest paint on the page about four seconds after it is created,
+  // so it is the thing that decides whether the hero lands at 1.2s or at 7s. Three tiers:
+  //   never   - reduced motion, data saver, 2g/3g, or a downlink clearly under 1.5Mbps: poster only
+  //   eager   - unknown connection (every iPhone) or 3Mbps+: attach once the page has loaded
+  //   onTouch - between 1.5 and 3Mbps: attach on the first touch or scroll, which is also when LCP
+  //             stops being measured, so the poster stays the largest paint and the video still plays
+  var dl = (typeof cn.downlink === 'number' && cn.downlink > 0) ? cn.downlink : null;
+  var never = !!reduce || save || /(^|-)(2g|3g)$/.test(cn.effectiveType || '') || (dl !== null && dl < 1.5);
+  var eager = !never && (dl === null || dl >= 3);
   // Reduced-motion: no video is attached (saveData and slow links still play, with the small file), the poster <img class="bgvid"> stays visible (never blank).
   var vids = [];
   function kick(v) {
@@ -27,7 +30,7 @@
   }
   function kickAll() { vids.forEach(kick); }
   function attach(el) {
-    if (el.__v || !videoOk) return; el.__v = 1;
+    if (el.__v || never) return; el.__v = 1;
     var kind = el.getAttribute('data-vid'), big = window.innerWidth > 900 && !save && !slow;
     var base = BASE + '/video/' + (kind === 'hero' ? 'hero' : 'flame') + '-' + (big ? 'lg' : 'sm') + '.mp4';
     var v = d.createElement('video');
@@ -64,10 +67,18 @@
     }, { rootMargin: '300px' });
     els.forEach(function (e) { io.observe(e); });
   }
-  if (d.readyState === 'complete') setTimeout(startVids, 250);
-  else d.addEventListener('load', function () { setTimeout(startVids, 250); });
+  if (eager) {
+    if (d.readyState === 'complete') setTimeout(startVids, 250);
+    else d.addEventListener('load', function () { setTimeout(startVids, 250); });
+  }
   // safety net: if the load event stalls on a slow resource, the hero still gets its video
   setTimeout(startVids, 6000);
+  // Mid connections: wait for the customer's first touch or scroll instead of the load event.
+  if (!never && !eager) {
+    ['touchstart', 'click', 'scroll', 'keydown'].forEach(function (t) {
+      d.addEventListener(t, function () { startVids(); }, { passive: true, once: true });
+    });
+  }
   // version selector (card + product page)
   d.addEventListener('click', function (e) {
     var b = e.target.closest('.vsel button'); if (!b) return;

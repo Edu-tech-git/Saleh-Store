@@ -111,9 +111,12 @@ function head(ctx, o) {
     : '';
   // Preload only the faces used above the fold: Cairo carries body + h1/h2 (primary), Tajawal the
   // small UI text that shows in the first screen (hero stats, category labels/counts).
+  // Only the faces the first screen actually draws: Cairo carries the headline and the body copy,
+  // and it is the font whose swap moves the hero. Tajawal is the small UI text and can arrive after
+  // the first paint without anything jumping.
   const fonts = lang === 'ar'
-    ? ['cairo-arabic', 'cairo-latin', 'tajawal-arabic-400', 'tajawal-arabic-500', 'tajawal-arabic-700']
-    : ['cairo-latin', 'tajawal-latin-400', 'tajawal-latin-500', 'tajawal-latin-700'];
+    ? ['cairo-arabic', 'cairo-latin']
+    : ['cairo-latin'];
   return `<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
