@@ -239,6 +239,9 @@ def parse_price(raw):
     if re.search(r'من|إلى|الي|تبدأ|starting|from', t):
         return None, 'price has "from/to" wording (%r) - needs one number' % raw
     v = float(nums[0])
+    if v == 0:
+        # the guide's own example used 0000 as a placeholder; a zero is never a real price
+        return None, 'a price of 0 is treated as "no price" - leave the price line out instead'
     return (int(v) if v == int(v) else v), None
 
 
