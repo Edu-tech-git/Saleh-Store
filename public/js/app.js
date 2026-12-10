@@ -72,7 +72,9 @@
     else d.addEventListener('load', function () { setTimeout(startVids, 250); });
   }
   // safety net: if the load event stalls on a slow resource, the hero still gets its video
-  setTimeout(startVids, 6000);
+  // Safety net for the eager tier only: on a mid connection the whole point is to wait for a touch,
+  // so a timer that attaches anyway would put the video back in the LCP window.
+  if (eager) setTimeout(startVids, 6000);
   // Mid connections: wait for the customer's first touch or scroll instead of the load event.
   if (!never && !eager) {
     ['touchstart', 'click', 'scroll', 'keydown'].forEach(function (t) {
