@@ -469,6 +469,8 @@ html.app-intro #intro{display:flex}
   .cat b{font-size:14px}
   .cat span{font-size:11px}
 }
+.f-pill.nav{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700}
+.f-pill.nav .n{color:var(--muted);font-weight:600}
 .rail-wrap{position:relative}
 .rail{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 0 12px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}

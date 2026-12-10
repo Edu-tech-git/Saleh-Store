@@ -293,7 +293,8 @@ function priceOf(ctx, p) {
   const lo = vp.length ? Math.min.apply(null, vp) : null;
   const hi = vp.length ? Math.max.apply(null, vp) : null;
   const base = p.price || lo;
-  if (!base) return { main: tp.price, hint: tp.priceHint, short: tp.price, multi: false };
+  // No price: one line only. The hint repeats the same sentence as the main line otherwise.
+  if (!base) return { main: tp.price, hint: '', short: tp.price, multi: false };
   const fmt = n => (ctx.lang === 'ar' ? `${Number(n).toLocaleString('en-US')} ج.م` : `EGP ${Number(n).toLocaleString('en-US')}`);
   const multi = !!(lo && hi && hi > lo);
   const from = multi ? (tp.priceFrom || '') : '';
@@ -358,8 +359,10 @@ function home(ctx) {
     const sub = n ? `${n} ${n === 1 ? t.count1 : t.countN}` : t.soon;
     return `<a class="cat" href="${ctx.catLink(c)}"><span class="ic">${CAT_ICON[c]}</span><b>${t.cats[c]}</b><span>${sub}</span></a>`;
   }).join('') + '';
-  const pills = [`<a class="f-pill on" href="${ctx.url('/products')}">${h.all} <span class="n">${ctx.products.length}</span></a>`]
-    .concat(cats.filter(c => catCount(ctx, c)).map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`)).join('');
+  // These are links to other pages, not filters for the row below, so they are drawn as links: no
+  // filled "selected" chip, because nothing is selected here.
+  const pills = [`<a class="f-pill nav" href="${ctx.url('/products')}">${h.all} <span class="n">${ctx.products.length}</span></a>`]
+    .concat(cats.filter(c => catCount(ctx, c)).map(c => `<a class="f-pill nav" href="${ctx.catLink(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`)).join('');
   const hero = mediaHero(ctx, 'flame', 'hero', `<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
 <p>${h.p}</p>
