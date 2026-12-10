@@ -114,8 +114,10 @@ function head(ctx, o) {
   // Only the faces the first screen actually draws: Cairo carries the headline and the body copy,
   // and it is the font whose swap moves the hero. Tajawal is the small UI text and can arrive after
   // the first paint without anything jumping.
+  // cairo-arabic is inlined in the stylesheet as base64: it is the face the hero is set in, and a
+  // separate request for it loses the race with first paint often enough to move the page.
   const fonts = lang === 'ar'
-    ? ['cairo-arabic', 'cairo-latin', 'tajawal-arabic-400']
+    ? ['cairo-latin', 'tajawal-arabic-400']
     : ['cairo-latin'];
   return `<head>
 <meta charset="utf-8">
