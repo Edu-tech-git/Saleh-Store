@@ -627,7 +627,8 @@
    }
   ],
   "group": "wired",
-  "condition": "new"
+  "condition": "new",
+  "subcat": "gamepads"
  },
  {
   "id": "cougar-2082",
@@ -1006,7 +1007,8 @@
    "en": "Choose the colour"
   },
   "group": "wired",
-  "condition": "new"
+  "condition": "new",
+  "subcat": "gamepads"
  },
  {
   "id": "point-pt600d",
@@ -1360,7 +1362,8 @@
    }
   ],
   "group": "wired",
-  "condition": "new"
+  "condition": "new",
+  "subcat": "gamepads"
  },
  {
   "id": "point-p202",
@@ -1640,7 +1643,8 @@
    }
   ],
   "group": "playstation",
-  "condition": "new"
+  "condition": "new",
+  "subcat": "gamepads"
  },
  {
   "id": "cougar-doubleshock-3",
@@ -1876,7 +1880,8 @@
    }
   ],
   "group": "playstation",
-  "condition": "new"
+  "condition": "new",
+  "subcat": "gamepads"
  },
  {
   "id": "zero-7in1",
@@ -2147,6 +2152,7 @@
   "line": {
    "ar": "وايرلس 2.4GHz · Digital و Analog · 2 موتور اهتزاز",
    "en": "2.4GHz wireless · digital and analog · two vibration motors"
-  }
+  },
+  "subcat": "gamepads"
  }
 ]

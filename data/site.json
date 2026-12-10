@@ -79,5 +79,49 @@
     }
    }
   ]
- }
+ },
+ "accessoryTypes": [
+  {
+   "id": "gamepads",
+   "name": {
+    "ar": "دراعات",
+    "en": "Gamepads"
+   }
+  },
+  {
+   "id": "mice",
+   "name": {
+    "ar": "ماوسات",
+    "en": "Mice"
+   }
+  },
+  {
+   "id": "keyboards",
+   "name": {
+    "ar": "كيبوردز",
+    "en": "Keyboards"
+   }
+  },
+  {
+   "id": "headphones",
+   "name": {
+    "ar": "هيدفونز",
+    "en": "Headphones"
+   }
+  },
+  {
+   "id": "mousepads",
+   "name": {
+    "ar": "ماوس باد",
+    "en": "Mouse pads"
+   }
+  },
+  {
+   "id": "cables",
+   "name": {
+    "ar": "كابلات",
+    "en": "Cables"
+   }
+  }
+ ]
 }

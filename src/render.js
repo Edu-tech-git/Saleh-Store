@@ -17,6 +17,11 @@ function rail(ctx, inner) {
 <button type="button" class="rail-btn prev" aria-label="${esc(ctx.t.product.prev)}">${I.right}</button>
 <button type="button" class="rail-btn next" aria-label="${esc(ctx.t.product.next)}">${I.left}</button></div>`;
 }
+// One product is not a carousel: it sits alone, centred. Two or more become the horizontal slider.
+function soloOrRail(ctx, items, lvl = 3) {
+  const cards = items.map((p, i) => productCard(ctx, p, i, lvl, RAIL_SIZES)).join('');
+  return items.length === 1 ? `<div class="solo">${cards}</div>` : rail(ctx, cards);
+}
 const imgSet = (ctx, im) => (im.thumb
   ? `${ctx.asset(im.thumb)} 600w, ${ctx.asset(im.src.replace(/\.webp$/, '-800.webp'))} 800w, ${ctx.asset(im.src)} 1200w`
   : `${ctx.asset(im.src)} 1200w`);
@@ -359,10 +364,6 @@ function home(ctx) {
     const sub = n ? `${n} ${n === 1 ? t.count1 : t.countN}` : t.soon;
     return `<a class="cat" href="${ctx.catLink(c)}"><span class="ic">${CAT_ICON[c]}</span><b>${t.cats[c]}</b><span>${sub}</span></a>`;
   }).join('') + '';
-  // These are links to other pages, not filters for the row below, so they are drawn as links: no
-  // filled "selected" chip, because nothing is selected here.
-  const pills = [`<a class="f-pill nav" href="${ctx.url('/products')}">${h.all} <span class="n">${ctx.products.length}</span></a>`]
-    .concat(cats.filter(c => catCount(ctx, c)).map(c => `<a class="f-pill nav" href="${ctx.catLink(c)}">${t.cats[c]} <span class="n">${catCount(ctx, c)}</span></a>`)).join('');
   const hero = mediaHero(ctx, 'flame', 'hero', `<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
 <p>${h.p}</p>
@@ -372,9 +373,11 @@ function home(ctx) {
   const body = `${hero}
 <section class="section"><div class="container">
 <div class="cats">${catCards}</div></div></section>
-<section class="section"><div class="container">
-<div class="filters-row">${pills}</div>
-${rail(ctx, ctx.products.map((p, i) => productCard(ctx, p, i, 3, RAIL_SIZES)).join(''))}</div></section>
+${cats.map(c => {
+    const items = ctx.products.filter(p => p.category === c);
+    if (!items.length) return '';
+    return `<section class="section"><div class="container"><h2 class="rail-h">${t.cats[c]}</h2>${soloOrRail(ctx, items)}</div></section>`;
+  }).join('')}
 <div class="container"><section class="services"><h2>${h.srvH}</h2><p>${h.srvP}</p><div class="srv-list">
 <div class="srv"><span class="ic">${I.wrench}</span><div><b>${h.srv1}</b><span>${h.srv1s}</span></div></div>
 <div class="srv"><span class="ic">${I.cart}</span><div><b>${h.srv2}</b><span>${h.srv2s}</span></div></div></div></section>
@@ -389,7 +392,7 @@ function ctaStrip(ctx) {
 }
 
 function innerHero(ctx, cur, crumb, h1a, h1b, p) {
-  return mediaHero(ctx, 'hero', 'ihero', `<div class="container"><div class="crumbs"><a href="${ctx.url('/')}">${ctx.t.nav.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${crumb}</b></div><h1>${h1a}<br><span class="hl">${h1b}</span></h1><p>${p}</p></div>`, '/img/poster-hero.webp', false).replace(' loading="lazy"', ' fetchpriority="high"');
+  return mediaHero(ctx, 'hero', 'ihero', `<div class="container"><div class="crumbs"><a href="${ctx.url('/')}">${ctx.t.nav.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${crumb}</b></div><h1>${h1a}${h1b ? `<br><span class="hl">${h1b}</span>` : ''}</h1><p>${p}</p></div>`, '/img/poster-hero.webp', false).replace(' loading="lazy"', ' fetchpriority="high"');
 }
 
 function facet(title, name, opts) {
@@ -465,10 +468,26 @@ ${a.thumb ? `<span class="acc-pic"><img src="${ctx.asset(a.thumb)}" width="600" 
 
 function accessories(ctx) {
   const { t } = ctx, a = t.acc;
-  const body = `${innerHero(ctx, 'products', t.nav.products, a.h1a, a.h1b, a.p)}
+  const types = ctx.site.accessoryTypes || [];
+  const P = ctx.products.filter(p => p.category === 'accessories');
+  const byType = id => P.filter(p => (p.subcat || '') === id);
+  const first = (types.find(x => byType(x.id).length) || types[0] || {}).id;
+  const chips = types.map(x => {
+    const n = byType(x.id).length;
+    return `<button type="button" class="f-pill acc-chip${x.id === first ? ' on' : ''}" data-acc="${esc(x.id)}" aria-pressed="${x.id === first}">${esc(ctx.pick(x.name))} <span class="n">${n}</span></button>`;
+  }).join('');
+  const sections = types.map(x => {
+    const items = byType(x.id);
+    const inner = items.length
+      ? soloOrRail(ctx, items)
+      : `<p class="acc-empty">${a.typeEmpty}</p>`;
+    return `<section class="acc-sec" data-acc-sec="${esc(x.id)}"${x.id === first ? '' : ' hidden'}>${inner}</section>`;
+  }).join('');
+  const body = `${innerHero(ctx, 'products', t.nav.accessories, a.h1a, a.h1b, a.p)}
 <div class="container">
 <section class="sec2">
-<div class="acc-grid">${ctx.accessories.map(x => accTile(ctx, x)).join('')}</div>
+<div class="filters-row acc-filters" role="group" aria-label="${esc(a.listH)}">${chips}</div>
+${sections}
 <p class="acc-note">${a.note}</p></section>
 ${ctaStrip(ctx)}
 </div>`;

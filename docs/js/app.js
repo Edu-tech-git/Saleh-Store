@@ -166,3 +166,24 @@
   window.addEventListener('load', function () { setTimeout(state, 400); });
   if (d.readyState !== 'loading') state(); else d.addEventListener('DOMContentLoaded', state);
 })();
+
+// Accessories sub-category chips: show the chosen section, hide the rest. No navigation, no library.
+(function () {
+  var d = document;
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.acc-chip') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-acc');
+    var all = d.querySelectorAll('.acc-chip');
+    for (var i = 0; i < all.length; i++) {
+      var on = all[i] === b;
+      all[i].classList.toggle('on', on);
+      all[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var secs = d.querySelectorAll('[data-acc-sec]');
+    for (var j = 0; j < secs.length; j++) {
+      if (secs[j].getAttribute('data-acc-sec') === id) secs[j].removeAttribute('hidden');
+      else secs[j].setAttribute('hidden', '');
+    }
+  });
+})();

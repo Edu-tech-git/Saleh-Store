@@ -27,6 +27,8 @@ function render(pathname, site, products, opts) {
   if (p === '/products') return { status: 200, html: R.listing(ctx) };
   if (p === '/maintenance') return { status: 200, html: R.maintenance(ctx) };
   if (p === '/contact') return { status: 200, html: R.contact(ctx) };
+  // /accessories is its own hub: one H1, the six sub-categories as filters, the filtered set below.
+  if (p === '/accessories') return { status: 200, html: R.accessories(ctx) };
   const slug = p.slice(1);
   if (/^[a-z0-9-]+$/.test(slug) && catSlugs(site, products, opts.accessories).indexOf(slug) > -1) {
     return { status: 200, html: R.category(ctx, slug) };
