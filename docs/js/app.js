@@ -12,6 +12,11 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cn = navigator.connection || {};
   var save = !!cn.saveData, slow = /(^|-)2g$/.test(cn.effectiveType || '');
+  // The video element is the largest paint on the page, so on a slow or metered connection it is what
+  // makes the hero arrive late. Those visits keep the still poster (the same frame); the video is
+  // only created when the browser itself reports a fast, unmetered connection. Unknown stays still.
+  var fastNet = !save && cn.effectiveType === '4g' && (typeof cn.downlink !== 'number' || cn.downlink >= 3) && (typeof cn.rtt !== 'number' || cn.rtt <= 200);
+  var videoOk = !reduce && fastNet;
   // Reduced-motion: no video is attached (saveData and slow links still play, with the small file), the poster <img class="bgvid"> stays visible (never blank).
   var vids = [];
   function kick(v) {
@@ -21,7 +26,7 @@
   }
   function kickAll() { vids.forEach(kick); }
   function attach(el) {
-    if (el.__v || reduce) return; el.__v = 1;
+    if (el.__v || !videoOk) return; el.__v = 1;
     var kind = el.getAttribute('data-vid'), big = window.innerWidth > 900 && !save && !slow;
     var base = BASE + '/video/' + (kind === 'hero' ? 'hero' : 'flame') + '-' + (big ? 'lg' : 'sm') + '.mp4';
     var v = d.createElement('video');
