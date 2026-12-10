@@ -640,6 +640,9 @@ def main():
             fatal = True
             continue
         row['warnings'].extend(warn)
+        # English is written from his Arabic and goes to the owner for review before it publishes,
+        # so a product whose EN copy is still to be written is flagged, never filled silently.
+        row['needs_en'] = not (prod['short']['en'] and prod['long']['en'])
         row['slug'] = prod['slug']
         row['price'] = prod.get('price')
         row['live'] = None
@@ -688,6 +691,9 @@ def main():
             row['warnings'].append('held back: not every photo passed the cut check')
             fatal = True
         report['products'].append(row)
+    en_todo = [r['slug'] for r in report['products'] if r.get('needs_en')]
+    if en_todo:
+        print('\nEN copy still to be written and sent for review: %s' % ', '.join(en_todo))
     orphans = [f for f in files if f not in used]
     if orphans:
         report['orphans'] = orphans
