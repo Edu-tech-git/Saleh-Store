@@ -6,6 +6,17 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const jsonAttr = o => esc(JSON.stringify(o));
 // Every gallery photo ships the same width ladder. Switching the main photo has to swap srcset as
 // well as src: when only src changes the browser keeps painting the old srcset candidate.
+// The rail card is narrower than a full-width grid card, so the phone asks for an image that fits
+// the slot instead of a full-width one.
+const RAIL_SIZES = '(min-width:768px) 340px, 78vw';
+const GRID_SIZES = '(min-width:1024px) 380px, (min-width:768px) 45vw, 92vw';
+// Horizontal product rail: native sideways scroll (swipe on a phone) plus arrow buttons that only
+// show on a wide screen, where there is no finger to swipe with. No carousel library.
+function rail(ctx, inner) {
+  return `<div class="rail-wrap"><div class="rail" data-rail>${inner}</div>
+<button type="button" class="rail-btn prev" aria-label="${esc(ctx.t.product.prev)}">${I.right}</button>
+<button type="button" class="rail-btn next" aria-label="${esc(ctx.t.product.next)}">${I.left}</button></div>`;
+}
 const imgSet = (ctx, im) => (im.thumb ? `${ctx.asset(im.thumb)} 600w, ${ctx.asset(im.src)} 1200w` : `${ctx.asset(im.src)} 1200w`);
 
 const I = {
@@ -309,13 +320,13 @@ function badges(ctx, p) {
   return `<span class="p-cond">${p && p.condition === 'new' ? ctx.t.product.condNew : ctx.t.product.cond}</span>`;
 }
 
-function productCard(ctx, p, i, lvl = 3) {
+function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES) {
   const t = ctx.t, tp = t.product;
   const v = p.versions[0];
   const img = p.images[0];
   const href = ctx.url('/product/' + p.slug);
   return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}">
-<a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="(min-width:1024px) 380px, (min-width:768px) 45vw, 92vw" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="lazy" decoding="async">${badges(ctx, p)}</a>
+<a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="lazy" decoding="async">${badges(ctx, p)}</a>
 <div class="p-body">
 <span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
 <h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
@@ -350,12 +361,10 @@ function home(ctx) {
 </div></div>`, '/img/poster-flame.webp', true);
   const body = `${hero}
 <section class="section"><div class="container">
-<div class="sec-head"><h2>${h.catsH}</h2><a href="${ctx.url('/products')}">${h.allCats}</a></div>
 <div class="cats">${catCards}</div></div></section>
 <section class="section"><div class="container">
-<div class="sec-head"><h2>${h.newH}</h2><a href="${ctx.url('/products')}">${h.allProducts}</a></div>
 <div class="filters-row">${pills}</div>
-<div class="pgrid">${ctx.products.map((p, i) => productCard(ctx, p, i)).join('')}</div></div></section>
+${rail(ctx, ctx.products.map((p, i) => productCard(ctx, p, i, 3, RAIL_SIZES)).join(''))}</div></section>
 <div class="container"><section class="services"><h2>${h.srvH}</h2><p>${h.srvP}</p><div class="srv-list">
 <div class="srv"><span class="ic">${I.wrench}</span><div><b>${h.srv1}</b><span>${h.srv1s}</span></div></div>
 <div class="srv"><span class="ic">${I.cart}</span><div><b>${h.srv2}</b><span>${h.srv2s}</span></div></div></div></section>
@@ -448,7 +457,7 @@ function accessories(ctx) {
   const { t } = ctx, a = t.acc;
   const body = `${innerHero(ctx, 'products', t.nav.products, a.h1a, a.h1b, a.p)}
 <div class="container">
-<section class="sec2"><div class="sec-head"><h2>${a.listH}</h2></div>
+<section class="sec2">
 <div class="acc-grid">${ctx.accessories.map(x => accTile(ctx, x)).join('')}</div>
 <p class="acc-note">${a.note}</p></section>
 ${ctaStrip(ctx)}
@@ -477,7 +486,7 @@ ${acc.image ? `<div class="acc-hero-pic"><img src="${ctx.asset(acc.image)}" srcs
 ${acc.credit && ctx.pick(acc.credit) ? `<p class="acc-credit">${a.credit}${esc(ctx.pick(acc.credit))}</p>` : ''}
 <a class="btn btn-red" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(acc.slug)}">${I.wa}<span>${a.ask}</span></a>
 </div></div></section>`}
-${P.length ? `<section class="sec2"><div class="sec-head"><h2>${a.productsH}</h2></div><div class="pgrid">${P.map((p, i) => productCard(ctx, p, i, 3)).join('')}</div></section>` : ''}
+${P.length ? `<section class="sec2">${rail(ctx, P.map((p, i) => productCard(ctx, p, i, 3, RAIL_SIZES)).join(''))}</section>` : ''}
 ${others.length ? `<div class="filters-row">${others.map(x => `<a class="f-pill" href="${ctx.page('/' + x.slug)}">${esc(ctx.pick(x.name))}</a>`).join('')}</div>` : ''}
 ${ctaStrip(ctx)}
 </div>`;
@@ -497,10 +506,10 @@ function category(ctx, cat) {
   const P = ctx.products.filter(p => p.category === cat);
   const others = ctx.site.categories.filter(c => c !== cat && ctx.hasCatPage(c));
   const groups = (ctx.site.groups && ctx.site.groups[cat]) || [];
-  const grid = items => `<div class="pgrid">${items.map((p, i) => productCard(ctx, p, i, 3)).join('')}</div>`;
+  const grid = items => rail(ctx, items.map((p, i) => productCard(ctx, p, i, 3, RAIL_SIZES)).join(''));
   const listing = groups.length
     ? groups.map(g => { const items = P.filter(p => p.group === g.id); return items.length ? `<section class="sec2"><div class="sec-head"><h2>${esc(ctx.pick(g.name))}</h2></div>${g.note ? `<p class="grp-note">${esc(ctx.pick(g.note))}</p>` : ''}${grid(items)}</section>` : ''; }).join('')
-    : `<section class="sec2"><div class="sec-head"><h2>${cp.listH}</h2><a href="${ctx.page('/products')}">${t.home.allProducts}</a></div>${grid(P)}</section>`;
+    : `<section class="sec2">${grid(P)}</section>`;
   const body = `${innerHero(ctx, cat === 'accessories' ? 'accessories' : 'products', t.cats[cat], cp.h1a, cp.h1b, cp.p)}
 <div class="container">
 ${listing}
@@ -551,7 +560,7 @@ function artCard(ctx, a) {
 function artsBlock(ctx, cat) {
   const list = ctx.articles.filter(a => a.cat === cat).slice(0, 3);
   if (!list.length) return '';
-  return `<section class="sec2"><div class="sec-head"><h2>${ctx.t.art.catH}</h2><a href="${ctx.page('/articles')}">${ctx.t.art.all}</a></div><div class="art-grid">${list.map(a => artCard(ctx, a)).join('')}</div></section>`;
+  return `<section class="sec2"><div class="art-grid">${list.map(a => artCard(ctx, a)).join('')}</div></section>`;
 }
 // Articles that belong to the device on the page.
 function readBlock(ctx, p) {
@@ -653,7 +662,7 @@ ${specRows(ctx, p, tp)}
 <div><span>${tp.rCond}</span><b>${p.condition === 'new' ? tp.condNew : tp.condUsed}</b></div></div></section>
 ${p.condition === 'new' ? '' : `<section class="sec2"><h2>${tp.condH}</h2><div class="cond-box"><b>${tp.condUsed}</b><span>${tp.checked}</span><p>${tp.condP}</p></div></section>`}
 ${faqs ? `<section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>` : ''}
-${long ? `<section class="sec2"><h2>${tp.descH}</h2><details class="fold"><summary>${tp.longH}${I.chev}</summary><div class="long">${long}</div></details></section>` : ''}
+${long ? `<section class="sec2"><details class="fold"><summary>${tp.longH}${I.chev}</summary><div class="long">${long}</div></details></section>` : ''}
 <section class="sec2"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>
 ${readBlock(ctx, p)}</div>
 <div class="stickybar"><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>`;

@@ -106,3 +106,37 @@
     navigator.sendBeacon(BASE + '/api/track', new Blob([body], { type: 'application/json' }));
   });
 })();
+
+// Product rails: the row scrolls natively (swipe on a phone) and the arrows move it one screen at a
+// time on a wide screen, where there is no finger to swipe with. Arrows hide at the ends.
+(function () {
+  var d = document;
+  function state() {
+    var wraps = d.querySelectorAll('.rail-wrap');
+    for (var i = 0; i < wraps.length; i++) {
+      var w = wraps[i], r = w.querySelector('[data-rail]'), pv = w.querySelector('.rail-btn.prev'), nx = w.querySelector('.rail-btn.next');
+      if (!r || !pv || !nx) continue;
+      var max = r.scrollWidth - r.clientWidth, pos = Math.abs(r.scrollLeft);
+      var atStart = pos < 4, atEnd = max <= 4 || pos > max - 4;
+      if (pv.disabled !== atStart) pv.disabled = atStart;
+      if (nx.disabled !== atEnd) nx.disabled = atEnd;
+    }
+  }
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.rail-btn') : null;
+    if (!b) return;
+    var w = b.closest('.rail-wrap'), r = w && w.querySelector('[data-rail]');
+    if (!r) return;
+    var card = r.querySelector('.p-card');
+    var step = card ? card.getBoundingClientRect().width + 18 : Math.round(r.clientWidth * 0.8);
+    var pages = Math.max(1, Math.floor(r.clientWidth / step));
+    var dir = b.classList.contains('next') ? 1 : -1;
+    if (getComputedStyle(r).direction === 'rtl') dir = -dir;
+    r.scrollBy({ left: dir * step * pages, behavior: 'smooth' });
+    setTimeout(state, 420);
+  });
+  d.addEventListener('scroll', state, true);
+  window.addEventListener('resize', state);
+  window.addEventListener('load', function () { setTimeout(state, 400); });
+  if (d.readyState !== 'loading') state(); else d.addEventListener('DOMContentLoaded', state);
+})();
