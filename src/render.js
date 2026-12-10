@@ -17,7 +17,9 @@ function rail(ctx, inner) {
 <button type="button" class="rail-btn prev" aria-label="${esc(ctx.t.product.prev)}">${I.right}</button>
 <button type="button" class="rail-btn next" aria-label="${esc(ctx.t.product.next)}">${I.left}</button></div>`;
 }
-const imgSet = (ctx, im) => (im.thumb ? `${ctx.asset(im.thumb)} 600w, ${ctx.asset(im.src)} 1200w` : `${ctx.asset(im.src)} 1200w`);
+const imgSet = (ctx, im) => (im.thumb
+  ? `${ctx.asset(im.thumb)} 600w, ${ctx.asset(im.src.replace(/\.webp$/, '-800.webp'))} 800w, ${ctx.asset(im.src)} 1200w`
+  : `${ctx.asset(im.src)} 1200w`);
 
 const I = {
   wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.5z"/></svg>',

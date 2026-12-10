@@ -45,6 +45,7 @@ SHADOW_BLUR = 16
 SHADOW_ALPHA = 0.13
 WEBP_QUALITY = 82
 THUMB_W = 600
+MID_W = 800
 IMG_EXTS = ('.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.avif')
 
 # ---------------------------------------------------------------- txt keys
@@ -453,6 +454,11 @@ def write_image(img, outdir, stem):
     th = max(1, int(round(img.size[1] * THUMB_W / float(img.size[0]))))
     img.resize((THUMB_W, th), Image.LANCZOS).save(os.path.join(outdir, stem + '-%d.webp' % THUMB_W),
                                                  'WEBP', quality=WEBP_QUALITY, method=6)
+    # Middle rung: a phone at DPR 1.75 asks for about 660px for a grid card, which without this
+    # candidate falls through to the full 1200px file.
+    mh = max(1, int(round(img.size[1] * MID_W / float(img.size[0]))))
+    img.resize((MID_W, mh), Image.LANCZOS).save(os.path.join(outdir, stem + '-%d.webp' % MID_W),
+                                                'WEBP', quality=WEBP_QUALITY, method=6)
     return os.path.getsize(full)
 
 
