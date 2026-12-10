@@ -1,154 +1,106 @@
 {
   "/": {
-    "hash": "fcb6cf4aa0d64c5d06e076f37898637eb911f161",
+    "hash": "561120c1e61bb827bad2a276fd571a2d840c25a0",
     "date": "2026-12-10"
   },
   "/products/": {
-    "hash": "ad1ef4aa1604cc49f1b9fd34b1f28785c2909c2b",
+    "hash": "94bad363245f8c3654095166984f838d0f451bf3",
     "date": "2026-12-10"
   },
   "/maintenance/": {
-    "hash": "275f24f6500380de7726145b82ca4fb9804c4143",
+    "hash": "538793766121b068302c3d8797882e1d7fea7f69",
     "date": "2026-12-10"
   },
   "/contact/": {
-    "hash": "5ff86149c0d90c4f5a1abb03e89942bc2bb87471",
-    "date": "2026-12-10"
-  },
-  "/articles/": {
-    "hash": "56c288d78847264680f1c58a35d63434a333b6c0",
+    "hash": "e6dd336fb9091177e1ee377c109dc552dd9a98d9",
     "date": "2026-12-10"
   },
   "/laptops/": {
-    "hash": "d91133c29701590d5fce9d24e1b7500c2c88c192",
+    "hash": "25e2667a4b99db5759f47f930c29554e2e5b097e",
     "date": "2026-12-10"
   },
   "/accessories/": {
-    "hash": "68c3c4b35dc1eb91085e4500eb701eef0877d4d5",
+    "hash": "bbaa7d52905b8e9ee953a5062e4fbf07d416d65b",
     "date": "2026-12-10"
   },
   "/product/hp-probook-650-g2/": {
-    "hash": "2ecaf0411d2e9e90e36052dfca8574514e6d51ed",
+    "hash": "32da69d84d0833ee8d28f01b65c3b7add4aca6a5",
     "date": "2026-12-10"
   },
   "/product/gamma-gt202/": {
-    "hash": "5ab423fbd87ae835a257f10142dfbacb6f2142ef",
+    "hash": "d6b6e9c4268bc87f3d54fbbd6bd1359d17c25aa4",
     "date": "2026-12-10"
   },
   "/product/cougar-2082/": {
-    "hash": "165e580e69900d37392c2e9545aacf929bdc9740",
+    "hash": "d95a5b555bbd49eee9867877cc5a5c4f4cac7983",
     "date": "2026-12-10"
   },
   "/product/point-pt600d/": {
-    "hash": "c107b360fa1f5c0f148413190dd1a5513375a93d",
+    "hash": "3b947a922a1172ad14bb16696c4b13ba1ee3e431",
     "date": "2026-12-10"
   },
   "/product/point-p202/": {
-    "hash": "3fc6177eb26301820242045932dd792d1d92e013",
+    "hash": "e1f96e9450f2e8c4c6cfe71667eec7c659c9032d",
     "date": "2026-12-10"
   },
   "/product/cougar-doubleshock-3/": {
-    "hash": "7a25de79e21c52a380e50c3e5e9ffe65a655086c",
+    "hash": "17eaa8e72c9e01bda24d36963e3fa7b3cf8b58bc",
     "date": "2026-12-10"
   },
   "/product/zero-7in1/": {
-    "hash": "5a71590d74e4f9b8378c5bfa3f0b954ca52eac75",
-    "date": "2026-12-10"
-  },
-  "/articles/buy-used-laptop-alexandria/": {
-    "hash": "82595669ad7da9376aa667194ef9b94f845c2dd5",
-    "date": "2026-12-10"
-  },
-  "/articles/estemal-khareg-vs-import/": {
-    "hash": "31bb45eace5c61228be05a01b939d645ce9ed101",
-    "date": "2026-12-10"
-  },
-  "/articles/used-laptop-checklist/": {
-    "hash": "2516cef8abdedecf13c084c659532c2108fe0350",
-    "date": "2026-12-10"
-  },
-  "/articles/speed-up-old-laptop/": {
-    "hash": "e103d4b0608b6fdeb3631dfded9f5b02e6cd7dfb",
-    "date": "2026-12-10"
-  },
-  "/articles/repair-or-replace-laptop/": {
-    "hash": "962ff3d03abd40901856ec4cf6886d8f56e1c708",
+    "hash": "d1d457a03ed70e9d155237a464d83778d5f2b51d",
     "date": "2026-12-10"
   },
   "/en/": {
-    "hash": "c4c1508b85d15451fab865cf0621a771eeac5d2c",
+    "hash": "2711d341cd57a539edf777cb2fc8314b97d1b491",
     "date": "2026-12-10"
   },
   "/en/products/": {
-    "hash": "2bdf512f9343fafeaaa5d146c3df0075c4918758",
+    "hash": "cfb7f919c6981ada59645d39e6da5d88fedb9d3d",
     "date": "2026-12-10"
   },
   "/en/maintenance/": {
-    "hash": "fddbf5688c39f789b33e7f6d4f315af0f21853c1",
+    "hash": "7d969e474ae7c000738697e0b792de0b9ce1f5a9",
     "date": "2026-12-10"
   },
   "/en/contact/": {
-    "hash": "e3bc79fd456c669763ecc8d1f1f5be88251bbf55",
-    "date": "2026-12-10"
-  },
-  "/en/articles/": {
-    "hash": "d20b3a8e954f5939af63fad7933950d8e24d416e",
+    "hash": "66c6a32d0be806a8fcc1670e721b7ad518b072b9",
     "date": "2026-12-10"
   },
   "/en/laptops/": {
-    "hash": "9f9bad8fca967d5b9f9098388e830bfadaae099b",
+    "hash": "b79a78165c4be390a3692b2f718cdb0788ae0d60",
     "date": "2026-12-10"
   },
   "/en/accessories/": {
-    "hash": "44f509219f72f09dbefea857c9045b5abff2fcec",
+    "hash": "8d45e6bef95a018dea3738686291f34a95c52e12",
     "date": "2026-12-10"
   },
   "/en/product/hp-probook-650-g2/": {
-    "hash": "6955c6efb9bffd4f6254bb669c18609358bdb728",
+    "hash": "faa1d7c6a3c45c307669b16fe5c611c796fcf8d5",
     "date": "2026-12-10"
   },
   "/en/product/gamma-gt202/": {
-    "hash": "df7ca19e59d0660691e630ebea9e9a2162086fa2",
+    "hash": "68f7aba82c0c330deed6d67907f2ba32e3db43da",
     "date": "2026-12-10"
   },
   "/en/product/cougar-2082/": {
-    "hash": "e90b6a9c44c3d513075abd67b15b29c05b8e414c",
+    "hash": "1c0f27495e6d482627e842f88b380434bb20f7c9",
     "date": "2026-12-10"
   },
   "/en/product/point-pt600d/": {
-    "hash": "94a9827c11e62fe64db563d0dbf627064efb4daa",
+    "hash": "1b5bd215aa9693516d218ceb112c66015b7ab1b5",
     "date": "2026-12-10"
   },
   "/en/product/point-p202/": {
-    "hash": "03d54846cc0eba4d0616c85f5f5d85afbbde401f",
+    "hash": "eab17b01a35e341208edc1a3af972e6c939775d3",
     "date": "2026-12-10"
   },
   "/en/product/cougar-doubleshock-3/": {
-    "hash": "b57ff05f600df29173114af85a7f4cc6e19b31b0",
+    "hash": "bfb3a5efb06376fbdcd79c578a2c9695f1b12854",
     "date": "2026-12-10"
   },
   "/en/product/zero-7in1/": {
-    "hash": "5124dbfd5247e4bfa2761911ae72f868ccf157d1",
-    "date": "2026-12-10"
-  },
-  "/en/articles/buy-used-laptop-alexandria/": {
-    "hash": "140d9ff4a2c270996413c9c00977c0a2951b6aa7",
-    "date": "2026-12-10"
-  },
-  "/en/articles/estemal-khareg-vs-import/": {
-    "hash": "bad21c6f095c84e4f23dda943398361a478ce532",
-    "date": "2026-12-10"
-  },
-  "/en/articles/used-laptop-checklist/": {
-    "hash": "713824723e2e3ebe2638b4a62a597faab4beea3e",
-    "date": "2026-12-10"
-  },
-  "/en/articles/speed-up-old-laptop/": {
-    "hash": "2ff4cd9892bc74a24cb2efd42afe8ba977996c28",
-    "date": "2026-12-10"
-  },
-  "/en/articles/repair-or-replace-laptop/": {
-    "hash": "e93f1337051600abcb59ab0608f7d8028661ad60",
+    "hash": "715d1646aa383d82a520407b2ceb76c6ab9f7f5c",
     "date": "2026-12-10"
   }
 }

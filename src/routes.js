@@ -31,7 +31,6 @@ function render(pathname, site, products, opts) {
   if (/^[a-z0-9-]+$/.test(slug) && catSlugs(site, products, opts.accessories).indexOf(slug) > -1) {
     return { status: 200, html: R.category(ctx, slug) };
   }
-  if (p === '/articles') return { status: 200, html: R.articlesIndex(ctx) };
   const am = p.match(/^\/articles\/([a-z0-9-]+)$/);
   if (am) {
     const art = ctx.articles.find(x => x.slug === am[1]);
@@ -46,7 +45,7 @@ function render(pathname, site, products, opts) {
 }
 
 function allPaths(products, site, articles, accessories) {
-  const base = ['/', '/products', '/maintenance', '/contact', '/articles'].concat(catSlugs(site, products, accessories).map(c => '/' + c));
+  const base = ['/', '/products', '/maintenance', '/contact'].concat(catSlugs(site, products, accessories).map(c => '/' + c));
   const prods = products.filter(p => p.published !== false).map(p => '/product/' + p.slug);
   const arts = (articles || []).filter(a => a.published !== false).map(a => '/articles/' + a.slug);
   const ar = base.concat(prods, arts);
