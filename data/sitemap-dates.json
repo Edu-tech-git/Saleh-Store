@@ -1,0 +1,154 @@
+{
+  "/": {
+    "hash": "630e339b98114362ccd2b32a336325c95a42f631",
+    "date": "2026-12-10"
+  },
+  "/products/": {
+    "hash": "3c2b6aad02991e064e1c90ac3904fbf80976adf6",
+    "date": "2026-12-10"
+  },
+  "/maintenance/": {
+    "hash": "f47aa46c8b20357fa10e1ebb74fd9fa5c8a35ad9",
+    "date": "2026-12-10"
+  },
+  "/contact/": {
+    "hash": "e50395eee1b77bfe4690e9ca9090b5a02e156f6c",
+    "date": "2026-12-10"
+  },
+  "/articles/": {
+    "hash": "d377bfb41fab56085335e5f7b840dcc6fe943e76",
+    "date": "2026-12-10"
+  },
+  "/laptops/": {
+    "hash": "16a42e866d29481d9d8cd485b8d1359f393c60dd",
+    "date": "2026-12-10"
+  },
+  "/accessories/": {
+    "hash": "6ca4d239a83509f190fad598f48e66b3867328aa",
+    "date": "2026-12-10"
+  },
+  "/product/hp-probook-650-g2/": {
+    "hash": "a33b4b6581a8b89e22abdcb5b4d01535cc5b62c5",
+    "date": "2026-12-10"
+  },
+  "/product/gamma-gt202/": {
+    "hash": "df303c6ce7da36506926940a123676c111dd451f",
+    "date": "2026-12-10"
+  },
+  "/product/cougar-2082/": {
+    "hash": "2ec9b52f94661f365989383ada805f3e3fd66a2b",
+    "date": "2026-12-10"
+  },
+  "/product/point-pt600d/": {
+    "hash": "7374b1ccf3e7fc6ad4f2c43bc7021371f20f6b88",
+    "date": "2026-12-10"
+  },
+  "/product/point-p202/": {
+    "hash": "93876bcdb59829dba024348fa2e60a129afb8c6f",
+    "date": "2026-12-10"
+  },
+  "/product/cougar-doubleshock-3/": {
+    "hash": "6931741c46ee76bab8b1d3386da50924e15e3b08",
+    "date": "2026-12-10"
+  },
+  "/product/zero-7in1/": {
+    "hash": "a9c7e8fadcac6b277c65e39f3c404f2a8265e304",
+    "date": "2026-12-10"
+  },
+  "/articles/buy-used-laptop-alexandria/": {
+    "hash": "d2d41e63720c83054bcb44d471d6ea8170094c69",
+    "date": "2026-12-10"
+  },
+  "/articles/estemal-khareg-vs-import/": {
+    "hash": "bf27a33297675f969d0f39cfcf07307afa43478d",
+    "date": "2026-12-10"
+  },
+  "/articles/used-laptop-checklist/": {
+    "hash": "aa2c10db4afefca4e9789b57cb8b8e0829fa512f",
+    "date": "2026-12-10"
+  },
+  "/articles/speed-up-old-laptop/": {
+    "hash": "958ba2a7cb7a11ff0f365d8e0550eb4c5f56e847",
+    "date": "2026-12-10"
+  },
+  "/articles/repair-or-replace-laptop/": {
+    "hash": "27771854658c7356c16e48faeff9950c52f5a6cb",
+    "date": "2026-12-10"
+  },
+  "/en/": {
+    "hash": "e87232fd32136dc499ac5507bca98981e05c12c5",
+    "date": "2026-12-10"
+  },
+  "/en/products/": {
+    "hash": "38d4f426cde70aec0129f53d86a22cd985f039c7",
+    "date": "2026-12-10"
+  },
+  "/en/maintenance/": {
+    "hash": "3c8865120b82b0e91160e2c3f26f10f00c4b20c1",
+    "date": "2026-12-10"
+  },
+  "/en/contact/": {
+    "hash": "2e3b7f7e3c87678ce3c75c91761eb0cd27ee3536",
+    "date": "2026-12-10"
+  },
+  "/en/articles/": {
+    "hash": "eeff4b5df50d609e8c12ae46449b419e2901c778",
+    "date": "2026-12-10"
+  },
+  "/en/laptops/": {
+    "hash": "f8f2254a863cc95e4b2a5a82bfdafdd704a46241",
+    "date": "2026-12-10"
+  },
+  "/en/accessories/": {
+    "hash": "c8d89ffb090601208ff58a9dc19a22fdb239fd75",
+    "date": "2026-12-10"
+  },
+  "/en/product/hp-probook-650-g2/": {
+    "hash": "0f037f3df87bac009267ba0d756a882deb39d445",
+    "date": "2026-12-10"
+  },
+  "/en/product/gamma-gt202/": {
+    "hash": "2251ab13b82e2fa4356f7d29f432ffed50acc51d",
+    "date": "2026-12-10"
+  },
+  "/en/product/cougar-2082/": {
+    "hash": "3fde0e4df026319a3930909267705c8f41e52513",
+    "date": "2026-12-10"
+  },
+  "/en/product/point-pt600d/": {
+    "hash": "7ad673095dc3c538b9659dd5b59393c3b430fae2",
+    "date": "2026-12-10"
+  },
+  "/en/product/point-p202/": {
+    "hash": "722e0f74323424f81321683e49d961b31a349df5",
+    "date": "2026-12-10"
+  },
+  "/en/product/cougar-doubleshock-3/": {
+    "hash": "9b4aa7d003f459983c76b637340251a242267eda",
+    "date": "2026-12-10"
+  },
+  "/en/product/zero-7in1/": {
+    "hash": "a5c121ae1717d848bace88c9c131dacc40b02132",
+    "date": "2026-12-10"
+  },
+  "/en/articles/buy-used-laptop-alexandria/": {
+    "hash": "8825db4c7aad38f20e6e1047b5d0e78a8cf4467f",
+    "date": "2026-12-10"
+  },
+  "/en/articles/estemal-khareg-vs-import/": {
+    "hash": "0a74ab9a2f4b8c3b035a13194b3d78e412e8f421",
+    "date": "2026-12-10"
+  },
+  "/en/articles/used-laptop-checklist/": {
+    "hash": "895c9e12ea1b7db1b2cfcf7f9abab29f9d59a0fb",
+    "date": "2026-12-10"
+  },
+  "/en/articles/speed-up-old-laptop/": {
+    "hash": "1550ce1229f777cb33b288e17148f21561c99bab",
+    "date": "2026-12-10"
+  },
+  "/en/articles/repair-or-replace-laptop/": {
+    "hash": "f32b09ba0a300052a0f98051edda93a838a40909",
+    "date": "2026-12-10"
+  }
+}

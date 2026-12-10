@@ -4,6 +4,7 @@
 //   SITE_URL=https://your-domain.com node scripts/build-static.js
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const store = require('../src/store');
 const routes = require('../src/routes');
 const root = path.join(__dirname, '..'), dist = path.join(root, 'dist');
@@ -14,14 +15,53 @@ const site = store.site(), products = store.products(), articles = store.article
 const accessories = store.accessories();
 const siteUrl = process.env.SITE_URL || '';
 const v = String(Date.now());
+
+// lastmod tells Google when a page really changed, so it only moves when the HTML changes.
+// data/sitemap-dates.json keeps one date + content hash per URL between builds.
+const datesFile = path.join(root, 'data', 'sitemap-dates.json');
+let previous = {};
+try { previous = JSON.parse(fs.readFileSync(datesFile, 'utf8')); } catch (e) {}
+const today = new Date().toISOString().slice(0, 10);
+const seen = {}, lastmod = {};
 for (const p of routes.allPaths(products, site, articles, accessories)) {
   const out = routes.render(p, site, products, { isStatic: true, v, siteUrl, articles, accessories });
   const f = path.join(dist, p.endsWith('/') ? p : p + '/', 'index.html');
   fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, out.html);
+  const key = p === '/' ? '/' : p.replace(/\/+$/, '') + '/';
+  const hash = crypto.createHash('sha1').update(out.html.replace(/v=\d+/g, 'v=X')).digest('hex');
+  seen[key] = previous[key] && previous[key].hash === hash ? previous[key] : { hash, date: today };
+  lastmod[key] = seen[key].date;
 }
+fs.writeFileSync(datesFile, JSON.stringify(seen, null, 2) + '\n');
+
+// Old addresses that people may already have shared. A static host cannot send a 301, so each one
+// gets a stub that redirects straight away, tells search engines the new home, and stays out of the index.
+const REDIRECTS = {
+  '/gamepad/': '/accessories/',
+  '/playstation/': '/accessories/',
+  '/en/gamepad/': '/en/accessories/',
+  '/en/playstation/': '/en/accessories/'
+};
+const basePath = siteUrl ? new URL(siteUrl).pathname.replace(/\/+$/, '') : '';
+for (const from of Object.keys(REDIRECTS)) {
+  const to = REDIRECTS[from];
+  const target = basePath + to;
+  const abs = siteUrl ? siteUrl.replace(/\/+$/, '') + to : target;
+  const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الصالح للكمبيوتر</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="${abs}">
+<meta http-equiv="refresh" content="0;url=${target}">
+<script>location.replace(${JSON.stringify(target)})</script>
+</head><body><p><a href="${target}">الصفحة اتغيرت مكانها</a></p></body></html>`;
+  const f = path.join(dist, from, 'index.html');
+  fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html);
+}
+
 fs.writeFileSync(path.join(dist, '404.html'), routes.render('/nope', site, products, { isStatic: true, v, siteUrl, articles, accessories }).html);
 fs.writeFileSync(path.join(dist, 'robots.txt'), routes.robots(siteUrl));
-if (siteUrl) fs.writeFileSync(path.join(dist, 'sitemap.xml'), routes.sitemap(siteUrl, products, site, articles));
+if (siteUrl) fs.writeFileSync(path.join(dist, 'sitemap.xml'), routes.sitemap(siteUrl, products, site, articles, accessories, lastmod));
 fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), routes.manifest(site, siteUrl));
 fs.writeFileSync(path.join(dist, '_headers'), `/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=31536000, immutable\n/video/*\n  Cache-Control: public, max-age=31536000, immutable\n/css/*\n  Cache-Control: public, max-age=31536000\n/js/*\n  Cache-Control: public, max-age=31536000\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 console.log('Static site written to', dist);

@@ -67,8 +67,14 @@ function manifest(site, siteUrl) {
   });
 }
 // Every page is a directory with an index.html, so the address a visitor lands on ends in a slash.
-function sitemap(siteUrl, products, site, articles, accessories) {
-  const u = allPaths(products, site, articles, accessories).map(p => `<url><loc>${siteUrl}${p === '/' ? '/' : p.replace(/\/+$/, '') + '/'}</loc></url>`).join('');
+function sitemap(siteUrl, products, site, articles, accessories, dates) {
+  const d = dates || {};
+  const u = allPaths(products, site, articles, accessories).map(p => {
+    const key = p === '/' ? '/' : p.replace(/\/+$/, '') + '/';
+    const loc = `<loc>${siteUrl}${key}</loc>`;
+    const last = d[key] ? `<lastmod>${d[key]}</lastmod>` : '';
+    return `<url>${loc}${last}</url>`;
+  }).join('');
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${u}</urlset>`;
 }
 function robots(siteUrl) {

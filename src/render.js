@@ -123,6 +123,10 @@ ${ctx.siteUrl && !o.noCanon ? `<meta property="og:url" content="${esc(ctx.siteUr
 <meta property="og:description" content="${esc(o.desc)}">
 <meta property="og:locale" content="${lang === 'ar' ? 'ar_EG' : 'en_US'}">
 ${ctx.siteUrl ? `<meta property="og:image" content="${esc(ctx.siteUrl + og)}">` : ''}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(o.title)}">
+<meta name="twitter:description" content="${esc(o.desc)}">
+${ctx.siteUrl ? `<meta name="twitter:image" content="${esc(ctx.siteUrl + og)}">` : ''}
 <link rel="icon" type="image/png" sizes="32x32" href="${ctx.asset('/img/icon-32.png')}">
 <link rel="apple-touch-icon" href="${ctx.asset('/img/icon-180.png')}">
 <link rel="manifest" href="${ctx.asset('/manifest.webmanifest')}">
@@ -653,6 +657,21 @@ ${readBlock(ctx, p)}</div>
     itemCondition: p.condition === 'new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition', sku: p.id
   };
   if (ctx.siteUrl) productLd.url = ctx.siteUrl + ctx.langPath('/product/' + p.slug);
+  // Priced items only. An Offer with no price is invalid schema, and a product without a price says
+  // "ask on WhatsApp" on the page, so it must not claim a price here either.
+  if (p.price) {
+    productLd.offers = {
+      '@type': 'Offer',
+      price: Number(p.price),
+      priceCurrency: 'EGP',
+      availability: 'https://schema.org/InStock',
+      itemCondition: p.condition === 'new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition'
+    };
+    if (ctx.siteUrl) {
+      productLd.offers.url = ctx.siteUrl + ctx.langPath('/product/' + p.slug);
+      productLd.offers.seller = { '@id': ctx.siteUrl + '/#store' };
+    }
+  }
   const ld = [orgLd(ctx), siteLd(ctx), productLd,
     crumbsLd(ctx, [{ name: tp.home, path: '/' }, { name: tp.products, path: '/products' }, { name: t.cats[p.category], path: '/' + p.category }, { name: p.name, path: '/product/' + p.slug }]),
     ...(p.faq.length ? [faqLd(ctx, p.faq)] : [])];

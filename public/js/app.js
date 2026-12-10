@@ -46,13 +46,18 @@
   window.addEventListener('pageshow', kickAll);
   window.addEventListener('online', kickAll);
   ['touchstart', 'click', 'scroll'].forEach(function (t) { d.addEventListener(t, kickAll, { passive: true, once: true }); });
-  var els = d.querySelectorAll('[data-vid]');
-  if ('IntersectionObserver' in window) {
+  // The poster <img> is the element that paints first on every page, so the video is only attached
+  // once the page has fully loaded (images and fonts done). It never competes with the LCP image.
+  function startVids() {
+    if (!('IntersectionObserver' in window)) return;
+    var els = d.querySelectorAll('[data-vid]');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { attach(e.target); io.unobserve(e.target); } });
     }, { rootMargin: '300px' });
     els.forEach(function (e) { io.observe(e); });
   }
+  if (d.readyState === 'complete') setTimeout(startVids, 250);
+  else d.addEventListener('load', function () { setTimeout(startVids, 250); });
   // version selector (card + product page)
   d.addEventListener('click', function (e) {
     var b = e.target.closest('.vsel button'); if (!b) return;
