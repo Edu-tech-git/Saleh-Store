@@ -41,13 +41,16 @@
     v.src = base;
     var img = el.querySelector('img.bgvid');
     if (img) v.poster = img.currentSrc || img.src;
-    if (img) img.after(v); else el.prepend(v);
+    // The poster image stays on top until the video can actually play, then fades out. That keeps the
+    // largest-contentful-paint on the image that painted in the first second instead of on the video
+    // element, which the browser otherwise reports about six seconds later on a fast connection.
+    if (img) { img.style.zIndex = '-1'; img.after(v); } else el.prepend(v);
     v.__on = 1; vids.push(v);
     v.addEventListener('ended', function () { try { v.currentTime = 0; } catch (_) {} kick(v); });
     v.addEventListener('pause', function () { if (!d.hidden && !v.ended) setTimeout(function () { if (!d.hidden) kick(v); }, 50); });
     v.addEventListener('stalled', function () { kick(v); });
     v.addEventListener('suspend', function () { if (v.paused) kick(v); });
-    v.addEventListener('canplay', function () { kick(v); });
+    v.addEventListener('canplay', function () { kick(v); if (img) img.style.opacity = '0'; });
     kick(v);
   }
   d.addEventListener('visibilitychange', function () { if (!d.hidden) kickAll(); });
