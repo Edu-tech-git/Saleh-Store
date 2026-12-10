@@ -1,0 +1,75 @@
+# Rebuilds the static site whenever the data, the images or the source change, and publishes it
+# into docs/ (GitHub Pages keeps serving /docs, so nothing about how the site is served changes).
+# The dashboard in /admin commits data and photos through the GitHub API; this is what turns a
+# commit into a live page, with no human in the loop.
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'assets/**'
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+
+# One build at a time. A second push while a build runs cancels the older one.
+concurrency:
+  group: build-publish
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Never rebuild for our own publish commit, or it would loop.
+    if: "!startsWith(github.event.head_commit.message, 'build:')"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Pillow is what cuts the product off its background and writes the 600/800/1200 versions.
+      - name: Install image tooling
+        run: pip install --quiet pillow
+
+      # Only runs when the owner's own product file is present; the dashboard's photo uploads go
+      # through the same script so a new photo gets its sizes without anyone touching a terminal.
+      - name: Ingest product photos and data
+        run: |
+          if [ -f saleh_products.txt ] || [ -d assets/products ]; then
+            python3 scripts/ingest-products.py --accept
+          else
+            echo "nothing to ingest"
+          fi
+
+      - name: Build
+        env:
+          SITE_URL: https://edu-tech-git.github.io/Saleh-Store
+        run: node scripts/build-static.js
+
+      - name: Smoke test
+        run: node scripts/smoke-test.js
+
+      - name: Publish into docs/
+        run: |
+          set -e
+          find docs -mindepth 1 -not -name '.nojekyll' -delete
+          cp -r dist/. docs/
+          git config user.name "Saleh Store Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A docs data public/img
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          git commit -m "build: publish $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push
