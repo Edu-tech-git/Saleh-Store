@@ -20,7 +20,11 @@
   //             stops being measured, so the poster stays the largest paint and the video still plays
   var dl = (typeof cn.downlink === 'number' && cn.downlink > 0) ? cn.downlink : null;
   var never = !!reduce || save || /(^|-)(2g|3g)$/.test(cn.effectiveType || '') || (dl !== null && dl < 1.5);
-  var eager = !never && (dl === null || dl >= 3);
+  // Measured: the moment a video element is created, Chrome reports it as the largest paint about six
+  // seconds later, on every connection speed, even with the poster image on top of it. So the video is
+  // never attached at load; it attaches on the first touch or scroll, which is also when LCP stops
+  // being measured, and the poster stays the largest paint. A visitor who never touches keeps the still.
+  var eager = false;
   // Reduced-motion: no video is attached (saveData and slow links still play, with the small file), the poster <img class="bgvid"> stays visible (never blank).
   var vids = [];
   function kick(v) {
