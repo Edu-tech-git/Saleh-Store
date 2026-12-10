@@ -333,13 +333,13 @@ function badges(ctx, p) {
   return `<span class="p-cond">${p && p.condition === 'new' ? ctx.t.product.condNew : ctx.t.product.cond}</span>`;
 }
 
-function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES) {
+function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES, prio = false) {
   const t = ctx.t, tp = t.product;
   const v = p.versions[0];
   const img = p.images[0];
   const href = ctx.url('/product/' + p.slug);
   return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}">
-<a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="lazy" decoding="async">${badges(ctx, p)}</a>
+<a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="${prio ? 'eager' : 'lazy'}"${prio ? ' fetchpriority="high"' : ''} decoding="async">${badges(ctx, p)}</a>
 <div class="p-body">
 <span class="p-cat">${t.cats[p.category]} • ${esc(p.brand)}</span>
 <h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
@@ -445,7 +445,7 @@ ${facet(tp.fCat, 'cat', cats)}${facet(tp.fBrand, 'brand', brands)}${facet(tp.fCp
 <label class="tb">${I.sort}<span class="sr-only">${tp.sort}</span><select id="sort" aria-label="${tp.sort}"><option value="recent">${tp.sort}: ${tp.sortNew}</option><option value="name">${tp.sort}: ${tp.sortName}</option></select></label></div>
 <div class="chips" data-chips></div>
 <p class="count" aria-live="polite" data-count><b>${P.length}</b> ${P.length === 1 ? tp.countWord : tp.countWords}</p>
-<div class="pgrid" data-grid>${P.map((p, i) => productCard(ctx, p, i, 2)).join('')}</div>
+<div class="pgrid" data-grid>${P.map((p, i) => productCard(ctx, p, i, 2, GRID_SIZES, i === 0)).join('')}</div>
 <div class="empty" data-empty hidden role="status"><b>${tp.emptyH}</b><span>${tp.empty}</span><button type="button" class="btn btn-red" data-empty-clear>${tp.clear}</button></div>
 ${ctaStrip(ctx)}
 </div></div></div>
