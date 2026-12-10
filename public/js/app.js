@@ -13,10 +13,11 @@
   var cn = navigator.connection || {};
   var save = !!cn.saveData, slow = /(^|-)2g$/.test(cn.effectiveType || '');
   // The video element is the largest paint on the page, so on a slow or metered connection it is what
-  // makes the hero arrive late. Those visits keep the still poster (the same frame); the video is
-  // only created when the browser itself reports a fast, unmetered connection. Unknown stays still.
-  var fastNet = !save && cn.effectiveType === '4g' && (typeof cn.downlink !== 'number' || cn.downlink >= 3) && (typeof cn.rtt !== 'number' || cn.rtt <= 200);
-  var videoOk = !reduce && fastNet;
+  // makes the hero arrive late. Default to the video and skip it only when the browser positively
+  // reports a weak link (2g/3g, data saver, or a downlink clearly under 1.5Mbps); an unknown
+  // connection, which is every iPhone, keeps the video. The poster still paints first either way.
+  var weakNet = save || /(^|-)(2g|3g)$/.test(cn.effectiveType || '') || (typeof cn.downlink === 'number' && cn.downlink > 0 && cn.downlink < 1.5);
+  var videoOk = !reduce && !weakNet;
   // Reduced-motion: no video is attached (saveData and slow links still play, with the small file), the poster <img class="bgvid"> stays visible (never blank).
   var vids = [];
   function kick(v) {
