@@ -53,12 +53,28 @@
     else { $('gateMsg').textContent = 'كلمة السر غلط.'; }
   });
 
+  // التوكن في التاب ده بس، إلا لو هو علّم على "خلي التوكن على الجهاز".
+  function readToken() {
+    var t = sessionStorage.getItem('gh_token');
+    if (t) return { tok: t, exp: sessionStorage.getItem('gh_token_exp') || '', where: 'tab' };
+    if (localStorage.getItem('gh_remember') === '1') {
+      t = localStorage.getItem('gh_token');
+      if (t) return { tok: t, exp: localStorage.getItem('gh_token_exp') || '', where: 'device' };
+    }
+    return null;
+  }
+  function clearToken() {
+    ['gh_token', 'gh_token_exp'].forEach(function (k) { sessionStorage.removeItem(k); localStorage.removeItem(k); });
+    localStorage.removeItem('gh_remember');
+  }
+
   function show() {
     $('gate').hidden = true;
-    var tok = localStorage.getItem('gh_token');
-    if (!tok) { $('setup').hidden = false; return; }
-    state.token = tok;
-    state.exp = localStorage.getItem('gh_token_exp') || '';
+    var t = readToken();
+    if (!t) { $('setup').hidden = false; return; }
+    state.token = t.tok;
+    state.exp = t.exp;
+    state.where = t.where;
     $('setup').hidden = true;
     $('app').hidden = false;
     expiryCheck();
@@ -78,9 +94,17 @@
       $('tokMsg').textContent = err.code === 401 ? 'التوكن مرفوض من جيت هاب. اتأكد إنه متسجل صح وإن عنده صلاحية Contents.' : ('مشكلة: ' + err.message);
       return;
     }
-    localStorage.setItem('gh_token', t);
+    var remember = !!$('remember').checked;
+    clearToken();
+    sessionStorage.setItem('gh_token', t);
     state.exp = $('tokExp').value || '';
-    if (state.exp) localStorage.setItem('gh_token_exp', state.exp); else localStorage.removeItem('gh_token_exp');
+    if (state.exp) sessionStorage.setItem('gh_token_exp', state.exp);
+    if (remember) {                       // الخانة الوحيدة اللي بتكتب على الجهاز
+      localStorage.setItem('gh_token', t);
+      localStorage.setItem('gh_remember', '1');
+      if (state.exp) localStorage.setItem('gh_token_exp', state.exp);
+    }
+    state.where = remember ? 'device' : 'tab';
     $('tok').value = '';
     show();
   });
@@ -565,16 +589,25 @@
       ['products', 'articles', 'cats', 'pages', 'history', 'settings'].forEach(function (t) { $('tab-' + t).hidden = t !== b.dataset.tab; });
       if (b.dataset.tab === 'history') loadHistory();
       if (b.dataset.tab === 'settings') {
-        $('tokState').textContent = state.exp ? ('التوكن بينتهي في ' + state.exp) : 'التوكن محفوظ في المتصفح ده، من غير تاريخ انتهاء مسجل.';
+        var whereTxt = state.where === 'device'
+          ? 'التوكن محفوظ على الجهاز ده، فأي حد يفتح الصفحة دي من الموبايل ده يقدر يغيّر الموقع لحد ما تمسحه.'
+          : 'التوكن في التاب ده بس، ويتمسح أول ما تقفل الصفحة.';
+        $('tokState').textContent = whereTxt + ' ' + (state.exp ? ('بينتهي في ' + state.exp + '.') : 'من غير تاريخ انتهاء مسجل.');
       }
     };
   });
   $('forget').onclick = function () {
     if (!confirm('تمسح التوكن من المتصفح؟ هتحتاج تلصقه تاني قبل أي حفظ.')) return;
-    localStorage.removeItem('gh_token'); localStorage.removeItem('gh_token_exp');
-    state.token = null; state.exp = '';
+    clearToken();
+    state.token = null; state.exp = ''; state.where = null;
     $('app').hidden = true; $('setup').hidden = false;
   };
+
+  // اللي اتحفظ في المتصفح من النسخة القديمة يتمسح، إلا لو صاحبه علّم على "خلي التوكن على الجهاز".
+  if (localStorage.getItem('gh_remember') !== '1') {
+    localStorage.removeItem('gh_token');
+    localStorage.removeItem('gh_token_exp');
+  }
 
   fillCats();
   (function () { var sel = $('artForm').cat; Object.keys(CAT_AR).forEach(function (c) { var o = el('option', catName(c)); o.value = c; sel.appendChild(o); }); })();
