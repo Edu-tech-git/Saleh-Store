@@ -1,7 +1,9 @@
-# Rebuilds the static site whenever the data, the images or the source change, and publishes it
-# into docs/ (GitHub Pages keeps serving /docs, so nothing about how the site is served changes).
-# The dashboard in /admin commits data and photos through the GitHub API; this is what turns a
-# commit into a live page, with no human in the loop.
+# Builds the static site and publishes it with GitHub's own Pages deployment, the supported flow
+# when the site is not served from a branch. Nothing is committed back: the Action uploads the
+# built site as an artifact and GitHub Pages serves that artifact.
+#
+# The dashboard in /admin commits data and photos through the GitHub API. This is what turns those
+# commits into a live page, with no human in the loop.
 name: Build and publish
 
 on:
@@ -13,19 +15,23 @@ on:
       - 'src/**'
       - 'public/**'
       - 'scripts/**'
+      # the workflow file itself, so the commit that installs it runs it too
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
 
-# One build at a time. A second push while a build runs cancels the older one.
+# One deployment at a time. A newer push cancels an older run that has not deployed yet.
 concurrency:
-  group: build-publish
+  group: pages
   cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
   build:
-    # Never rebuild for our own publish commit, or it would loop.
-    if: "!startsWith(github.event.head_commit.message, 'build:')"
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -37,12 +43,12 @@ jobs:
         with:
           python-version: '3.11'
 
-      # Pillow is what cuts the product off its background and writes the 600/800/1200 versions.
+      # Pillow is what cuts a product off its background and writes the 600/800/1200 versions.
       - name: Install image tooling
         run: pip install --quiet pillow
 
-      # Only runs when the owner's own product file is present; the dashboard's photo uploads go
-      # through the same script so a new photo gets its sizes without anyone touching a terminal.
+      # Runs only when there is something to ingest. The dashboard's photo uploads land here, so a
+      # new photo gets its sizes without anyone touching a terminal.
       - name: Ingest product photos and data
         run: |
           if [ -f saleh_products.txt ] || [ -d assets/products ]; then
@@ -59,17 +65,18 @@ jobs:
       - name: Smoke test
         run: node scripts/smoke-test.js
 
-      - name: Publish into docs/
-        run: |
-          set -e
-          find docs -mindepth 1 -not -name '.nojekyll' -delete
-          cp -r dist/. docs/
-          git config user.name "Saleh Store Bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add -A docs data public/img
-          if git diff --cached --quiet; then
-            echo "nothing changed"
-            exit 0
-          fi
-          git commit -m "build: publish $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          git push
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
