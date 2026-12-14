@@ -29,7 +29,7 @@ Usage:
 
 Exit codes: 0 ok / dry run, 2 input problems (nothing written), 3 a photo needs a manual cut.
 """
-import argparse, json, os, re, sys, unicodedata
+import argparse, hashlib, json, os, re, sys, unicodedata
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -306,34 +306,99 @@ def group_from(raw, name, cat, warn):
 
 # ---------------------------------------------------------------- photo mapping
 def list_assets(adir):
+    """Return paths relative to the assets root, including product subfolders."""
     if not os.path.isdir(adir):
         return []
-    return sorted(f for f in os.listdir(adir) if f.lower().endswith(IMG_EXTS))
+    return sorted(os.path.relpath(os.path.join(root, f), adir).replace(os.sep, '/')
+                  for root, dirs, names in os.walk(adir, followlinks=False) for f in names
+                  if f.lower().endswith(IMG_EXTS) and not os.path.islink(os.path.join(root, f)))
 
 
 def photos_for(slug, files, explicit=None):
-    """The photos line names the files. Without it, fall back to <slug>-1.jpg, <slug>-2.jpg ..."""
-    by_lower = {f.lower(): f for f in files}
+    """Prefer exact relative names, then a unique basename. Never guess between duplicates."""
+    by_path = {f.lower(): f for f in files}
     if explicit:
         hits, missing = [], []
         for w in explicit:
-            name = os.path.basename(str(w).strip().replace('\\', '/'))
-            hit = by_lower.get(name.lower())
+            path = str(w).strip().replace('\\', '/')
+            direct = by_path.get(path.lower()) if '/' in path else None
+            same = [f for f in files if os.path.basename(f).lower() == os.path.basename(path).lower()]
+            hit = direct if "/" in path else (same[0] if len(same) == 1 else None)
             if hit:
                 hits.append(hit)
             else:
-                missing.append(name)
-        return hits, missing, []
-    stem_of = lambda f: os.path.splitext(f)[0].lower()
-    exact = [f for f in files if stem_of(f) == slug.lower()]
-    pref = [f for f in files if re.match(r'^' + re.escape(slug.lower()) + r'[-_][a-z0-9]', stem_of(f))]
-    hits = exact + pref
-    order = {}
-    for f in hits:
-        m = re.search(r'[-_](\d+)$', stem_of(f))
-        order[f] = (0, int(m.group(1))) if m else (1, stem_of(f))
-    hits.sort(key=lambda f: order[f])
-    return hits, [], []
+                missing.append(path)
+        return list(dict.fromkeys(hits)), missing, []
+    scoped = [f for f in files if os.path.dirname(f).lower() == slug.lower()]
+    # Dashboard cover uploads are a separate, explicit photo-only operation.
+    pool = [f for f in scoped if not f.lower().endswith('-upload.jpg')] or [f for f in files if '/' not in f]
+    stem = lambda f: os.path.splitext(os.path.basename(f))[0].lower()
+    hits = [f for f in pool if (stem(f) == slug.lower() or re.match(r'^' + re.escape(slug.lower()) + r'[-_][a-z0-9]', stem(f)))]
+    def order(f):
+        m = re.search(r'[-_](\d+)$', stem(f))
+        return (0, int(m.group(1))) if m else (1, stem(f))
+    return sorted(hits, key=order), [], []
+
+
+def dashboard_photos(args, assets, outdir, data_dir):
+    """Apply a dashboard cover without touching copy, variants, other photos or prices."""
+    lf = os.path.join(data_dir, 'products.json')
+    with open(lf, encoding='utf-8') as f:
+        products = json.load(f)
+    index = {}
+    for p in products:
+        slug = p.get('slug', '')
+        if slug in index:
+            print('HOLD: duplicate product slug', slug)
+            return 3
+        index[slug] = p
+    plans, errors = [], []
+    for rel in list_assets(assets):
+        m = re.fullmatch(r'([a-z0-9][a-z0-9-]{1,80})/\1-upload\.jpg', rel)
+        if not m:
+            continue
+        slug = m.group(1)
+        p = index.get(slug)
+        if not p:
+            print('SKIP: upload has no matching product:', rel)
+            continue
+        if slug == 'point-p202':
+            print('SKIP: protected Point P-202 cover:', rel)
+            continue
+        try:
+            path = os.path.join(assets, rel)
+            with Image.open(path) as uploaded:
+                if uploaded.format != 'JPEG':
+                    raise ValueError('dashboard cover must be a JPEG')
+                uploaded.load()
+            rgba, meta = cut_out(path)
+            if rgba is None:
+                raise ValueError(meta.get('why') or 'manual cut needed')
+            finished = plate(rgba)
+        except (OSError, ValueError) as e:
+            errors.append((rel, str(e)))
+            continue
+        digest = hashlib.sha256(finished.tobytes()).hexdigest()[:12]
+        stem = slug + '-dashboard-cover-' + digest
+        im = {'src': '/img/' + stem + '.webp', 'thumb': '/img/' + stem + '-600.webp',
+              'alt': {'ar': p['name'] + '، الصورة الرئيسية', 'en': p['name'] + ', main photo'}}
+        plans.append((p, im, stem, finished))
+        print(rel, '->', im['src'])
+    if errors:
+        for rel, error in errors:
+            print('HOLD:', rel, error)
+        return 3
+    if args.accept and plans:
+        for p, im, stem, img in plans:
+            write_image(img, outdir, stem)
+            p['images'] = [im] + p.get('images', [])[1:]
+        tmp = lf + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump(products, f, ensure_ascii=False, indent=1)
+            f.write('\n')
+        os.replace(tmp, lf)
+    print('%d dashboard cover(s): %s' % (len(plans), 'applied' if args.accept else 'dry run, nothing written'))
+    return 0
 
 
 def view_token(fname):
@@ -737,6 +802,7 @@ def main():
     ap.add_argument('--assets', default=None, help='photo folder (default <dir>/assets/products)')
     ap.add_argument('--out', default=None, help='image output folder (default <dir>/public/img)')
     ap.add_argument('--data', default=None, help='data folder (default <dir>/data)')
+    ap.add_argument('--dashboard-photos', action='store_true', help='prepare dashboard covers without the product text file')
     ap.add_argument('--accept', action='store_true', help='write data and images')
     ap.add_argument('--report', default=None, help='write a JSON report here')
     ap.add_argument('--new-only', action='store_true',
@@ -747,6 +813,8 @@ def main():
     assets = args.assets or os.path.join(args.dir, 'assets', 'products')
     outdir = args.out or os.path.join(args.dir, 'public', 'img')
     data_dir = args.data or os.path.join(args.dir, 'data')
+    if args.dashboard_photos:
+        return dashboard_photos(args, assets, outdir, data_dir)
     report = {'source': txt, 'assets': assets, 'accepted': bool(args.accept), 'products': [], 'problems': [], 'orphans': []}
 
     if not os.path.exists(txt):
@@ -777,7 +845,10 @@ def main():
         row = {'slug_in': slug_in, 'name': name, 'photos': photos, 'warnings': list(rec['_warnings']), 'images': []}
         print('\n- %s  [%s]' % (name or '(no name)', slug_in))
         if missing:
-            row['warnings'].append('photos line names files that are not in assets/products: %s' % ', '.join(missing))
+            row['warnings'].append('photos missing or ambiguous in assets/products: %s' % ', '.join(missing))
+            fatal = True
+            report['products'].append(row)
+            continue
         if not photos:
             row['warnings'].append('no photos for this product (add a photos line, or name them %s-1.jpg)' % slug_in)
         print('  photos: %s' % (', '.join(photos) if photos else 'NONE'))

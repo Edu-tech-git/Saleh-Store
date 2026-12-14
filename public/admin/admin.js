@@ -278,7 +278,7 @@
     $('mTitle').appendChild(document.createTextNode('حذف '));
     var nm = document.createElement('bdi'); nm.textContent = p.name || p.id; $('mTitle').appendChild(nm);
     $('mTitle').appendChild(document.createTextNode('؟'));
-    $('mBody').textContent = 'المنتج هيتشال من الموقع. تقدر ترجعه من السجل بعدين لو غيرت رأيك.';
+    $('mBody').textContent = 'المنتج هيتشال من الموقع. السجل يقدر يسترجع ملف المنتجات كله، مش المنتج ده لوحده.';
     $('modal').hidden = false;
   };
   $('mNo').onclick = function () { $('modal').hidden = true; };
@@ -319,14 +319,19 @@
   $('photo').onchange = async function () {
     var f = this.files[0]; if (!f) return;
     var p = state.products[state.editing];
+    if (!p || p.slug === 'point-p202') { $('pmsg').textContent = 'الصورة الرئيسية للمنتج ده مش متاحة للتغيير من هنا.'; return; }
+    if (!/^[a-z0-9][a-z0-9-]{1,80}$/.test(p.slug)) { $('pmsg').textContent = 'رابط المنتج مش صالح.'; return; }
     var path = 'assets/products/' + p.slug + '/' + p.slug + '-upload.jpg';
     $('pmsg').textContent = 'بيجهّز الصورة...';
     try {
       var blob = await toJpeg(f);
       var bytes = new Uint8Array(await blob.arrayBuffer());
       $('pmsg').textContent = 'بيرفع... (' + Math.round(bytes.length / 1024) + ' كيلو)';
-      await writeBinary(path, bytes, 'لوحة التحكم: صورة جديدة لـ ' + (p.name || p.id));
-      $('pmsg').textContent = 'اترفعت: ' + path + ' — البناء هيعمل منها المقاسات لوحده.';
+      var current;
+      try { current = await gh('GET', '/contents/' + path + '?ref=' + BRANCH); }
+      catch (e) { if (e.code !== 404) throw e; }
+      await writeBinary(path, bytes, 'لوحة التحكم: صورة جديدة لـ ' + (p.name || p.id), current && current.sha);
+      $('pmsg').textContent = 'الصورة اترفعت على GitHub. اتأكد من نتيجة النشر قبل ما تعتمد إنها ظهرت على الموقع.';
     } catch (err) { $('pmsg').textContent = err.code === 401 ? 'التوكن مرفوض أو انتهى.' : ('محصلش رفع: ' + err.message); }
   };
 
@@ -424,7 +429,7 @@
     $('mTitle').appendChild(document.createTextNode('حذف '));
     var nm = document.createElement('bdi'); nm.textContent = (a.title && a.title.ar) || a.slug; $('mTitle').appendChild(nm);
     $('mTitle').appendChild(document.createTextNode('؟'));
-    $('mBody').textContent = 'المقال هيتشال من الموقع. تقدر ترجعه من السجل.';
+    $('mBody').textContent = 'المقال هيتشال بعد نجاح النشر. استرجاعه بيكون من سجل GitHub.';
     $('modal').hidden = false;
     $('mYes').onclick = async function () {
       $('modal').hidden = true;
@@ -562,18 +567,22 @@
         row.appendChild(info);
         var parent = c.parents && c.parents[0] ? c.parents[0].sha : null;
         if (parent) {
-          var u = el('button', 'تراجع', 'ghost');
+          var u = el('button', 'استرجع نسخة ملف المنتجات', 'ghost');
           u.onclick = async function () {
-            if (!confirm('ترجع المنتجات للحالة اللي قبل التعديل ده؟')) return;
+            u.disabled = true;
             try {
+              var current = await readFile(F_PRODUCTS);
               var old = await gh('GET', '/contents/' + F_PRODUCTS + '?ref=' + parent);
-              var res = await gh('PUT', '/contents/' + F_PRODUCTS, {
-                message: 'لوحة التحكم: تراجع عن "' + c.commit.message.split('\n')[0] + '"',
-                content: old.content.replace(/\n/g, ''), sha: old.sha, branch: BRANCH
-              });
+              var historical = b64dec(old.content);
+              if (!Array.isArray(JSON.parse(historical))) throw new Error('نسخة ملف المنتجات مش صالحة.');
+              if (current.text === historical) { alert('النسخة دي هي نفس الملف الحالي.'); return; }
+              if (!confirm('هترجّع ملف المنتجات كله لحالته قبل التعديل ده، مش تعديل واحد بس. أي تغييرات بعده في نفس الملف هتتمسح من النسخة الحالية. الصور المرفوعة والأقسام والصفحات مش هتتغير. تكمل؟')) return;
+              await writeFile(F_PRODUCTS, historical, 'لوحة التحكم: استرجاع نسخة ملف المنتجات قبل ' + c.sha.slice(0, 7), current.sha);
               await loadProducts();
-              alert('رجعت.');
-            } catch (err) { alert(err.code === 401 ? 'التوكن مرفوض أو انتهى.' : ('محصلش تراجع: ' + err.message)); }
+              await loadHistory();
+              alert('نسخة الملف اتحفظت على GitHub. اتأكد من نتيجة النشر قبل ما تعتمد ظهورها على الموقع.');
+            } catch (err) { alert(err.code === 401 ? 'التوكن مرفوض أو انتهى.' : ('محصلش استرجاع: ' + err.message)); }
+            finally { u.disabled = false; }
           };
           row.appendChild(u);
         }
