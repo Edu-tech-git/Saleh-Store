@@ -89,13 +89,6 @@
    }
   },
   {
-   "id": "mice",
-   "name": {
-    "ar": "ماوس",
-    "en": "Mouse"
-   }
-  },
-  {
    "id": "keyboards",
    "name": {
     "ar": "كيبورد",
