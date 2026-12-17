@@ -40,8 +40,8 @@
  "categories": [
   "laptops",
   "desktops",
-  "accessories",
-  "monitors"
+  "monitors",
+  "accessories"
  ],
  "groups": {
   "accessories": [
@@ -91,21 +91,21 @@
   {
    "id": "mice",
    "name": {
-    "ar": "ماوسات",
-    "en": "Mice"
+    "ar": "ماوس",
+    "en": "Mouse"
    }
   },
   {
    "id": "keyboards",
    "name": {
-    "ar": "كيبوردز",
+    "ar": "كيبورد",
     "en": "Keyboards"
    }
   },
   {
    "id": "headphones",
    "name": {
-    "ar": "هيدفونز",
+    "ar": "هيدفون",
     "en": "Headphones"
    }
   },
