@@ -698,7 +698,8 @@ function productPage(ctx, p) {
     p.versions.some(v => v.ram === 16 && v.gpu === 'none') && p.versions.some(v => v.ram === 8 && v.gpu === 'amd2');
   const title = ctx.pick(p.title);
   const galleryImgs = p.images;
-  const cougarGallery = p.slug === 'cougar-2082' && p.versions.length > 1 && p.versions.every(v => v.img && galleryImgs.some(img => img.src === v.img.src));
+  // Version buttons that own a gallery photo: picking a version jumps the gallery to it.
+  const gallerySync = p.versions.length > 1 && p.versions.every(v => v.img && galleryImgs.some(img => img.src === v.img.src));
   const faqs = p.faq.map((f, i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(ctx.pick(f.q))}${I.chev.replace('<svg', '<svg')}</summary><div class="a">${esc(ctx.pick(f.a))}</div></details>`).join('');
   const long = ctx.pick(p.long).map(b => `${b.h ? `<h3>${esc(b.h)}</h3>` : ''}${b.items ? pointList(b.items) : `<p>${esc(b.p)}</p>`}`).join('');
   const others = ctx.products.filter(x => x.id !== p.id && x.category === p.category).slice(0, 3);
@@ -707,7 +708,7 @@ function productPage(ctx, p) {
   const msg = ctx.pick(v.msg);
   const body = `<div class="container">
 <nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.catLink(p.category)}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.name)}</b></nav>
-<div class="pp" data-product="${esc(p.id)}">
+<div class="pp" data-product="${esc(p.id)}"${gallerySync ? ' data-gallery-sync' : ''}>
 <div class="gal" data-gallery>
 <div class="gal-main"><div class="g-badges">${badges(ctx, p)}</div>
 ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir="l" aria-label="${ctx.lang === 'ar' ? tp.next : tp.prev}">${I.left}</button><button type="button" class="g-arrow next" data-dir="r" aria-label="${ctx.lang === 'ar' ? tp.prev : tp.next}">${I.right}</button><span class="g-count" data-count>1 / ${galleryImgs.length}</span>` : ''}
@@ -764,7 +765,7 @@ ${readBlock(ctx, p)}</div>
   const ld = [orgLd(ctx), siteLd(ctx), productLd,
     crumbsLd(ctx, [{ name: tp.home, path: '/' }, { name: tp.products, path: '/products' }, { name: t.cats[p.category], path: '/' + p.category }, { name: p.name, path: '/product/' + p.slug }]),
     ...(p.faq.length ? [faqLd(ctx, p.faq)] : [])];
-  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', probookPicker: useProbookPicker, cougarGallery, image: p.images[0].src, ld }, body);
+  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', probookPicker: useProbookPicker, cougarGallery: gallerySync, image: p.images[0].src, ld }, body);
 }
 
 function maintenance(ctx) {
