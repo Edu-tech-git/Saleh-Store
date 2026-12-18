@@ -79,11 +79,15 @@
       },
       {
        "i": "cpu",
-       "t": "معالج Core i5-6300U من الجيل السادس"
+       "t": "معالج Core i5-6300U من الجيل السادس بنواتين، بتردد ٢٫٤ جيجاهرتز، وبيوصل لـ٣٫٠ جيجاهرتز مع Intel Turbo Boost"
       },
       {
        "i": "disk",
        "t": "SSD سعة 256 جيجا"
+      },
+      {
+       "i": "ram",
+       "t": "RAM من نوع DDR4-2133، وفيه مكانين SODIMM"
       }
      ]
     },
@@ -92,7 +96,7 @@
      "items": [
       {
        "i": "ram",
-       "t": "نسخة RAM 16 جيجا من غير كارت منفصل"
+       "t": "نسخة RAM 16 جيجا فيها Intel HD Graphics 520 مدمج، من غير كارت منفصل"
       },
       {
        "i": "gpu",
@@ -101,6 +105,49 @@
       {
        "i": "check",
        "t": "باقي المواصفات واحدة في الاتنين"
+      }
+     ]
+    },
+    {
+     "h": "المنافذ",
+     "items": [
+      {
+       "i": "check",
+       "t": "منفذين USB 3.0 (واحد للشحن)، ومنفذ USB-C"
+      },
+      {
+       "i": "check",
+       "t": "DisplayPort وVGA لتوصيل شاشة خارجية"
+      },
+      {
+       "i": "check",
+       "t": "منفذ RJ-45 Ethernet، وقارئ كروت SD، ومدخل مشترك للسماعة والمايك"
+      }
+     ]
+    },
+    {
+     "h": "الشاحن المتوافق",
+     "items": [
+      {
+       "i": "check",
+       "t": "HP بتذكر شاحن Smart AC بقدرة 65W، خرج 19.5V / 3.33A، وفيشة 4.5 مم."
+      },
+      {
+       "i": "check",
+       "t": "اسألنا عن الشاحن اللي بييجي مع جهازك."
+      }
+     ]
+    },
+    {
+     "h": "نسخ تانية من HP (للمعلومة بس)",
+     "items": [
+      {
+       "i": "cpu",
+       "t": "HP طرحت من نفس الموديل معالجات من الجيل السادس: Core i3، Core i5، Core i7."
+      },
+      {
+       "i": "check",
+       "t": "كانت فيه شاشات HD وFull HD وFull HD تاتش، وخيارات HDD وSSD. دي خيارات المصنع، مش نسخ معروضة للطلب هنا."
       }
      ]
     },
@@ -149,11 +196,15 @@
       },
       {
        "i": "cpu",
-       "t": "6th-generation Core i5-6300U"
+       "t": "6th-generation Core i5-6300U: 2 cores, 2.4GHz base, up to 3.0GHz with Intel Turbo Boost"
       },
       {
        "i": "disk",
        "t": "256GB SSD"
+      },
+      {
+       "i": "ram",
+       "t": "DDR4-2133 RAM, two SODIMM slots"
       }
      ]
     },
@@ -162,7 +213,7 @@
      "items": [
       {
        "i": "ram",
-       "t": "16GB RAM with no dedicated card"
+       "t": "16GB RAM with integrated Intel HD Graphics 520 and no dedicated card"
       },
       {
        "i": "gpu",
@@ -171,6 +222,49 @@
       {
        "i": "check",
        "t": "Everything else is the same in both"
+      }
+     ]
+    },
+    {
+     "h": "Ports",
+     "items": [
+      {
+       "i": "check",
+       "t": "Two USB 3.0 ports (one charging) and USB-C"
+      },
+      {
+       "i": "check",
+       "t": "DisplayPort and VGA for an external display"
+      },
+      {
+       "i": "check",
+       "t": "RJ-45 Ethernet, SD card reader and a headphone/microphone combo jack"
+      }
+     ]
+    },
+    {
+     "h": "Compatible charger",
+     "items": [
+      {
+       "i": "check",
+       "t": "HP lists a 65W Smart AC adapter (19.5V, 3.33A, 4.5mm connector)."
+      },
+      {
+       "i": "check",
+       "t": "Ask us which charger comes with your unit."
+      }
+     ]
+    },
+    {
+     "h": "Other factory configurations (reference only)",
+     "items": [
+      {
+       "i": "cpu",
+       "t": "HP listed 6th-gen Core i3, i5 and i7 processors; HD, Full HD and Full HD touch displays; and HDD and SSD options."
+      },
+      {
+       "i": "check",
+       "t": "These are HP factory options, not configurations offered on this page."
       }
      ]
     },

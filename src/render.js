@@ -172,7 +172,8 @@ ${ctx.siteUrl ? `<meta name="twitter:image" content="${esc(ctx.siteUrl + og)}">`
 <link rel="manifest" href="${ctx.asset('/manifest.webmanifest')}">
 ${o.splash ? `<script src="${ctx.asset('/js/intro.js')}?v=${ctx.v}"></script>` : ''}
 ${fonts.map(f => `<link rel="preload" href="${ctx.asset('/fonts/' + f + '.woff2')}" as="font" type="font/woff2" crossorigin>`).join('\n')}
-<link rel="stylesheet" href="${ctx.asset('/css/style.css')}?v=${ctx.v}">
+<link rel="stylesheet" href="${ctx.asset('/css/style.css')}?v=${ctx.v}">${o.probookPicker ? `
+<link rel="stylesheet" href="${ctx.asset('/css/probook-picker.css')}?v=${ctx.v}">` : ''}
 ${o.preloadImg ? `<link rel="preload" as="image" href="${ctx.asset(o.preloadImg)}"${o.preloadSrcset ? ` imagesrcset="${o.preloadSrcset}" imagesizes="${o.preloadSizes}"` : ''} fetchpriority="high">` : ''}
 ${(o.ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>`;
@@ -251,7 +252,8 @@ ${body}
 ${footer(ctx)}
 ${waSheet(ctx)}
 <script src="${ctx.asset('/js/app.js')}?v=${ctx.v}" defer></script>
-${o.script ? `<script src="${ctx.asset(o.script)}?v=${ctx.v}" defer></script>` : ''}
+${o.script ? `<script src="${ctx.asset(o.script)}?v=${ctx.v}" defer></script>` : ''}${o.probookPicker ? `
+<script src="${ctx.asset('/js/probook-picker.js')}?v=${ctx.v}" defer></script>` : ''}
 </body>
 </html>`;
 }
@@ -672,9 +674,27 @@ function specRows(ctx, p, tp) {
 <div><span>${tp.rScreen}</span><b>${p.screen} ${tp.inch}</b></div>`;
 }
 
+function probookPicker(ctx, p) {
+  const tp = ctx.t.product, ar = ctx.lang === 'ar';
+  const gpu = {
+    none: ar ? 'Intel HD Graphics 520 مدمج' : 'Intel HD Graphics 520 (integrated)',
+    amd2: ar ? 'AMD 2 جيجا منفصل' : 'AMD 2GB (dedicated)'
+  };
+  const options = text => p.versions.map(v => `<option value="${esc(v.id)}">${esc(text(v))}</option>`).join('');
+  return `<fieldset class="probook-picker" data-probook-picker hidden>
+<legend>${ar ? 'اختار مواصفات النسخة' : 'Choose your configuration'}</legend>
+<dl><div><dt>${tp.rCpu}</dt><dd dir="ltr">${esc(p.cpu)}</dd></div><div><dt>${tp.rStorage}</dt><dd dir="ltr">${esc(p.storage === 'SSD 256' ? '256 GB SSD' : p.storage)}</dd></div></dl>
+<p>${ar ? 'لما تغيّر RAM أو كارت الشاشة هتتحدد النسخة المتاحة بالمواصفات دي. المعالج والـSSD واحد في النسختين.' : 'Changing RAM or graphics selects the matching shop version. The processor and storage are the same in both.'}</p>
+<label>${tp.rRam}<select data-select-ram>${options(v => ar ? `${v.ram} جيجا` : `${v.ram}GB`)}</select></label>
+<label>${tp.rGpu}<select data-select-gpu>${options(v => gpu[v.gpu])}</select></label>
+</fieldset>`;
+}
+
 function productPage(ctx, p) {
   const { t } = ctx, tp = t.product;
   const v = p.versions[0];
+  const useProbookPicker = p.slug === 'hp-probook-650-g2' && p.cpu === 'Intel Core i5-6300U' && p.versions.length === 2 &&
+    p.versions.some(v => v.ram === 16 && v.gpu === 'none') && p.versions.some(v => v.ram === 8 && v.gpu === 'amd2');
   const title = ctx.pick(p.title);
   const galleryImgs = p.images;
   const faqs = p.faq.map((f, i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(ctx.pick(f.q))}${I.chev.replace('<svg', '<svg')}</summary><div class="a">${esc(ctx.pick(f.a))}</div></details>`).join('');
@@ -697,8 +717,8 @@ ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir=
 <h1>${esc(p.name)}</h1>
 <p class="p-sub">${esc(title)}</p>
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
-${p.versions.length > 1 ? `<div class="fg-h">${p.optLabel ? ctx.pick(p.optLabel) : tp.chooseVersion}</div>` : ''}
-${versionButtons(ctx, p)}
+${useProbookPicker ? probookPicker(ctx, p) + '<div data-probook-fallback>' : ''}${p.versions.length > 1 ? `<div class="fg-h">${p.optLabel ? ctx.pick(p.optLabel) : tp.chooseVersion}</div>` : ''}
+${versionButtons(ctx, p)}${useProbookPicker ? '</div>' : ''}
 <div class="price-row${p.price ? ' has' : ''}${priceOf(ctx, p).multi ? ' long' : ''}"><b>${priceOf(ctx, p).main}</b><span>${priceOf(ctx, p).hint}</span></div>
 ${pointsHtml(ctx, p)}
 <div class="p-foot buy"><a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>
@@ -742,7 +762,7 @@ ${readBlock(ctx, p)}</div>
   const ld = [orgLd(ctx), siteLd(ctx), productLd,
     crumbsLd(ctx, [{ name: tp.home, path: '/' }, { name: tp.products, path: '/products' }, { name: t.cats[p.category], path: '/' + p.category }, { name: p.name, path: '/product/' + p.slug }]),
     ...(p.faq.length ? [faqLd(ctx, p.faq)] : [])];
-  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', image: p.images[0].src, ld }, body);
+  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', probookPicker: useProbookPicker, image: p.images[0].src, ld }, body);
 }
 
 function maintenance(ctx) {
