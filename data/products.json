@@ -1,2308 +1,2789 @@
 [
- {
-  "id": "probook-650-g2",
-  "slug": "hp-probook-650-g2",
-  "published": true,
-  "category": "laptops",
-  "brand": "HP",
-  "name": "HP ProBook 650 G2",
-  "cpuFamily": "Core i5",
-  "cpu": "Intel Core i5-6300U",
-  "storage": "SSD 256",
-  "screen": "15.6",
-  "images": [
-   {
-    "src": "/img/probook-front.webp",
-    "thumb": "/img/probook-front-600.webp",
-    "alt": {
-     "ar": "لابتوب HP ProBook 650 G2 من الأمام",
-     "en": "HP ProBook 650 G2 laptop, front view"
-    }
-   },
-   {
-    "src": "/img/probook-lid.webp",
-    "thumb": "/img/probook-lid-600.webp",
-    "alt": {
-     "ar": "غطاء لابتوب HP ProBook 650 G2",
-     "en": "HP ProBook 650 G2 laptop lid"
-    }
-   }
-  ],
-  "versions": [
-   {
-    "id": "16",
-    "ram": 16,
-    "gpu": "none",
-    "label": {
-     "ar": "RAM 16 جيجا",
-     "en": "16GB RAM"
+  {
+    "id": "probook-650-g2",
+    "slug": "hp-probook-650-g2",
+    "published": true,
+    "category": "laptops",
+    "brand": "HP",
+    "name": "HP ProBook 650 G2",
+    "cpuFamily": "Core i5",
+    "cpu": "Intel Core i5-6300U",
+    "storage": "SSD 256",
+    "screen": "15.6",
+    "images": [
+      {
+        "src": "/img/probook-front.webp",
+        "thumb": "/img/probook-front-600.webp",
+        "alt": {
+          "ar": "لابتوب HP ProBook 650 G2 من الأمام",
+          "en": "HP ProBook 650 G2 laptop, front view"
+        }
+      },
+      {
+        "src": "/img/probook-lid.webp",
+        "thumb": "/img/probook-lid-600.webp",
+        "alt": {
+          "ar": "غطاء لابتوب HP ProBook 650 G2",
+          "en": "HP ProBook 650 G2 laptop lid"
+        }
+      }
+    ],
+    "versions": [
+      {
+        "id": "16",
+        "ram": 16,
+        "gpu": "none",
+        "label": {
+          "ar": "RAM 16 جيجا",
+          "en": "16GB RAM"
+        },
+        "msg": {
+          "ar": "عايز أسأل عن HP ProBook 650 G2 RAM 16 جيجا من غير كارت منفصل",
+          "en": "Hi, I would like to ask about the HP ProBook 650 G2 (16GB RAM, no dedicated card)."
+        }
+      },
+      {
+        "id": "8",
+        "ram": 8,
+        "gpu": "amd2",
+        "label": {
+          "ar": "RAM 8 جيجا",
+          "en": "8GB RAM"
+        },
+        "sub": {
+          "ar": "كارت AMD 2 جيجا",
+          "en": "AMD 2GB card"
+        },
+        "msg": {
+          "ar": "عايز أسأل عن HP ProBook 650 G2 RAM 8 جيجا مع كارت AMD 2 جيجا",
+          "en": "Hi, I would like to ask about the HP ProBook 650 G2 (8GB RAM, AMD 2GB card)."
+        }
+      }
+    ],
+    "title": {
+      "ar": "لابتوب HP ProBook 650 G2 كور i5 جيل سادس، SSD 256",
+      "en": "HP ProBook 650 G2 laptop, Core i5 6th Gen, 256GB SSD"
     },
-    "msg": {
-     "ar": "عايز أسأل عن HP ProBook 650 G2 RAM 16 جيجا من غير كارت منفصل",
-     "en": "Hi, I would like to ask about the HP ProBook 650 G2 (16GB RAM, no dedicated card)."
-    }
-   },
-   {
-    "id": "8",
-    "ram": 8,
-    "gpu": "amd2",
-    "label": {
-     "ar": "RAM 8 جيجا",
-     "en": "8GB RAM"
+    "short": {
+      "ar": "HP ProBook 650 G2 استعمال خارج، بمعالج Core i5-6300U من الجيل السادس وSSD سعة 256 جيجا. متاح بنسختين: RAM 16 جيجا من غير كارت شاشة، أو RAM 8 جيجا مع كارت AMD 2 جيجا.",
+      "en": "A used imported HP ProBook 650 G2 with a 6th-gen Core i5-6300U and a 256GB SSD. Two versions: 16GB RAM with no dedicated card, or 8GB RAM with an AMD 2GB card."
     },
-    "sub": {
-     "ar": "كارت AMD 2 جيجا",
-     "en": "AMD 2GB card"
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "من سلسلة ProBook بتاعة HP، ومعمول للشغل"
+            },
+            {
+              "i": "cpu",
+              "t": "معالج Core i5-6300U من الجيل السادس بنواتين، بتردد ٢٫٤ جيجاهرتز، وبيوصل لـ٣٫٠ جيجاهرتز مع Intel Turbo Boost"
+            },
+            {
+              "i": "disk",
+              "t": "SSD سعة 256 جيجا"
+            },
+            {
+              "i": "ram",
+              "t": "RAM من نوع DDR4-2133، وفيه مكانين SODIMM"
+            }
+          ]
+        },
+        {
+          "h": "النسختين",
+          "items": [
+            {
+              "i": "ram",
+              "t": "نسخة RAM 16 جيجا فيها Intel HD Graphics 520 مدمج، من غير كارت منفصل"
+            },
+            {
+              "i": "gpu",
+              "t": "نسخة RAM 8 جيجا ومعاها كارت AMD سعة 2 جيجا"
+            },
+            {
+              "i": "check",
+              "t": "باقي المواصفات واحدة في الاتنين"
+            }
+          ]
+        },
+        {
+          "h": "المنافذ",
+          "items": [
+            {
+              "i": "check",
+              "t": "منفذين USB 3.0 (واحد للشحن)، ومنفذ USB-C"
+            },
+            {
+              "i": "check",
+              "t": "DisplayPort وVGA لتوصيل شاشة خارجية"
+            },
+            {
+              "i": "check",
+              "t": "منفذ RJ-45 Ethernet، وقارئ كروت SD، ومدخل مشترك للسماعة والمايك"
+            }
+          ]
+        },
+        {
+          "h": "الشاحن المتوافق",
+          "items": [
+            {
+              "i": "check",
+              "t": "HP بتذكر شاحن Smart AC بقدرة 65W، خرج 19.5V / 3.33A، وفيشة 4.5 مم."
+            },
+            {
+              "i": "check",
+              "t": "اسألنا عن الشاحن اللي بييجي مع جهازك."
+            }
+          ]
+        },
+        {
+          "h": "نسخ تانية من HP (للمعلومة بس)",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "HP طرحت من نفس الموديل معالجات من الجيل السادس: Core i3، Core i5، Core i7."
+            },
+            {
+              "i": "check",
+              "t": "كانت فيه شاشات HD وFull HD وFull HD تاتش، وخيارات HDD وSSD. دي خيارات المصنع، مش نسخ معروضة للطلب هنا."
+            }
+          ]
+        },
+        {
+          "h": "ينفع لإيه",
+          "items": [
+            {
+              "i": "doc",
+              "t": "شغل مكتبي ودراسة"
+            },
+            {
+              "i": "globe",
+              "t": "تصفح واجتماعات على الإنترنت"
+            },
+            {
+              "i": "sun",
+              "t": "استخدام يومي"
+            }
+          ]
+        },
+        {
+          "h": "الحالة",
+          "items": [
+            {
+              "i": "check",
+              "t": "استعمال خارج (استيراد) · درجة أولى"
+            },
+            {
+              "i": "wrench",
+              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+            },
+            {
+              "i": "chat",
+              "t": "السعر على واتساب"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The machine",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "From HP's ProBook line, built for work"
+            },
+            {
+              "i": "cpu",
+              "t": "6th-generation Core i5-6300U: 2 cores, 2.4GHz base, up to 3.0GHz with Intel Turbo Boost"
+            },
+            {
+              "i": "disk",
+              "t": "256GB SSD"
+            },
+            {
+              "i": "ram",
+              "t": "DDR4-2133 RAM, two SODIMM slots"
+            }
+          ]
+        },
+        {
+          "h": "The two versions",
+          "items": [
+            {
+              "i": "ram",
+              "t": "16GB RAM with integrated Intel HD Graphics 520 and no dedicated card"
+            },
+            {
+              "i": "gpu",
+              "t": "8GB RAM with an AMD 2GB card"
+            },
+            {
+              "i": "check",
+              "t": "Everything else is the same in both"
+            }
+          ]
+        },
+        {
+          "h": "Ports",
+          "items": [
+            {
+              "i": "check",
+              "t": "Two USB 3.0 ports (one charging) and USB-C"
+            },
+            {
+              "i": "check",
+              "t": "DisplayPort and VGA for an external display"
+            },
+            {
+              "i": "check",
+              "t": "RJ-45 Ethernet, SD card reader and a headphone/microphone combo jack"
+            }
+          ]
+        },
+        {
+          "h": "Compatible charger",
+          "items": [
+            {
+              "i": "check",
+              "t": "HP lists a 65W Smart AC adapter (19.5V, 3.33A, 4.5mm connector)."
+            },
+            {
+              "i": "check",
+              "t": "Ask us which charger comes with your unit."
+            }
+          ]
+        },
+        {
+          "h": "Other factory configurations (reference only)",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "HP listed 6th-gen Core i3, i5 and i7 processors; HD, Full HD and Full HD touch displays; and HDD and SSD options."
+            },
+            {
+              "i": "check",
+              "t": "These are HP factory options, not configurations offered on this page."
+            }
+          ]
+        },
+        {
+          "h": "Good for",
+          "items": [
+            {
+              "i": "doc",
+              "t": "Office work and study"
+            },
+            {
+              "i": "globe",
+              "t": "Browsing and online meetings"
+            },
+            {
+              "i": "sun",
+              "t": "Everyday use"
+            }
+          ]
+        },
+        {
+          "h": "Condition",
+          "items": [
+            {
+              "i": "check",
+              "t": "Used and imported, first grade"
+            },
+            {
+              "i": "wrench",
+              "t": "Tested and checked before it leaves the shop"
+            },
+            {
+              "i": "chat",
+              "t": "Price on WhatsApp"
+            }
+          ]
+        }
+      ]
     },
-    "msg": {
-     "ar": "عايز أسأل عن HP ProBook 650 G2 RAM 8 جيجا مع كارت AMD 2 جيجا",
-     "en": "Hi, I would like to ask about the HP ProBook 650 G2 (8GB RAM, AMD 2GB card)."
-    }
-   }
-  ],
-  "title": {
-   "ar": "لابتوب HP ProBook 650 G2 كور i5 جيل سادس، SSD 256",
-   "en": "HP ProBook 650 G2 laptop, Core i5 6th Gen, 256GB SSD"
+    "seo": {
+      "ar": {
+        "title": "لابتوب HP ProBook 650 G2 استعمال خارج كور i5 | الصالح للكمبيوتر",
+        "desc": "HP ProBook 650 G2 استيراد استعمال خارج: معالج Core i5-6300U جيل سادس وSSD 256 جيجا، بنسختين RAM 16 جيجا أو RAM 8 جيجا مع كارت AMD 2GB. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "HP ProBook 650 G2 used laptop, Core i5 6th Gen, 256GB SSD | Al-Saleh Computer",
+        "desc": "Imported used HP ProBook 650 G2 with a 6th-gen Core i5-6300U and a 256GB SSD, in two versions: 16GB RAM, or 8GB RAM with AMD 2GB graphics. Ask the price on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "السعر بنقوله على واتساب. دوس على زر اطلب على واتساب، والرسالة بتوصلنا ومعاها النسخة اللي اخترتها.",
+          "en": "We give you the price on WhatsApp. Tap the order button and the message reaches us with the version you picked."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "استعمال خارج (استيراد)، درجة أولى.",
+          "en": "Used and imported, first grade."
+        }
+      },
+      {
+        "q": {
+          "ar": "إيه الفرق بين النسختين؟",
+          "en": "What is the difference between the versions?"
+        },
+        "a": {
+          "ar": "نفس اللابتوب ونفس المعالج Core i5-6300U وSSD 256. الفرق في RAM وكارت الشاشة: نسخة RAM 16 من غير كارت منفصل، ونسخة RAM 8 معاها كارت AMD 2 جيجا.",
+          "en": "Same laptop, same Core i5-6300U and 256GB SSD. The difference is RAM and graphics: 16GB with no dedicated card, or 8GB with an AMD 2GB card."
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا النسخة اللي عايزها، ونكمل معاك.",
+          "en": "Use the button to message us on WhatsApp, tell us the version you want, and we take it from there."
+        }
+      }
+    ],
+    "points": {
+      "ar": [
+        {
+          "i": "tag",
+          "t": "HP ProBook 650 G2، استعمال خارج (استيراد) · درجة أولى"
+        },
+        {
+          "i": "cpu",
+          "t": "معالج Core i5-6300U من الجيل السادس"
+        },
+        {
+          "i": "ram",
+          "t": "RAM 16 جيجا أو 8 جيجا، حسب النسخة"
+        },
+        {
+          "i": "disk",
+          "t": "SSD سعة 256 جيجا"
+        },
+        {
+          "i": "gpu",
+          "t": "نسخة بكارت AMD 2 جيجا، ونسخة من غير كارت منفصل"
+        },
+        {
+          "i": "check",
+          "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+        }
+      ],
+      "en": [
+        {
+          "i": "tag",
+          "t": "HP ProBook 650 G2, used and imported, first grade"
+        },
+        {
+          "i": "cpu",
+          "t": "Intel Core i5-6300U, 6th generation"
+        },
+        {
+          "i": "ram",
+          "t": "16GB or 8GB RAM, depending on the version"
+        },
+        {
+          "i": "disk",
+          "t": "256GB SSD"
+        },
+        {
+          "i": "gpu",
+          "t": "One version with an AMD 2GB card, one with no dedicated card"
+        },
+        {
+          "i": "check",
+          "t": "Tested and checked before it leaves the shop"
+        }
+      ]
+    },
+    "condition": "used",
+    "group": ""
   },
-  "short": {
-   "ar": "HP ProBook 650 G2 استعمال خارج، بمعالج Core i5-6300U من الجيل السادس وSSD سعة 256 جيجا. متاح بنسختين: RAM 16 جيجا من غير كارت شاشة، أو RAM 8 جيجا مع كارت AMD 2 جيجا.",
-   "en": "A used imported HP ProBook 650 G2 with a 6th-gen Core i5-6300U and a 256GB SSD. Two versions: 16GB RAM with no dedicated card, or 8GB RAM with an AMD 2GB card."
-  },
-  "long": {
-   "ar": [
-    {
-     "h": "الجهاز",
-     "items": [
+  {
+    "id": "precision-5530",
+    "slug": "dell-precision-5530",
+    "published": true,
+    "category": "laptops",
+    "brand": "Dell",
+    "name": "Dell Precision 5530",
+    "cpuFamily": "Core i7",
+    "cpu": "Intel Core i7 8th Gen",
+    "storage": "SSD 512",
+    "screen": "15.6",
+    "images": [
       {
-       "i": "laptop",
-       "t": "من سلسلة ProBook بتاعة HP، ومعمول للشغل"
+        "src": "/img/precision-5530-front.webp",
+        "thumb": "/img/precision-5530-front-600.webp",
+        "alt": {
+          "ar": "لابتوب Dell Precision 5530 من الأمام والشاشة شغالة",
+          "en": "Dell Precision 5530 laptop, front view with the screen on"
+        }
       },
       {
-       "i": "cpu",
-       "t": "معالج Core i5-6300U من الجيل السادس بنواتين، بتردد ٢٫٤ جيجاهرتز، وبيوصل لـ٣٫٠ جيجاهرتز مع Intel Turbo Boost"
+        "src": "/img/precision-5530-angle.webp",
+        "thumb": "/img/precision-5530-angle-600.webp",
+        "alt": {
+          "ar": "لابتوب Dell Precision 5530 مفتوح من زاوية",
+          "en": "Dell Precision 5530 laptop, angled open view"
+        }
       },
       {
-       "i": "disk",
-       "t": "SSD سعة 256 جيجا"
+        "src": "/img/precision-5530-keyboard.webp",
+        "thumb": "/img/precision-5530-keyboard-600.webp",
+        "alt": {
+          "ar": "كيبورد وتاتش باد لابتوب Dell Precision 5530",
+          "en": "Dell Precision 5530 keyboard and touchpad"
+        }
       },
       {
-       "i": "ram",
-       "t": "RAM من نوع DDR4-2133، وفيه مكانين SODIMM"
+        "src": "/img/precision-5530-lid.webp",
+        "thumb": "/img/precision-5530-lid-600.webp",
+        "alt": {
+          "ar": "غطاء لابتوب Dell Precision 5530",
+          "en": "Dell Precision 5530 lid"
+        }
+      },
+      {
+        "src": "/img/precision-5530-lid-angle.webp",
+        "thumb": "/img/precision-5530-lid-angle-600.webp",
+        "alt": {
+          "ar": "غطاء لابتوب Dell Precision 5530 من زاوية",
+          "en": "Dell Precision 5530 lid, angled view"
+        }
+      },
+      {
+        "src": "/img/precision-5530-side-left.webp",
+        "thumb": "/img/precision-5530-side-left-600.webp",
+        "alt": {
+          "ar": "منافذ جنب لابتوب Dell Precision 5530",
+          "en": "Dell Precision 5530 side ports"
+        }
+      },
+      {
+        "src": "/img/precision-5530-side-right.webp",
+        "thumb": "/img/precision-5530-side-right-600.webp",
+        "alt": {
+          "ar": "منافذ الجنب التاني للابتوب Dell Precision 5530",
+          "en": "Dell Precision 5530 ports on the other side"
+        }
       }
-     ]
-    },
-    {
-     "h": "النسختين",
-     "items": [
+    ],
+    "versions": [
       {
-       "i": "ram",
-       "t": "نسخة RAM 16 جيجا فيها Intel HD Graphics 520 مدمج، من غير كارت منفصل"
-      },
-      {
-       "i": "gpu",
-       "t": "نسخة RAM 8 جيجا ومعاها كارت AMD سعة 2 جيجا"
-      },
-      {
-       "i": "check",
-       "t": "باقي المواصفات واحدة في الاتنين"
+        "id": "std",
+        "ram": 16,
+        "gpu": "nvidia4",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "Core i7 جيل ثامن · RAM 16 · SSD 512",
+          "en": "Core i7 8th gen · 16GB RAM · 512GB SSD"
+        },
+        "msg": {
+          "ar": "عايز أسأل عن Dell Precision 5530",
+          "en": "Hi, I would like to ask about the Dell Precision 5530"
+        }
       }
-     ]
-    },
-    {
-     "h": "المنافذ",
-     "items": [
-      {
-       "i": "check",
-       "t": "منفذين USB 3.0 (واحد للشحن)، ومنفذ USB-C"
-      },
-      {
-       "i": "check",
-       "t": "DisplayPort وVGA لتوصيل شاشة خارجية"
-      },
-      {
-       "i": "check",
-       "t": "منفذ RJ-45 Ethernet، وقارئ كروت SD، ومدخل مشترك للسماعة والمايك"
-      }
-     ]
-    },
-    {
-     "h": "الشاحن المتوافق",
-     "items": [
-      {
-       "i": "check",
-       "t": "HP بتذكر شاحن Smart AC بقدرة 65W، خرج 19.5V / 3.33A، وفيشة 4.5 مم."
-      },
-      {
-       "i": "check",
-       "t": "اسألنا عن الشاحن اللي بييجي مع جهازك."
-      }
-     ]
-    },
-    {
-     "h": "نسخ تانية من HP (للمعلومة بس)",
-     "items": [
-      {
-       "i": "cpu",
-       "t": "HP طرحت من نفس الموديل معالجات من الجيل السادس: Core i3، Core i5، Core i7."
-      },
-      {
-       "i": "check",
-       "t": "كانت فيه شاشات HD وFull HD وFull HD تاتش، وخيارات HDD وSSD. دي خيارات المصنع، مش نسخ معروضة للطلب هنا."
-      }
-     ]
-    },
-    {
-     "h": "ينفع لإيه",
-     "items": [
-      {
-       "i": "doc",
-       "t": "شغل مكتبي ودراسة"
-      },
-      {
-       "i": "globe",
-       "t": "تصفح واجتماعات على الإنترنت"
-      },
-      {
-       "i": "sun",
-       "t": "استخدام يومي"
-      }
-     ]
-    },
-    {
-     "h": "الحالة",
-     "items": [
-      {
-       "i": "check",
-       "t": "استعمال خارج (استيراد) · درجة أولى"
-      },
-      {
-       "i": "wrench",
-       "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
-      },
-      {
-       "i": "chat",
-       "t": "السعر على واتساب"
-      }
-     ]
-    }
-   ],
-   "en": [
-    {
-     "h": "The machine",
-     "items": [
-      {
-       "i": "laptop",
-       "t": "From HP's ProBook line, built for work"
-      },
-      {
-       "i": "cpu",
-       "t": "6th-generation Core i5-6300U: 2 cores, 2.4GHz base, up to 3.0GHz with Intel Turbo Boost"
-      },
-      {
-       "i": "disk",
-       "t": "256GB SSD"
-      },
-      {
-       "i": "ram",
-       "t": "DDR4-2133 RAM, two SODIMM slots"
-      }
-     ]
-    },
-    {
-     "h": "The two versions",
-     "items": [
-      {
-       "i": "ram",
-       "t": "16GB RAM with integrated Intel HD Graphics 520 and no dedicated card"
-      },
-      {
-       "i": "gpu",
-       "t": "8GB RAM with an AMD 2GB card"
-      },
-      {
-       "i": "check",
-       "t": "Everything else is the same in both"
-      }
-     ]
-    },
-    {
-     "h": "Ports",
-     "items": [
-      {
-       "i": "check",
-       "t": "Two USB 3.0 ports (one charging) and USB-C"
-      },
-      {
-       "i": "check",
-       "t": "DisplayPort and VGA for an external display"
-      },
-      {
-       "i": "check",
-       "t": "RJ-45 Ethernet, SD card reader and a headphone/microphone combo jack"
-      }
-     ]
-    },
-    {
-     "h": "Compatible charger",
-     "items": [
-      {
-       "i": "check",
-       "t": "HP lists a 65W Smart AC adapter (19.5V, 3.33A, 4.5mm connector)."
-      },
-      {
-       "i": "check",
-       "t": "Ask us which charger comes with your unit."
-      }
-     ]
-    },
-    {
-     "h": "Other factory configurations (reference only)",
-     "items": [
-      {
-       "i": "cpu",
-       "t": "HP listed 6th-gen Core i3, i5 and i7 processors; HD, Full HD and Full HD touch displays; and HDD and SSD options."
-      },
-      {
-       "i": "check",
-       "t": "These are HP factory options, not configurations offered on this page."
-      }
-     ]
-    },
-    {
-     "h": "Good for",
-     "items": [
-      {
-       "i": "doc",
-       "t": "Office work and study"
-      },
-      {
-       "i": "globe",
-       "t": "Browsing and online meetings"
-      },
-      {
-       "i": "sun",
-       "t": "Everyday use"
-      }
-     ]
-    },
-    {
-     "h": "Condition",
-     "items": [
-      {
-       "i": "check",
-       "t": "Used and imported, first grade"
-      },
-      {
-       "i": "wrench",
-       "t": "Tested and checked before it leaves the shop"
-      },
-      {
-       "i": "chat",
-       "t": "Price on WhatsApp"
-      }
-     ]
-    }
-   ]
-  },
-  "seo": {
-   "ar": {
-    "title": "لابتوب HP ProBook 650 G2 استعمال خارج كور i5 | الصالح للكمبيوتر",
-    "desc": "HP ProBook 650 G2 استيراد استعمال خارج: معالج Core i5-6300U جيل سادس وSSD 256 جيجا، بنسختين RAM 16 جيجا أو RAM 8 جيجا مع كارت AMD 2GB. اسأل عن السعر على واتساب."
-   },
-   "en": {
-    "title": "HP ProBook 650 G2 used laptop, Core i5 6th Gen, 256GB SSD | Al-Saleh Computer",
-    "desc": "Imported used HP ProBook 650 G2 with a 6th-gen Core i5-6300U and a 256GB SSD, in two versions: 16GB RAM, or 8GB RAM with AMD 2GB graphics. Ask the price on WhatsApp."
-   }
-  },
-  "faq": [
-   {
-    "q": {
-     "ar": "السعر كام؟",
-     "en": "How much is it?"
-    },
-    "a": {
-     "ar": "السعر بنقوله على واتساب. دوس على زر اطلب على واتساب، والرسالة بتوصلنا ومعاها النسخة اللي اخترتها.",
-     "en": "We give you the price on WhatsApp. Tap the order button and the message reaches us with the version you picked."
-    }
-   },
-   {
-    "q": {
-     "ar": "حالة الجهاز إيه؟",
-     "en": "What condition is it in?"
-    },
-    "a": {
-     "ar": "استعمال خارج (استيراد)، درجة أولى.",
-     "en": "Used and imported, first grade."
-    }
-   },
-   {
-    "q": {
-     "ar": "إيه الفرق بين النسختين؟",
-     "en": "What is the difference between the versions?"
-    },
-    "a": {
-     "ar": "نفس اللابتوب ونفس المعالج Core i5-6300U وSSD 256. الفرق في RAM وكارت الشاشة: نسخة RAM 16 من غير كارت منفصل، ونسخة RAM 8 معاها كارت AMD 2 جيجا.",
-     "en": "Same laptop, same Core i5-6300U and 256GB SSD. The difference is RAM and graphics: 16GB with no dedicated card, or 8GB with an AMD 2GB card."
-    }
-   },
-   {
-    "q": {
-     "ar": "إزاي أطلب؟",
-     "en": "How do I order?"
-    },
-    "a": {
-     "ar": "ابعتلنا على واتساب من الزرار، وقولنا النسخة اللي عايزها، ونكمل معاك.",
-     "en": "Use the button to message us on WhatsApp, tell us the version you want, and we take it from there."
-    }
-   }
-  ],
-  "points": {
-   "ar": [
-    {
-     "i": "tag",
-     "t": "HP ProBook 650 G2، استعمال خارج (استيراد) · درجة أولى"
-    },
-    {
-     "i": "cpu",
-     "t": "معالج Core i5-6300U من الجيل السادس"
-    },
-    {
-     "i": "ram",
-     "t": "RAM 16 جيجا أو 8 جيجا، حسب النسخة"
-    },
-    {
-     "i": "disk",
-     "t": "SSD سعة 256 جيجا"
-    },
-    {
-     "i": "gpu",
-     "t": "نسخة بكارت AMD 2 جيجا، ونسخة من غير كارت منفصل"
-    },
-    {
-     "i": "check",
-     "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
-    }
-   ],
-   "en": [
-    {
-     "i": "tag",
-     "t": "HP ProBook 650 G2, used and imported, first grade"
-    },
-    {
-     "i": "cpu",
-     "t": "Intel Core i5-6300U, 6th generation"
-    },
-    {
-     "i": "ram",
-     "t": "16GB or 8GB RAM, depending on the version"
-    },
-    {
-     "i": "disk",
-     "t": "256GB SSD"
-    },
-    {
-     "i": "gpu",
-     "t": "One version with an AMD 2GB card, one with no dedicated card"
-    },
-    {
-     "i": "check",
-     "t": "Tested and checked before it leaves the shop"
-    }
-   ]
-  },
-  "condition": "used",
-  "group": ""
- },
- {
-  "id": "gamma-gt202",
-  "slug": "gamma-gt202",
-  "published": true,
-  "category": "accessories",
-  "brand": "GAMMA",
-  "name": "GAMMA GT-202",
-  "price": 235,
-  "cpuFamily": "-",
-  "cpu": "-",
-  "storage": "-",
-  "screen": "0",
-  "images": [
-   {
-    "src": "/img/gamma-gt202-front.webp",
-    "thumb": "/img/gamma-gt202-front-600.webp",
-    "alt": {
-     "ar": "GAMMA GT-202 من قدام",
-     "en": "GAMMA GT-202 front"
-    }
-   },
-   {
-    "src": "/img/gamma-gt202-back.webp",
-    "thumb": "/img/gamma-gt202-back-600.webp",
-    "alt": {
-     "ar": "GAMMA GT-202 من ورا",
-     "en": "GAMMA GT-202 back"
-    }
-   }
-  ],
-  "versions": [
-   {
-    "id": "std",
-    "ram": 0,
-    "gpu": "none",
-    "label": {
-     "ar": "نسخة واحدة",
-     "en": "Single version"
-    },
-    "sub": {
-     "ar": "",
-     "en": ""
-    },
-    "msg": {
-     "ar": "عايز أسأل عن GAMMA GT-202",
-     "en": "Hi, I would like to ask about the GAMMA GT-202"
-    }
-   }
-  ],
-  "chips": {
-   "ar": [
-    "USB 2.0",
-    "من غير اهتزاز",
-    "12 زرار",
-    "Plug and play",
-    "Digital و Analog"
-   ],
-   "en": [
-    "USB 2.0",
-    "No vibration",
-    "12 buttons",
-    "Plug and play",
-    "Digital and analog"
-   ]
-  },
-  "points": {
-   "ar": [
-    {
-     "i": "gamepad",
-     "t": "سلكي USB 2.0، للكمبيوتر واللابتوب"
-    },
-    {
-     "i": "check",
-     "t": "من غير اهتزاز"
-    },
-    {
-     "i": "check",
-     "t": "12 زرار"
-    },
-    {
-     "i": "check",
-     "t": "Digital و Analog mode"
-    },
-    {
-     "i": "check",
-     "t": "Plug and play، من غير تعريف"
-    }
-   ],
-   "en": [
-    {
-     "i": "gamepad",
-     "t": "Wired USB 2.0, for a PC or laptop"
-    },
-    {
-     "i": "check",
-     "t": "No vibration"
-    },
-    {
-     "i": "check",
-     "t": "12 buttons"
-    },
-    {
-     "i": "check",
-     "t": "Digital and analog mode"
-    },
-    {
-     "i": "check",
-     "t": "Plug and play, no driver needed"
-    }
-   ]
-  },
-  "specs": [
-   {
-    "k": {
-     "ar": "Model",
-     "en": "Model"
-    },
-    "v": {
-     "ar": "GAMMA GT-202",
-     "en": "GAMMA GT-202"
-    }
-   },
-   {
-    "k": {
-     "ar": "الوصلة",
-     "en": "Connection"
-    },
-    "v": {
-     "ar": "USB 2.0",
-     "en": "USB 2.0"
-    }
-   },
-   {
-    "k": {
-     "ar": "الزراير",
-     "en": "Buttons"
-    },
-    "v": {
-     "ar": "12",
-     "en": "12"
-    }
-   },
-   {
-    "k": {
-     "ar": "Mode",
-     "en": "Mode"
-    },
-    "v": {
-     "ar": "Digital و Analog",
-     "en": "Digital and analog"
-    }
-   },
-   {
-    "k": {
-     "ar": "الاهتزاز",
-     "en": "Vibration"
-    },
-    "v": {
-     "ar": "لأ",
-     "en": "No"
-    }
-   },
-   {
-    "k": {
-     "ar": "بيشتغل على",
-     "en": "Works with"
-    },
-    "v": {
-     "ar": "USB، كمبيوتر ولابتوب (Windows)",
-     "en": "USB, PC and laptop (Windows)"
-    }
-   }
-  ],
-  "title": {
-   "ar": "جيم باد GAMMA GT-202 سلكي USB",
-   "en": "GAMMA GT-202 wired USB gamepad"
-  },
-  "short": {
-   "ar": "جيم باد سلكي USB 2.0 بـ12 زرار ومن غير اهتزاز، للكمبيوتر واللابتوب.",
-   "en": "A wired USB 2.0 gamepad with 12 buttons and no vibration, for a PC or laptop."
-  },
-  "long": {
-   "ar": [
-    {
-     "h": "الجهاز",
-     "items": [
-      {
-       "i": "gamepad",
-       "t": "GAMMA GT-202 سلكي بوصلة USB 2.0"
-      },
-      {
-       "i": "check",
-       "t": "من غير اهتزاز"
-      },
-      {
-       "i": "check",
-       "t": "12 زرار"
-      },
-      {
-       "i": "check",
-       "t": "Digital و Analog mode"
-      }
-     ]
-    },
-    {
-     "h": "بيشتغل على إيه",
-     "items": [
-      {
-       "i": "laptop",
-       "t": "USB، للكمبيوتر واللابتوب (Windows)"
-      }
-     ]
-    },
-    {
-     "h": "السعر",
-     "items": [
-      {
-       "i": "chat",
-       "t": "235 ج.م، واطلبه على واتساب"
-      }
-     ]
-    }
-   ],
-   "en": [
-    {
-     "h": "The device",
-     "items": [
-      {
-       "i": "gamepad",
-       "t": "GAMMA GT-202, wired, USB 2.0"
-      },
-      {
-       "i": "check",
-       "t": "No vibration"
-      },
-      {
-       "i": "check",
-       "t": "12 buttons"
-      },
-      {
-       "i": "check",
-       "t": "Digital and analog mode"
-      }
-     ]
-    },
-    {
-     "h": "What it works with",
-     "items": [
-      {
-       "i": "laptop",
-       "t": "USB, PC and laptop (Windows)"
-      }
-     ]
-    },
-    {
-     "h": "Price",
-     "items": [
-      {
-       "i": "chat",
-       "t": "EGP 235, order it on WhatsApp"
-      }
-     ]
-    }
-   ]
-  },
-  "seo": {
-   "ar": {
-    "title": "جيم باد GAMMA GT-202 سلكي USB | الصالح للكمبيوتر",
-    "desc": "جيم باد GAMMA GT-202 سلكي USB 2.0 بـ12 زرار ومن غير اهتزاز. السعر 235 ج.م، اطلبه على واتساب."
-   },
-   "en": {
-    "title": "GAMMA GT-202 wired USB gamepad | Al-Saleh Computer",
-    "desc": "GAMMA GT-202 wired USB 2.0 gamepad with 12 buttons and no vibration. EGP 235, order on WhatsApp."
-   }
-  },
-  "faq": [
-   {
-    "q": {
-     "ar": "السعر كام؟",
-     "en": "How much is it?"
-    },
-    "a": {
-     "ar": "235 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
-     "en": "EGP 235. Tap order on WhatsApp and the message reaches us with the device name."
-    }
-   },
-   {
-    "q": {
-     "ar": "بيشتغل على البلايستيشن؟",
-     "en": "Does it work on a PlayStation?"
-    },
-    "a": {
-     "ar": "لأ، ده USB للكمبيوتر واللابتوب.",
-     "en": "No. This one is USB, for a PC or laptop."
-    }
-   },
-   {
-    "q": {
-     "ar": "فيه اهتزاز؟",
-     "en": "Does it vibrate?"
-    },
-    "a": {
-     "ar": "لأ، ده من غير اهتزاز.",
-     "en": "No, it does not vibrate."
-    }
-   }
-  ],
-  "group": "wired",
-  "condition": "new",
-  "subcat": "gamepads"
- },
- {
-  "id": "cougar-2082",
-  "slug": "cougar-2082",
-  "published": true,
-  "category": "accessories",
-  "brand": "COUGAR EGY",
-  "name": "Double Controller Gamepad 2082",
-  "price": 285,
-  "cpuFamily": "-",
-  "cpu": "-",
-  "storage": "-",
-  "screen": "0",
-  "images": [
-   {
-    "src": "/img/cougar-2082-front.webp",
-    "thumb": "/img/cougar-2082-front-600.webp",
-    "alt": {
-     "ar": "Double Controller Gamepad 2082 من قدام",
-     "en": "Double Controller Gamepad 2082 front"
-    }
-   },
-   {
-    "src": "/img/cougar-2082-back.webp",
-    "thumb": "/img/cougar-2082-back-600.webp",
-    "alt": {
-     "ar": "Double Controller Gamepad 2082 من ورا",
-     "en": "Double Controller Gamepad 2082 back"
-    }
-   }
-  ],
-  "versions": [
-   {
-    "id": "black",
-    "ram": 0,
-    "gpu": "none",
-    "label": {
-     "ar": "أسود",
-     "en": "Black"
-    },
-    "sub": {
-     "ar": "",
-     "en": ""
-    },
-    "msg": {
-     "ar": "عايز أسأل عن Double Controller Gamepad 2082 من COUGAR EGY، اللون: أسود",
-     "en": "Hi, I would like to ask about the COUGAR EGY Double Controller Gamepad 2082, colour: Black"
-    },
-    "img": {
-     "src": "/img/cougar-2082-front.webp",
-     "thumb": "/img/cougar-2082-front-600.webp",
-     "alt": {
-      "ar": "Double Controller Gamepad 2082 من قدام",
-      "en": "Double Controller Gamepad 2082 front"
-     }
-    }
-   }
-  ],
-  "chips": {
-   "ar": [
-    "USB",
-    "Dual analog sticks",
-    "ABXY",
-    "Vibration",
-    "2 لاعبين"
-   ],
-   "en": [
-    "USB",
-    "Dual analog sticks",
-    "ABXY",
-    "Vibration",
-    "Two players"
-   ]
-  },
-  "points": {
-   "ar": [
-    {
-     "i": "gamepad",
-     "t": "اتنين كنترولر في باقة واحدة"
-    },
-    {
-     "i": "check",
-     "t": "Dual analog sticks"
-    },
-    {
-     "i": "check",
-     "t": "ABXY وزراير كتف"
-    },
-    {
-     "i": "check",
-     "t": "اهتزاز"
-    },
-    {
-     "i": "laptop",
-     "t": "USB، للكمبيوتر واللابتوب"
-    }
-   ],
-   "en": [
-    {
-     "i": "gamepad",
-     "t": "Two controllers in one pack"
-    },
-    {
-     "i": "check",
-     "t": "Dual analog sticks"
-    },
-    {
-     "i": "check",
-     "t": "ABXY buttons and shoulder triggers"
-    },
-    {
-     "i": "check",
-     "t": "Vibration"
-    },
-    {
-     "i": "laptop",
-     "t": "USB, for a PC or laptop"
-    }
-   ]
-  },
-  "specs": [
-   {
-    "k": {
-     "ar": "Model",
-     "en": "Model"
-    },
-    "v": {
-     "ar": "2082",
-     "en": "2082"
-    }
-   },
-   {
-    "k": {
-     "ar": "الوصلة",
-     "en": "Connection"
-    },
-    "v": {
-     "ar": "USB",
-     "en": "USB"
-    }
-   },
-   {
-    "k": {
-     "ar": "العصايات",
-     "en": "Sticks"
-    },
-    "v": {
-     "ar": "Dual analog",
-     "en": "Dual analog"
-    }
-   },
-   {
-    "k": {
-     "ar": "الزراير",
-     "en": "Buttons"
-    },
-    "v": {
-     "ar": "ABXY وزراير كتف",
-     "en": "ABXY and shoulder triggers"
-    }
-   },
-   {
-    "k": {
-     "ar": "الاهتزاز",
-     "en": "Vibration"
-    },
-    "v": {
-     "ar": "أيوه",
-     "en": "Yes"
-    }
-   },
-   {
-    "k": {
-     "ar": "بيشتغل على",
-     "en": "Works with"
-    },
-    "v": {
-     "ar": "USB، كمبيوتر ولابتوب (Windows)",
-     "en": "USB, PC and laptop (Windows)"
-    }
-   },
-   {
-    "k": {
-     "ar": "الألوان",
-     "en": "Colours"
-    },
-    "v": {
-     "ar": "أسود",
-     "en": "Black"
-    }
-   }
-  ],
-  "title": {
-   "ar": "جيم باد Double Controller 2082 من COUGAR EGY، اللون أسود",
-   "en": "Double Controller Gamepad 2082 by COUGAR EGY, black"
-  },
-  "short": {
-   "ar": "باقة فيها كنترولرين USB، Dual analog sticks وABXY واهتزاز، للكمبيوتر واللابتوب.",
-   "en": "A pack with two USB controllers, dual analog sticks, ABXY buttons and vibration, for a PC or laptop."
-  },
-  "long": {
-   "ar": [
-    {
-     "h": "الباقة",
-     "items": [
-      {
-       "i": "gamepad",
-       "t": "كنترولرين في باقة واحدة"
-      },
-      {
-       "i": "check",
-       "t": "Dual analog sticks"
-      },
-      {
-       "i": "check",
-       "t": "ABXY وزراير كتف"
-      },
-      {
-       "i": "check",
-       "t": "اهتزاز"
-      }
-     ]
-    },
-    {
-     "h": "بيشتغل على إيه",
-     "items": [
-      {
-       "i": "laptop",
-       "t": "USB، للكمبيوتر واللابتوب (Windows)"
-      }
-     ]
-    },
-    {
-     "h": "السعر",
-     "items": [
-      {
-       "i": "chat",
-       "t": "285 ج.م، واطلبه على واتساب"
-      }
-     ]
-    }
-   ],
-   "en": [
-    {
-     "h": "In the pack",
-     "items": [
-      {
-       "i": "gamepad",
-       "t": "Two controllers in one pack"
-      },
-      {
-       "i": "check",
-       "t": "Dual analog sticks"
-      },
-      {
-       "i": "check",
-       "t": "ABXY buttons and shoulder triggers"
-      },
-      {
-       "i": "check",
-       "t": "Vibration"
-      }
-     ]
-    },
-    {
-     "h": "What it works with",
-     "items": [
-      {
-       "i": "laptop",
-       "t": "USB, PC and laptop (Windows)"
-      }
-     ]
-    },
-    {
-     "h": "Price",
-     "items": [
-      {
-       "i": "chat",
-       "t": "EGP 285, order it on WhatsApp"
-      }
-     ]
-    }
-   ]
-  },
-  "seo": {
-   "ar": {
-    "title": "جيم باد Double Controller 2082 من COUGAR EGY أسود | الصالح للكمبيوتر",
-    "desc": "جيم باد أسود بكنترولرين، Dual analog sticks وABXY واهتزاز. السعر 285 ج.م، اطلبه على واتساب."
-   },
-   "en": {
-    "title": "COUGAR 2082 Double Controller Gamepad in black | Al-Saleh Computer",
-    "desc": "Black gamepad pack with two controllers, dual analog sticks, ABXY buttons and vibration. EGP 285, order on WhatsApp."
-   }
-  },
-  "faq": [
-   {
-    "q": {
-     "ar": "السعر كام؟",
-     "en": "How much is it?"
-    },
-    "a": {
-     "ar": "285 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
-     "en": "EGP 285. Tap order on WhatsApp and the message reaches us with the device name."
-    }
-   },
-   {
-    "q": {
-     "ar": "ينفع نتقاسمها؟",
-     "en": "Can two people play at once?"
-    },
-    "a": {
-     "ar": "أيوه، الباقة فيها كنترولرين.",
-     "en": "Yes, the pack has two controllers."
-    }
-   },
-   {
-    "q": {
-     "ar": "بيشتغل على الكونسول؟",
-     "en": "Does it work on a console?"
-    },
-    "a": {
-     "ar": "لأ، USB للكمبيوتر واللابتوب.",
-     "en": "No, it is USB for a PC or laptop."
-    }
-   },
-   {
-    "q": {
-     "ar": "فيه ألوان تانية؟",
-     "en": "Are there other colours?"
-    },
-    "a": {
-     "ar": "الصفحة دي للأسود بـ285 ج.م. الأبيض بقى في صفحة USB Double Gamepad بـ450 ج.م.",
-     "en": "This page is the black one at EGP 285. White is on the USB Double Gamepad page at EGP 450."
-    }
-   }
-  ],
-  "optLabel": {
-   "ar": "اللون",
-   "en": "Colour"
-  },
-  "group": "wired",
-  "condition": "new",
-  "subcat": "gamepads"
- },
- {
-  "id": "point-pt600d",
-  "slug": "point-pt600d",
-  "published": true,
-  "category": "accessories",
-  "brand": "Point · COUGAR EGY",
-  "name": "USB Double Gamepad",
-  "price": 450,
-  "cpuFamily": "-",
-  "cpu": "-",
-  "storage": "-",
-  "screen": "0",
-  "images": [
-   {
-    "src": "/img/point-pt600d-front.webp",
-    "thumb": "/img/point-pt600d-front-600.webp",
-    "alt": {
-     "ar": "Point PT-600D أزرق، USB Double Gamepad",
-     "en": "Point PT-600D in blue, USB Double Gamepad"
-    }
-   },
-   {
-    "src": "/img/point-pt600d-back.webp",
-    "thumb": "/img/point-pt600d-back-600.webp",
-    "alt": {
-     "ar": "Point PT-600D من ورا",
-     "en": "Point PT-600D back"
-    }
-   },
-   {
-    "src": "/img/cougar-2082-white-front.webp",
-    "thumb": "/img/cougar-2082-white-front-600.webp",
-    "alt": {
-     "ar": "COUGAR 2082 أبيض، USB Double Gamepad",
-     "en": "COUGAR 2082 in white, USB Double Gamepad"
-    }
-   }
-  ],
-  "versions": [
-   {
-    "id": "blue",
-    "ram": 0,
-    "gpu": "none",
-    "label": {
-     "ar": "أزرق",
-     "en": "Blue"
-    },
-    "sub": {
-     "ar": "Point PT-600D",
-     "en": "Point PT-600D"
-    },
-    "img": {
-     "src": "/img/point-pt600d-front.webp",
-     "thumb": "/img/point-pt600d-front-600.webp",
-     "alt": {
-      "ar": "Point PT-600D أزرق، USB Double Gamepad",
-      "en": "Point PT-600D in blue, USB Double Gamepad"
-     }
-    },
-    "msg": {
-     "ar": "عايز أسأل عن USB Double Gamepad، الموديل: Point PT-600D، اللون: أزرق",
-     "en": "Hi, I would like to ask about the USB Double Gamepad, model: Point PT-600D, colour: Blue"
-    },
+    ],
     "chips": {
-     "ar": [
-      "USB",
-      "4 axis · 12 buttons",
-      "Analog و Digital",
-      "Turbo",
-      "2 موتور اهتزاز"
-     ],
-     "en": [
-      "USB",
-      "4 axis · 12 buttons",
-      "Analog and digital",
-      "Turbo",
-      "Two vibration motors"
-     ]
-    }
-   },
-   {
-    "id": "white",
-    "ram": 0,
-    "gpu": "none",
-    "label": {
-     "ar": "أبيض",
-     "en": "White"
+      "ar": [
+        "Core i7 جيل ثامن",
+        "RAM 16 جيجا",
+        "SSD 512",
+        "15.6 بوصة 4K تاتش",
+        "كارت NVIDIA 4 جيجا"
+      ],
+      "en": [
+        "Core i7 8th gen",
+        "16GB RAM",
+        "SSD 512",
+        "15.6\" 4K touch",
+        "NVIDIA 4GB card"
+      ]
     },
-    "sub": {
-     "ar": "COUGAR 2082",
-     "en": "COUGAR 2082"
+    "title": {
+      "ar": "لابتوب Dell Precision 5530 كور i7 جيل ثامن، شاشة 4K تاتش، SSD 512",
+      "en": "Dell Precision 5530 laptop, Core i7 8th Gen, 4K touch, 512GB SSD"
     },
-    "img": {
-     "src": "/img/cougar-2082-white-front.webp",
-     "thumb": "/img/cougar-2082-white-front-600.webp",
-     "alt": {
-      "ar": "COUGAR 2082 أبيض، USB Double Gamepad",
-      "en": "COUGAR 2082 in white, USB Double Gamepad"
-     }
+    "short": {
+      "ar": "Dell Precision 5530 استعمال خارج، بمعالج Core i7 من الجيل الثامن، وRAM 16 جيجا DDR4، وSSD سعة 512 جيجا M.2، وشاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA سعة 4 جيجا.",
+      "en": "A used imported Dell Precision 5530 with an 8th-gen Core i7, 16GB DDR4 RAM, a 512GB M.2 SSD, a 15.6-inch 4K touch IPS screen and 4GB NVIDIA graphics."
     },
-    "msg": {
-     "ar": "عايز أسأل عن USB Double Gamepad، الموديل: COUGAR 2082، اللون: أبيض",
-     "en": "Hi, I would like to ask about the USB Double Gamepad, model: COUGAR 2082, colour: White"
+    "points": {
+      "ar": [
+        {
+          "i": "tag",
+          "t": "Dell Precision 5530، استعمال خارج (استيراد) · درجة أولى"
+        },
+        {
+          "i": "cpu",
+          "t": "معالج Core i7 من الجيل الثامن"
+        },
+        {
+          "i": "ram",
+          "t": "RAM 16 جيجا DDR4"
+        },
+        {
+          "i": "disk",
+          "t": "SSD سعة 512 جيجا M.2"
+        },
+        {
+          "i": "screen",
+          "t": "شاشة 15.6 بوصة 4K تاتش IPS"
+        },
+        {
+          "i": "gpu",
+          "t": "كارت NVIDIA سعة 4 جيجا"
+        },
+        {
+          "i": "check",
+          "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+        }
+      ],
+      "en": [
+        {
+          "i": "tag",
+          "t": "Dell Precision 5530, used and imported, first grade"
+        },
+        {
+          "i": "cpu",
+          "t": "Intel Core i7, 8th generation"
+        },
+        {
+          "i": "ram",
+          "t": "16GB DDR4 RAM"
+        },
+        {
+          "i": "disk",
+          "t": "512GB M.2 SSD"
+        },
+        {
+          "i": "screen",
+          "t": "15.6-inch 4K touch IPS screen"
+        },
+        {
+          "i": "gpu",
+          "t": "4GB NVIDIA graphics"
+        },
+        {
+          "i": "check",
+          "t": "Tested and checked before it leaves the shop"
+        }
+      ]
     },
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "من سلسلة Precision بتاعة Dell، وهي سلسلة المحطات المتنقلة (Mobile Workstations) عند Dell"
+            },
+            {
+              "i": "cpu",
+              "t": "معالج Core i7 من الجيل الثامن"
+            },
+            {
+              "i": "ram",
+              "t": "RAM 16 جيجا DDR4"
+            },
+            {
+              "i": "disk",
+              "t": "SSD سعة 512 جيجا من نوع M.2"
+            }
+          ]
+        },
+        {
+          "h": "الشاشة",
+          "items": [
+            {
+              "i": "screen",
+              "t": "15.6 بوصة، دقة 4K، تاتش، ولوحة IPS"
+            }
+          ]
+        },
+        {
+          "h": "الكيبورد",
+          "items": [
+            {
+              "i": "check",
+              "t": "كيبورد عربي/إنجليزي"
+            }
+          ]
+        },
+        {
+          "h": "كارت الشاشة",
+          "items": [
+            {
+              "i": "gpu",
+              "t": "كارت NVIDIA سعة 4 جيجا"
+            }
+          ]
+        },
+        {
+          "h": "ينفع لإيه",
+          "items": [
+            {
+              "i": "doc",
+              "t": "شغل مكتبي ودراسة"
+            },
+            {
+              "i": "globe",
+              "t": "تصفح واجتماعات على الإنترنت"
+            },
+            {
+              "i": "sun",
+              "t": "استخدام يومي"
+            }
+          ]
+        },
+        {
+          "h": "الحالة",
+          "items": [
+            {
+              "i": "check",
+              "t": "استعمال خارج (استيراد) · درجة أولى"
+            },
+            {
+              "i": "wrench",
+              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+            },
+            {
+              "i": "chat",
+              "t": "السعر على واتساب"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The machine",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "From Dell's Precision line, the company's mobile workstation family"
+            },
+            {
+              "i": "cpu",
+              "t": "8th-generation Intel Core i7"
+            },
+            {
+              "i": "ram",
+              "t": "16GB DDR4 RAM"
+            },
+            {
+              "i": "disk",
+              "t": "512GB M.2 SSD"
+            }
+          ]
+        },
+        {
+          "h": "The screen",
+          "items": [
+            {
+              "i": "screen",
+              "t": "15.6-inch 4K IPS touch display"
+            }
+          ]
+        },
+        {
+          "h": "The keyboard",
+          "items": [
+            {
+              "i": "check",
+              "t": "Arabic and English keyboard"
+            }
+          ]
+        },
+        {
+          "h": "Graphics",
+          "items": [
+            {
+              "i": "gpu",
+              "t": "4GB NVIDIA graphics"
+            }
+          ]
+        },
+        {
+          "h": "Good for",
+          "items": [
+            {
+              "i": "doc",
+              "t": "Office work and study"
+            },
+            {
+              "i": "globe",
+              "t": "Browsing and online meetings"
+            },
+            {
+              "i": "sun",
+              "t": "Everyday use"
+            }
+          ]
+        },
+        {
+          "h": "Condition",
+          "items": [
+            {
+              "i": "check",
+              "t": "Used and imported, first grade"
+            },
+            {
+              "i": "wrench",
+              "t": "Tested and checked before it leaves the shop"
+            },
+            {
+              "i": "chat",
+              "t": "Price on WhatsApp"
+            }
+          ]
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "الموديل",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "Dell Precision 5530",
+          "en": "Dell Precision 5530"
+        }
+      },
+      {
+        "k": {
+          "ar": "المعالج",
+          "en": "Processor"
+        },
+        "v": {
+          "ar": "Core i7 من الجيل الثامن",
+          "en": "Core i7, 8th generation"
+        }
+      },
+      {
+        "k": {
+          "ar": "الرام",
+          "en": "RAM"
+        },
+        "v": {
+          "ar": "16 جيجا DDR4",
+          "en": "16GB DDR4"
+        }
+      },
+      {
+        "k": {
+          "ar": "التخزين",
+          "en": "Storage"
+        },
+        "v": {
+          "ar": "SSD 512 جيجا M.2",
+          "en": "512GB M.2 SSD"
+        }
+      },
+      {
+        "k": {
+          "ar": "كارت الشاشة",
+          "en": "Graphics"
+        },
+        "v": {
+          "ar": "NVIDIA 4 جيجا",
+          "en": "4GB NVIDIA"
+        }
+      },
+      {
+        "k": {
+          "ar": "الشاشة",
+          "en": "Display"
+        },
+        "v": {
+          "ar": "15.6 بوصة 4K تاتش IPS",
+          "en": "15.6-inch 4K touch IPS"
+        }
+      },
+      {
+        "k": {
+          "ar": "الكيبورد",
+          "en": "Keyboard"
+        },
+        "v": {
+          "ar": "عربي/إنجليزي",
+          "en": "Arabic/English"
+        }
+      },
+      {
+        "k": {
+          "ar": "الحالة",
+          "en": "Condition"
+        },
+        "v": {
+          "ar": "استعمال خارج · درجة أولى",
+          "en": "Used, imported, first grade"
+        }
+      }
+    ],
+    "seo": {
+      "ar": {
+        "title": "لابتوب Dell Precision 5530 استعمال خارج كور i7 جيل ثامن 4K تاتش | الصالح للكمبيوتر",
+        "desc": "Dell Precision 5530 استيراد استعمال خارج: معالج Core i7 جيل ثامن، RAM 16 جيجا DDR4، SSD 512 جيجا M.2، شاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA 4 جيجا. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "Dell Precision 5530 used laptop, Core i7 8th Gen, 4K touch | Al-Saleh Computer",
+        "desc": "Imported used Dell Precision 5530: 8th-gen Core i7, 16GB DDR4, 512GB M.2 SSD, 15.6-inch 4K touch IPS screen and 4GB NVIDIA graphics. Ask the price on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "السعر بنقوله على واتساب. دوس على زر اطلب على واتساب، والرسالة بتوصلنا على طول.",
+          "en": "We give you the price on WhatsApp. Tap the order button and the message reaches us straight away."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
+          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "Core i7 من الجيل الثامن، RAM 16 جيجا DDR4، SSD 512 جيجا M.2، شاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA سعة 4 جيجا، وكيبورد عربي/إنجليزي.",
+          "en": "8th-gen Core i7, 16GB DDR4 RAM, a 512GB M.2 SSD, a 15.6-inch 4K touch IPS screen, 4GB NVIDIA graphics and an Arabic/English keyboard."
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا إنك عايز الـ5530، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us you want the 5530, and we take it from there."
+        }
+      }
+    ],
+    "condition": "used",
+    "group": ""
+  },
+  {
+    "id": "gamma-gt202",
+    "slug": "gamma-gt202",
+    "published": true,
+    "category": "accessories",
+    "brand": "GAMMA",
+    "name": "GAMMA GT-202",
+    "price": 235,
+    "cpuFamily": "-",
+    "cpu": "-",
+    "storage": "-",
+    "screen": "0",
+    "images": [
+      {
+        "src": "/img/gamma-gt202-front.webp",
+        "thumb": "/img/gamma-gt202-front-600.webp",
+        "alt": {
+          "ar": "GAMMA GT-202 من قدام",
+          "en": "GAMMA GT-202 front"
+        }
+      },
+      {
+        "src": "/img/gamma-gt202-back.webp",
+        "thumb": "/img/gamma-gt202-back-600.webp",
+        "alt": {
+          "ar": "GAMMA GT-202 من ورا",
+          "en": "GAMMA GT-202 back"
+        }
+      }
+    ],
+    "versions": [
+      {
+        "id": "std",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "",
+          "en": ""
+        },
+        "msg": {
+          "ar": "عايز أسأل عن GAMMA GT-202",
+          "en": "Hi, I would like to ask about the GAMMA GT-202"
+        }
+      }
+    ],
     "chips": {
-     "ar": [
-      "USB",
-      "Dual analog sticks",
-      "ABXY",
-      "Vibration",
-      "2 لاعبين"
-     ],
-     "en": [
-      "USB",
-      "Dual analog sticks",
-      "ABXY",
-      "Vibration",
-      "Two players"
-     ]
-    }
-   }
-  ],
-  "chips": {
-   "ar": [
-    "USB",
-    "4 axis · 12 buttons",
-    "Analog و Digital",
-    "Turbo",
-    "2 موتور اهتزاز"
-   ],
-   "en": [
-    "USB",
-    "4 axis · 12 buttons",
-    "Analog and digital",
-    "Turbo",
-    "Two vibration motors"
-   ]
+      "ar": [
+        "USB 2.0",
+        "من غير اهتزاز",
+        "12 زرار",
+        "Plug and play",
+        "Digital و Analog"
+      ],
+      "en": [
+        "USB 2.0",
+        "No vibration",
+        "12 buttons",
+        "Plug and play",
+        "Digital and analog"
+      ]
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "gamepad",
+          "t": "سلكي USB 2.0، للكمبيوتر واللابتوب"
+        },
+        {
+          "i": "check",
+          "t": "من غير اهتزاز"
+        },
+        {
+          "i": "check",
+          "t": "12 زرار"
+        },
+        {
+          "i": "check",
+          "t": "Digital و Analog mode"
+        },
+        {
+          "i": "check",
+          "t": "Plug and play، من غير تعريف"
+        }
+      ],
+      "en": [
+        {
+          "i": "gamepad",
+          "t": "Wired USB 2.0, for a PC or laptop"
+        },
+        {
+          "i": "check",
+          "t": "No vibration"
+        },
+        {
+          "i": "check",
+          "t": "12 buttons"
+        },
+        {
+          "i": "check",
+          "t": "Digital and analog mode"
+        },
+        {
+          "i": "check",
+          "t": "Plug and play, no driver needed"
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "Model",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "GAMMA GT-202",
+          "en": "GAMMA GT-202"
+        }
+      },
+      {
+        "k": {
+          "ar": "الوصلة",
+          "en": "Connection"
+        },
+        "v": {
+          "ar": "USB 2.0",
+          "en": "USB 2.0"
+        }
+      },
+      {
+        "k": {
+          "ar": "الزراير",
+          "en": "Buttons"
+        },
+        "v": {
+          "ar": "12",
+          "en": "12"
+        }
+      },
+      {
+        "k": {
+          "ar": "Mode",
+          "en": "Mode"
+        },
+        "v": {
+          "ar": "Digital و Analog",
+          "en": "Digital and analog"
+        }
+      },
+      {
+        "k": {
+          "ar": "الاهتزاز",
+          "en": "Vibration"
+        },
+        "v": {
+          "ar": "لأ",
+          "en": "No"
+        }
+      },
+      {
+        "k": {
+          "ar": "بيشتغل على",
+          "en": "Works with"
+        },
+        "v": {
+          "ar": "USB، كمبيوتر ولابتوب (Windows)",
+          "en": "USB, PC and laptop (Windows)"
+        }
+      }
+    ],
+    "title": {
+      "ar": "جيم باد GAMMA GT-202 سلكي USB",
+      "en": "GAMMA GT-202 wired USB gamepad"
+    },
+    "short": {
+      "ar": "جيم باد سلكي USB 2.0 بـ12 زرار ومن غير اهتزاز، للكمبيوتر واللابتوب.",
+      "en": "A wired USB 2.0 gamepad with 12 buttons and no vibration, for a PC or laptop."
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "GAMMA GT-202 سلكي بوصلة USB 2.0"
+            },
+            {
+              "i": "check",
+              "t": "من غير اهتزاز"
+            },
+            {
+              "i": "check",
+              "t": "12 زرار"
+            },
+            {
+              "i": "check",
+              "t": "Digital و Analog mode"
+            }
+          ]
+        },
+        {
+          "h": "بيشتغل على إيه",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "USB، للكمبيوتر واللابتوب (Windows)"
+            }
+          ]
+        },
+        {
+          "h": "السعر",
+          "items": [
+            {
+              "i": "chat",
+              "t": "235 ج.م، واطلبه على واتساب"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The device",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "GAMMA GT-202, wired, USB 2.0"
+            },
+            {
+              "i": "check",
+              "t": "No vibration"
+            },
+            {
+              "i": "check",
+              "t": "12 buttons"
+            },
+            {
+              "i": "check",
+              "t": "Digital and analog mode"
+            }
+          ]
+        },
+        {
+          "h": "What it works with",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "USB, PC and laptop (Windows)"
+            }
+          ]
+        },
+        {
+          "h": "Price",
+          "items": [
+            {
+              "i": "chat",
+              "t": "EGP 235, order it on WhatsApp"
+            }
+          ]
+        }
+      ]
+    },
+    "seo": {
+      "ar": {
+        "title": "جيم باد GAMMA GT-202 سلكي USB | الصالح للكمبيوتر",
+        "desc": "جيم باد GAMMA GT-202 سلكي USB 2.0 بـ12 زرار ومن غير اهتزاز. السعر 235 ج.م، اطلبه على واتساب."
+      },
+      "en": {
+        "title": "GAMMA GT-202 wired USB gamepad | Al-Saleh Computer",
+        "desc": "GAMMA GT-202 wired USB 2.0 gamepad with 12 buttons and no vibration. EGP 235, order on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "235 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
+          "en": "EGP 235. Tap order on WhatsApp and the message reaches us with the device name."
+        }
+      },
+      {
+        "q": {
+          "ar": "بيشتغل على البلايستيشن؟",
+          "en": "Does it work on a PlayStation?"
+        },
+        "a": {
+          "ar": "لأ، ده USB للكمبيوتر واللابتوب.",
+          "en": "No. This one is USB, for a PC or laptop."
+        }
+      },
+      {
+        "q": {
+          "ar": "فيه اهتزاز؟",
+          "en": "Does it vibrate?"
+        },
+        "a": {
+          "ar": "لأ، ده من غير اهتزاز.",
+          "en": "No, it does not vibrate."
+        }
+      }
+    ],
+    "group": "wired",
+    "condition": "new",
+    "subcat": "gamepads"
   },
-  "points": {
-   "ar": [
-    {
-     "i": "gamepad",
-     "t": "اتنين كنترولر USB في الباقة"
+  {
+    "id": "cougar-2082",
+    "slug": "cougar-2082",
+    "published": true,
+    "category": "accessories",
+    "brand": "COUGAR EGY",
+    "name": "Double Controller Gamepad 2082",
+    "price": 285,
+    "cpuFamily": "-",
+    "cpu": "-",
+    "storage": "-",
+    "screen": "0",
+    "images": [
+      {
+        "src": "/img/cougar-2082-front.webp",
+        "thumb": "/img/cougar-2082-front-600.webp",
+        "alt": {
+          "ar": "Double Controller Gamepad 2082 من قدام",
+          "en": "Double Controller Gamepad 2082 front"
+        }
+      },
+      {
+        "src": "/img/cougar-2082-back.webp",
+        "thumb": "/img/cougar-2082-back-600.webp",
+        "alt": {
+          "ar": "Double Controller Gamepad 2082 من ورا",
+          "en": "Double Controller Gamepad 2082 back"
+        }
+      }
+    ],
+    "versions": [
+      {
+        "id": "black",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "أسود",
+          "en": "Black"
+        },
+        "sub": {
+          "ar": "",
+          "en": ""
+        },
+        "msg": {
+          "ar": "عايز أسأل عن Double Controller Gamepad 2082 من COUGAR EGY، اللون: أسود",
+          "en": "Hi, I would like to ask about the COUGAR EGY Double Controller Gamepad 2082, colour: Black"
+        },
+        "img": {
+          "src": "/img/cougar-2082-front.webp",
+          "thumb": "/img/cougar-2082-front-600.webp",
+          "alt": {
+            "ar": "Double Controller Gamepad 2082 من قدام",
+            "en": "Double Controller Gamepad 2082 front"
+          }
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "USB",
+        "Dual analog sticks",
+        "ABXY",
+        "Vibration",
+        "2 لاعبين"
+      ],
+      "en": [
+        "USB",
+        "Dual analog sticks",
+        "ABXY",
+        "Vibration",
+        "Two players"
+      ]
     },
-    {
-     "i": "check",
-     "t": "Dual analog sticks"
+    "points": {
+      "ar": [
+        {
+          "i": "gamepad",
+          "t": "اتنين كنترولر في باقة واحدة"
+        },
+        {
+          "i": "check",
+          "t": "Dual analog sticks"
+        },
+        {
+          "i": "check",
+          "t": "ABXY وزراير كتف"
+        },
+        {
+          "i": "check",
+          "t": "اهتزاز"
+        },
+        {
+          "i": "laptop",
+          "t": "USB، للكمبيوتر واللابتوب"
+        }
+      ],
+      "en": [
+        {
+          "i": "gamepad",
+          "t": "Two controllers in one pack"
+        },
+        {
+          "i": "check",
+          "t": "Dual analog sticks"
+        },
+        {
+          "i": "check",
+          "t": "ABXY buttons and shoulder triggers"
+        },
+        {
+          "i": "check",
+          "t": "Vibration"
+        },
+        {
+          "i": "laptop",
+          "t": "USB, for a PC or laptop"
+        }
+      ]
     },
-    {
-     "i": "check",
-     "t": "اهتزاز"
+    "specs": [
+      {
+        "k": {
+          "ar": "Model",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "2082",
+          "en": "2082"
+        }
+      },
+      {
+        "k": {
+          "ar": "الوصلة",
+          "en": "Connection"
+        },
+        "v": {
+          "ar": "USB",
+          "en": "USB"
+        }
+      },
+      {
+        "k": {
+          "ar": "العصايات",
+          "en": "Sticks"
+        },
+        "v": {
+          "ar": "Dual analog",
+          "en": "Dual analog"
+        }
+      },
+      {
+        "k": {
+          "ar": "الزراير",
+          "en": "Buttons"
+        },
+        "v": {
+          "ar": "ABXY وزراير كتف",
+          "en": "ABXY and shoulder triggers"
+        }
+      },
+      {
+        "k": {
+          "ar": "الاهتزاز",
+          "en": "Vibration"
+        },
+        "v": {
+          "ar": "أيوه",
+          "en": "Yes"
+        }
+      },
+      {
+        "k": {
+          "ar": "بيشتغل على",
+          "en": "Works with"
+        },
+        "v": {
+          "ar": "USB، كمبيوتر ولابتوب (Windows)",
+          "en": "USB, PC and laptop (Windows)"
+        }
+      },
+      {
+        "k": {
+          "ar": "الألوان",
+          "en": "Colours"
+        },
+        "v": {
+          "ar": "أسود",
+          "en": "Black"
+        }
+      }
+    ],
+    "title": {
+      "ar": "جيم باد Double Controller 2082 من COUGAR EGY، اللون أسود",
+      "en": "Double Controller Gamepad 2082 by COUGAR EGY, black"
     },
-    {
-     "i": "laptop",
-     "t": "USB، للكمبيوتر واللابتوب"
-    }
-   ],
-   "en": [
-    {
-     "i": "gamepad",
-     "t": "Two USB controllers in the pack"
+    "short": {
+      "ar": "باقة فيها كنترولرين USB، Dual analog sticks وABXY واهتزاز، للكمبيوتر واللابتوب.",
+      "en": "A pack with two USB controllers, dual analog sticks, ABXY buttons and vibration, for a PC or laptop."
     },
-    {
-     "i": "check",
-     "t": "Dual analog sticks"
+    "long": {
+      "ar": [
+        {
+          "h": "الباقة",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "كنترولرين في باقة واحدة"
+            },
+            {
+              "i": "check",
+              "t": "Dual analog sticks"
+            },
+            {
+              "i": "check",
+              "t": "ABXY وزراير كتف"
+            },
+            {
+              "i": "check",
+              "t": "اهتزاز"
+            }
+          ]
+        },
+        {
+          "h": "بيشتغل على إيه",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "USB، للكمبيوتر واللابتوب (Windows)"
+            }
+          ]
+        },
+        {
+          "h": "السعر",
+          "items": [
+            {
+              "i": "chat",
+              "t": "285 ج.م، واطلبه على واتساب"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "In the pack",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "Two controllers in one pack"
+            },
+            {
+              "i": "check",
+              "t": "Dual analog sticks"
+            },
+            {
+              "i": "check",
+              "t": "ABXY buttons and shoulder triggers"
+            },
+            {
+              "i": "check",
+              "t": "Vibration"
+            }
+          ]
+        },
+        {
+          "h": "What it works with",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "USB, PC and laptop (Windows)"
+            }
+          ]
+        },
+        {
+          "h": "Price",
+          "items": [
+            {
+              "i": "chat",
+              "t": "EGP 285, order it on WhatsApp"
+            }
+          ]
+        }
+      ]
     },
-    {
-     "i": "check",
-     "t": "Vibration"
+    "seo": {
+      "ar": {
+        "title": "جيم باد Double Controller 2082 من COUGAR EGY أسود | الصالح للكمبيوتر",
+        "desc": "جيم باد أسود بكنترولرين، Dual analog sticks وABXY واهتزاز. السعر 285 ج.م، اطلبه على واتساب."
+      },
+      "en": {
+        "title": "COUGAR 2082 Double Controller Gamepad in black | Al-Saleh Computer",
+        "desc": "Black gamepad pack with two controllers, dual analog sticks, ABXY buttons and vibration. EGP 285, order on WhatsApp."
+      }
     },
-    {
-     "i": "laptop",
-     "t": "USB, for a PC or laptop"
-    }
-   ]
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "285 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
+          "en": "EGP 285. Tap order on WhatsApp and the message reaches us with the device name."
+        }
+      },
+      {
+        "q": {
+          "ar": "ينفع نتقاسمها؟",
+          "en": "Can two people play at once?"
+        },
+        "a": {
+          "ar": "أيوه، الباقة فيها كنترولرين.",
+          "en": "Yes, the pack has two controllers."
+        }
+      },
+      {
+        "q": {
+          "ar": "بيشتغل على الكونسول؟",
+          "en": "Does it work on a console?"
+        },
+        "a": {
+          "ar": "لأ، USB للكمبيوتر واللابتوب.",
+          "en": "No, it is USB for a PC or laptop."
+        }
+      },
+      {
+        "q": {
+          "ar": "فيه ألوان تانية؟",
+          "en": "Are there other colours?"
+        },
+        "a": {
+          "ar": "الصفحة دي للأسود بـ285 ج.م. الأبيض بقى في صفحة USB Double Gamepad بـ450 ج.م.",
+          "en": "This page is the black one at EGP 285. White is on the USB Double Gamepad page at EGP 450."
+        }
+      }
+    ],
+    "optLabel": {
+      "ar": "اللون",
+      "en": "Colour"
+    },
+    "group": "wired",
+    "condition": "new",
+    "subcat": "gamepads"
   },
-  "specs": [
-   {
-    "k": {
-     "ar": "Model",
-     "en": "Model"
+  {
+    "id": "point-pt600d",
+    "slug": "point-pt600d",
+    "published": true,
+    "category": "accessories",
+    "brand": "Point · COUGAR EGY",
+    "name": "USB Double Gamepad",
+    "price": 450,
+    "cpuFamily": "-",
+    "cpu": "-",
+    "storage": "-",
+    "screen": "0",
+    "images": [
+      {
+        "src": "/img/point-pt600d-front.webp",
+        "thumb": "/img/point-pt600d-front-600.webp",
+        "alt": {
+          "ar": "Point PT-600D أزرق، USB Double Gamepad",
+          "en": "Point PT-600D in blue, USB Double Gamepad"
+        }
+      },
+      {
+        "src": "/img/point-pt600d-back.webp",
+        "thumb": "/img/point-pt600d-back-600.webp",
+        "alt": {
+          "ar": "Point PT-600D من ورا",
+          "en": "Point PT-600D back"
+        }
+      },
+      {
+        "src": "/img/cougar-2082-white-front.webp",
+        "thumb": "/img/cougar-2082-white-front-600.webp",
+        "alt": {
+          "ar": "COUGAR 2082 أبيض، USB Double Gamepad",
+          "en": "COUGAR 2082 in white, USB Double Gamepad"
+        }
+      }
+    ],
+    "versions": [
+      {
+        "id": "blue",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "أزرق",
+          "en": "Blue"
+        },
+        "sub": {
+          "ar": "Point PT-600D",
+          "en": "Point PT-600D"
+        },
+        "img": {
+          "src": "/img/point-pt600d-front.webp",
+          "thumb": "/img/point-pt600d-front-600.webp",
+          "alt": {
+            "ar": "Point PT-600D أزرق، USB Double Gamepad",
+            "en": "Point PT-600D in blue, USB Double Gamepad"
+          }
+        },
+        "msg": {
+          "ar": "عايز أسأل عن USB Double Gamepad، الموديل: Point PT-600D، اللون: أزرق",
+          "en": "Hi, I would like to ask about the USB Double Gamepad, model: Point PT-600D, colour: Blue"
+        },
+        "chips": {
+          "ar": [
+            "USB",
+            "4 axis · 12 buttons",
+            "Analog و Digital",
+            "Turbo",
+            "2 موتور اهتزاز"
+          ],
+          "en": [
+            "USB",
+            "4 axis · 12 buttons",
+            "Analog and digital",
+            "Turbo",
+            "Two vibration motors"
+          ]
+        }
+      },
+      {
+        "id": "white",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "أبيض",
+          "en": "White"
+        },
+        "sub": {
+          "ar": "COUGAR 2082",
+          "en": "COUGAR 2082"
+        },
+        "img": {
+          "src": "/img/cougar-2082-white-front.webp",
+          "thumb": "/img/cougar-2082-white-front-600.webp",
+          "alt": {
+            "ar": "COUGAR 2082 أبيض، USB Double Gamepad",
+            "en": "COUGAR 2082 in white, USB Double Gamepad"
+          }
+        },
+        "msg": {
+          "ar": "عايز أسأل عن USB Double Gamepad، الموديل: COUGAR 2082، اللون: أبيض",
+          "en": "Hi, I would like to ask about the USB Double Gamepad, model: COUGAR 2082, colour: White"
+        },
+        "chips": {
+          "ar": [
+            "USB",
+            "Dual analog sticks",
+            "ABXY",
+            "Vibration",
+            "2 لاعبين"
+          ],
+          "en": [
+            "USB",
+            "Dual analog sticks",
+            "ABXY",
+            "Vibration",
+            "Two players"
+          ]
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "USB",
+        "4 axis · 12 buttons",
+        "Analog و Digital",
+        "Turbo",
+        "2 موتور اهتزاز"
+      ],
+      "en": [
+        "USB",
+        "4 axis · 12 buttons",
+        "Analog and digital",
+        "Turbo",
+        "Two vibration motors"
+      ]
     },
-    "v": {
-     "ar": "Point PT-600D أو COUGAR 2082",
-     "en": "Point PT-600D or COUGAR 2082"
-    }
-   },
-   {
-    "k": {
-     "ar": "الوصلة",
-     "en": "Connection"
+    "points": {
+      "ar": [
+        {
+          "i": "gamepad",
+          "t": "اتنين كنترولر USB في الباقة"
+        },
+        {
+          "i": "check",
+          "t": "Dual analog sticks"
+        },
+        {
+          "i": "check",
+          "t": "اهتزاز"
+        },
+        {
+          "i": "laptop",
+          "t": "USB، للكمبيوتر واللابتوب"
+        }
+      ],
+      "en": [
+        {
+          "i": "gamepad",
+          "t": "Two USB controllers in the pack"
+        },
+        {
+          "i": "check",
+          "t": "Dual analog sticks"
+        },
+        {
+          "i": "check",
+          "t": "Vibration"
+        },
+        {
+          "i": "laptop",
+          "t": "USB, for a PC or laptop"
+        }
+      ]
     },
-    "v": {
-     "ar": "USB",
-     "en": "USB"
-    }
-   },
-   {
-    "k": {
-     "ar": "الباقة",
-     "en": "In the pack"
+    "specs": [
+      {
+        "k": {
+          "ar": "Model",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "Point PT-600D أو COUGAR 2082",
+          "en": "Point PT-600D or COUGAR 2082"
+        }
+      },
+      {
+        "k": {
+          "ar": "الوصلة",
+          "en": "Connection"
+        },
+        "v": {
+          "ar": "USB",
+          "en": "USB"
+        }
+      },
+      {
+        "k": {
+          "ar": "الباقة",
+          "en": "In the pack"
+        },
+        "v": {
+          "ar": "اتنين كنترولر",
+          "en": "Two controllers"
+        }
+      },
+      {
+        "k": {
+          "ar": "العصايات",
+          "en": "Sticks"
+        },
+        "v": {
+          "ar": "Dual analog",
+          "en": "Dual analog"
+        }
+      },
+      {
+        "k": {
+          "ar": "الاهتزاز",
+          "en": "Vibration"
+        },
+        "v": {
+          "ar": "أيوه",
+          "en": "Yes"
+        }
+      },
+      {
+        "k": {
+          "ar": "بيشتغل على",
+          "en": "Works with"
+        },
+        "v": {
+          "ar": "USB، كمبيوتر ولابتوب (Windows)",
+          "en": "USB, PC and laptop (Windows)"
+        }
+      }
+    ],
+    "title": {
+      "ar": "اختار واحد: أزرق Point PT-600D أو أبيض COUGAR 2082. كل اختيار بـ450 ج.م.",
+      "en": "Choose one: blue Point PT-600D or white COUGAR 2082. Each option is EGP 450."
     },
-    "v": {
-     "ar": "اتنين كنترولر",
-     "en": "Two controllers"
-    }
-   },
-   {
-    "k": {
-     "ar": "العصايات",
-     "en": "Sticks"
+    "short": {
+      "ar": "دراعين USB في الباقة، اختار أزرق Point PT-600D أو أبيض COUGAR 2082، كل اختيار 450 ج.م.",
+      "en": "Choose one: blue Point PT-600D or white COUGAR 2082. Each option is EGP 450."
     },
-    "v": {
-     "ar": "Dual analog",
-     "en": "Dual analog"
-    }
-   },
-   {
-    "k": {
-     "ar": "الاهتزاز",
-     "en": "Vibration"
+    "long": {
+      "ar": [
+        {
+          "h": "أزرق · Point PT-600D",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "Point PT-600D بوصلة USB"
+            },
+            {
+              "i": "check",
+              "t": "4 axis و12 زرار"
+            },
+            {
+              "i": "check",
+              "t": "Analog و Digital بمؤشر LED"
+            },
+            {
+              "i": "check",
+              "t": "Turbo"
+            },
+            {
+              "i": "check",
+              "t": "D-pad بثمانية اتجاهات"
+            },
+            {
+              "i": "check",
+              "t": "2 موتور اهتزاز"
+            }
+          ]
+        },
+        {
+          "h": "أبيض · COUGAR 2082",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "COUGAR 2082 بوصلة USB"
+            },
+            {
+              "i": "check",
+              "t": "Dual analog sticks"
+            },
+            {
+              "i": "check",
+              "t": "ABXY وزراير كتف"
+            },
+            {
+              "i": "check",
+              "t": "اهتزاز"
+            }
+          ]
+        },
+        {
+          "h": "بيشتغل على إيه",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "USB، للكمبيوتر واللابتوب (Windows)"
+            }
+          ]
+        },
+        {
+          "h": "السعر",
+          "items": [
+            {
+              "i": "chat",
+              "t": "450 ج.م للاختيار الواحد، واطلبه على واتساب"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "Blue · Point PT-600D",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "Point PT-600D with a USB connection"
+            },
+            {
+              "i": "check",
+              "t": "4 axis and 12 buttons"
+            },
+            {
+              "i": "check",
+              "t": "Analog and digital mode with LED indicator"
+            },
+            {
+              "i": "check",
+              "t": "Turbo"
+            },
+            {
+              "i": "check",
+              "t": "8-way direction pad"
+            },
+            {
+              "i": "check",
+              "t": "Two vibration motors"
+            }
+          ]
+        },
+        {
+          "h": "White · COUGAR 2082",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "COUGAR 2082 with a USB connection"
+            },
+            {
+              "i": "check",
+              "t": "Dual analog sticks"
+            },
+            {
+              "i": "check",
+              "t": "ABXY buttons and shoulder triggers"
+            },
+            {
+              "i": "check",
+              "t": "Vibration"
+            }
+          ]
+        },
+        {
+          "h": "What it works with",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "USB, PC and laptop (Windows)"
+            }
+          ]
+        },
+        {
+          "h": "Price",
+          "items": [
+            {
+              "i": "chat",
+              "t": "EGP 450 per option, order it on WhatsApp"
+            }
+          ]
+        }
+      ]
     },
-    "v": {
-     "ar": "أيوه",
-     "en": "Yes"
-    }
-   },
-   {
-    "k": {
-     "ar": "بيشتغل على",
-     "en": "Works with"
+    "seo": {
+      "ar": {
+        "title": "USB Double Gamepad: Point PT-600D أو COUGAR 2082 | الصالح للكمبيوتر",
+        "desc": "دراعين USB في الباقة. اختار أزرق Point PT-600D أو أبيض COUGAR 2082، كل اختيار 450 ج.م. اطلبه على واتساب."
+      },
+      "en": {
+        "title": "USB Double Gamepad: Point PT-600D or COUGAR 2082 | Al-Saleh Computer",
+        "desc": "Two USB controllers in the pack. Choose blue Point PT-600D or white COUGAR 2082, EGP 450 each. Order on WhatsApp."
+      }
     },
-    "v": {
-     "ar": "USB، كمبيوتر ولابتوب (Windows)",
-     "en": "USB, PC and laptop (Windows)"
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "450 ج.م للاختيار الواحد، أزرق Point PT-600D أو أبيض COUGAR 2082. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها الموديل واللون.",
+          "en": "EGP 450 for either option, blue Point PT-600D or white COUGAR 2082. Tap order on WhatsApp and the message reaches us with the model and colour."
+        }
+      },
+      {
+        "q": {
+          "ar": "باخد الاتنين؟",
+          "en": "Do I get both controllers?"
+        },
+        "a": {
+          "ar": "لأ، بتختار واحد: أزرق Point PT-600D أو أبيض COUGAR 2082. كل اختيار بـ450 ج.م.",
+          "en": "No. You choose one option, blue Point PT-600D or white COUGAR 2082. Each is EGP 450."
+        }
+      },
+      {
+        "q": {
+          "ar": "الفرق بين الاختيارين إيه؟",
+          "en": "What is the difference between the two options?"
+        },
+        "a": {
+          "ar": "الاتنين USB وبيشتغلوا على الكمبيوتر واللابتوب وفيهم اهتزاز. الأزرق Point PT-600D فيه 4 axis و12 زرار وTurbo، والأبيض COUGAR 2082 فيه ABXY وزراير كتف.",
+          "en": "Both are USB, work on a PC or laptop and have vibration. The blue Point PT-600D has 4 axis, 12 buttons and turbo; the white COUGAR 2082 has ABXY buttons and shoulder triggers."
+        }
+      },
+      {
+        "q": {
+          "ar": "بيشتغل على الكونسول؟",
+          "en": "Does it work on a console?"
+        },
+        "a": {
+          "ar": "لأ، USB للكمبيوتر واللابتوب.",
+          "en": "No, it is USB for a PC or laptop."
+        }
+      }
+    ],
+    "group": "wired",
+    "condition": "new",
+    "subcat": "gamepads",
+    "optLabel": {
+      "ar": "الموديل واللون",
+      "en": "Model and colour"
     }
-   }
-  ],
-  "title": {
-   "ar": "اختار واحد: أزرق Point PT-600D أو أبيض COUGAR 2082. كل اختيار بـ450 ج.م.",
-   "en": "Choose one: blue Point PT-600D or white COUGAR 2082. Each option is EGP 450."
   },
-  "short": {
-   "ar": "دراعين USB في الباقة، اختار أزرق Point PT-600D أو أبيض COUGAR 2082، كل اختيار 450 ج.م.",
-   "en": "Choose one: blue Point PT-600D or white COUGAR 2082. Each option is EGP 450."
+  {
+    "id": "point-p202",
+    "slug": "point-p202",
+    "published": true,
+    "category": "accessories",
+    "brand": "Point",
+    "name": "Analog Controller 2 P-202",
+    "price": null,
+    "cpuFamily": "-",
+    "cpu": "-",
+    "storage": "-",
+    "screen": "0",
+    "images": [
+      {
+        "src": "/img/p202-front.webp",
+        "thumb": "/img/p202-front-600.webp",
+        "alt": {
+          "ar": "Analog Controller 2 P-202 من قدام",
+          "en": "Analog Controller 2 P-202 front"
+        }
+      },
+      {
+        "src": "/img/p202-back.webp",
+        "thumb": "/img/p202-back-600.webp",
+        "alt": {
+          "ar": "Analog Controller 2 P-202 العلبة من ورا",
+          "en": "Analog Controller 2 P-202 back of the box"
+        }
+      }
+    ],
+    "versions": [
+      {
+        "id": "std",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "",
+          "en": ""
+        },
+        "msg": {
+          "ar": "عايز أسأل عن Analog Controller 2 P-202",
+          "en": "Hi, I would like to ask about the Analog Controller 2 P-202"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "Wired",
+        "Analog mode",
+        "4 shoulder buttons",
+        "D-pad"
+      ],
+      "en": [
+        "Wired",
+        "Analog mode",
+        "4 shoulder buttons",
+        "D-pad"
+      ]
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "gamepad",
+          "t": "كنترولر سلكي Analog Controller 2"
+        },
+        {
+          "i": "check",
+          "t": "بيتوصل ببورت الكنترولر في الجهاز"
+        },
+        {
+          "i": "check",
+          "t": "Analog mode بزراير SELECT وANALOG وSTART"
+        },
+        {
+          "i": "check",
+          "t": "4 زراير كتف"
+        },
+        {
+          "i": "check",
+          "t": "D-pad وزراير الأكشن"
+        }
+      ],
+      "en": [
+        {
+          "i": "gamepad",
+          "t": "Wired Analog Controller 2"
+        },
+        {
+          "i": "check",
+          "t": "Connects to the console controller port"
+        },
+        {
+          "i": "check",
+          "t": "Analog mode with SELECT, ANALOG and START"
+        },
+        {
+          "i": "check",
+          "t": "Four shoulder buttons"
+        },
+        {
+          "i": "check",
+          "t": "D-pad and action buttons"
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "Model",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "P-202",
+          "en": "P-202"
+        }
+      },
+      {
+        "k": {
+          "ar": "الاسم",
+          "en": "Name"
+        },
+        "v": {
+          "ar": "Analog Controller 2",
+          "en": "Analog Controller 2"
+        }
+      },
+      {
+        "k": {
+          "ar": "الوصلة",
+          "en": "Connection"
+        },
+        "v": {
+          "ar": "سلكي، ببورت الكنترولر",
+          "en": "Wired, to the controller port"
+        }
+      },
+      {
+        "k": {
+          "ar": "Mode",
+          "en": "Mode"
+        },
+        "v": {
+          "ar": "Analog (SELECT / ANALOG / START)",
+          "en": "Analog (SELECT / ANALOG / START)"
+        }
+      },
+      {
+        "k": {
+          "ar": "زراير الكتف",
+          "en": "Shoulder buttons"
+        },
+        "v": {
+          "ar": "4",
+          "en": "4"
+        }
+      },
+      {
+        "k": {
+          "ar": "ترتيب الزراير",
+          "en": "Layout"
+        },
+        "v": {
+          "ar": "D-pad وزراير الأكشن",
+          "en": "D-pad and action buttons"
+        }
+      }
+    ],
+    "title": {
+      "ar": "كنترولر Analog Controller 2 P-202 سلكي",
+      "en": "Analog Controller 2 P-202 wired controller"
+    },
+    "short": {
+      "ar": "كنترولر سلكي بـ Analog mode و4 زراير كتف وD-pad.",
+      "en": "A wired controller with analog mode, four shoulder buttons and a D-pad."
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "كنترولر سلكي Analog Controller 2"
+            },
+            {
+              "i": "gamepad",
+              "t": "بيتوصل ببورت الكنترولر في الجهاز"
+            },
+            {
+              "i": "gamepad",
+              "t": "Analog mode"
+            },
+            {
+              "i": "gamepad",
+              "t": "4 زراير كتف، D-pad وزراير الأكشن"
+            }
+          ]
+        },
+        {
+          "h": "السعر",
+          "items": [
+            {
+              "i": "chat",
+              "t": "تواصل معنا على واتساب للسعر"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The device",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "Wired Analog Controller 2"
+            },
+            {
+              "i": "gamepad",
+              "t": "Connects to the console controller port"
+            },
+            {
+              "i": "gamepad",
+              "t": "Analog mode"
+            },
+            {
+              "i": "gamepad",
+              "t": "Four shoulder buttons, D-pad and action buttons"
+            }
+          ]
+        },
+        {
+          "h": "Price",
+          "items": [
+            {
+              "i": "chat",
+              "t": "Message us on WhatsApp for the price"
+            }
+          ]
+        }
+      ]
+    },
+    "seo": {
+      "ar": {
+        "title": "كنترولر Analog Controller 2 P-202 سلكي | الصالح للكمبيوتر",
+        "desc": "كنترولر Analog Controller 2 سلكي، موديل P-202، بـ Analog mode و4 زراير كتف. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "Analog Controller 2 P-202 wired controller | Al-Saleh Computer",
+        "desc": "Wired Analog Controller 2, model P-202, with analog mode and four shoulder buttons. Ask the price on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "كلمنا على واتساب وهنقولك السعر. الرسالة بتوصلنا ومعاها اسم الجهاز.",
+          "en": "Message us on WhatsApp and we will tell you the price. The message reaches us with the device name."
+        }
+      },
+      {
+        "q": {
+          "ar": "سلكي ولا وايرلس؟",
+          "en": "Wired or wireless?"
+        },
+        "a": {
+          "ar": "سلكي.",
+          "en": "Wired."
+        }
+      }
+    ],
+    "group": "playstation",
+    "condition": "new",
+    "subcat": "gamepads"
   },
-  "long": {
-   "ar": [
-    {
-     "h": "أزرق · Point PT-600D",
-     "items": [
+  {
+    "id": "cougar-doubleshock-3",
+    "slug": "cougar-doubleshock-3",
+    "published": true,
+    "category": "accessories",
+    "brand": "COUGAR",
+    "name": "COUGAR DoubleShock III",
+    "price": 475,
+    "cpuFamily": "-",
+    "cpu": "-",
+    "storage": "-",
+    "screen": "0",
+    "images": [
       {
-       "i": "gamepad",
-       "t": "Point PT-600D بوصلة USB"
-      },
-      {
-       "i": "check",
-       "t": "4 axis و12 زرار"
-      },
-      {
-       "i": "check",
-       "t": "Analog و Digital بمؤشر LED"
-      },
-      {
-       "i": "check",
-       "t": "Turbo"
-      },
-      {
-       "i": "check",
-       "t": "D-pad بثمانية اتجاهات"
-      },
-      {
-       "i": "check",
-       "t": "2 موتور اهتزاز"
+        "src": "/img/ds3-front.webp",
+        "thumb": "/img/ds3-front-600.webp",
+        "alt": {
+          "ar": "COUGAR DoubleShock III علبة كاموفلاج",
+          "en": "COUGAR DoubleShock III camouflage pack"
+        }
       }
-     ]
+    ],
+    "versions": [
+      {
+        "id": "std",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "",
+          "en": ""
+        },
+        "msg": {
+          "ar": "عايز أسأل عن COUGAR DoubleShock III",
+          "en": "Hi, I would like to ask about the COUGAR DoubleShock III"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "Wired",
+        "PS3",
+        "Camouflage"
+      ],
+      "en": [
+        "Wired",
+        "PS3",
+        "Camouflage"
+      ]
     },
-    {
-     "h": "أبيض · COUGAR 2082",
-     "items": [
-      {
-       "i": "gamepad",
-       "t": "COUGAR 2082 بوصلة USB"
-      },
-      {
-       "i": "check",
-       "t": "Dual analog sticks"
-      },
-      {
-       "i": "check",
-       "t": "ABXY وزراير كتف"
-      },
-      {
-       "i": "check",
-       "t": "اهتزاز"
-      }
-     ]
+    "points": {
+      "ar": [
+        {
+          "i": "gamepad",
+          "t": "كنترولر DoubleShock III سلكي"
+        },
+        {
+          "i": "check",
+          "t": "متوافق مع PS3"
+        },
+        {
+          "i": "check",
+          "t": "تصميم كاموفلاج"
+        }
+      ],
+      "en": [
+        {
+          "i": "gamepad",
+          "t": "Wired DoubleShock III controller"
+        },
+        {
+          "i": "check",
+          "t": "PS3 compatible"
+        },
+        {
+          "i": "check",
+          "t": "Camouflage design"
+        }
+      ]
     },
-    {
-     "h": "بيشتغل على إيه",
-     "items": [
+    "specs": [
       {
-       "i": "laptop",
-       "t": "USB، للكمبيوتر واللابتوب (Windows)"
+        "k": {
+          "ar": "Model",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "DoubleShock III",
+          "en": "DoubleShock III"
+        }
+      },
+      {
+        "k": {
+          "ar": "الماركة",
+          "en": "Brand"
+        },
+        "v": {
+          "ar": "COUGAR",
+          "en": "COUGAR"
+        }
+      },
+      {
+        "k": {
+          "ar": "الوصلة",
+          "en": "Connection"
+        },
+        "v": {
+          "ar": "سلكي",
+          "en": "Wired"
+        }
+      },
+      {
+        "k": {
+          "ar": "بيشتغل على",
+          "en": "Works with"
+        },
+        "v": {
+          "ar": "PS3",
+          "en": "PS3"
+        }
+      },
+      {
+        "k": {
+          "ar": "التصميم",
+          "en": "Design"
+        },
+        "v": {
+          "ar": "كاموفلاج",
+          "en": "Camouflage"
+        }
       }
-     ]
+    ],
+    "title": {
+      "ar": "كنترولر COUGAR DoubleShock III سلكي PS3",
+      "en": "COUGAR DoubleShock III wired PS3 controller"
     },
-    {
-     "h": "السعر",
-     "items": [
-      {
-       "i": "chat",
-       "t": "450 ج.م للاختيار الواحد، واطلبه على واتساب"
-      }
-     ]
-    }
-   ],
-   "en": [
-    {
-     "h": "Blue · Point PT-600D",
-     "items": [
-      {
-       "i": "gamepad",
-       "t": "Point PT-600D with a USB connection"
-      },
-      {
-       "i": "check",
-       "t": "4 axis and 12 buttons"
-      },
-      {
-       "i": "check",
-       "t": "Analog and digital mode with LED indicator"
-      },
-      {
-       "i": "check",
-       "t": "Turbo"
-      },
-      {
-       "i": "check",
-       "t": "8-way direction pad"
-      },
-      {
-       "i": "check",
-       "t": "Two vibration motors"
-      }
-     ]
+    "short": {
+      "ar": "كنترولر سلكي متوافق مع PS3 بتصميم كاموفلاج.",
+      "en": "A wired PS3 compatible controller in camouflage."
     },
-    {
-     "h": "White · COUGAR 2082",
-     "items": [
-      {
-       "i": "gamepad",
-       "t": "COUGAR 2082 with a USB connection"
-      },
-      {
-       "i": "check",
-       "t": "Dual analog sticks"
-      },
-      {
-       "i": "check",
-       "t": "ABXY buttons and shoulder triggers"
-      },
-      {
-       "i": "check",
-       "t": "Vibration"
-      }
-     ]
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "كنترولر DoubleShock III سلكي"
+            },
+            {
+              "i": "gamepad",
+              "t": "متوافق مع PS3"
+            },
+            {
+              "i": "gamepad",
+              "t": "تصميم كاموفلاج"
+            }
+          ]
+        },
+        {
+          "h": "السعر",
+          "items": [
+            {
+              "i": "chat",
+              "t": "تواصل معنا على واتساب للسعر"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The device",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "Wired DoubleShock III controller"
+            },
+            {
+              "i": "gamepad",
+              "t": "PS3 compatible"
+            },
+            {
+              "i": "gamepad",
+              "t": "Camouflage design"
+            }
+          ]
+        },
+        {
+          "h": "Price",
+          "items": [
+            {
+              "i": "chat",
+              "t": "Message us on WhatsApp for the price"
+            }
+          ]
+        }
+      ]
     },
-    {
-     "h": "What it works with",
-     "items": [
-      {
-       "i": "laptop",
-       "t": "USB, PC and laptop (Windows)"
+    "seo": {
+      "ar": {
+        "title": "كنترولر COUGAR DoubleShock III سلكي PS3 | الصالح للكمبيوتر",
+        "desc": "كنترولر COUGAR DoubleShock III سلكي متوافق مع PS3، بتصميم كاموفلاج. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "COUGAR DoubleShock III wired PS3 controller | Al-Saleh Computer",
+        "desc": "COUGAR DoubleShock III wired controller, PS3 compatible, camouflage design. Ask the price on WhatsApp."
       }
-     ]
     },
-    {
-     "h": "Price",
-     "items": [
+    "faq": [
       {
-       "i": "chat",
-       "t": "EGP 450 per option, order it on WhatsApp"
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "كلمنا على واتساب وهنقولك السعر. الرسالة بتوصلنا ومعاها اسم الجهاز.",
+          "en": "Message us on WhatsApp and we will tell you the price. The message reaches us with the device name."
+        }
+      },
+      {
+        "q": {
+          "ar": "بيشتغل على PS3؟",
+          "en": "Does it work on PS3?"
+        },
+        "a": {
+          "ar": "أيوه، متوافق مع PS3 زي المكتوب على العلبة.",
+          "en": "Yes, it is PS3 compatible as printed on the pack."
+        }
       }
-     ]
-    }
-   ]
+    ],
+    "group": "playstation",
+    "condition": "new",
+    "subcat": "gamepads"
   },
-  "seo": {
-   "ar": {
-    "title": "USB Double Gamepad: Point PT-600D أو COUGAR 2082 | الصالح للكمبيوتر",
-    "desc": "دراعين USB في الباقة. اختار أزرق Point PT-600D أو أبيض COUGAR 2082، كل اختيار 450 ج.م. اطلبه على واتساب."
-   },
-   "en": {
-    "title": "USB Double Gamepad: Point PT-600D or COUGAR 2082 | Al-Saleh Computer",
-    "desc": "Two USB controllers in the pack. Choose blue Point PT-600D or white COUGAR 2082, EGP 450 each. Order on WhatsApp."
-   }
-  },
-  "faq": [
-   {
-    "q": {
-     "ar": "السعر كام؟",
-     "en": "How much is it?"
+  {
+    "id": "zero-7in1",
+    "slug": "zero-7in1",
+    "published": true,
+    "category": "accessories",
+    "brand": "Zero",
+    "name": "Zero 2.4G Wireless Controller 7 in 1",
+    "price": 650,
+    "cpuFamily": "-",
+    "cpu": "-",
+    "storage": "-",
+    "screen": "0",
+    "images": [
+      {
+        "src": "/img/zero-7in1-red.webp",
+        "thumb": "/img/zero-7in1-red-600.webp",
+        "alt": {
+          "ar": "Zero 7 في 1 اللون أحمر",
+          "en": "Zero 7 in 1 in Red"
+        }
+      },
+      {
+        "src": "/img/zero-7in1-white.webp",
+        "thumb": "/img/zero-7in1-white-600.webp",
+        "alt": {
+          "ar": "Zero 7 في 1 اللون أبيض",
+          "en": "Zero 7 in 1 in White"
+        }
+      },
+      {
+        "src": "/img/zero-7in1-blue.webp",
+        "thumb": "/img/zero-7in1-blue-600.webp",
+        "alt": {
+          "ar": "Zero 7 في 1 اللون أزرق",
+          "en": "Zero 7 in 1 in Blue"
+        }
+      }
+    ],
+    "versions": [
+      {
+        "id": "red",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "أحمر",
+          "en": "Red"
+        },
+        "sub": {
+          "ar": "",
+          "en": ""
+        },
+        "img": {
+          "src": "/img/zero-7in1-red.webp",
+          "thumb": "/img/zero-7in1-red-600.webp",
+          "alt": {
+            "ar": "Zero 7 في 1 اللون أحمر",
+            "en": "Zero 7 in 1 in Red"
+          }
+        },
+        "msg": {
+          "ar": "عايز أسأل عن دراع Zero 2.4G Wireless 7 في 1، اللون: أحمر",
+          "en": "Hi, I would like to ask about the Zero 2.4G Wireless 7-in-1 controller, colour: Red"
+        }
+      },
+      {
+        "id": "white",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "أبيض",
+          "en": "White"
+        },
+        "sub": {
+          "ar": "",
+          "en": ""
+        },
+        "img": {
+          "src": "/img/zero-7in1-white.webp",
+          "thumb": "/img/zero-7in1-white-600.webp",
+          "alt": {
+            "ar": "Zero 7 في 1 اللون أبيض",
+            "en": "Zero 7 in 1 in White"
+          }
+        },
+        "msg": {
+          "ar": "عايز أسأل عن دراع Zero 2.4G Wireless 7 في 1، اللون: أبيض",
+          "en": "Hi, I would like to ask about the Zero 2.4G Wireless 7-in-1 controller, colour: White"
+        }
+      },
+      {
+        "id": "blue",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "أزرق",
+          "en": "Blue"
+        },
+        "sub": {
+          "ar": "",
+          "en": ""
+        },
+        "img": {
+          "src": "/img/zero-7in1-blue.webp",
+          "thumb": "/img/zero-7in1-blue-600.webp",
+          "alt": {
+            "ar": "Zero 7 في 1 اللون أزرق",
+            "en": "Zero 7 in 1 in Blue"
+          }
+        },
+        "msg": {
+          "ar": "عايز أسأل عن دراع Zero 2.4G Wireless 7 في 1، اللون: أزرق",
+          "en": "Hi, I would like to ask about the Zero 2.4G Wireless 7-in-1 controller, colour: Blue"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "وايرلس 2.4GHz",
+        "7 في 1",
+        "Digital و Analog",
+        "2 موتور اهتزاز",
+        "PC · PS3 · Android"
+      ],
+      "en": [
+        "2.4GHz wireless",
+        "7-in-1",
+        "Digital and analog",
+        "Two vibration motors",
+        "PC · PS3 · Android"
+      ]
     },
-    "a": {
-     "ar": "450 ج.م للاختيار الواحد، أزرق Point PT-600D أو أبيض COUGAR 2082. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها الموديل واللون.",
-     "en": "EGP 450 for either option, blue Point PT-600D or white COUGAR 2082. Tap order on WhatsApp and the message reaches us with the model and colour."
-    }
-   },
-   {
-    "q": {
-     "ar": "باخد الاتنين؟",
-     "en": "Do I get both controllers?"
+    "points": {
+      "ar": [
+        {
+          "i": "gamepad",
+          "t": "دراع وايرلس 2.4GHz، 7 في 1"
+        }
+      ],
+      "en": [
+        {
+          "i": "gamepad",
+          "t": "2.4GHz wireless controller, 7-in-1"
+        }
+      ]
     },
-    "a": {
-     "ar": "لأ، بتختار واحد: أزرق Point PT-600D أو أبيض COUGAR 2082. كل اختيار بـ450 ج.م.",
-     "en": "No. You choose one option, blue Point PT-600D or white COUGAR 2082. Each is EGP 450."
-    }
-   },
-   {
-    "q": {
-     "ar": "الفرق بين الاختيارين إيه؟",
-     "en": "What is the difference between the two options?"
+    "specs": [
+      {
+        "k": {
+          "ar": "Model",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "Zero 2.4G Wireless 7 في 1",
+          "en": "Zero 2.4G Wireless 7-in-1"
+        }
+      },
+      {
+        "k": {
+          "ar": "الوصلة",
+          "en": "Connection"
+        },
+        "v": {
+          "ar": "2.4GHz وايرلس",
+          "en": "2.4GHz wireless"
+        }
+      },
+      {
+        "k": {
+          "ar": "Mode",
+          "en": "Mode"
+        },
+        "v": {
+          "ar": "Digital و Analog",
+          "en": "Digital and analog"
+        }
+      },
+      {
+        "k": {
+          "ar": "الاهتزاز",
+          "en": "Vibration"
+        },
+        "v": {
+          "ar": "2 موتور اهتزاز",
+          "en": "Two vibration motors"
+        }
+      },
+      {
+        "k": {
+          "ar": "البطاريات",
+          "en": "Batteries"
+        },
+        "v": {
+          "ar": "2 AA (غير مرفقة)، أكتر من 10 ساعات",
+          "en": "2 AA (not included), over 10 hours"
+        }
+      },
+      {
+        "k": {
+          "ar": "المدى",
+          "en": "Range"
+        },
+        "v": {
+          "ar": "8-10 متر (لحد 14 متر)",
+          "en": "8-10 m (up to 14 m)"
+        }
+      },
+      {
+        "k": {
+          "ar": "Multi-channel",
+          "en": "Multi-channel"
+        },
+        "v": {
+          "ar": "أكتر من دراع مع بعض (لحد 20 سيت)",
+          "en": "Several controllers at once (up to 20 sets)"
+        }
+      },
+      {
+        "k": {
+          "ar": "بيشتغل على",
+          "en": "Works with"
+        },
+        "v": {
+          "ar": "PC, PS1, PS2, PS3, PC360, TV, TV Box, Android, Windows 10",
+          "en": "PC, PS1, PS2, PS3, PC360, TV, TV Box, Android, Windows 10"
+        }
+      },
+      {
+        "k": {
+          "ar": "الألوان",
+          "en": "Colours"
+        },
+        "v": {
+          "ar": "أحمر، أبيض، أزرق",
+          "en": "Red, white, blue"
+        }
+      }
+    ],
+    "title": {
+      "ar": "دراع Zero وايرلس 7 في 1",
+      "en": "Zero 2.4G wireless controller 7-in-1"
     },
-    "a": {
-     "ar": "الاتنين USB وبيشتغلوا على الكمبيوتر واللابتوب وفيهم اهتزاز. الأزرق Point PT-600D فيه 4 axis و12 زرار وTurbo، والأبيض COUGAR 2082 فيه ABXY وزراير كتف.",
-     "en": "Both are USB, work on a PC or laptop and have vibration. The blue Point PT-600D has 4 axis, 12 buttons and turbo; the white COUGAR 2082 has ABXY buttons and shoulder triggers."
-    }
-   },
-   {
-    "q": {
-     "ar": "بيشتغل على الكونسول؟",
-     "en": "Does it work on a console?"
+    "short": {
+      "ar": "دراع وايرلس 7 في 1، Digital و Analog و2 موتور اهتزاز.",
+      "en": "A 7-in-1 wireless controller with digital and analog modes and two vibration motors."
     },
-    "a": {
-     "ar": "لأ، USB للكمبيوتر واللابتوب.",
-     "en": "No, it is USB for a PC or laptop."
-    }
-   }
-  ],
-  "group": "wired",
-  "condition": "new",
-  "subcat": "gamepads",
-  "optLabel": {
-   "ar": "الموديل واللون",
-   "en": "Model and colour"
+    "long": {
+      "ar": [],
+      "en": []
+    },
+    "seo": {
+      "ar": {
+        "title": "دراع Zero وايرلس 7 في 1 | الصالح للكمبيوتر",
+        "desc": "دراع Zero وايرلس 2.4GHz 7 في 1. السعر 650 ج.م."
+      },
+      "en": {
+        "title": "Zero 2.4G wireless controller 7-in-1 | Al-Saleh Computer",
+        "desc": "Zero 2.4GHz wireless 7-in-1 controller. EGP 650."
+      }
+    },
+    "faq": [],
+    "group": "wireless",
+    "condition": "new",
+    "optLabel": {
+      "ar": "اختار اللون",
+      "en": "Choose the colour"
+    },
+    "line": {
+      "ar": "وايرلس 2.4GHz · Digital و Analog · 2 موتور اهتزاز",
+      "en": "2.4GHz wireless · digital and analog · two vibration motors"
+    },
+    "subcat": "gamepads"
   }
- },
- {
-  "id": "point-p202",
-  "slug": "point-p202",
-  "published": true,
-  "category": "accessories",
-  "brand": "Point",
-  "name": "Analog Controller 2 P-202",
-  "price": null,
-  "cpuFamily": "-",
-  "cpu": "-",
-  "storage": "-",
-  "screen": "0",
-  "images": [
-   {
-    "src": "/img/p202-front.webp",
-    "thumb": "/img/p202-front-600.webp",
-    "alt": {
-     "ar": "Analog Controller 2 P-202 من قدام",
-     "en": "Analog Controller 2 P-202 front"
-    }
-   },
-   {
-    "src": "/img/p202-back.webp",
-    "thumb": "/img/p202-back-600.webp",
-    "alt": {
-     "ar": "Analog Controller 2 P-202 العلبة من ورا",
-     "en": "Analog Controller 2 P-202 back of the box"
-    }
-   }
-  ],
-  "versions": [
-   {
-    "id": "std",
-    "ram": 0,
-    "gpu": "none",
-    "label": {
-     "ar": "نسخة واحدة",
-     "en": "Single version"
-    },
-    "sub": {
-     "ar": "",
-     "en": ""
-    },
-    "msg": {
-     "ar": "عايز أسأل عن Analog Controller 2 P-202",
-     "en": "Hi, I would like to ask about the Analog Controller 2 P-202"
-    }
-   }
-  ],
-  "chips": {
-   "ar": [
-    "Wired",
-    "Analog mode",
-    "4 shoulder buttons",
-    "D-pad"
-   ],
-   "en": [
-    "Wired",
-    "Analog mode",
-    "4 shoulder buttons",
-    "D-pad"
-   ]
-  },
-  "points": {
-   "ar": [
-    {
-     "i": "gamepad",
-     "t": "كنترولر سلكي Analog Controller 2"
-    },
-    {
-     "i": "check",
-     "t": "بيتوصل ببورت الكنترولر في الجهاز"
-    },
-    {
-     "i": "check",
-     "t": "Analog mode بزراير SELECT وANALOG وSTART"
-    },
-    {
-     "i": "check",
-     "t": "4 زراير كتف"
-    },
-    {
-     "i": "check",
-     "t": "D-pad وزراير الأكشن"
-    }
-   ],
-   "en": [
-    {
-     "i": "gamepad",
-     "t": "Wired Analog Controller 2"
-    },
-    {
-     "i": "check",
-     "t": "Connects to the console controller port"
-    },
-    {
-     "i": "check",
-     "t": "Analog mode with SELECT, ANALOG and START"
-    },
-    {
-     "i": "check",
-     "t": "Four shoulder buttons"
-    },
-    {
-     "i": "check",
-     "t": "D-pad and action buttons"
-    }
-   ]
-  },
-  "specs": [
-   {
-    "k": {
-     "ar": "Model",
-     "en": "Model"
-    },
-    "v": {
-     "ar": "P-202",
-     "en": "P-202"
-    }
-   },
-   {
-    "k": {
-     "ar": "الاسم",
-     "en": "Name"
-    },
-    "v": {
-     "ar": "Analog Controller 2",
-     "en": "Analog Controller 2"
-    }
-   },
-   {
-    "k": {
-     "ar": "الوصلة",
-     "en": "Connection"
-    },
-    "v": {
-     "ar": "سلكي، ببورت الكنترولر",
-     "en": "Wired, to the controller port"
-    }
-   },
-   {
-    "k": {
-     "ar": "Mode",
-     "en": "Mode"
-    },
-    "v": {
-     "ar": "Analog (SELECT / ANALOG / START)",
-     "en": "Analog (SELECT / ANALOG / START)"
-    }
-   },
-   {
-    "k": {
-     "ar": "زراير الكتف",
-     "en": "Shoulder buttons"
-    },
-    "v": {
-     "ar": "4",
-     "en": "4"
-    }
-   },
-   {
-    "k": {
-     "ar": "ترتيب الزراير",
-     "en": "Layout"
-    },
-    "v": {
-     "ar": "D-pad وزراير الأكشن",
-     "en": "D-pad and action buttons"
-    }
-   }
-  ],
-  "title": {
-   "ar": "كنترولر Analog Controller 2 P-202 سلكي",
-   "en": "Analog Controller 2 P-202 wired controller"
-  },
-  "short": {
-   "ar": "كنترولر سلكي بـ Analog mode و4 زراير كتف وD-pad.",
-   "en": "A wired controller with analog mode, four shoulder buttons and a D-pad."
-  },
-  "long": {
-   "ar": [
-    {
-     "h": "الجهاز",
-     "items": [
-      {
-       "i": "gamepad",
-       "t": "كنترولر سلكي Analog Controller 2"
-      },
-      {
-       "i": "gamepad",
-       "t": "بيتوصل ببورت الكنترولر في الجهاز"
-      },
-      {
-       "i": "gamepad",
-       "t": "Analog mode"
-      },
-      {
-       "i": "gamepad",
-       "t": "4 زراير كتف، D-pad وزراير الأكشن"
-      }
-     ]
-    },
-    {
-     "h": "السعر",
-     "items": [
-      {
-       "i": "chat",
-       "t": "تواصل معنا على واتساب للسعر"
-      }
-     ]
-    }
-   ],
-   "en": [
-    {
-     "h": "The device",
-     "items": [
-      {
-       "i": "gamepad",
-       "t": "Wired Analog Controller 2"
-      },
-      {
-       "i": "gamepad",
-       "t": "Connects to the console controller port"
-      },
-      {
-       "i": "gamepad",
-       "t": "Analog mode"
-      },
-      {
-       "i": "gamepad",
-       "t": "Four shoulder buttons, D-pad and action buttons"
-      }
-     ]
-    },
-    {
-     "h": "Price",
-     "items": [
-      {
-       "i": "chat",
-       "t": "Message us on WhatsApp for the price"
-      }
-     ]
-    }
-   ]
-  },
-  "seo": {
-   "ar": {
-    "title": "كنترولر Analog Controller 2 P-202 سلكي | الصالح للكمبيوتر",
-    "desc": "كنترولر Analog Controller 2 سلكي، موديل P-202، بـ Analog mode و4 زراير كتف. اسأل عن السعر على واتساب."
-   },
-   "en": {
-    "title": "Analog Controller 2 P-202 wired controller | Al-Saleh Computer",
-    "desc": "Wired Analog Controller 2, model P-202, with analog mode and four shoulder buttons. Ask the price on WhatsApp."
-   }
-  },
-  "faq": [
-   {
-    "q": {
-     "ar": "السعر كام؟",
-     "en": "How much is it?"
-    },
-    "a": {
-     "ar": "كلمنا على واتساب وهنقولك السعر. الرسالة بتوصلنا ومعاها اسم الجهاز.",
-     "en": "Message us on WhatsApp and we will tell you the price. The message reaches us with the device name."
-    }
-   },
-   {
-    "q": {
-     "ar": "سلكي ولا وايرلس؟",
-     "en": "Wired or wireless?"
-    },
-    "a": {
-     "ar": "سلكي.",
-     "en": "Wired."
-    }
-   }
-  ],
-  "group": "playstation",
-  "condition": "new",
-  "subcat": "gamepads"
- },
- {
-  "id": "cougar-doubleshock-3",
-  "slug": "cougar-doubleshock-3",
-  "published": true,
-  "category": "accessories",
-  "brand": "COUGAR",
-  "name": "COUGAR DoubleShock III",
-  "price": 475,
-  "cpuFamily": "-",
-  "cpu": "-",
-  "storage": "-",
-  "screen": "0",
-  "images": [
-   {
-    "src": "/img/ds3-front.webp",
-    "thumb": "/img/ds3-front-600.webp",
-    "alt": {
-     "ar": "COUGAR DoubleShock III علبة كاموفلاج",
-     "en": "COUGAR DoubleShock III camouflage pack"
-    }
-   }
-  ],
-  "versions": [
-   {
-    "id": "std",
-    "ram": 0,
-    "gpu": "none",
-    "label": {
-     "ar": "نسخة واحدة",
-     "en": "Single version"
-    },
-    "sub": {
-     "ar": "",
-     "en": ""
-    },
-    "msg": {
-     "ar": "عايز أسأل عن COUGAR DoubleShock III",
-     "en": "Hi, I would like to ask about the COUGAR DoubleShock III"
-    }
-   }
-  ],
-  "chips": {
-   "ar": [
-    "Wired",
-    "PS3",
-    "Camouflage"
-   ],
-   "en": [
-    "Wired",
-    "PS3",
-    "Camouflage"
-   ]
-  },
-  "points": {
-   "ar": [
-    {
-     "i": "gamepad",
-     "t": "كنترولر DoubleShock III سلكي"
-    },
-    {
-     "i": "check",
-     "t": "متوافق مع PS3"
-    },
-    {
-     "i": "check",
-     "t": "تصميم كاموفلاج"
-    }
-   ],
-   "en": [
-    {
-     "i": "gamepad",
-     "t": "Wired DoubleShock III controller"
-    },
-    {
-     "i": "check",
-     "t": "PS3 compatible"
-    },
-    {
-     "i": "check",
-     "t": "Camouflage design"
-    }
-   ]
-  },
-  "specs": [
-   {
-    "k": {
-     "ar": "Model",
-     "en": "Model"
-    },
-    "v": {
-     "ar": "DoubleShock III",
-     "en": "DoubleShock III"
-    }
-   },
-   {
-    "k": {
-     "ar": "الماركة",
-     "en": "Brand"
-    },
-    "v": {
-     "ar": "COUGAR",
-     "en": "COUGAR"
-    }
-   },
-   {
-    "k": {
-     "ar": "الوصلة",
-     "en": "Connection"
-    },
-    "v": {
-     "ar": "سلكي",
-     "en": "Wired"
-    }
-   },
-   {
-    "k": {
-     "ar": "بيشتغل على",
-     "en": "Works with"
-    },
-    "v": {
-     "ar": "PS3",
-     "en": "PS3"
-    }
-   },
-   {
-    "k": {
-     "ar": "التصميم",
-     "en": "Design"
-    },
-    "v": {
-     "ar": "كاموفلاج",
-     "en": "Camouflage"
-    }
-   }
-  ],
-  "title": {
-   "ar": "كنترولر COUGAR DoubleShock III سلكي PS3",
-   "en": "COUGAR DoubleShock III wired PS3 controller"
-  },
-  "short": {
-   "ar": "كنترولر سلكي متوافق مع PS3 بتصميم كاموفلاج.",
-   "en": "A wired PS3 compatible controller in camouflage."
-  },
-  "long": {
-   "ar": [
-    {
-     "h": "الجهاز",
-     "items": [
-      {
-       "i": "gamepad",
-       "t": "كنترولر DoubleShock III سلكي"
-      },
-      {
-       "i": "gamepad",
-       "t": "متوافق مع PS3"
-      },
-      {
-       "i": "gamepad",
-       "t": "تصميم كاموفلاج"
-      }
-     ]
-    },
-    {
-     "h": "السعر",
-     "items": [
-      {
-       "i": "chat",
-       "t": "تواصل معنا على واتساب للسعر"
-      }
-     ]
-    }
-   ],
-   "en": [
-    {
-     "h": "The device",
-     "items": [
-      {
-       "i": "gamepad",
-       "t": "Wired DoubleShock III controller"
-      },
-      {
-       "i": "gamepad",
-       "t": "PS3 compatible"
-      },
-      {
-       "i": "gamepad",
-       "t": "Camouflage design"
-      }
-     ]
-    },
-    {
-     "h": "Price",
-     "items": [
-      {
-       "i": "chat",
-       "t": "Message us on WhatsApp for the price"
-      }
-     ]
-    }
-   ]
-  },
-  "seo": {
-   "ar": {
-    "title": "كنترولر COUGAR DoubleShock III سلكي PS3 | الصالح للكمبيوتر",
-    "desc": "كنترولر COUGAR DoubleShock III سلكي متوافق مع PS3، بتصميم كاموفلاج. اسأل عن السعر على واتساب."
-   },
-   "en": {
-    "title": "COUGAR DoubleShock III wired PS3 controller | Al-Saleh Computer",
-    "desc": "COUGAR DoubleShock III wired controller, PS3 compatible, camouflage design. Ask the price on WhatsApp."
-   }
-  },
-  "faq": [
-   {
-    "q": {
-     "ar": "السعر كام؟",
-     "en": "How much is it?"
-    },
-    "a": {
-     "ar": "كلمنا على واتساب وهنقولك السعر. الرسالة بتوصلنا ومعاها اسم الجهاز.",
-     "en": "Message us on WhatsApp and we will tell you the price. The message reaches us with the device name."
-    }
-   },
-   {
-    "q": {
-     "ar": "بيشتغل على PS3؟",
-     "en": "Does it work on PS3?"
-    },
-    "a": {
-     "ar": "أيوه، متوافق مع PS3 زي المكتوب على العلبة.",
-     "en": "Yes, it is PS3 compatible as printed on the pack."
-    }
-   }
-  ],
-  "group": "playstation",
-  "condition": "new",
-  "subcat": "gamepads"
- },
- {
-  "id": "zero-7in1",
-  "slug": "zero-7in1",
-  "published": true,
-  "category": "accessories",
-  "brand": "Zero",
-  "name": "Zero 2.4G Wireless Controller 7 in 1",
-  "price": 650,
-  "cpuFamily": "-",
-  "cpu": "-",
-  "storage": "-",
-  "screen": "0",
-  "images": [
-   {
-    "src": "/img/zero-7in1-red.webp",
-    "thumb": "/img/zero-7in1-red-600.webp",
-    "alt": {
-     "ar": "Zero 7 في 1 اللون أحمر",
-     "en": "Zero 7 in 1 in Red"
-    }
-   },
-   {
-    "src": "/img/zero-7in1-white.webp",
-    "thumb": "/img/zero-7in1-white-600.webp",
-    "alt": {
-     "ar": "Zero 7 في 1 اللون أبيض",
-     "en": "Zero 7 in 1 in White"
-    }
-   },
-   {
-    "src": "/img/zero-7in1-blue.webp",
-    "thumb": "/img/zero-7in1-blue-600.webp",
-    "alt": {
-     "ar": "Zero 7 في 1 اللون أزرق",
-     "en": "Zero 7 in 1 in Blue"
-    }
-   }
-  ],
-  "versions": [
-   {
-    "id": "red",
-    "ram": 0,
-    "gpu": "none",
-    "label": {
-     "ar": "أحمر",
-     "en": "Red"
-    },
-    "sub": {
-     "ar": "",
-     "en": ""
-    },
-    "img": {
-     "src": "/img/zero-7in1-red.webp",
-     "thumb": "/img/zero-7in1-red-600.webp",
-     "alt": {
-      "ar": "Zero 7 في 1 اللون أحمر",
-      "en": "Zero 7 in 1 in Red"
-     }
-    },
-    "msg": {
-     "ar": "عايز أسأل عن دراع Zero 2.4G Wireless 7 في 1، اللون: أحمر",
-     "en": "Hi, I would like to ask about the Zero 2.4G Wireless 7-in-1 controller, colour: Red"
-    }
-   },
-   {
-    "id": "white",
-    "ram": 0,
-    "gpu": "none",
-    "label": {
-     "ar": "أبيض",
-     "en": "White"
-    },
-    "sub": {
-     "ar": "",
-     "en": ""
-    },
-    "img": {
-     "src": "/img/zero-7in1-white.webp",
-     "thumb": "/img/zero-7in1-white-600.webp",
-     "alt": {
-      "ar": "Zero 7 في 1 اللون أبيض",
-      "en": "Zero 7 in 1 in White"
-     }
-    },
-    "msg": {
-     "ar": "عايز أسأل عن دراع Zero 2.4G Wireless 7 في 1، اللون: أبيض",
-     "en": "Hi, I would like to ask about the Zero 2.4G Wireless 7-in-1 controller, colour: White"
-    }
-   },
-   {
-    "id": "blue",
-    "ram": 0,
-    "gpu": "none",
-    "label": {
-     "ar": "أزرق",
-     "en": "Blue"
-    },
-    "sub": {
-     "ar": "",
-     "en": ""
-    },
-    "img": {
-     "src": "/img/zero-7in1-blue.webp",
-     "thumb": "/img/zero-7in1-blue-600.webp",
-     "alt": {
-      "ar": "Zero 7 في 1 اللون أزرق",
-      "en": "Zero 7 in 1 in Blue"
-     }
-    },
-    "msg": {
-     "ar": "عايز أسأل عن دراع Zero 2.4G Wireless 7 في 1، اللون: أزرق",
-     "en": "Hi, I would like to ask about the Zero 2.4G Wireless 7-in-1 controller, colour: Blue"
-    }
-   }
-  ],
-  "chips": {
-   "ar": [
-    "وايرلس 2.4GHz",
-    "7 في 1",
-    "Digital و Analog",
-    "2 موتور اهتزاز",
-    "PC · PS3 · Android"
-   ],
-   "en": [
-    "2.4GHz wireless",
-    "7-in-1",
-    "Digital and analog",
-    "Two vibration motors",
-    "PC · PS3 · Android"
-   ]
-  },
-  "points": {
-   "ar": [
-    {
-     "i": "gamepad",
-     "t": "دراع وايرلس 2.4GHz، 7 في 1"
-    }
-   ],
-   "en": [
-    {
-     "i": "gamepad",
-     "t": "2.4GHz wireless controller, 7-in-1"
-    }
-   ]
-  },
-  "specs": [
-   {
-    "k": {
-     "ar": "Model",
-     "en": "Model"
-    },
-    "v": {
-     "ar": "Zero 2.4G Wireless 7 في 1",
-     "en": "Zero 2.4G Wireless 7-in-1"
-    }
-   },
-   {
-    "k": {
-     "ar": "الوصلة",
-     "en": "Connection"
-    },
-    "v": {
-     "ar": "2.4GHz وايرلس",
-     "en": "2.4GHz wireless"
-    }
-   },
-   {
-    "k": {
-     "ar": "Mode",
-     "en": "Mode"
-    },
-    "v": {
-     "ar": "Digital و Analog",
-     "en": "Digital and analog"
-    }
-   },
-   {
-    "k": {
-     "ar": "الاهتزاز",
-     "en": "Vibration"
-    },
-    "v": {
-     "ar": "2 موتور اهتزاز",
-     "en": "Two vibration motors"
-    }
-   },
-   {
-    "k": {
-     "ar": "البطاريات",
-     "en": "Batteries"
-    },
-    "v": {
-     "ar": "2 AA (غير مرفقة)، أكتر من 10 ساعات",
-     "en": "2 AA (not included), over 10 hours"
-    }
-   },
-   {
-    "k": {
-     "ar": "المدى",
-     "en": "Range"
-    },
-    "v": {
-     "ar": "8-10 متر (لحد 14 متر)",
-     "en": "8-10 m (up to 14 m)"
-    }
-   },
-   {
-    "k": {
-     "ar": "Multi-channel",
-     "en": "Multi-channel"
-    },
-    "v": {
-     "ar": "أكتر من دراع مع بعض (لحد 20 سيت)",
-     "en": "Several controllers at once (up to 20 sets)"
-    }
-   },
-   {
-    "k": {
-     "ar": "بيشتغل على",
-     "en": "Works with"
-    },
-    "v": {
-     "ar": "PC, PS1, PS2, PS3, PC360, TV, TV Box, Android, Windows 10",
-     "en": "PC, PS1, PS2, PS3, PC360, TV, TV Box, Android, Windows 10"
-    }
-   },
-   {
-    "k": {
-     "ar": "الألوان",
-     "en": "Colours"
-    },
-    "v": {
-     "ar": "أحمر، أبيض، أزرق",
-     "en": "Red, white, blue"
-    }
-   }
-  ],
-  "title": {
-   "ar": "دراع Zero وايرلس 7 في 1",
-   "en": "Zero 2.4G wireless controller 7-in-1"
-  },
-  "short": {
-   "ar": "دراع وايرلس 7 في 1، Digital و Analog و2 موتور اهتزاز.",
-   "en": "A 7-in-1 wireless controller with digital and analog modes and two vibration motors."
-  },
-  "long": {
-   "ar": [],
-   "en": []
-  },
-  "seo": {
-   "ar": {
-    "title": "دراع Zero وايرلس 7 في 1 | الصالح للكمبيوتر",
-    "desc": "دراع Zero وايرلس 2.4GHz 7 في 1. السعر 650 ج.م."
-   },
-   "en": {
-    "title": "Zero 2.4G wireless controller 7-in-1 | Al-Saleh Computer",
-    "desc": "Zero 2.4GHz wireless 7-in-1 controller. EGP 650."
-   }
-  },
-  "faq": [],
-  "group": "wireless",
-  "condition": "new",
-  "optLabel": {
-   "ar": "اختار اللون",
-   "en": "Choose the colour"
-  },
-  "line": {
-   "ar": "وايرلس 2.4GHz · Digital و Analog · 2 موتور اهتزاز",
-   "en": "2.4GHz wireless · digital and analog · two vibration motors"
-  },
-  "subcat": "gamepads"
- }
 ]

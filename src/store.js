@@ -12,7 +12,7 @@ function writeJSON(name, obj) {
   fs.writeFileSync(tmp, JSON.stringify(obj, null, 2));
   fs.renameSync(tmp, f);
 }
-const GPUS = ['none', 'amd2'];
+const GPUS = ['none', 'amd2', 'nvidia4'];
 const str = (v, max) => typeof v === 'string' && v.length > 0 && v.length <= max;
 const bi = (o, max) => o && typeof o === 'object' && str(o.ar, max) && str(o.en, max);
 

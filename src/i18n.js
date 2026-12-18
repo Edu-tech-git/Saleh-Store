@@ -67,7 +67,7 @@ const T = {
       sortNew: 'الأحدث', sortName: 'الاسم',
       filterH: 'تصفية المنتجات', clear: 'مسح الكل', cancel: 'إلغاء', show: 'عرض', resultsWord: 'منتج',
       fCat: 'القسم', fBrand: 'الماركة', fCpu: 'المعالج', fRam: 'RAM', fStorage: 'Hard', fGpu: 'كارت الشاشة',
-      gpuNone: 'مدمج', gpuAmd2: 'AMD منفصل 2 جيجا',
+      gpuNone: 'مدمج', gpuAmd2: 'AMD منفصل 2 جيجا', gpuNvidia4: 'NVIDIA منفصل 4 جيجا',
       countOne: 'منتج (بنسختين)', countWord: 'منتج', countWords: 'منتجات',
       emptyH: 'مفيش حاجة بالمواصفات دي',
       empty: 'جرّب تشيل الفلاتر، أو كلمنا على واتساب وقولنا بتدور على إيه.'
@@ -104,7 +104,7 @@ const T = {
       ramBoth: '16 جيجا أو 8 جيجا، حسب النسخة',
       gpuBoth: 'النسخة 16: مدمج فقط<br>النسخة 8: AMD 2 جيجا',
       cpuChip: 'Core i5-6300U جيل سادس', ramChip: n => `RAM ${n} جيجا`, screenChip: '15.6 بوصة',
-      gpuChip: { none: 'من غير كارت شاشة', amd2: 'كارت AMD 2 جيجا' },
+      gpuChip: { none: 'من غير كارت شاشة', amd2: 'كارت AMD 2 جيجا', nvidia4: 'كارت NVIDIA 4 جيجا' },
       prev: 'الصورة السابقة', next: 'الصورة التالية', viewPhoto: 'عرض الصورة'
     },
     art: {
@@ -212,7 +212,7 @@ const T = {
       sortNew: 'Latest', sortName: 'Name',
       filterH: 'Filter products', clear: 'Clear all', cancel: 'Cancel', show: 'Show', resultsWord: 'products',
       fCat: 'Category', fBrand: 'Brand', fCpu: 'Processor', fRam: 'RAM', fStorage: 'Storage', fGpu: 'Graphics',
-      gpuNone: 'Integrated', gpuAmd2: 'AMD 2GB dedicated',
+      gpuNone: 'Integrated', gpuAmd2: 'AMD 2GB dedicated', gpuNvidia4: 'NVIDIA 4GB dedicated',
       countOne: 'product (two versions)', countWord: 'product', countWords: 'products',
       emptyH: 'Nothing matches that',
       empty: "Try clearing the filters, or message us on WhatsApp and tell us what you're after."
@@ -249,7 +249,7 @@ const T = {
       ramBoth: '16GB or 8GB, depending on the version',
       gpuBoth: '16 version: integrated only<br>8 version: AMD 2GB',
       cpuChip: 'Core i5-6300U, 6th gen', ramChip: n => `${n}GB RAM`, screenChip: '15.6" screen',
-      gpuChip: { none: 'No dedicated card', amd2: 'AMD 2GB card' },
+      gpuChip: { none: 'No dedicated card', amd2: 'AMD 2GB card', nvidia4: 'NVIDIA 4GB card' },
       prev: 'Previous photo', next: 'Next photo', viewPhoto: 'View photo'
     },
     art: {

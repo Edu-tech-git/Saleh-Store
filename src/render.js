@@ -448,8 +448,9 @@ function listing(ctx) {
   const cpus = uniq(p => [p.cpuFamily], PL).map(([v, n]) => ({ v, l: v, n }));
   const rams = uniq(p => [...new Set(p.versions.map(v => v.ram))], PL).sort((a, b) => b[0] - a[0]).map(([v, n]) => ({ v: String(v), l: ctx.lang === 'ar' ? `${v} جيجا` : `${v}GB`, n }));
   const stor = uniq(p => [p.storage], PL).map(([v, n]) => ({ v, l: v, n }));
-  const gpus = uniq(p => [...new Set(p.versions.map(v => v.gpu))], PL).map(([v, n]) => ({ v, l: v === 'none' ? tp.gpuNone : tp.gpuAmd2, n }));
-  const catalog = { lang: ctx.lang, cats: t.cats, items: catalogData(ctx), s: { count1: tp.countWord, countN: tp.countWords, show: tp.show, empty: tp.empty, clear: tp.clear, chips: t.js.chips, filter: tp.filter, gpu: { none: tp.gpuNone, amd2: tp.gpuAmd2 }, ram: ctx.lang === 'ar' ? ' جيجا' : 'GB' } };
+  const gpuLabel = { none: tp.gpuNone, amd2: tp.gpuAmd2, nvidia4: tp.gpuNvidia4 };
+  const gpus = uniq(p => [...new Set(p.versions.map(v => v.gpu))], PL).map(([v, n]) => ({ v, l: gpuLabel[v] || tp.gpuAmd2, n }));
+  const catalog = { lang: ctx.lang, cats: t.cats, items: catalogData(ctx), s: { count1: tp.countWord, countN: tp.countWords, show: tp.show, empty: tp.empty, clear: tp.clear, chips: t.js.chips, filter: tp.filter, gpu: { none: tp.gpuNone, amd2: tp.gpuAmd2, nvidia4: tp.gpuNvidia4 }, ram: ctx.lang === 'ar' ? ' جيجا' : 'GB' } };
   const body = `${innerHero(ctx, 'products', t.nav.products, tp.h1a, tp.h1b, tp.p)}
 <div class="container">
 <div class="listing">
