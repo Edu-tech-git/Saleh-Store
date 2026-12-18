@@ -326,6 +326,9 @@ function priceOf(ctx, p) {
   return { main: tp.priceIs + from + fmt(base), hint: tp.priceSetHint, short: from + fmt(base), multi };
 }
 function chipsFor(ctx, p, v) {
+  // A version may carry its own chips: the EGP 450 gamepad offers two different models, so the
+  // chips under the picker have to follow the chosen one instead of the listing's default.
+  if (v && v.chips) return ctx.pick(v.chips);
   if (p.chips) return ctx.pick(p.chips);
   const t = ctx.t.product;
   return [t.cpuChip, t.ramChip(v.ram), p.storage, t.screenChip, t.gpuChip[v.gpu]];
