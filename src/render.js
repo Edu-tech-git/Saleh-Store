@@ -515,7 +515,7 @@ ${ctaStrip(ctx)}
     mainEntity: { '@type': 'ItemList', numberOfItems: ctx.accessories.length,
       itemListElement: ctx.accessories.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: ctx.pick(x.name), url: ctx.siteUrl ? ctx.siteUrl + ctx.langPath('/' + x.slug) : undefined })) }
   }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: a.crumb, path: '/accessories' }])];
-  return layout(ctx, { title: a.title, desc: a.desc, path: '/accessories', cur: 'products', ...preloadFirst(ctx, (byType(first)[0]) || P[0]), ld }, body);
+  return layout(ctx, { title: a.title, desc: a.desc, path: '/accessories', cur: 'accessories', ...preloadFirst(ctx, (byType(first)[0]) || P[0]), ld }, body);
 }
 
 function accessoryPage(ctx, acc, P = []) {
