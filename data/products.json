@@ -778,6 +778,14 @@
     "msg": {
      "ar": "عايز أسأل عن Double Controller Gamepad 2082 من COUGAR EGY، اللون: أسود",
      "en": "Hi, I would like to ask about the COUGAR EGY Double Controller Gamepad 2082, colour: Black"
+    },
+    "img": {
+     "src": "/img/cougar-2082-front.webp",
+     "thumb": "/img/cougar-2082-front-600.webp",
+     "alt": {
+      "ar": "Double Controller Gamepad 2082 من قدام",
+      "en": "Double Controller Gamepad 2082 front"
+     }
     }
    },
    {

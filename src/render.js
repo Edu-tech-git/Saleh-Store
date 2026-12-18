@@ -253,7 +253,8 @@ ${footer(ctx)}
 ${waSheet(ctx)}
 <script src="${ctx.asset('/js/app.js')}?v=${ctx.v}" defer></script>
 ${o.script ? `<script src="${ctx.asset(o.script)}?v=${ctx.v}" defer></script>` : ''}${o.probookPicker ? `
-<script src="${ctx.asset('/js/probook-picker.js')}?v=${ctx.v}" defer></script>` : ''}
+<script src="${ctx.asset('/js/probook-picker.js')}?v=${ctx.v}" defer></script>` : ''}${o.cougarGallery ? `
+<script src="${ctx.asset('/js/cougar-gallery.js')}?v=${ctx.v}" defer></script>` : ''}
 </body>
 </html>`;
 }
@@ -697,6 +698,7 @@ function productPage(ctx, p) {
     p.versions.some(v => v.ram === 16 && v.gpu === 'none') && p.versions.some(v => v.ram === 8 && v.gpu === 'amd2');
   const title = ctx.pick(p.title);
   const galleryImgs = p.images;
+  const cougarGallery = p.slug === 'cougar-2082' && p.versions.length > 1 && p.versions.every(v => v.img && galleryImgs.some(img => img.src === v.img.src));
   const faqs = p.faq.map((f, i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(ctx.pick(f.q))}${I.chev.replace('<svg', '<svg')}</summary><div class="a">${esc(ctx.pick(f.a))}</div></details>`).join('');
   const long = ctx.pick(p.long).map(b => `${b.h ? `<h3>${esc(b.h)}</h3>` : ''}${b.items ? pointList(b.items) : `<p>${esc(b.p)}</p>`}`).join('');
   const others = ctx.products.filter(x => x.id !== p.id && x.category === p.category).slice(0, 3);
@@ -762,7 +764,7 @@ ${readBlock(ctx, p)}</div>
   const ld = [orgLd(ctx), siteLd(ctx), productLd,
     crumbsLd(ctx, [{ name: tp.home, path: '/' }, { name: tp.products, path: '/products' }, { name: t.cats[p.category], path: '/' + p.category }, { name: p.name, path: '/product/' + p.slug }]),
     ...(p.faq.length ? [faqLd(ctx, p.faq)] : [])];
-  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', probookPicker: useProbookPicker, image: p.images[0].src, ld }, body);
+  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', probookPicker: useProbookPicker, cougarGallery, image: p.images[0].src, ld }, body);
 }
 
 function maintenance(ctx) {
