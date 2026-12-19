@@ -1,10 +1,10 @@
 {
   "/": {
-    "hash": "e5411700e24cac6adb6ec00f9c9e351fb1d44f94",
+    "hash": "a6ebea5e26d1a603a45424e67ae9fc4a3fae8c9e",
     "date": "2026-12-18"
   },
   "/products/": {
-    "hash": "4ee5cd7e8ecb39d6c0cc565e32ab9e7789f8e48d",
+    "hash": "d4fbee3f9eac9864ab3acd764909995df30f14cb",
     "date": "2026-12-18"
   },
   "/maintenance/": {
@@ -16,7 +16,7 @@
     "date": "2026-12-18"
   },
   "/laptops/": {
-    "hash": "8f24a0cccd580d86063fae4cec1ab73b003f819a",
+    "hash": "fe4194295b8aea3605141e3428d411086d92e700",
     "date": "2026-12-18"
   },
   "/accessories/": {
@@ -24,11 +24,15 @@
     "date": "2026-12-18"
   },
   "/product/hp-probook-650-g2/": {
-    "hash": "3a7e263fa268eef11dd088c92f02ffc8873b70a3",
+    "hash": "ddc9779754734e8c4a8022f751ea281fac289452",
     "date": "2026-12-18"
   },
   "/product/dell-precision-5530/": {
-    "hash": "4ab8976b04fcff8cc6745095a13f383e8945c293",
+    "hash": "49520d25d9b82f2021e185584e5e42c4f8cea3f3",
+    "date": "2026-12-18"
+  },
+  "/product/dell-precision-5510/": {
+    "hash": "875da098e659ecbf253bce010f318ecaee6f538c",
     "date": "2026-12-18"
   },
   "/product/gamma-gt202/": {
@@ -56,11 +60,11 @@
     "date": "2026-12-18"
   },
   "/en/": {
-    "hash": "d2cac23ea9b1eaea3dcd35e428514e1c2627f070",
+    "hash": "091ca73aa184822894b7ac5bda27ddef3f10df00",
     "date": "2026-12-18"
   },
   "/en/products/": {
-    "hash": "19bf501378df54c3980c4b7a4d064fc20cb11123",
+    "hash": "5485c8bc55ec4bcb4343c9e587d0b4528a6c3bed",
     "date": "2026-12-18"
   },
   "/en/maintenance/": {
@@ -72,7 +76,7 @@
     "date": "2026-12-18"
   },
   "/en/laptops/": {
-    "hash": "ccb07e453e217ed6f1c40bc12a9d398bca8cf388",
+    "hash": "03f20ba398b739e009589f90c63182dd2cb89a4a",
     "date": "2026-12-18"
   },
   "/en/accessories/": {
@@ -80,11 +84,15 @@
     "date": "2026-12-18"
   },
   "/en/product/hp-probook-650-g2/": {
-    "hash": "407377991d5afb1e5474ab227afc0aba31e4c47d",
+    "hash": "2017f74a2c4b730fddcf46baaf2e4229e7c9ac63",
     "date": "2026-12-18"
   },
   "/en/product/dell-precision-5530/": {
-    "hash": "850f678b588b1f5afd6893b1cb50e21911c67d85",
+    "hash": "a3e9b06bcf0e14e73c8dcee9d214a1618bbcf610",
+    "date": "2026-12-18"
+  },
+  "/en/product/dell-precision-5510/": {
+    "hash": "e5655762e714bfbbcee6df6be85c35e3ebdce88a",
     "date": "2026-12-18"
   },
   "/en/product/gamma-gt202/": {

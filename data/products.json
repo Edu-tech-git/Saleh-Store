@@ -895,6 +895,495 @@
     "group": ""
   },
   {
+    "id": "precision-5510",
+    "slug": "dell-precision-5510",
+    "published": true,
+    "category": "laptops",
+    "brand": "Dell",
+    "name": "Dell Precision 5510",
+    "cpuFamily": "Core i7",
+    "cpu": "Intel Core i7 6th Gen HQ",
+    "storage": "SSD 512",
+    "screen": "15.6",
+    "images": [
+      {
+        "src": "/img/precision-5510-front.webp",
+        "thumb": "/img/precision-5510-front-600.webp",
+        "alt": {
+          "ar": "لابتوب Dell Precision 5510 من الأمام والشاشة شغالة",
+          "en": "Dell Precision 5510 front view with the screen on"
+        }
+      },
+      {
+        "src": "/img/precision-5510-angle.webp",
+        "thumb": "/img/precision-5510-angle-600.webp",
+        "alt": {
+          "ar": "لابتوب Dell Precision 5510 مفتوح من زاوية",
+          "en": "Dell Precision 5510 angled open view"
+        }
+      },
+      {
+        "src": "/img/precision-5510-keyboard.webp",
+        "thumb": "/img/precision-5510-keyboard-600.webp",
+        "alt": {
+          "ar": "لابتوب Dell Precision 5510 كيبورد وتاتش باد",
+          "en": "Dell Precision 5510 keyboard and touchpad"
+        }
+      },
+      {
+        "src": "/img/precision-5510-lid.webp",
+        "thumb": "/img/precision-5510-lid-600.webp",
+        "alt": {
+          "ar": "لابتوب Dell Precision 5510 غطاء",
+          "en": "Dell Precision 5510 lid"
+        }
+      },
+      {
+        "src": "/img/precision-5510-lid-angle.webp",
+        "thumb": "/img/precision-5510-lid-angle-600.webp",
+        "alt": {
+          "ar": "لابتوب Dell Precision 5510 غطاء من زاوية",
+          "en": "Dell Precision 5510 lid, angled view"
+        }
+      },
+      {
+        "src": "/img/precision-5510-side-left.webp",
+        "thumb": "/img/precision-5510-side-left-600.webp",
+        "alt": {
+          "ar": "لابتوب Dell Precision 5510 منافذ جنب",
+          "en": "Dell Precision 5510 side ports"
+        }
+      },
+      {
+        "src": "/img/precision-5510-side-right.webp",
+        "thumb": "/img/precision-5510-side-right-600.webp",
+        "alt": {
+          "ar": "لابتوب Dell Precision 5510 منافذ الجنب التاني",
+          "en": "Dell Precision 5510 ports on the other side"
+        }
+      },
+      {
+        "src": "/img/precision-5510-bottom.webp",
+        "thumb": "/img/precision-5510-bottom-600.webp",
+        "alt": {
+          "ar": "لابتوب Dell Precision 5510 قاعدة من تحت",
+          "en": "Dell Precision 5510 bottom cover"
+        }
+      }
+    ],
+    "versions": [
+      {
+        "id": "std",
+        "ram": 16,
+        "gpu": "nvidia2",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "Core i7 جيل سادس HQ · RAM 16 · SSD 512",
+          "en": "Core i7 6th gen HQ · 16GB RAM · 512GB SSD"
+        },
+        "msg": {
+          "ar": "عايز أسأل عن Dell Precision 5510",
+          "en": "Hi, I would like to ask about the Dell Precision 5510"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "Core i7 جيل سادس HQ",
+        "RAM 16 جيجا",
+        "SSD 512",
+        "15.6 بوصة 4K تاتش",
+        "كارت NVIDIA 2 جيجا"
+      ],
+      "en": [
+        "Core i7 6th gen HQ",
+        "16GB RAM",
+        "SSD 512",
+        "15.6\" 4K touch",
+        "NVIDIA 2GB card"
+      ]
+    },
+    "title": {
+      "ar": "لابتوب Dell Precision 5510 كور i7 جيل سادس HQ، شاشة 4K تاتش، SSD 512",
+      "en": "Dell Precision 5510 laptop, Core i7 6th Gen HQ, 4K touch, 512GB SSD"
+    },
+    "short": {
+      "ar": "Dell Precision 5510 استعمال خارج، بمعالج Core i7 من الجيل السادس HQ، وRAM 16 جيجا DDR4، وSSD سعة 512 جيجا M.2، وشاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA سعة 2 جيجا.",
+      "en": "A used imported Dell Precision 5510 with a 6th-gen Core i7 HQ, 16GB DDR4 RAM, a 512GB M.2 SSD, a 15.6-inch 4K touch IPS screen and 2GB NVIDIA graphics."
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "tag",
+          "t": "Dell Precision 5510، استعمال خارج (استيراد) · درجة أولى"
+        },
+        {
+          "i": "cpu",
+          "t": "معالج Core i7 من الجيل السادس HQ"
+        },
+        {
+          "i": "ram",
+          "t": "RAM 16 جيجا DDR4"
+        },
+        {
+          "i": "disk",
+          "t": "SSD سعة 512 جيجا M.2"
+        },
+        {
+          "i": "screen",
+          "t": "شاشة 15.6 بوصة 4K تاتش IPS"
+        },
+        {
+          "i": "gpu",
+          "t": "كارت NVIDIA سعة 2 جيجا"
+        },
+        {
+          "i": "check",
+          "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+        }
+      ],
+      "en": [
+        {
+          "i": "tag",
+          "t": "Dell Precision 5510, used and imported, first grade"
+        },
+        {
+          "i": "cpu",
+          "t": "Intel Core i7, 6th generation HQ"
+        },
+        {
+          "i": "ram",
+          "t": "16GB DDR4 RAM"
+        },
+        {
+          "i": "disk",
+          "t": "512GB M.2 SSD"
+        },
+        {
+          "i": "screen",
+          "t": "15.6-inch 4K touch IPS screen"
+        },
+        {
+          "i": "gpu",
+          "t": "2GB NVIDIA graphics"
+        },
+        {
+          "i": "check",
+          "t": "Tested and checked before it leaves the shop"
+        }
+      ]
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "من سلسلة Precision بتاعة Dell، وهي سلسلة المحطات المتنقلة (Mobile Workstations) عند Dell"
+            },
+            {
+              "i": "cpu",
+              "t": "معالج Core i7 من الجيل السادس HQ"
+            },
+            {
+              "i": "ram",
+              "t": "RAM 16 جيجا DDR4"
+            },
+            {
+              "i": "disk",
+              "t": "SSD سعة 512 جيجا من نوع M.2"
+            }
+          ]
+        },
+        {
+          "h": "الشاشة",
+          "items": [
+            {
+              "i": "screen",
+              "t": "15.6 بوصة، دقة 4K، تاتش، ولوحة IPS"
+            }
+          ]
+        },
+        {
+          "h": "الكيبورد",
+          "items": [
+            {
+              "i": "check",
+              "t": "كيبورد عربي/إنجليزي"
+            }
+          ]
+        },
+        {
+          "h": "كارت الشاشة",
+          "items": [
+            {
+              "i": "gpu",
+              "t": "كارت NVIDIA سعة 2 جيجا"
+            }
+          ]
+        },
+        {
+          "h": "ينفع لإيه",
+          "items": [
+            {
+              "i": "doc",
+              "t": "شغل مكتبي ودراسة"
+            },
+            {
+              "i": "globe",
+              "t": "تصفح واجتماعات على الإنترنت"
+            },
+            {
+              "i": "sun",
+              "t": "استخدام يومي"
+            }
+          ]
+        },
+        {
+          "h": "الحالة",
+          "items": [
+            {
+              "i": "check",
+              "t": "استعمال خارج (استيراد) · درجة أولى"
+            },
+            {
+              "i": "wrench",
+              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+            },
+            {
+              "i": "chat",
+              "t": "السعر على واتساب"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The machine",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "From Dell's Precision line, the company's mobile workstation family"
+            },
+            {
+              "i": "cpu",
+              "t": "6th-generation Intel Core i7 HQ"
+            },
+            {
+              "i": "ram",
+              "t": "16GB DDR4 RAM"
+            },
+            {
+              "i": "disk",
+              "t": "512GB M.2 SSD"
+            }
+          ]
+        },
+        {
+          "h": "The screen",
+          "items": [
+            {
+              "i": "screen",
+              "t": "15.6-inch 4K IPS touch display"
+            }
+          ]
+        },
+        {
+          "h": "The keyboard",
+          "items": [
+            {
+              "i": "check",
+              "t": "Arabic and English keyboard"
+            }
+          ]
+        },
+        {
+          "h": "Graphics",
+          "items": [
+            {
+              "i": "gpu",
+              "t": "2GB NVIDIA graphics"
+            }
+          ]
+        },
+        {
+          "h": "Good for",
+          "items": [
+            {
+              "i": "doc",
+              "t": "Office work and study"
+            },
+            {
+              "i": "globe",
+              "t": "Browsing and online meetings"
+            },
+            {
+              "i": "sun",
+              "t": "Everyday use"
+            }
+          ]
+        },
+        {
+          "h": "Condition",
+          "items": [
+            {
+              "i": "check",
+              "t": "Used and imported, first grade"
+            },
+            {
+              "i": "wrench",
+              "t": "Tested and checked before it leaves the shop"
+            },
+            {
+              "i": "chat",
+              "t": "Price on WhatsApp"
+            }
+          ]
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "الموديل",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "Dell Precision 5510",
+          "en": "Dell Precision 5510"
+        }
+      },
+      {
+        "k": {
+          "ar": "المعالج",
+          "en": "Processor"
+        },
+        "v": {
+          "ar": "Core i7 من الجيل السادس HQ",
+          "en": "Core i7, 6th generation HQ"
+        }
+      },
+      {
+        "k": {
+          "ar": "الرام",
+          "en": "RAM"
+        },
+        "v": {
+          "ar": "16 جيجا DDR4",
+          "en": "16GB DDR4"
+        }
+      },
+      {
+        "k": {
+          "ar": "التخزين",
+          "en": "Storage"
+        },
+        "v": {
+          "ar": "SSD 512 جيجا M.2",
+          "en": "512GB M.2 SSD"
+        }
+      },
+      {
+        "k": {
+          "ar": "كارت الشاشة",
+          "en": "Graphics"
+        },
+        "v": {
+          "ar": "NVIDIA 2 جيجا",
+          "en": "2GB NVIDIA"
+        }
+      },
+      {
+        "k": {
+          "ar": "الشاشة",
+          "en": "Display"
+        },
+        "v": {
+          "ar": "15.6 بوصة 4K تاتش IPS",
+          "en": "15.6-inch 4K touch IPS"
+        }
+      },
+      {
+        "k": {
+          "ar": "الكيبورد",
+          "en": "Keyboard"
+        },
+        "v": {
+          "ar": "عربي/إنجليزي",
+          "en": "Arabic/English"
+        }
+      },
+      {
+        "k": {
+          "ar": "الحالة",
+          "en": "Condition"
+        },
+        "v": {
+          "ar": "استعمال خارج · درجة أولى",
+          "en": "Used, imported, first grade"
+        }
+      }
+    ],
+    "seo": {
+      "ar": {
+        "title": "لابتوب Dell Precision 5510 استعمال خارج كور i7 جيل سادس HQ 4K تاتش | الصالح للكمبيوتر",
+        "desc": "Dell Precision 5510 استيراد استعمال خارج: معالج Core i7 جيل سادس HQ، RAM 16 جيجا DDR4، SSD 512 جيجا M.2، شاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA 2 جيجا. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "Dell Precision 5510 used laptop, Core i7 6th Gen HQ, 4K touch | Al-Saleh Computer",
+        "desc": "Imported used Dell Precision 5510: 6th-gen Core i7 HQ, 16GB DDR4, 512GB M.2 SSD, 15.6-inch 4K touch IPS screen and 2GB NVIDIA graphics. Ask the price on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "السعر بنقوله على واتساب. دوس على زر اطلب على واتساب، والرسالة بتوصلنا على طول.",
+          "en": "We give you the price on WhatsApp. Tap the order button and the message reaches us straight away."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
+          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "Core i7 من الجيل السادس HQ، RAM 16 جيجا DDR4، SSD 512 جيجا M.2، شاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA سعة 2 جيجا، وكيبورد عربي/إنجليزي.",
+          "en": "6th-gen Core i7 HQ, 16GB DDR4 RAM, a 512GB M.2 SSD, a 15.6-inch 4K touch IPS screen, 2GB NVIDIA graphics and an Arabic/English keyboard."
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا إنك عايز الـ5510، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us you want the 5510, and we take it from there."
+        }
+      }
+    ],
+    "condition": "used",
+    "group": ""
+  },
+  {
     "id": "gamma-gt202",
     "slug": "gamma-gt202",
     "published": true,
