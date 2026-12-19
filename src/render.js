@@ -353,7 +353,8 @@ function versionButtons(ctx, p, idPrefix) {
 // One badge only: the condition. Every device in the shop is used and imported, so a "just
 // arrived" badge would claim something that is not true.
 function badges(ctx, p) {
-  return `<span class="p-cond">${p && p.condition === 'new' ? ctx.t.product.condNew : ctx.t.product.cond}</span>`;
+  const label = p && p.conditionLabel ? ctx.pick(p.conditionLabel) : (p && p.condition === 'new' ? ctx.t.product.condNew : ctx.t.product.cond);
+  return `<span class="p-cond">${label}</span>`;
 }
 
 function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES, prio = false) {
