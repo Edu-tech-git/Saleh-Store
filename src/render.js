@@ -362,7 +362,7 @@ function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES, prio = false) {
   const img = p.images[0];
   const href = ctx.url('/product/' + p.slug);
   return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}">
-<a class="p-stage" href="${href}" aria-label="${esc(p.name)}"><img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="${prio ? 'eager' : 'lazy'}"${prio ? ' fetchpriority="high"' : ''} decoding="async">${badges(ctx, p)}</a>
+<a class="p-stage${img ? '' : ' p-ph'}" href="${href}" aria-label="${esc(p.name)}">${img ? `<img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="${prio ? 'eager' : 'lazy'}"${prio ? ' fetchpriority="high"' : ''} decoding="async">` : (CAT_ICON[p.category] || '')}${badges(ctx, p)}</a>
 <div class="p-body">
 <span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span>
 <h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
@@ -716,8 +716,8 @@ function productPage(ctx, p) {
 <div class="gal" data-gallery>
 <div class="gal-main"><div class="g-badges">${badges(ctx, p)}</div>
 ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir="l" aria-label="${ctx.lang === 'ar' ? tp.next : tp.prev}">${I.left}</button><button type="button" class="g-arrow next" data-dir="r" aria-label="${ctx.lang === 'ar' ? tp.prev : tp.next}">${I.right}</button><span class="g-count" data-count>1 / ${galleryImgs.length}</span>` : ''}
-<img data-main src="${ctx.asset(galleryImgs[0].src)}" srcset="${imgSet(ctx, galleryImgs[0])}" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async"></div>
-<div class="thumbs">${galleryImgs.map((im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-src="${ctx.asset(im.src)}" data-srcset="${imgSet(ctx, im)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`).join('')}</div>
+${galleryImgs.length ? `<img data-main src="${ctx.asset(galleryImgs[0].src)}" srcset="${imgSet(ctx, galleryImgs[0])}" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async">` : `<div class="gal-ph">${CAT_ICON[p.category] || ''}</div>`}</div>
+<div class="thumbs"${galleryImgs.length ? '' : ' hidden'}>${galleryImgs.map((im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-src="${ctx.asset(im.src)}" data-srcset="${imgSet(ctx, im)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`).join('')}</div>
 </div>
 <div class="pt">
 <span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span>
@@ -769,7 +769,7 @@ ${readBlock(ctx, p)}</div>
   const ld = [orgLd(ctx), siteLd(ctx), productLd,
     crumbsLd(ctx, [{ name: tp.home, path: '/' }, { name: tp.products, path: '/products' }, { name: t.cats[p.category], path: '/' + p.category }, { name: p.name, path: '/product/' + p.slug }]),
     ...(p.faq.length ? [faqLd(ctx, p.faq)] : [])];
-  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', probookPicker: useProbookPicker, cougarGallery: gallerySync, image: p.images[0].src, ld }, body);
+  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', probookPicker: useProbookPicker, cougarGallery: gallerySync, image: p.images.length ? p.images[0].src : undefined, ld }, body);
 }
 
 function maintenance(ctx) {

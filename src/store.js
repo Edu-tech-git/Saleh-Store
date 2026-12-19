@@ -30,7 +30,7 @@ function validateProduct(p, site) {
   if (!bi(p.title, 200)) e.push('title needs ar and en');
   if (!bi(p.short, 1200)) e.push('short needs ar and en');
   if (!p.long || !Array.isArray(p.long.ar) || !Array.isArray(p.long.en)) e.push('long needs ar and en arrays');
-  if ((!Array.isArray(p.images) || !p.images.length) && p.published !== false) e.push('at least one image');
+  if (!Array.isArray(p.images)) e.push('images must be an array');
   else p.images.forEach((im, i) => {
     if (!im || !/^\/img\/[\w./-]+\.(webp|jpg|jpeg|png)$/i.test(im.src || '') || !/^\/img\/[\w./-]+\.(webp|jpg|jpeg|png)$/i.test(im.thumb || im.src || '')) e.push(`images[${i}] src/thumb must be a /img/... path`);
     if (!im || !bi(im.alt, 200)) e.push(`images[${i}].alt needs ar and en`);

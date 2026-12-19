@@ -3278,7 +3278,7 @@
   {
     "id": "elitebook-850-g5",
     "slug": "hp-elitebook-850-g5",
-    "published": false,
+    "published": true,
     "category": "laptops",
     "brand": "HP",
     "name": "HP EliteBook 850 G5",
@@ -3286,7 +3286,16 @@
     "cpu": "Intel Core i5 8th Gen",
     "storage": "SSD 256",
     "screen": "15.6",
-    "images": [],
+    "images": [
+      {
+        "src": "/img/elitebook-850-g5-front.webp",
+        "thumb": "/img/elitebook-850-g5-front-600.webp",
+        "alt": {
+          "ar": "لابتوب HP EliteBook 850 G5",
+          "en": "HP EliteBook 850 G5 laptop"
+        }
+      }
+    ],
     "versions": [
       {
         "id": "std",
@@ -3618,7 +3627,7 @@
   {
     "id": "precision-3540",
     "slug": "dell-precision-3540",
-    "published": false,
+    "published": true,
     "category": "laptops",
     "brand": "Dell",
     "name": "Dell Precision 3540",
@@ -3626,7 +3635,16 @@
     "cpu": "Intel Core i5 8th Gen U",
     "storage": "SSD 256",
     "screen": "",
-    "images": [],
+    "images": [
+      {
+        "src": "/img/precision-3540-front.webp",
+        "thumb": "/img/precision-3540-front-600.webp",
+        "alt": {
+          "ar": "لابتوب Dell Precision 3540 شاشة تاتش",
+          "en": "Dell Precision 3540 laptop with touch screen"
+        }
+      }
+    ],
     "versions": [
       {
         "id": "std",
@@ -3924,7 +3942,7 @@
   {
     "id": "elitedisplay-e243d",
     "slug": "hp-elitedisplay-e243d",
-    "published": false,
+    "published": true,
     "category": "monitors",
     "brand": "HP",
     "name": "HP EliteDisplay E243d",
@@ -4296,7 +4314,7 @@
   {
     "id": "probook-645-g1",
     "slug": "hp-probook-645-g1",
-    "published": false,
+    "published": true,
     "category": "laptops",
     "brand": "HP",
     "name": "HP ProBook 645 G1",
@@ -4304,7 +4322,16 @@
     "cpu": "AMD A8-4500M quad-core 1.9GHz up to 2.8GHz",
     "storage": "HDD 500",
     "screen": "14",
-    "images": [],
+    "images": [
+      {
+        "src": "/img/probook-645-g1-front.webp",
+        "thumb": "/img/probook-645-g1-front-600.webp",
+        "alt": {
+          "ar": "لابتوب HP ProBook 645 G1",
+          "en": "HP ProBook 645 G1 laptop"
+        }
+      }
+    ],
     "versions": [
       {
         "id": "std",
