@@ -3274,5 +3274,1329 @@
       "en": "2.4GHz wireless · digital and analog · two vibration motors"
     },
     "subcat": "gamepads"
+  },
+  {
+    "id": "elitebook-850-g5",
+    "slug": "hp-elitebook-850-g5",
+    "published": false,
+    "category": "laptops",
+    "brand": "HP",
+    "name": "HP EliteBook 850 G5",
+    "cpuFamily": "Core i5",
+    "cpu": "Intel Core i5 8th Gen",
+    "storage": "SSD 256",
+    "screen": "15.6",
+    "images": [],
+    "versions": [
+      {
+        "id": "std",
+        "ram": 8,
+        "gpu": "none",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "Core i5 جيل ثامن · RAM 8 · SSD 256",
+          "en": "Core i5 8th gen · 8GB RAM · 256GB SSD"
+        },
+        "msg": {
+          "ar": "عايز أسأل عن HP EliteBook 850 G5",
+          "en": "Hi, I would like to ask about the HP EliteBook 850 G5"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "Core i5 جيل ثامن",
+        "RAM 8 جيجا",
+        "SSD 256",
+        "15.6 بوصة",
+        "Intel UHD 620"
+      ],
+      "en": [
+        "Core i5 8th gen",
+        "8GB RAM",
+        "SSD 256",
+        "15.6\"",
+        "Intel UHD 620"
+      ]
+    },
+    "title": {
+      "ar": "لابتوب HP EliteBook 850 G5 كور i5 جيل ثامن، 8 جيجا، SSD 256، ويندوز 11",
+      "en": "HP EliteBook 850 G5 laptop, Core i5 8th Gen, 8GB, 256GB SSD, Windows 11"
+    },
+    "short": {
+      "ar": "لابتوب HP EliteBook 850 G5 بتصميم احترافي وجودة تصنيع مميزة، مناسب للعمل والدراسة والمهام اليومية",
+      "en": "The HP EliteBook 850 G5 has a professional design and solid build quality, and suits work, study and everyday tasks."
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "tag",
+          "t": "HP EliteBook 850 G5، استعمال خارج (استيراد) · درجة أولى"
+        },
+        {
+          "i": "cpu",
+          "t": "معالج Intel Core i5 من الجيل الثامن"
+        },
+        {
+          "i": "ram",
+          "t": "RAM 8 جيجا"
+        },
+        {
+          "i": "disk",
+          "t": "SSD سعة 256 جيجا سريع لتشغيل النظام والبرامج"
+        },
+        {
+          "i": "gpu",
+          "t": "Intel UHD Graphics 620"
+        },
+        {
+          "i": "screen",
+          "t": "شاشة 15.6 بوصة"
+        },
+        {
+          "i": "doc",
+          "t": "تصميم احترافي أنيق ومتين"
+        },
+        {
+          "i": "globe",
+          "t": "مناسب للأعمال المكتبية والدراسة وتعدد المهام"
+        },
+        {
+          "i": "check",
+          "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+        }
+      ],
+      "en": [
+        {
+          "i": "tag",
+          "t": "HP EliteBook 850 G5 , used and imported, first grade"
+        },
+        {
+          "i": "cpu",
+          "t": "Intel Core i5, 8th generation"
+        },
+        {
+          "i": "ram",
+          "t": "8GB RAM"
+        },
+        {
+          "i": "disk",
+          "t": "Fast 256GB SSD for the system and programs"
+        },
+        {
+          "i": "gpu",
+          "t": "Intel UHD Graphics 620"
+        },
+        {
+          "i": "screen",
+          "t": "15.6-inch screen"
+        },
+        {
+          "i": "doc",
+          "t": "Professional, elegant and sturdy design"
+        },
+        {
+          "i": "globe",
+          "t": "Suits office work, study and multitasking"
+        },
+        {
+          "i": "check",
+          "t": "Tested and checked before it leaves the shop"
+        }
+      ]
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "معالج Intel Core i5 من الجيل الثامن"
+            },
+            {
+              "i": "ram",
+              "t": "RAM 8 جيجا"
+            },
+            {
+              "i": "disk",
+              "t": "SSD سعة 256 جيجا"
+            },
+            {
+              "i": "gpu",
+              "t": "Intel UHD Graphics 620"
+            },
+            {
+              "i": "screen",
+              "t": "شاشة 15.6 بوصة"
+            },
+            {
+              "i": "check",
+              "t": "ويندوز 11"
+            }
+          ]
+        },
+        {
+          "h": "الحالة",
+          "items": [
+            {
+              "i": "check",
+              "t": "استعمال خارج · درجة أولى"
+            },
+            {
+              "i": "wrench",
+              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The machine",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "Intel Core i5, 8th generation"
+            },
+            {
+              "i": "ram",
+              "t": "8GB RAM"
+            },
+            {
+              "i": "disk",
+              "t": "256GB SSD"
+            },
+            {
+              "i": "gpu",
+              "t": "Intel UHD Graphics 620"
+            },
+            {
+              "i": "screen",
+              "t": "15.6-inch screen"
+            },
+            {
+              "i": "check",
+              "t": "Windows 11"
+            }
+          ]
+        },
+        {
+          "h": "Condition",
+          "items": [
+            {
+              "i": "check",
+              "t": "Used, imported · First grade"
+            },
+            {
+              "i": "wrench",
+              "t": "Tested and checked before it leaves the shop"
+            }
+          ]
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "الموديل",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "HP EliteBook 850 G5",
+          "en": "HP EliteBook 850 G5"
+        }
+      },
+      {
+        "k": {
+          "ar": "المعالج",
+          "en": "Processor"
+        },
+        "v": {
+          "ar": "Intel Core i5 جيل ثامن",
+          "en": "Intel Core i5 8th Gen"
+        }
+      },
+      {
+        "k": {
+          "ar": "الرام",
+          "en": "RAM"
+        },
+        "v": {
+          "ar": "8 جيجا",
+          "en": "8GB"
+        }
+      },
+      {
+        "k": {
+          "ar": "التخزين",
+          "en": "Storage"
+        },
+        "v": {
+          "ar": "SSD 256 جيجا",
+          "en": "256GB SSD"
+        }
+      },
+      {
+        "k": {
+          "ar": "كارت الشاشة",
+          "en": "Graphics"
+        },
+        "v": {
+          "ar": "Intel UHD Graphics 620",
+          "en": "Intel UHD Graphics 620"
+        }
+      },
+      {
+        "k": {
+          "ar": "الشاشة",
+          "en": "Display"
+        },
+        "v": {
+          "ar": "15.6 بوصة",
+          "en": "15.6-inch"
+        }
+      },
+      {
+        "k": {
+          "ar": "نظام التشغيل",
+          "en": "Operating system"
+        },
+        "v": {
+          "ar": "ويندوز 11",
+          "en": "Windows 11"
+        }
+      },
+      {
+        "k": {
+          "ar": "الحالة",
+          "en": "Condition"
+        },
+        "v": {
+          "ar": "استعمال خارج · درجة أولى",
+          "en": "Used, imported · First grade"
+        }
+      }
+    ],
+    "seo": {
+      "ar": {
+        "title": "لابتوب HP EliteBook 850 G5 كور i5 جيل ثامن، 8 جيجا، SSD 256، ويندوز 11 | الصالح للكمبيوتر",
+        "desc": "HP EliteBook 850 G5: معالج Intel Core i5 جيل ثامن، RAM 8 جيجا، SSD 256 جيجا، Intel UHD Graphics 620، شاشة 15.6 بوصة، ويندوز 11. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "HP EliteBook 850 G5 laptop, Core i5 8th Gen, 8GB, 256GB SSD, Windows 11 | Al-Saleh Computer",
+        "desc": "HP EliteBook 850 G5: 8th-gen Intel Core i5, 8GB RAM, 256GB SSD, Intel UHD Graphics 620, 15.6-inch screen, Windows 11. Ask the price on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
+          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
+          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+        }
+      }
+    ],
+    "condition": "used",
+    "group": ""
+  },
+  {
+    "id": "precision-3540",
+    "slug": "dell-precision-3540",
+    "published": false,
+    "category": "laptops",
+    "brand": "Dell",
+    "name": "Dell Precision 3540",
+    "cpuFamily": "Core i5",
+    "cpu": "Intel Core i5 8th Gen U",
+    "storage": "SSD 256",
+    "screen": "",
+    "images": [],
+    "versions": [
+      {
+        "id": "std",
+        "ram": 8,
+        "gpu": "none",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "Core i5 جيل ثامن U · RAM 8 DDR4 · SSD 256",
+          "en": "Core i5 8th gen U · 8GB DDR4 · 256GB SSD"
+        },
+        "msg": {
+          "ar": "عايز أسأل عن Dell Precision 3540",
+          "en": "Hi, I would like to ask about the Dell Precision 3540"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "Core i5 جيل ثامن U",
+        "RAM 8 جيجا DDR4",
+        "SSD 256",
+        "شاشة تاتش",
+        "Intel Graphics"
+      ],
+      "en": [
+        "Core i5 8th gen U",
+        "8GB DDR4 RAM",
+        "SSD 256",
+        "Touch screen",
+        "Intel Graphics"
+      ]
+    },
+    "title": {
+      "ar": "لابتوب Dell Precision 3540 شاشة تاتش كور i5 جيل ثامن، 8 جيجا DDR4، SSD 256",
+      "en": "Dell Precision 3540 laptop with touch screen, Core i5 8th Gen, 8GB DDR4, 256GB SSD"
+    },
+    "short": {
+      "ar": "Dell Precision 3540 استعمال خارج، بمعالج Core i5 من الجيل الثامن U، وRAM 8 جيجا DDR4، وSSD سعة 256 جيجا M.2، وكارت Intel، وشاشة تاتش.",
+      "en": "A used imported Dell Precision 3540 with an 8th-gen Core i5 U processor, 8GB DDR4 RAM, a 256GB M.2 SSD, Intel graphics and a touch screen."
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "tag",
+          "t": "Dell Precision 3540، استعمال خارج (استيراد) · درجة أولى"
+        },
+        {
+          "i": "cpu",
+          "t": "معالج Intel Core i5 من الجيل الثامن U"
+        },
+        {
+          "i": "ram",
+          "t": "RAM 8 جيجا DDR4"
+        },
+        {
+          "i": "disk",
+          "t": "SSD سعة 256 جيجا M.2"
+        },
+        {
+          "i": "gpu",
+          "t": "كارت Intel"
+        },
+        {
+          "i": "screen",
+          "t": "شاشة تاتش"
+        },
+        {
+          "i": "check",
+          "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+        }
+      ],
+      "en": [
+        {
+          "i": "tag",
+          "t": "Dell Precision 3540 , used and imported, first grade"
+        },
+        {
+          "i": "cpu",
+          "t": "Intel Core i5, 8th generation U"
+        },
+        {
+          "i": "ram",
+          "t": "8GB DDR4 RAM"
+        },
+        {
+          "i": "disk",
+          "t": "256GB M.2 SSD"
+        },
+        {
+          "i": "gpu",
+          "t": "Intel graphics"
+        },
+        {
+          "i": "screen",
+          "t": "Touch screen"
+        },
+        {
+          "i": "check",
+          "t": "Tested and checked before it leaves the shop"
+        }
+      ]
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "معالج Intel Core i5 من الجيل الثامن U"
+            },
+            {
+              "i": "ram",
+              "t": "RAM 8 جيجا DDR4"
+            },
+            {
+              "i": "disk",
+              "t": "SSD سعة 256 جيجا M.2"
+            },
+            {
+              "i": "gpu",
+              "t": "كارت Intel"
+            },
+            {
+              "i": "screen",
+              "t": "شاشة تاتش"
+            }
+          ]
+        },
+        {
+          "h": "الحالة",
+          "items": [
+            {
+              "i": "check",
+              "t": "استعمال خارج · درجة أولى"
+            },
+            {
+              "i": "wrench",
+              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The machine",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "Intel Core i5, 8th generation U"
+            },
+            {
+              "i": "ram",
+              "t": "8GB DDR4 RAM"
+            },
+            {
+              "i": "disk",
+              "t": "256GB M.2 SSD"
+            },
+            {
+              "i": "gpu",
+              "t": "Intel graphics"
+            },
+            {
+              "i": "screen",
+              "t": "Touch screen"
+            }
+          ]
+        },
+        {
+          "h": "Condition",
+          "items": [
+            {
+              "i": "check",
+              "t": "Used, imported · First grade"
+            },
+            {
+              "i": "wrench",
+              "t": "Tested and checked before it leaves the shop"
+            }
+          ]
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "الموديل",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "Dell Precision 3540",
+          "en": "Dell Precision 3540"
+        }
+      },
+      {
+        "k": {
+          "ar": "المعالج",
+          "en": "Processor"
+        },
+        "v": {
+          "ar": "Intel Core i5 جيل ثامن U",
+          "en": "Intel Core i5 8th Gen U"
+        }
+      },
+      {
+        "k": {
+          "ar": "الرام",
+          "en": "RAM"
+        },
+        "v": {
+          "ar": "8 جيجا DDR4",
+          "en": "8GB DDR4"
+        }
+      },
+      {
+        "k": {
+          "ar": "التخزين",
+          "en": "Storage"
+        },
+        "v": {
+          "ar": "SSD 256 جيجا M.2",
+          "en": "256GB M.2 SSD"
+        }
+      },
+      {
+        "k": {
+          "ar": "كارت الشاشة",
+          "en": "Graphics"
+        },
+        "v": {
+          "ar": "Intel Graphics",
+          "en": "Intel Graphics"
+        }
+      },
+      {
+        "k": {
+          "ar": "الشاشة",
+          "en": "Display"
+        },
+        "v": {
+          "ar": "شاشة تاتش",
+          "en": "Touch screen"
+        }
+      },
+      {
+        "k": {
+          "ar": "الحالة",
+          "en": "Condition"
+        },
+        "v": {
+          "ar": "استعمال خارج · درجة أولى",
+          "en": "Used, imported · First grade"
+        }
+      }
+    ],
+    "seo": {
+      "ar": {
+        "title": "لابتوب Dell Precision 3540 شاشة تاتش كور i5 جيل ثامن، 8 جيجا DDR4، SSD 256 | الصالح للكمبيوتر",
+        "desc": "Dell Precision 3540 شاشة تاتش: معالج Intel Core i5 جيل ثامن U، RAM 8 جيجا DDR4، SSD 256 جيجا M.2، كارت Intel. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "Dell Precision 3540 laptop with touch screen, Core i5 8th Gen, 8GB DDR4, 256GB SSD | Al-Saleh Computer",
+        "desc": "Dell Precision 3540 with touch screen: 8th-gen Intel Core i5 U, 8GB DDR4, 256GB M.2 SSD, Intel graphics. Ask the price on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
+          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
+          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+        }
+      }
+    ],
+    "condition": "used",
+    "group": ""
+  },
+  {
+    "id": "elitedisplay-e243d",
+    "slug": "hp-elitedisplay-e243d",
+    "published": false,
+    "category": "monitors",
+    "brand": "HP",
+    "name": "HP EliteDisplay E243d",
+    "cpuFamily": "-",
+    "cpu": "-",
+    "storage": "-",
+    "screen": "23.8",
+    "images": [],
+    "versions": [
+      {
+        "id": "std",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "23.8 بوصة · Full HD · IPS",
+          "en": "23.8-inch · Full HD · IPS"
+        },
+        "msg": {
+          "ar": "عايز أسأل عن HP EliteDisplay E243d",
+          "en": "Hi, I would like to ask about the HP EliteDisplay E243d"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "23.8 بوصة",
+        "IPS LED",
+        "Full HD 1920x1080",
+        "60Hz",
+        "كاميرا 720p"
+      ],
+      "en": [
+        "23.8-inch",
+        "IPS LED",
+        "Full HD 1920x1080",
+        "60Hz",
+        "720p webcam"
+      ]
+    },
+    "title": {
+      "ar": "شاشة HP EliteDisplay E243d 23.8 بوصة IPS Full HD بدوكينج وكاميرا",
+      "en": "HP EliteDisplay E243d 23.8-inch IPS Full HD monitor with docking and webcam"
+    },
+    "short": {
+      "ar": "شاشة HP EliteDisplay E243d مقاس 23.8 بوصة، IPS LED، دقة Full HD 1920x1080، 60Hz، 7ms، إضاءة 250 nits، تباين 1000:1، زوايا مشاهدة 178°، مضادة للانعكاس، كاميرا HD 720p ومايك مزدوج، ودوكينج داخلي.",
+      "en": "HP EliteDisplay E243d, 23.8-inch IPS LED, Full HD 1920x1080, 60Hz, 7ms, 250 nits, 1000:1 contrast, 178° viewing angles, anti-glare, built-in HD 720p webcam with dual mics and a built-in docking station."
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "tag",
+          "t": "HP EliteDisplay E243d"
+        },
+        {
+          "i": "screen",
+          "t": "23.8 بوصة، IPS LED، Full HD 1920x1080"
+        },
+        {
+          "i": "check",
+          "t": "60Hz، 7ms، إضاءة 250 nits، تباين 1000:1"
+        },
+        {
+          "i": "globe",
+          "t": "زوايا مشاهدة 178° ومضادة للانعكاس"
+        },
+        {
+          "i": "chat",
+          "t": "كاميرا HD 720p ومايك مزدوج مدمجين"
+        },
+        {
+          "i": "gpu",
+          "t": "دوكينج داخلي: توصيل اللابتوب بكابل USB-C بالفيديو والبيانات وشحن حتى 65 واط"
+        },
+        {
+          "i": "doc",
+          "t": "بتدعم توصيل شاشة تانية"
+        },
+        {
+          "i": "tag",
+          "t": "استيراد خارج – بدون كرتونة"
+        }
+      ],
+      "en": [
+        {
+          "i": "tag",
+          "t": "HP EliteDisplay E243d"
+        },
+        {
+          "i": "screen",
+          "t": "23.8-inch IPS LED, Full HD 1920x1080"
+        },
+        {
+          "i": "check",
+          "t": "60Hz, 7ms, 250 nits, 1000:1 contrast"
+        },
+        {
+          "i": "globe",
+          "t": "178° viewing angles, anti-glare"
+        },
+        {
+          "i": "chat",
+          "t": "Built-in HD 720p webcam and dual mics"
+        },
+        {
+          "i": "gpu",
+          "t": "Built-in docking: connect the laptop over USB-C for video, data and up to 65W charging"
+        },
+        {
+          "i": "doc",
+          "t": "Supports a second display"
+        },
+        {
+          "i": "tag",
+          "t": "Imported, no box"
+        }
+      ]
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "screen",
+              "t": "23.8 بوصة، IPS LED، Full HD 1920x1080، 60Hz، 7ms، 250 nits، تباين 1000:1، زوايا 178°، مضادة للانعكاس"
+            },
+            {
+              "i": "chat",
+              "t": "كاميرا HD 720p ومايك مزدوج"
+            },
+            {
+              "i": "gpu",
+              "t": "منافذ: HDMI، VGA، USB Type-C، 4x USB 3.1، DisplayPort out، USB-B upstream، Gigabit LAN، دخول صوت/سماعة"
+            },
+            {
+              "i": "doc",
+              "t": "دوكينج داخلي بشحن حتى 65 واط، ودعم شاشة تانية، وتصميم micro-edge"
+            }
+          ]
+        },
+        {
+          "h": "الحالة",
+          "items": [
+            {
+              "i": "check",
+              "t": "استيراد خارج – بدون كرتونة"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The machine",
+          "items": [
+            {
+              "i": "screen",
+              "t": "23.8-inch IPS LED, Full HD 1920x1080, 60Hz, 7ms, 250 nits, 1000:1, 178°, anti-glare"
+            },
+            {
+              "i": "chat",
+              "t": "HD 720p webcam and dual mics"
+            },
+            {
+              "i": "gpu",
+              "t": "Ports: HDMI, VGA, USB Type-C, 4x USB 3.1, DisplayPort out, USB-B upstream, Gigabit LAN, audio in / headphone out"
+            },
+            {
+              "i": "doc",
+              "t": "Built-in docking with up to 65W charging, second-display support and a micro-edge design"
+            }
+          ]
+        },
+        {
+          "h": "Condition",
+          "items": [
+            {
+              "i": "check",
+              "t": "Imported, no box"
+            }
+          ]
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "الموديل",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "HP EliteDisplay E243d",
+          "en": "HP EliteDisplay E243d"
+        }
+      },
+      {
+        "k": {
+          "ar": "المقاس",
+          "en": "Screen size"
+        },
+        "v": {
+          "ar": "23.8 بوصة",
+          "en": "23.8-inch"
+        }
+      },
+      {
+        "k": {
+          "ar": "البانل",
+          "en": "Panel"
+        },
+        "v": {
+          "ar": "IPS LED",
+          "en": "IPS LED"
+        }
+      },
+      {
+        "k": {
+          "ar": "الدقة",
+          "en": "Resolution"
+        },
+        "v": {
+          "ar": "Full HD 1920x1080",
+          "en": "Full HD 1920x1080"
+        }
+      },
+      {
+        "k": {
+          "ar": "التحديث",
+          "en": "Refresh rate"
+        },
+        "v": {
+          "ar": "60Hz",
+          "en": "60Hz"
+        }
+      },
+      {
+        "k": {
+          "ar": "الاستجابة",
+          "en": "Response time"
+        },
+        "v": {
+          "ar": "7ms",
+          "en": "7ms"
+        }
+      },
+      {
+        "k": {
+          "ar": "الإضاءة",
+          "en": "Brightness"
+        },
+        "v": {
+          "ar": "250 nits",
+          "en": "250 nits"
+        }
+      },
+      {
+        "k": {
+          "ar": "التباين",
+          "en": "Contrast"
+        },
+        "v": {
+          "ar": "1000:1",
+          "en": "1000:1"
+        }
+      },
+      {
+        "k": {
+          "ar": "زوايا المشاهدة",
+          "en": "Viewing angles"
+        },
+        "v": {
+          "ar": "178°",
+          "en": "178°"
+        }
+      },
+      {
+        "k": {
+          "ar": "مضادة للانعكاس",
+          "en": "Anti-glare"
+        },
+        "v": {
+          "ar": "أيوه",
+          "en": "Yes"
+        }
+      },
+      {
+        "k": {
+          "ar": "الكاميرا",
+          "en": "Webcam"
+        },
+        "v": {
+          "ar": "HD 720p ومايك مزدوج",
+          "en": "HD 720p with dual mics"
+        }
+      },
+      {
+        "k": {
+          "ar": "المنافذ",
+          "en": "Ports"
+        },
+        "v": {
+          "ar": "HDMI، VGA، USB Type-C، 4x USB 3.1، DisplayPort out، USB-B upstream، Gigabit LAN، دخول صوت/سماعة",
+          "en": "HDMI, VGA, USB Type-C, 4x USB 3.1, DisplayPort out, USB-B upstream, Gigabit LAN, audio in / headphone out"
+        }
+      },
+      {
+        "k": {
+          "ar": "الدوكينج",
+          "en": "Docking"
+        },
+        "v": {
+          "ar": "دوكينج داخلي، USB-C بفيديو وبيانات وشحن حتى 65 واط",
+          "en": "Built-in docking, USB-C with video, data and up to 65W charging"
+        }
+      },
+      {
+        "k": {
+          "ar": "الحالة",
+          "en": "Condition"
+        },
+        "v": {
+          "ar": "استيراد خارج – بدون كرتونة",
+          "en": "Imported, no box"
+        }
+      }
+    ],
+    "seo": {
+      "ar": {
+        "title": "شاشة HP EliteDisplay E243d 23.8 بوصة IPS Full HD بدوكينج وكاميرا | الصالح للكمبيوتر",
+        "desc": "شاشة HP EliteDisplay E243d 23.8 بوصة IPS Full HD 1920x1080، 60Hz، كاميرا 720p، دوكينج USB-C بشحن حتى 65 واط. استيراد خارج – بدون كرتونة. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "HP EliteDisplay E243d 23.8-inch IPS Full HD monitor with docking and webcam | Al-Saleh Computer",
+        "desc": "HP EliteDisplay E243d 23.8-inch IPS Full HD 1920x1080, 60Hz, 720p webcam, USB-C docking with up to 65W charging. Imported, no box. Ask the price on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
+          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الشاشة إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "استيراد خارج – بدون كرتونة.",
+          "en": "Imported, no box."
+        }
+      }
+    ],
+    "condition": "used",
+    "conditionLabel": {
+      "ar": "استيراد خارج – بدون كرتونة",
+      "en": "Imported, no box"
+    },
+    "group": ""
+  },
+  {
+    "id": "probook-645-g1",
+    "slug": "hp-probook-645-g1",
+    "published": false,
+    "category": "laptops",
+    "brand": "HP",
+    "name": "HP ProBook 645 G1",
+    "cpuFamily": "AMD A8",
+    "cpu": "AMD A8-4500M quad-core 1.9GHz up to 2.8GHz",
+    "storage": "HDD 500",
+    "screen": "14",
+    "images": [],
+    "versions": [
+      {
+        "id": "std",
+        "ram": 8,
+        "gpu": "none",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "AMD A8-4500M · RAM 8 DDR3 · HDD 500",
+          "en": "AMD A8-4500M · 8GB DDR3 · 500GB HDD"
+        },
+        "msg": {
+          "ar": "عايز أسأل عن HP ProBook 645 G1",
+          "en": "Hi, I would like to ask about the HP ProBook 645 G1"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "AMD A8-4500M",
+        "RAM 8 جيجا DDR3",
+        "HDD 500",
+        "14 بوصة",
+        "AMD Radeon HD 7640G"
+      ],
+      "en": [
+        "AMD A8-4500M",
+        "8GB DDR3 RAM",
+        "HDD 500",
+        "14-inch",
+        "AMD Radeon HD 7640G"
+      ]
+    },
+    "title": {
+      "ar": "لابتوب HP ProBook 645 G1 معالج AMD A8-4500M، 8 جيجا DDR3، HDD 500، شاشة 14 بوصة",
+      "en": "HP ProBook 645 G1 laptop, AMD A8-4500M, 8GB DDR3, 500GB HDD, 14-inch"
+    },
+    "short": {
+      "ar": "HP ProBook 645 G1 استعمال خارج، بمعالج AMD A8-4500M رباعي النواة 1.9 جيجاهرتز لحد 2.8 جيجاهرتز، وRAM 8 جيجا DDR3، وHDD سعة 500 جيجا، وكارت AMD Radeon HD 7640G، وشاشة 14 بوصة.",
+      "en": "A used imported HP ProBook 645 G1 with an AMD A8-4500M quad-core processor running 1.9GHz up to 2.8GHz, 8GB DDR3 RAM, a 500GB HDD, AMD Radeon HD 7640G graphics and a 14-inch display."
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "tag",
+          "t": "HP ProBook 645 G1، استعمال خارج (استيراد) · درجة أولى"
+        },
+        {
+          "i": "cpu",
+          "t": "معالج AMD A8-4500M رباعي النواة 1.9 جيجاهرتز لحد 2.8 جيجاهرتز"
+        },
+        {
+          "i": "ram",
+          "t": "RAM 8 جيجا DDR3"
+        },
+        {
+          "i": "disk",
+          "t": "HDD سعة 500 جيجا"
+        },
+        {
+          "i": "gpu",
+          "t": "كارت AMD Radeon HD 7640G"
+        },
+        {
+          "i": "screen",
+          "t": "شاشة 14 بوصة"
+        },
+        {
+          "i": "check",
+          "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+        }
+      ],
+      "en": [
+        {
+          "i": "tag",
+          "t": "HP ProBook 645 G1 , used and imported, first grade"
+        },
+        {
+          "i": "cpu",
+          "t": "AMD A8-4500M quad-core, 1.9GHz up to 2.8GHz"
+        },
+        {
+          "i": "ram",
+          "t": "8GB DDR3 RAM"
+        },
+        {
+          "i": "disk",
+          "t": "500GB HDD"
+        },
+        {
+          "i": "gpu",
+          "t": "AMD Radeon HD 7640G"
+        },
+        {
+          "i": "screen",
+          "t": "14-inch display"
+        },
+        {
+          "i": "check",
+          "t": "Tested and checked before it leaves the shop"
+        }
+      ]
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "معالج AMD A8-4500M رباعي النواة 1.9 جيجاهرتز لحد 2.8 جيجاهرتز"
+            },
+            {
+              "i": "ram",
+              "t": "RAM 8 جيجا DDR3"
+            },
+            {
+              "i": "disk",
+              "t": "HDD سعة 500 جيجا"
+            },
+            {
+              "i": "gpu",
+              "t": "كارت AMD Radeon HD 7640G"
+            },
+            {
+              "i": "screen",
+              "t": "شاشة 14 بوصة"
+            }
+          ]
+        },
+        {
+          "h": "الحالة",
+          "items": [
+            {
+              "i": "check",
+              "t": "استعمال خارج · درجة أولى"
+            },
+            {
+              "i": "wrench",
+              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The machine",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "AMD A8-4500M quad-core, 1.9GHz up to 2.8GHz"
+            },
+            {
+              "i": "ram",
+              "t": "8GB DDR3 RAM"
+            },
+            {
+              "i": "disk",
+              "t": "500GB HDD"
+            },
+            {
+              "i": "gpu",
+              "t": "AMD Radeon HD 7640G"
+            },
+            {
+              "i": "screen",
+              "t": "14-inch display"
+            }
+          ]
+        },
+        {
+          "h": "Condition",
+          "items": [
+            {
+              "i": "check",
+              "t": "Used, imported · First grade"
+            },
+            {
+              "i": "wrench",
+              "t": "Tested and checked before it leaves the shop"
+            }
+          ]
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "الموديل",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "HP ProBook 645 G1",
+          "en": "HP ProBook 645 G1"
+        }
+      },
+      {
+        "k": {
+          "ar": "المعالج",
+          "en": "Processor"
+        },
+        "v": {
+          "ar": "AMD A8-4500M رباعي النواة 1.9 جيجاهرتز لحد 2.8 جيجاهرتز",
+          "en": "AMD A8-4500M quad-core, 1.9GHz up to 2.8GHz"
+        }
+      },
+      {
+        "k": {
+          "ar": "الرام",
+          "en": "RAM"
+        },
+        "v": {
+          "ar": "8 جيجا DDR3",
+          "en": "8GB DDR3"
+        }
+      },
+      {
+        "k": {
+          "ar": "التخزين",
+          "en": "Storage"
+        },
+        "v": {
+          "ar": "HDD 500 جيجا",
+          "en": "500GB HDD"
+        }
+      },
+      {
+        "k": {
+          "ar": "كارت الشاشة",
+          "en": "Graphics"
+        },
+        "v": {
+          "ar": "AMD Radeon HD 7640G",
+          "en": "AMD Radeon HD 7640G"
+        }
+      },
+      {
+        "k": {
+          "ar": "الشاشة",
+          "en": "Display"
+        },
+        "v": {
+          "ar": "14 بوصة",
+          "en": "14-inch"
+        }
+      },
+      {
+        "k": {
+          "ar": "الحالة",
+          "en": "Condition"
+        },
+        "v": {
+          "ar": "استعمال خارج · درجة أولى",
+          "en": "Used, imported · First grade"
+        }
+      }
+    ],
+    "seo": {
+      "ar": {
+        "title": "لابتوب HP ProBook 645 G1 معالج AMD A8-4500M، 8 جيجا DDR3، HDD 500، شاشة 14 بوصة | الصالح للكمبيوتر",
+        "desc": "HP ProBook 645 G1: معالج AMD A8-4500M رباعي النواة 1.9 لحد 2.8 جيجاهرتز، RAM 8 جيجا DDR3، HDD 500 جيجا، AMD Radeon HD 7640G، شاشة 14 بوصة. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "HP ProBook 645 G1 laptop, AMD A8-4500M, 8GB DDR3, 500GB HDD, 14-inch | Al-Saleh Computer",
+        "desc": "HP ProBook 645 G1: AMD A8-4500M quad-core 1.9GHz up to 2.8GHz, 8GB DDR3, 500GB HDD, AMD Radeon HD 7640G, 14-inch display. Ask the price on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
+          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
+          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+        }
+      }
+    ],
+    "condition": "used",
+    "group": ""
   }
 ]

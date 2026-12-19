@@ -430,7 +430,7 @@ function catalogData(ctx) {
     ram: [...new Set(p.versions.map(v => v.ram))], gpu: [...new Set(p.versions.map(v => v.gpu))],
     versions: p.versions.map(v => ({ id: v.id, ram: v.ram, gpu: v.gpu })),
     name: p.name,
-    text: [p.name, p.brand, p.cpu, p.cpuFamily, p.storage, ...p.versions.flatMap(v => [ctx.pick(v.label), ctx.pick(v.sub), v.ram + 'gb'])].join(' ').toLowerCase()
+    text: [p.name, p.brand, p.cpu, p.cpuFamily, p.storage, String(p.screen || ''), ...p.versions.flatMap(v => [ctx.pick(v.label), ctx.pick(v.sub), v.ram + 'gb', ctx.t.product.gpuChip[v.gpu]]), ...(p.chips ? [].concat(p.chips.ar || [], p.chips.en || []) : [])].join(' ').toLowerCase()
   }));
 }
 
