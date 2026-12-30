@@ -1,11 +1,11 @@
 {
   "/": {
-    "hash": "e9ccf54c65cd3fae6db6947dae10357f74deb692",
-    "date": "2026-12-19"
+    "hash": "d8c603847544da793b001caedad4804bba7f7ced",
+    "date": "2026-12-30"
   },
   "/products/": {
-    "hash": "be393d23efc2431be95b643f6bd2f39e68221ba9",
-    "date": "2026-12-19"
+    "hash": "7ff7bd1a3b3e9fe4741b580b3ac50b5903030733",
+    "date": "2026-12-30"
   },
   "/maintenance/": {
     "hash": "9e91f0bb9e287f3d6916e0f01c04b024db6a3c17",
@@ -16,12 +16,12 @@
     "date": "2026-12-19"
   },
   "/laptops/": {
-    "hash": "3a0d21c353f82160927c2cf752e56d21aeecbdff",
-    "date": "2026-12-19"
+    "hash": "849a9f4ac402484a410c4e49cf4b32b8619c46de",
+    "date": "2026-12-30"
   },
   "/monitors/": {
-    "hash": "9e4796e85adc441fe4c18ed6b0dfc743b0a42f6f",
-    "date": "2026-12-19"
+    "hash": "0a0c853a8b900faebb56a524329148a1931dbc0f",
+    "date": "2026-12-30"
   },
   "/accessories/": {
     "hash": "c3401e49ece6ba2dd3938dea3d2b171bab06cea5",
@@ -79,13 +79,21 @@
     "hash": "b117f6aece55c1a1039c209b9e986c1334b4d290",
     "date": "2026-12-19"
   },
+  "/product/hp-elitebook-850-g7/": {
+    "hash": "3664ccab6d6f1b4e7d6f8bd64c99a351a0db4e79",
+    "date": "2026-12-30"
+  },
+  "/product/hp-zbook-studio-g5/": {
+    "hash": "abb57464cce876ac19861b1e29cabf9045e455c4",
+    "date": "2026-12-30"
+  },
   "/en/": {
-    "hash": "3c7db6ecd516ffdd9a29d8f0b6e8dd5045356a13",
-    "date": "2026-12-19"
+    "hash": "ef08f3765003ef8c4a40b85e0a715a208314beb4",
+    "date": "2026-12-30"
   },
   "/en/products/": {
-    "hash": "f0725137745b55f93baebe5bf8c8a2bdfe764a8a",
-    "date": "2026-12-19"
+    "hash": "4099154e058802e61184eb9b508abcfd1be41817",
+    "date": "2026-12-30"
   },
   "/en/maintenance/": {
     "hash": "243921ddad2d600e8bb5310cfe8c838f24349cf9",
@@ -96,12 +104,12 @@
     "date": "2026-12-19"
   },
   "/en/laptops/": {
-    "hash": "cc4ae22b6750d4c99a7d17a5d5c734f3db32a74f",
-    "date": "2026-12-19"
+    "hash": "b4171fb588e8e62cff761796000af8f296d49dc6",
+    "date": "2026-12-30"
   },
   "/en/monitors/": {
-    "hash": "53e79ee1b62ce5f969524d2ba5cdf2070889083d",
-    "date": "2026-12-19"
+    "hash": "372e6c08304687b199215f4051b02428fe0dd29f",
+    "date": "2026-12-30"
   },
   "/en/accessories/": {
     "hash": "145f9e7b81ca576e3dae43f291d3220262375378",
@@ -158,5 +166,13 @@
   "/en/product/hp-probook-645-g1/": {
     "hash": "6fa264b2bcb7179c0f6abaded9c843f4c13d371e",
     "date": "2026-12-19"
+  },
+  "/en/product/hp-elitebook-850-g7/": {
+    "hash": "667ef92e54c358aedd83304b0fde4b3ff1834588",
+    "date": "2026-12-30"
+  },
+  "/en/product/hp-zbook-studio-g5/": {
+    "hash": "a3a4f7946405d33ac1b123340fe91d1b4555e4c2",
+    "date": "2026-12-30"
   }
 }

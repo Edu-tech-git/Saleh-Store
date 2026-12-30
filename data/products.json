@@ -4625,5 +4625,641 @@
     ],
     "condition": "used",
     "group": ""
+  },
+  {
+    "id": "elitebook-850-g7",
+    "slug": "hp-elitebook-850-g7",
+    "published": true,
+    "category": "laptops",
+    "brand": "HP",
+    "name": "HP EliteBook 850 G7",
+    "cpuFamily": "Core i5",
+    "cpu": "Intel Core i5-10310U @ 1.70GHz",
+    "storage": "SSD 256",
+    "screen": "",
+    "images": [
+      {
+        "src": "/img/elitebook-850-g7-lid.webp",
+        "thumb": "/img/elitebook-850-g7-lid-600.webp",
+        "alt": {
+          "ar": "لابتوب HP EliteBook 850 G7 والغطاء مقفول",
+          "en": "HP EliteBook 850 G7 with the lid closed"
+        }
+      },
+      {
+        "src": "/img/elitebook-850-g7-angle.webp",
+        "thumb": "/img/elitebook-850-g7-angle-600.webp",
+        "alt": {
+          "ar": "لابتوب HP EliteBook 850 G7 من زاوية والغطاء مفتوح جزئياً",
+          "en": "HP EliteBook 850 G7 at an angle with the lid part open"
+        }
+      },
+      {
+        "src": "/img/elitebook-850-g7-open.webp",
+        "thumb": "/img/elitebook-850-g7-open-600.webp",
+        "alt": {
+          "ar": "لابتوب HP EliteBook 850 G7 مفتوح من زاوية والكيبورد ظاهر",
+          "en": "HP EliteBook 850 G7 open at an angle with the keyboard visible"
+        }
+      }
+    ],
+    "versions": [
+      {
+        "id": "std",
+        "ram": 16,
+        "gpu": "none",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "Core i5-10310U · RAM 16 DDR4 · SSD 256",
+          "en": "Core i5-10310U · 16GB DDR4 · 256GB SSD"
+        },
+        "msg": {
+          "ar": "عايز أسأل عن HP EliteBook 850 G7",
+          "en": "Hi, I would like to ask about the HP EliteBook 850 G7"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "Core i5-10310U",
+        "RAM 16 جيجا DDR4",
+        "SSD 256",
+        "Intel UHD",
+        "كيبورد عربي/إنجليزي"
+      ],
+      "en": [
+        "Core i5-10310U",
+        "16GB DDR4 RAM",
+        "SSD 256",
+        "Intel UHD",
+        "Arabic/English keyboard"
+      ]
+    },
+    "title": {
+      "ar": "لابتوب HP EliteBook 850 G7 كور i5-10310U جيل عاشر، 16 جيجا DDR4، SSD 256",
+      "en": "HP EliteBook 850 G7 laptop, Core i5-10310U 10th Gen, 16GB DDR4, 256GB SSD"
+    },
+    "short": {
+      "ar": "HP EliteBook 850 G7 استعمال خارج، بمعالج Intel Core i5-10310U بسرعة 1.70 جيجاهرتز (الجيل العاشر)، وRAM 16 جيجا DDR4، وSSD سعة 256 جيجا، وكارت Intel UHD، وكيبورد عربي/إنجليزي.",
+      "en": "A used imported HP EliteBook 850 G7 with an Intel Core i5-10310U at 1.70GHz (10th generation), 16GB DDR4 RAM, a 256GB SSD, Intel UHD graphics and an Arabic/English keyboard."
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "tag",
+          "t": "HP EliteBook 850 G7، استعمال خارج (استيراد) · درجة أولى"
+        },
+        {
+          "i": "cpu",
+          "t": "معالج Intel Core i5-10310U بسرعة 1.70 جيجاهرتز (الجيل العاشر)"
+        },
+        {
+          "i": "ram",
+          "t": "RAM 16 جيجا DDR4"
+        },
+        {
+          "i": "disk",
+          "t": "SSD سعة 256 جيجا"
+        },
+        {
+          "i": "gpu",
+          "t": "كارت Intel UHD"
+        },
+        {
+          "i": "check",
+          "t": "كيبورد عربي/إنجليزي"
+        },
+        {
+          "i": "check",
+          "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+        }
+      ],
+      "en": [
+        {
+          "i": "tag",
+          "t": "HP EliteBook 850 G7, used and imported, first grade"
+        },
+        {
+          "i": "cpu",
+          "t": "Intel Core i5-10310U at 1.70GHz (10th generation)"
+        },
+        {
+          "i": "ram",
+          "t": "16GB DDR4 RAM"
+        },
+        {
+          "i": "disk",
+          "t": "256GB SSD"
+        },
+        {
+          "i": "gpu",
+          "t": "Intel UHD graphics"
+        },
+        {
+          "i": "check",
+          "t": "Arabic/English keyboard"
+        },
+        {
+          "i": "check",
+          "t": "Tested and checked before it leaves the shop"
+        }
+      ]
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "معالج Intel Core i5-10310U بسرعة 1.70 جيجاهرتز (الجيل العاشر)"
+            },
+            {
+              "i": "ram",
+              "t": "RAM 16 جيجا DDR4"
+            },
+            {
+              "i": "disk",
+              "t": "SSD سعة 256 جيجا"
+            },
+            {
+              "i": "gpu",
+              "t": "كارت Intel UHD"
+            },
+            {
+              "i": "check",
+              "t": "كيبورد عربي/إنجليزي"
+            }
+          ]
+        },
+        {
+          "h": "الحالة",
+          "items": [
+            {
+              "i": "check",
+              "t": "استعمال خارج · درجة أولى"
+            },
+            {
+              "i": "wrench",
+              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The machine",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "Intel Core i5-10310U at 1.70GHz (10th generation)"
+            },
+            {
+              "i": "ram",
+              "t": "16GB DDR4 RAM"
+            },
+            {
+              "i": "disk",
+              "t": "256GB SSD"
+            },
+            {
+              "i": "gpu",
+              "t": "Intel UHD graphics"
+            },
+            {
+              "i": "check",
+              "t": "Arabic/English keyboard"
+            }
+          ]
+        },
+        {
+          "h": "Condition",
+          "items": [
+            {
+              "i": "check",
+              "t": "Used, imported · First grade"
+            },
+            {
+              "i": "wrench",
+              "t": "Tested and checked before it leaves the shop"
+            }
+          ]
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "الموديل",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "HP EliteBook 850 G7 Notebook PC",
+          "en": "HP EliteBook 850 G7 Notebook PC"
+        }
+      },
+      {
+        "k": {
+          "ar": "المعالج",
+          "en": "Processor"
+        },
+        "v": {
+          "ar": "Intel Core i5-10310U @ 1.70GHz (جيل عاشر)",
+          "en": "Intel Core i5-10310U @ 1.70GHz (10th gen)"
+        }
+      },
+      {
+        "k": {
+          "ar": "الرام",
+          "en": "RAM"
+        },
+        "v": {
+          "ar": "16 جيجا DDR4",
+          "en": "16GB DDR4"
+        }
+      },
+      {
+        "k": {
+          "ar": "التخزين",
+          "en": "Storage"
+        },
+        "v": {
+          "ar": "SSD 256 جيجا",
+          "en": "256GB SSD"
+        }
+      },
+      {
+        "k": {
+          "ar": "كارت الشاشة",
+          "en": "Graphics"
+        },
+        "v": {
+          "ar": "Intel UHD",
+          "en": "Intel UHD"
+        }
+      },
+      {
+        "k": {
+          "ar": "الكيبورد",
+          "en": "Keyboard"
+        },
+        "v": {
+          "ar": "عربي/إنجليزي",
+          "en": "Arabic/English"
+        }
+      },
+      {
+        "k": {
+          "ar": "الحالة",
+          "en": "Condition"
+        },
+        "v": {
+          "ar": "استعمال خارج · درجة أولى",
+          "en": "Used, imported · First grade"
+        }
+      }
+    ],
+    "seo": {
+      "ar": {
+        "title": "لابتوب HP EliteBook 850 G7 كور i5-10310U جيل عاشر، 16 جيجا DDR4، SSD 256 | الصالح للكمبيوتر",
+        "desc": "HP EliteBook 850 G7: معالج Intel Core i5-10310U جيل عاشر، RAM 16 جيجا DDR4، SSD 256 جيجا، كارت Intel UHD، كيبورد عربي/إنجليزي. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "HP EliteBook 850 G7 laptop, Core i5-10310U 10th Gen, 16GB DDR4, 256GB SSD | Al-Saleh Computer",
+        "desc": "HP EliteBook 850 G7: 10th-gen Intel Core i5-10310U, 16GB DDR4, 256GB SSD, Intel UHD graphics, Arabic/English keyboard. Ask the price on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
+          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
+          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+        }
+      }
+    ],
+    "condition": "used",
+    "group": ""
+  },
+  {
+    "id": "zbook-studio-g5",
+    "slug": "hp-zbook-studio-g5",
+    "published": true,
+    "category": "laptops",
+    "brand": "HP",
+    "name": "HP ZBook Studio G5",
+    "cpuFamily": "Core i7",
+    "cpu": "Intel Core i7 8th Gen H",
+    "storage": "SSD 512",
+    "screen": "",
+    "images": [
+      {
+        "src": "/img/zbook-studio-g5-open.webp",
+        "thumb": "/img/zbook-studio-g5-open-600.webp",
+        "alt": {
+          "ar": "لابتوب HP ZBook Studio G5 مفتوح من زاوية والكيبورد ظاهر",
+          "en": "HP ZBook Studio G5 open at an angle with the keyboard visible"
+        }
+      },
+      {
+        "src": "/img/zbook-studio-g5-lid.webp",
+        "thumb": "/img/zbook-studio-g5-lid-600.webp",
+        "alt": {
+          "ar": "لابتوب HP ZBook Studio G5 والغطاء مقفول",
+          "en": "HP ZBook Studio G5 with the lid closed"
+        }
+      },
+      {
+        "src": "/img/zbook-studio-g5-screen.webp",
+        "thumb": "/img/zbook-studio-g5-screen-600.webp",
+        "alt": {
+          "ar": "لابتوب HP ZBook Studio G5 مفتوح وشاشة الدخول ظاهرة",
+          "en": "HP ZBook Studio G5 open showing the sign-in screen"
+        }
+      }
+    ],
+    "versions": [
+      {
+        "id": "std",
+        "ram": 32,
+        "gpu": "nvidia4",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "Core i7 جيل ثامن H · RAM 32 DDR4 · SSD 512",
+          "en": "Core i7 8th gen H · 32GB DDR4 · 512GB SSD"
+        },
+        "msg": {
+          "ar": "عايز أسأل عن HP ZBook Studio G5",
+          "en": "Hi, I would like to ask about the HP ZBook Studio G5"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "Core i7 جيل ثامن H",
+        "RAM 32 جيجا DDR4",
+        "SSD 512",
+        "Intel UHD 630",
+        "Quadro P1000 4 جيجا"
+      ],
+      "en": [
+        "Core i7 8th gen H",
+        "32GB DDR4 RAM",
+        "SSD 512",
+        "Intel UHD 630",
+        "Quadro P1000 4GB"
+      ]
+    },
+    "title": {
+      "ar": "لابتوب HP ZBook Studio G5 كور i7 جيل ثامن H، 32 جيجا DDR4، SSD 512، Quadro P1000",
+      "en": "HP ZBook Studio G5 laptop, Core i7 8th Gen H, 32GB DDR4, 512GB SSD, Quadro P1000"
+    },
+    "short": {
+      "ar": "HP ZBook Studio G5 استعمال خارج، بمعالج Core i7 من الجيل الثامن H، وRAM 32 جيجا DDR4، وSSD سعة 512 جيجا M.2، وكارت Intel UHD 630، وكارت NVIDIA Quadro P1000 سعة 4 جيجا.",
+      "en": "A used imported HP ZBook Studio G5 with an 8th-gen Core i7 H processor, 32GB DDR4 RAM, a 512GB M.2 SSD, Intel UHD 630 graphics and an NVIDIA Quadro P1000 4GB."
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "tag",
+          "t": "HP ZBook Studio G5، استعمال خارج (استيراد) · درجة أولى"
+        },
+        {
+          "i": "cpu",
+          "t": "معالج Core i7 من الجيل الثامن H"
+        },
+        {
+          "i": "ram",
+          "t": "RAM 32 جيجا DDR4"
+        },
+        {
+          "i": "disk",
+          "t": "SSD سعة 512 جيجا M.2"
+        },
+        {
+          "i": "gpu",
+          "t": "كارت Intel UHD 630، وكارت NVIDIA Quadro P1000 سعة 4 جيجا"
+        },
+        {
+          "i": "check",
+          "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+        }
+      ],
+      "en": [
+        {
+          "i": "tag",
+          "t": "HP ZBook Studio G5, used and imported, first grade"
+        },
+        {
+          "i": "cpu",
+          "t": "Intel Core i7, 8th generation H"
+        },
+        {
+          "i": "ram",
+          "t": "32GB DDR4 RAM"
+        },
+        {
+          "i": "disk",
+          "t": "512GB M.2 SSD"
+        },
+        {
+          "i": "gpu",
+          "t": "Intel UHD 630 and an NVIDIA Quadro P1000 4GB"
+        },
+        {
+          "i": "check",
+          "t": "Tested and checked before it leaves the shop"
+        }
+      ]
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "الجهاز",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "معالج Core i7 من الجيل الثامن H"
+            },
+            {
+              "i": "ram",
+              "t": "RAM 32 جيجا DDR4"
+            },
+            {
+              "i": "disk",
+              "t": "SSD سعة 512 جيجا M.2"
+            },
+            {
+              "i": "gpu",
+              "t": "كارت Intel UHD 630، وكارت NVIDIA Quadro P1000 سعة 4 جيجا"
+            }
+          ]
+        },
+        {
+          "h": "الحالة",
+          "items": [
+            {
+              "i": "check",
+              "t": "استعمال خارج · درجة أولى"
+            },
+            {
+              "i": "wrench",
+              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "The machine",
+          "items": [
+            {
+              "i": "cpu",
+              "t": "Intel Core i7, 8th generation H"
+            },
+            {
+              "i": "ram",
+              "t": "32GB DDR4 RAM"
+            },
+            {
+              "i": "disk",
+              "t": "512GB M.2 SSD"
+            },
+            {
+              "i": "gpu",
+              "t": "Intel UHD 630 and an NVIDIA Quadro P1000 4GB"
+            }
+          ]
+        },
+        {
+          "h": "Condition",
+          "items": [
+            {
+              "i": "check",
+              "t": "Used, imported · First grade"
+            },
+            {
+              "i": "wrench",
+              "t": "Tested and checked before it leaves the shop"
+            }
+          ]
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "الموديل",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "HP ZBook Studio G5",
+          "en": "HP ZBook Studio G5"
+        }
+      },
+      {
+        "k": {
+          "ar": "المعالج",
+          "en": "Processor"
+        },
+        "v": {
+          "ar": "Intel Core i7 جيل ثامن H",
+          "en": "Intel Core i7 8th Gen H"
+        }
+      },
+      {
+        "k": {
+          "ar": "الرام",
+          "en": "RAM"
+        },
+        "v": {
+          "ar": "32 جيجا DDR4",
+          "en": "32GB DDR4"
+        }
+      },
+      {
+        "k": {
+          "ar": "التخزين",
+          "en": "Storage"
+        },
+        "v": {
+          "ar": "SSD 512 جيجا M.2",
+          "en": "512GB M.2 SSD"
+        }
+      },
+      {
+        "k": {
+          "ar": "كارت الشاشة",
+          "en": "Graphics"
+        },
+        "v": {
+          "ar": "Intel UHD 630 + NVIDIA Quadro P1000 4 جيجا",
+          "en": "Intel UHD 630 + NVIDIA Quadro P1000 4GB"
+        }
+      },
+      {
+        "k": {
+          "ar": "الحالة",
+          "en": "Condition"
+        },
+        "v": {
+          "ar": "استعمال خارج · درجة أولى",
+          "en": "Used, imported · First grade"
+        }
+      }
+    ],
+    "seo": {
+      "ar": {
+        "title": "لابتوب HP ZBook Studio G5 كور i7 جيل ثامن H، 32 جيجا DDR4، SSD 512، Quadro P1000 | الصالح للكمبيوتر",
+        "desc": "HP ZBook Studio G5: معالج Core i7 جيل ثامن H، RAM 32 جيجا DDR4، SSD 512 جيجا M.2، Intel UHD 630، NVIDIA Quadro P1000 4 جيجا. اسأل عن السعر على واتساب."
+      },
+      "en": {
+        "title": "HP ZBook Studio G5 laptop, Core i7 8th Gen H, 32GB DDR4, 512GB SSD, Quadro P1000 | Al-Saleh Computer",
+        "desc": "HP ZBook Studio G5: 8th-gen Core i7 H, 32GB DDR4, 512GB M.2 SSD, Intel UHD 630, NVIDIA Quadro P1000 4GB. Ask the price on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
+          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
+          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+        }
+      }
+    ],
+    "condition": "used",
+    "group": ""
   }
 ]
