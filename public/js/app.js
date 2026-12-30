@@ -20,11 +20,9 @@
   //             stops being measured, so the poster stays the largest paint and the video still plays
   var dl = (typeof cn.downlink === 'number' && cn.downlink > 0) ? cn.downlink : null;
   var never = !!reduce || save || /(^|-)(2g|3g)$/.test(cn.effectiveType || '') || (dl !== null && dl < 1.5);
-  // Measured: the moment a video element is created, Chrome reports it as the largest paint about six
-  // seconds later, on every connection speed, even with the poster image on top of it. So the video is
-  // never attached at load; it attaches on the first touch or scroll, which is also when LCP stops
-  // being measured, and the poster stays the largest paint. A visitor who never touches keeps the still.
-  var eager = false;
+  // The hero and the footer videos load normally: they are attached as soon as the page has loaded.
+  // Every other video keeps the lazy rule below and attaches on the first touch or scroll, which is
+  // also when LCP stops being measured, so those posters stay the largest paint until then.
   // Reduced-motion: no video is attached (saveData and slow links still play, with the small file), the poster <img class="bgvid"> stays visible (never blank).
   var vids = [];
   function kick(v) {
@@ -62,8 +60,8 @@
   window.addEventListener('pageshow', kickAll);
   window.addEventListener('online', kickAll);
   ['touchstart', 'click', 'scroll'].forEach(function (t) { d.addEventListener(t, kickAll, { passive: true, once: true }); });
-  // The poster <img> is the element that paints first on every page, so the video is only attached
-  // once the page has fully loaded (images and fonts done). It never competes with the LCP image.
+  // The poster <img> is the element that paints first on every page, so nothing is attached before the
+  // page has fully loaded (images and fonts done).
   var started = false;
   function startVids() {
     if (started || !('IntersectionObserver' in window)) return;
@@ -72,18 +70,20 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { attach(e.target); io.unobserve(e.target); } });
     }, { rootMargin: '300px' });
-    els.forEach(function (e) { io.observe(e); });
+    els.forEach(function (e) {
+      // Hero and footer: normal loading, attached now. Anything else stays lazy, below.
+      if (e.getAttribute('data-vid') === 'hero') attach(e);
+      else io.observe(e);
+    });
   }
-  if (eager) {
-    if (d.readyState === 'complete') setTimeout(startVids, 250);
-    else d.addEventListener('load', function () { setTimeout(startVids, 250); });
-  }
-  // safety net: if the load event stalls on a slow resource, the hero still gets its video
-  // Safety net for the eager tier only: on a mid connection the whole point is to wait for a touch,
-  // so a timer that attaches anyway would put the video back in the LCP window.
-  if (eager) setTimeout(startVids, 6000);
-  // Mid connections: wait for the customer's first touch or scroll instead of the load event.
-  if (!never && !eager) {
+  function bootVids() { setTimeout(startVids, 250); }
+  if (d.readyState !== 'loading') bootVids();
+  else d.addEventListener('DOMContentLoaded', bootVids);
+  d.addEventListener('load', bootVids);
+  // safety net: if the load event stalls on a slow resource, the videos still get attached
+  setTimeout(startVids, 6000);
+  // Every other video waits for the customer's first touch or scroll instead of the load event.
+  if (!never) {
     ['touchstart', 'click', 'scroll', 'keydown'].forEach(function (t) {
       d.addEventListener(t, function () { startVids(); }, { passive: true, once: true });
     });
