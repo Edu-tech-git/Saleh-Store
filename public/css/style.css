@@ -72,7 +72,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bgshade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(120,3,24,.92) 0%,rgba(190,4,36,.78) 52%,rgba(217,4,41,.34) 100%)}
 .hero{padding:34px 0 96px;text-align:left}
 .hero::after{content:'';position:absolute;bottom:-1px;inset-inline:0;height:46px;background:var(--bg);border-radius:28px 28px 0 0}
-.hero-copy{max-width:290px;margin-right:auto}
+.hero-copy{max-width:290px;margin-inline-end:auto}
 .hero h1{font-size:31px;font-weight:900;line-height:1.35;margin:0 0 10px;text-shadow:0 2px 18px rgba(0,0,0,.25)}
 .hl{background:linear-gradient(90deg,#FFD9A0,#FFB199);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:15px;line-height:1.85;color:rgba(255,255,255,.92);font-weight:500}
@@ -383,8 +383,9 @@ a.f-addr:hover{background:rgba(255,255,255,.2)}
 .fg .fg-h{margin:0 0 8px}
 
 .listing{padding-top:18px}
-.hero p,.hero-stats{margin-right:auto}
-[dir=rtl] .hero-cta{justify-content:flex-end}
+.hero p,.hero-stats{margin-inline-end:auto}
+[dir=rtl] .hero-cta{justify-content:flex-start}
+[dir=rtl] .hero .bgvid,[dir=rtl] .hero .bgshade{transform:scaleX(-1)}
 
 
 @media (min-width:768px){.map-wrap{aspect-ratio:16/9}}
