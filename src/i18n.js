@@ -170,7 +170,7 @@ const T = {
     catPage: {
       laptops: {
         title: `Used laptops in ${CITY.en} | Al-Saleh Computer`,
-        desc: 'Imported used laptops in stock now, with the specs written for each one: processor, RAM, storage and screen. See what is available and ask the price on WhatsApp.',
+        desc: 'Imported used laptops in stock, with the specs written for each one: processor, RAM, storage and screen. See what is available and ask the price on WhatsApp.',
         h1a: 'Used laptops', h1b: 'we have now',
         p: 'Used imported laptops, first grade, and every one has its specs written underneath.',
         listH: 'The laptops we have',
@@ -216,7 +216,7 @@ const T = {
     cta: { h: 'Can\'t find what you\'re after?', p: "Message us on WhatsApp and tell us what you're looking for. If we have something close, we'll say so.", btn: 'Message us on WhatsApp', msg: 'Hi, I am looking for something I could not find on the site.' },
     products: {
       title: 'Laptops, desktop PCs and accessories | Al-Saleh Computer',
-      desc: 'Everything we have right now: imported used laptops and desktop PCs, plus new accessories. Filter by brand, processor, RAM and storage, and ask for the price on WhatsApp.',
+      desc: 'Everything in stock now: imported used laptops, desktop PCs and new accessories. Filter by brand, processor, RAM and storage, then ask the price on WhatsApp.',
       h1a: 'What we have', h1b: 'right now', p: 'Used imported laptops and desktops, plus new accessories. Every device has its specs written underneath, and you get the price on WhatsApp.',
       searchPh: 'Search a model or a spec', filter: 'Filter', sort: 'Sort',
       sortNew: 'Latest', sortName: 'Name',
@@ -281,7 +281,7 @@ const T = {
     },
     maint: {
       title: `Laptop and desktop PC repairs in ${CITY.en} | Al-Saleh Computer`,
-      desc: `Laptop and desktop PC repairs in our shop in ${CITY.en}: screens, keyboards, batteries, overheating, slow performance and Windows installs. Message us on WhatsApp.`,
+      desc: `Laptop and desktop repairs in our ${CITY.en} shop: screens, keyboards, batteries, overheating, slow performance and Windows installs. Message us on WhatsApp.`,
       h1a: 'Repairs', h1b: 'for laptops and desktops', p: "We look at the machine and tell you what's wrong with it. The repair happens here in the shop.",
       fixH: 'What we fix',
       s1: 'Laptop repairs', s1s: 'Cracked screen, keyboard not working, a battery that dies fast, overheating, slow, or it will not turn on.',

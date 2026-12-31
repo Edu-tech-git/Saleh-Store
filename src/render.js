@@ -210,9 +210,10 @@ function header(ctx, cur) {
 function footer(ctx) {
   const { t, site } = ctx; const f = t.footer;
   const ph = site.phones;
+  // No Facebook link until there is a real page: an icon that says "coming soon" is a dead end.
   const fb = site.facebook
     ? `<a class="f-chip round fb" href="${esc(site.facebook)}" rel="noopener" aria-label="${f.fb}">${I.fb}</a>`
-    : `<span class="f-chip round fb" role="img" aria-label="${f.fbSoon}">${I.fb}</span>`;
+    : '';
   return `<footer class="footer" data-vid="hero">
 <img class="bgvid" src="${ctx.asset('/img/poster-hero.webp')}" width="960" height="540" alt="" loading="lazy" decoding="async">
 <span class="bgshade"></span>

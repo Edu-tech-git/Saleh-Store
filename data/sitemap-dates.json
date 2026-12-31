@@ -1,178 +1,178 @@
 {
   "/": {
-    "hash": "58f49acc939f9ea00d3e40a9dcf943ec56afb21d",
+    "hash": "0be396d14ec50afcadac23abd754b7b0446c1c34",
     "date": "2026-12-31"
   },
   "/products/": {
-    "hash": "60bbf815cb0b8826c67031e0425788bbfa63d103",
+    "hash": "2c50d9ab48dafcad57b45591716971ba8e08fcb1",
     "date": "2026-12-31"
   },
   "/maintenance/": {
-    "hash": "25a968a5c222661bd8111c44b639ef0bb4d77bbc",
+    "hash": "dffa18c2e86b4c755a487f30037bab8cda2e9b66",
     "date": "2026-12-31"
   },
   "/contact/": {
-    "hash": "b2b5c14d5830d2a9556208b181b6d7aecbf7ec60",
+    "hash": "94fe72cfd3fe861b683bf6eb5e7d6dc97bb956af",
     "date": "2026-12-31"
   },
   "/laptops/": {
-    "hash": "0340652d79fd7981553d349509abd78a372659bb",
+    "hash": "075777dcbaa82a45faddf99b32b06cc7a0478c72",
     "date": "2026-12-31"
   },
   "/monitors/": {
-    "hash": "1cf071135e238a87275b1ce2cf4da4183bab4278",
+    "hash": "f481d2ccd0c9540b7f51dd5cefd164f3cee5379a",
     "date": "2026-12-31"
   },
   "/accessories/": {
-    "hash": "43b6b405e36da1c2ea2fa6af3c2c6f9100427685",
+    "hash": "a61f105497f88b5271b09dfc90895f8577018284",
     "date": "2026-12-31"
   },
   "/product/hp-probook-650-g2/": {
-    "hash": "1b56eaf1076c762b1b7dd1c13e7ca57a648d546a",
+    "hash": "58b95ce4c57aefc80efca194405bbdd83470cc74",
     "date": "2026-12-31"
   },
   "/product/dell-precision-5530/": {
-    "hash": "3c3212908f9fdf59f185f617c987d16c0559650f",
+    "hash": "5ad9de1d2bacfc955cbe581da42faaef3f3c9864",
     "date": "2026-12-31"
   },
   "/product/dell-precision-5510/": {
-    "hash": "42038e6de605d3e161361c93bbee0fb3071a6ee1",
+    "hash": "d8b1e497e53461b0e9b75ee77b6445358ea38e9e",
     "date": "2026-12-31"
   },
   "/product/gamma-gt202/": {
-    "hash": "7ea3ab8eb80346a4507d6389e9c6023fd50aee48",
+    "hash": "abb7ef1c6442eaa995d5435dfcecbfcb665663b3",
     "date": "2026-12-31"
   },
   "/product/cougar-2082/": {
-    "hash": "4b19e2ffea77e0b44c9238ef26af00813428d6e1",
+    "hash": "631de75a578bde94299e31dd60e64d7098eff8cf",
     "date": "2026-12-31"
   },
   "/product/point-pt600d/": {
-    "hash": "090ac1f69474b4e9e49c6b36e437bb008e0c0177",
+    "hash": "bedca88956076ec0754d713ff354eecb27cfdbba",
     "date": "2026-12-31"
   },
   "/product/point-p202/": {
-    "hash": "ab9fc4af5d18974f77c0f2c44dbe10ceb7b0939e",
+    "hash": "b971d76fe54815cd8c0a6663b3594d53b0b4f1c4",
     "date": "2026-12-31"
   },
   "/product/cougar-doubleshock-3/": {
-    "hash": "d656833b1a01d05042dca42625b1b6195333daef",
+    "hash": "b6863acc4c81769e11793c7a760928054e960f0b",
     "date": "2026-12-31"
   },
   "/product/zero-7in1/": {
-    "hash": "4a38059a79ec6a72f75142c65d09e6ba522125af",
+    "hash": "5998a048806b2d7873c98724860ccd9deb8ae8b1",
     "date": "2026-12-31"
   },
   "/product/hp-elitebook-850-g5/": {
-    "hash": "085b80dbf7e5bf09b79399f8f2e6df34cc13ed99",
+    "hash": "664fe97d1c0301de72b54f00e92ba3f14114c21c",
     "date": "2026-12-31"
   },
   "/product/dell-precision-3540/": {
-    "hash": "0aa773c4eee1ad253141e5ae9ddf5cf60c817bf3",
+    "hash": "e67d774b828f3826ae97af6bcafca05b2ff41afb",
     "date": "2026-12-31"
   },
   "/product/hp-elitedisplay-e243d/": {
-    "hash": "1196411da2fda002bc5f76fcc1ea97d5c91e265b",
+    "hash": "3258f8f0887c0b43db740085c8bb60a143aa59a7",
     "date": "2026-12-31"
   },
   "/product/hp-probook-645-g1/": {
-    "hash": "a38e4b593f84849ee31d8b443b9320d56028b773",
+    "hash": "ebf1a951de056a0e86481f94bb759c7f9c145035",
     "date": "2026-12-31"
   },
   "/product/hp-elitebook-850-g7/": {
-    "hash": "a88e844cfb3819dd8c92cd914c3ac4dbdb903b8a",
+    "hash": "a340b789e46bf23bd1c85b2d3c5792a125099b11",
     "date": "2026-12-31"
   },
   "/product/hp-zbook-studio-g5/": {
-    "hash": "905509ae2149de96c53b795340e228f442c61d4d",
+    "hash": "97d16a09b7bc04318b12baad0a942e58b59622e4",
     "date": "2026-12-31"
   },
   "/en/": {
-    "hash": "f3eff4b9bb2306877416a01052f61766ef79cc27",
+    "hash": "14bcac405995ce64a51f9dc56d479e32be43b77b",
     "date": "2026-12-31"
   },
   "/en/products/": {
-    "hash": "4ee35b0f5990f8426b058580533efe47f68308c9",
+    "hash": "d36d8ee6f80b0187cb3358ace589841b55ec999b",
     "date": "2026-12-31"
   },
   "/en/maintenance/": {
-    "hash": "90245dd2cb4e79615b0c2c809d7f5b80a167ad42",
+    "hash": "f5326819bf0bbfb3cd8969776fad5e2ab3c54a0f",
     "date": "2026-12-31"
   },
   "/en/contact/": {
-    "hash": "6b720c4bae318ab5c450e9b105a5bea8fb825d0c",
+    "hash": "f13f6ce14ac70e93922560fc4df3874f49fbfce3",
     "date": "2026-12-31"
   },
   "/en/laptops/": {
-    "hash": "38354eb9951cb60d32a9501e40f21c29f0267306",
+    "hash": "895df00e62dbc4debd38b9920c4d6d3c9b0c3d2b",
     "date": "2026-12-31"
   },
   "/en/monitors/": {
-    "hash": "bf94d79d14b0c795a1c270634df9624725a3a336",
+    "hash": "c51003feffeae5abf739bc4b6b3402a335e82c15",
     "date": "2026-12-31"
   },
   "/en/accessories/": {
-    "hash": "18d080a120aadf7957163e9f729a9e8d4e98401e",
+    "hash": "4de54d03c7606f6e088be2feadf4c1dac7ddd3c9",
     "date": "2026-12-31"
   },
   "/en/product/hp-probook-650-g2/": {
-    "hash": "953a8982b93065a4f26e5ffc7bc04eec7cfce595",
+    "hash": "5285740273cbfad1aaf7fb04633e353d78be39e7",
     "date": "2026-12-31"
   },
   "/en/product/dell-precision-5530/": {
-    "hash": "534ad5d7e566697f812f311ece7ab7684f2aa395",
+    "hash": "068965aaa7bd43a472aef605727e9efa724d7de3",
     "date": "2026-12-31"
   },
   "/en/product/dell-precision-5510/": {
-    "hash": "5e1ddd7ae21ed949bdff5aebc4922ec9194375ad",
+    "hash": "14970cc872d9c867368ed7a68635da8f468b36b4",
     "date": "2026-12-31"
   },
   "/en/product/gamma-gt202/": {
-    "hash": "c93230f1cc7a9b96d9bed6c8d56af557bc58aa70",
+    "hash": "e0e0dd1629286ea1857e8196658f7e3a5f31ed46",
     "date": "2026-12-31"
   },
   "/en/product/cougar-2082/": {
-    "hash": "d74ca330fafe9472ebaacbf3d9082d03955f27de",
+    "hash": "4a026ef4f104ce047a2dec25561e6e2ac723f7a0",
     "date": "2026-12-31"
   },
   "/en/product/point-pt600d/": {
-    "hash": "1084c36bc7a37768c124de5ca370673b63e3a2ad",
+    "hash": "d0114e999413a06c3ca046d336bd63bc2e3ed34a",
     "date": "2026-12-31"
   },
   "/en/product/point-p202/": {
-    "hash": "b662d8bb275009fcc9202abd3ccb9872b95d1431",
+    "hash": "41e4164e2d7c252e2124f61c86fe27c3bb3ef293",
     "date": "2026-12-31"
   },
   "/en/product/cougar-doubleshock-3/": {
-    "hash": "b69bed1984faad92a894d503199b409f31110b9b",
+    "hash": "f04dbd429a938c85f5c02742dc27f9e9d759c5a7",
     "date": "2026-12-31"
   },
   "/en/product/zero-7in1/": {
-    "hash": "be8a4bd8437c530edd41d609a0faf1195a71ec60",
+    "hash": "177be7c5adb1e0d59f000b94275f13609d405725",
     "date": "2026-12-31"
   },
   "/en/product/hp-elitebook-850-g5/": {
-    "hash": "a65ed47d7145bd02e52ee0e1ebb596ede7f95f79",
+    "hash": "31c57447d41e4fc5214452c335f420af3d29f093",
     "date": "2026-12-31"
   },
   "/en/product/dell-precision-3540/": {
-    "hash": "f60f77a991cc93353f8986e199286ad14bcbd02c",
+    "hash": "84fe27d7b88bd4a2b4bcb2bccca0cde9409bdab2",
     "date": "2026-12-31"
   },
   "/en/product/hp-elitedisplay-e243d/": {
-    "hash": "c90b14f07910132ce2435f5d14f814a54ddaf38d",
+    "hash": "d49ce66eeb1dae9b94f10adf2bef194d4628201d",
     "date": "2026-12-31"
   },
   "/en/product/hp-probook-645-g1/": {
-    "hash": "1601e61af1a715abceccb1e6df7e5c2a69b1ea70",
+    "hash": "dc51ec60e7811d9c55553517bf1e46c0de6b14c2",
     "date": "2026-12-31"
   },
   "/en/product/hp-elitebook-850-g7/": {
-    "hash": "55f34a4333d689b7f2a7bc917c2506c65b1ae707",
+    "hash": "57c930d91f60735ab8345aad5f4fb5c2ab9141de",
     "date": "2026-12-31"
   },
   "/en/product/hp-zbook-studio-g5/": {
-    "hash": "86400570adb868b610305e161e9be993ce440421",
+    "hash": "d2135ab6f1e9e94eff5e8bcf7d992484a6c6f9fb",
     "date": "2026-12-31"
   }
 }

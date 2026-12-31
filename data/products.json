@@ -318,11 +318,11 @@
     "seo": {
       "ar": {
         "title": "لابتوب HP ProBook 650 G2 استعمال خارج | الصالح للكمبيوتر",
-        "desc": "HP ProBook 650 G2 استيراد استعمال خارج: معالج Core i5-6300U جيل سادس وSSD 256 جيجا، بنسختين RAM 16 جيجا أو RAM 8 جيجا مع كارت AMD 2GB. اسأل عن السعر على واتساب."
+        "desc": "HP ProBook 650 G2 استيراد استعمال خارج: Core i5-6300U جيل سادس وSSD 256 جيجا، بنسختين RAM 16 جيجا أو 8 جيجا مع كارت AMD 2GB. اسأل عن السعر على واتساب."
       },
       "en": {
         "title": "HP ProBook 650 G2 used laptop | Al-Saleh Computer",
-        "desc": "Imported used HP ProBook 650 G2 with a 6th-gen Core i5-6300U and a 256GB SSD, in two versions: 16GB RAM, or 8GB RAM with AMD 2GB graphics. Ask the price on WhatsApp."
+        "desc": "Imported used HP ProBook 650 G2, 6th-gen Core i5-6300U and 256GB SSD, in two versions: 16GB RAM, or 8GB RAM with AMD 2GB. Ask the price on WhatsApp."
       }
     },
     "faq": [
@@ -825,11 +825,11 @@
     "seo": {
       "ar": {
         "title": "لابتوب Dell Precision 5530 استعمال خارج 4K تاتش | الصالح للكمبيوتر",
-        "desc": "Dell Precision 5530 استيراد استعمال خارج: معالج Core i7 جيل ثامن، RAM 16 جيجا DDR4، SSD 512 جيجا M.2، شاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA 4 جيجا. اسأل عن السعر على واتساب."
+        "desc": "Dell Precision 5530 استيراد استعمال خارج: Core i7 جيل ثامن، RAM 16 جيجا، SSD 512 جيجا، شاشة 15.6 بوصة 4K تاتش، وكارت NVIDIA 4 جيجا. اسأل عن السعر على واتساب."
       },
       "en": {
         "title": "Dell Precision 5530 used 4K touch laptop | Al-Saleh Computer",
-        "desc": "Imported used Dell Precision 5530: 8th-gen Core i7, 16GB DDR4, 512GB M.2 SSD, 15.6-inch 4K touch IPS screen and 4GB NVIDIA graphics. Ask the price on WhatsApp."
+        "desc": "Imported used Dell Precision 5530: 8th-gen Core i7, 16GB DDR4, 512GB SSD, 15.6-inch 4K touch screen and 4GB NVIDIA graphics. Ask the price on WhatsApp."
       }
     },
     "faq": [
@@ -1356,11 +1356,11 @@
     "seo": {
       "ar": {
         "title": "لابتوب Dell Precision 5510 استعمال خارج 4K تاتش | الصالح للكمبيوتر",
-        "desc": "Dell Precision 5510 استيراد استعمال خارج: معالج Core i7 جيل سادس HQ، RAM 16 جيجا DDR4، SSD 512 جيجا M.2، شاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA 2 جيجا. اسأل عن السعر على واتساب."
+        "desc": "Dell Precision 5510 استعمال خارج: Core i7 جيل سادس HQ، RAM 16 جيجا، SSD 512 جيجا، شاشة 15.6 بوصة 4K تاتش، وكارت NVIDIA 2 جيجا. اسأل عن السعر على واتساب."
       },
       "en": {
         "title": "Dell Precision 5510 used 4K touch laptop | Al-Saleh Computer",
-        "desc": "Imported used Dell Precision 5510: 6th-gen Core i7 HQ, 16GB DDR4, 512GB M.2 SSD, 15.6-inch 4K touch IPS screen and 2GB NVIDIA graphics. Ask the price on WhatsApp."
+        "desc": "Imported used Dell Precision 5510: 6th-gen Core i7 HQ, 16GB DDR4, 512GB SSD, 15.6-inch 4K touch screen and 2GB NVIDIA graphics. Ask the price on WhatsApp."
       }
     },
     "faq": [
@@ -3147,8 +3147,8 @@
           "en": "How much is it?"
         },
         "a": {
-          "ar": "كلمنا على واتساب وهنقولك السعر. الرسالة بتوصلنا ومعاها اسم الجهاز.",
-          "en": "Message us on WhatsApp and we will tell you the price. The message reaches us with the device name."
+          "ar": "475 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
+          "en": "EGP 475. Tap order on WhatsApp and the message reaches us with the device name."
         }
       },
       {
@@ -3465,8 +3465,8 @@
           "en": "How much is it?"
         },
         "a": {
-          "ar": "السعر بنقوله على واتساب. دوس على زر اطلب على واتساب وابعتلنا اسم الجهاز، وهنرد عليك بالسعر والتفاصيل.",
-          "en": "We give the price on WhatsApp. Tap the order button and send us the device name, and we reply with the price and the details."
+          "ar": "650 ج.م، واللون اللي تختاره بنفس السعر. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اللون اللي عايزه.",
+          "en": "EGP 650, and the colour you pick is the same price. Tap order on WhatsApp and the message reaches us with your colour."
         }
       },
       {
@@ -4751,7 +4751,7 @@
     "seo": {
       "ar": {
         "title": "شاشة HP EliteDisplay E243d 23.8 بوصة IPS | الصالح للكمبيوتر",
-        "desc": "شاشة HP EliteDisplay E243d 23.8 بوصة IPS Full HD 1920x1080، 60Hz، كاميرا 720p، دوكينج USB-C بشحن حتى 65 واط. استيراد خارج – بدون كرتونة. اسأل عن السعر على واتساب."
+        "desc": "شاشة HP EliteDisplay E243d 23.8 بوصة IPS Full HD، 60Hz، كاميرا 720p، ودوكينج USB-C بشحن 65 واط. استيراد خارج بدون كرتونة. اسأل عن السعر على واتساب."
       },
       "en": {
         "title": "HP EliteDisplay E243d 23.8-inch monitor | Al-Saleh Computer",
@@ -5133,7 +5133,7 @@
     "seo": {
       "ar": {
         "title": "لابتوب HP ProBook 645 G1 استعمال خارج | الصالح للكمبيوتر",
-        "desc": "HP ProBook 645 G1: معالج AMD A8-4500M رباعي النواة 1.9 لحد 2.8 جيجاهرتز، RAM 8 جيجا DDR3، HDD 500 جيجا، AMD Radeon HD 7640G، شاشة 14 بوصة. اسأل عن السعر على واتساب."
+        "desc": "HP ProBook 645 G1: معالج AMD A8-4500M رباعي النواة، RAM 8 جيجا DDR3، HDD 500 جيجا، كارت Radeon HD 7640G، وشاشة 14 بوصة. اسأل عن السعر على واتساب."
       },
       "en": {
         "title": "HP ProBook 645 G1 used laptop | Al-Saleh Computer",
