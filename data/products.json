@@ -3020,7 +3020,8 @@
     "breadcrumb": {
       "ar": "USB Double Gamepad",
       "en": "USB Double Gamepad"
-    }
+    },
+    "variantKind": "color"
   },
   {
     "id": "cougar-doubleshock-3",
@@ -3617,7 +3618,8 @@
       "ar": "وايرلس 2.4GHz · Digital و Analog · 2 موتور اهتزاز",
       "en": "2.4GHz wireless · digital and analog · two vibration motors"
     },
-    "subcat": "gamepads"
+    "subcat": "gamepads",
+    "variantKind": "color"
   },
   {
     "id": "elitebook-850-g5",

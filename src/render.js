@@ -467,7 +467,7 @@ function home(ctx) {
     return n ? `<a class="cat${cls}" href="${ctx.catLink(c)}">${inner}</a>` : `<div class="cat${cls}">${inner}</div>`;
   }).join('');
   const hero = `<section class="hero hero-animated">${heroAnim(ctx)}<div class="container"><div class="hero-copy">
-<h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
+<h1>${h.h1a} <br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
 <p>${h.p}</p>
 <div class="hero-cta"><a class="btn btn-main" href="${ctx.url('/products')}">${h.shop}</a><button type="button" class="btn btn-ghost" data-wa-choose aria-haspopup="dialog" aria-controls="wa-choose" aria-expanded="false">${I.wa}${h.wa}</button></div>
 <div class="hero-stats"><div><b>${h.stat1}</b><span>${h.stat1s}</span></div><div><b>${h.stat2}</b><span>${h.stat2s}</span></div></div>
@@ -496,7 +496,7 @@ function ctaStrip(ctx) {
 }
 
 function innerHero(ctx, cur, crumb, h1a, h1b, p) {
-  return mediaHero(ctx, 'hero', 'ihero', `<div class="container"><div class="crumbs"><a href="${ctx.url('/')}">${ctx.t.nav.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${crumb}</b></div><h1>${h1a}${h1b ? `<br><span class="hl">${h1b}</span>` : ''}</h1><p>${p}</p></div>`, '/img/poster-hero.webp', false).replace(' loading="lazy"', ' fetchpriority="high"');
+  return mediaHero(ctx, 'hero', 'ihero', `<div class="container"><div class="crumbs"><a href="${ctx.url('/')}">${ctx.t.nav.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${crumb}</b></div><h1>${h1a}${h1b ? ` <br><span class="hl">${h1b}</span>` : ''}</h1><p>${p}</p></div>`, '/img/poster-hero.webp', false).replace(' loading="lazy"', ' fetchpriority="high"');
 }
 
 function facet(title, name, opts) {
@@ -934,6 +934,36 @@ ${readBlock(ctx, p)}</div>
   // A product with no photo yet (the E243d monitor) must not publish an empty image list.
   if (p.images.length) productLd.image = p.images.map(i => (ctx.siteUrl || '') + i.src);
   if (ctx.siteUrl) productLd.url = ctx.siteUrl + ctx.langPath('/product/' + p.slug);
+  // A product that really ships in more than one version (a colour, a RAM size) is a ProductGroup:
+  // Google reads the variants from hasVariant instead of seeing one product pretending to be
+  // several. Each variant repeats only what the page shows: its own name, colour or model, brand,
+  // photo and price. No review, no rating, no GTIN, because the shop has none of those.
+  if (p.versions.length > 1) {
+    const kind = p.variantKind || 'model';
+    productLd['@type'] = 'ProductGroup';
+    productLd.productGroupID = p.id;
+    productLd.variesBy = kind === 'color' ? ['https://schema.org/color'] : ['https://schema.org/model'];
+    delete productLd.sku;
+    productLd.hasVariant = p.versions.map(v => {
+      const one = {
+        '@type': 'Product',
+        name: `${p.name} — ${ctx.pick(v.label)}`,
+        brand: { '@type': 'Brand', name: p.brand },
+        sku: p.id + '-' + v.id
+      };
+      if (kind === 'color') one.color = ctx.pick(v.label); else one.model = ctx.pick(v.label);
+      if (v.img) one.image = [(ctx.siteUrl || '') + v.img.src];
+      if (ctx.siteUrl) one.url = ctx.siteUrl + ctx.langPath('/product/' + p.slug) + '?variant=' + v.id;
+      const vPrice = Number(v.price) > 0 ? Number(v.price) : (Number(p.price) || 0);
+      if (vPrice) one.offers = {
+        '@type': 'Offer', price: vPrice, priceCurrency: 'EGP',
+        availability: 'https://schema.org/InStock',
+        itemCondition: p.condition === 'new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
+        url: one.url
+      };
+      return one;
+    });
+  }
   // Priced items only. An Offer with no price is invalid schema, and a product without a price says
   // "ask on WhatsApp" on the page, so it must not claim a price here either.
   if (p.price) {
