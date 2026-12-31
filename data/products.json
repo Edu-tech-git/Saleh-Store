@@ -1,5 +1,370 @@
 [
   {
+    "id": "latitude-e6440",
+    "slug": "dell-latitude-e6440",
+    "published": true,
+    "category": "laptops",
+    "brand": "Dell",
+    "name": "Dell Latitude E6440",
+    "cpuFamily": "Core i7",
+    "cpu": "Intel Core i7-4610M",
+    "storage": "HDD 500",
+    "screen": "14",
+    "price": 8500,
+    "condition": "used",
+    "conditionLabel": {
+      "ar": "مستعمل",
+      "en": "Pre-owned"
+    },
+    "images": [
+      {
+        "src": "/img/latitude-e6440-front.webp",
+        "thumb": "/img/latitude-e6440-front-600.webp",
+        "alt": {
+          "ar": "Dell Latitude E6440 من الأمام بزاوية، صورة توضيحية من صور العميل",
+          "en": "Dell Latitude E6440 angled front view, model illustration"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/latitude-e6440-left.webp",
+        "thumb": "/img/latitude-e6440-left-600.webp",
+        "alt": {
+          "ar": "Dell Latitude E6440 الجانب الأيسر، صورة توضيحية",
+          "en": "Dell Latitude E6440 left side, illustrative image"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/latitude-e6440-right.webp",
+        "thumb": "/img/latitude-e6440-right-600.webp",
+        "alt": {
+          "ar": "Dell Latitude E6440 الجانب الأيمن، صورة توضيحية",
+          "en": "Dell Latitude E6440 right side, illustrative image"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/latitude-e6440-rear.webp",
+        "thumb": "/img/latitude-e6440-rear-600.webp",
+        "alt": {
+          "ar": "Dell Latitude E6440 الغطاء الخلفي، صورة توضيحية",
+          "en": "Dell Latitude E6440 rear cover, illustrative image"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/latitude-e6440-unit-keyboard.webp",
+        "thumb": "/img/latitude-e6440-unit-keyboard-600.webp",
+        "alt": {
+          "ar": "Dell Latitude E6440 صور الوحدة الفعلية: لوحة المفاتيح",
+          "en": "Dell Latitude E6440 actual unit: keyboard"
+        },
+        "kind": "unit"
+      },
+      {
+        "src": "/img/latitude-e6440-unit-rear.webp",
+        "thumb": "/img/latitude-e6440-unit-rear-600.webp",
+        "alt": {
+          "ar": "Dell Latitude E6440 صور الوحدة الفعلية: الغطاء",
+          "en": "Dell Latitude E6440 actual unit: rear cover"
+        },
+        "kind": "unit"
+      }
+    ],
+    "versions": [
+      {
+        "id": "std",
+        "ram": 8,
+        "gpu": "amd2",
+        "label": {
+          "ar": "نسخة واحدة",
+          "en": "Single version"
+        },
+        "sub": {
+          "ar": "RAM 8GB DDR3L · AMD 2GB",
+          "en": "8GB DDR3L · AMD 2GB"
+        },
+        "msg": {
+          "ar": "عايز أسأل عن Dell Latitude E6440",
+          "en": "Hi, I would like to ask about the Dell Latitude E6440"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "Core i7 جيل رابع",
+        "RAM 8GB DDR3L",
+        "HDD 500GB",
+        "14 بوصة",
+        "AMD 2GB"
+      ],
+      "en": [
+        "Core i7 4th gen",
+        "8GB DDR3L",
+        "500GB HDD",
+        "14-inch",
+        "AMD 2GB"
+      ]
+    },
+    "title": {
+      "ar": "لابتوب Dell Latitude E6440 Core i7 وRAM 8GB",
+      "en": "Dell Latitude E6440 Core i7 8GB laptop"
+    },
+    "h1": {
+      "ar": "لابتوب Dell Latitude E6440",
+      "en": "Dell Latitude E6440 laptop"
+    },
+    "short": {
+      "ar": "لابتوب Dell Latitude E6440 مستعمل بمعالج Intel Core i7-4610M من الجيل الرابع، وذاكرة 8GB DDR3L، وهارد HDD بسعة 500GB، وكارت شاشة AMD 2GB. شاشة 14 بوصة.",
+      "en": "A pre-owned Dell Latitude E6440 with a 4th-gen Intel Core i7-4610M, 8GB DDR3L RAM, a 500GB HDD, dedicated AMD 2GB graphics and a 14-inch display."
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "cpu",
+          "t": "معالج Intel Core i7-4610M من الجيل الرابع"
+        },
+        {
+          "i": "ram",
+          "t": "ذاكرة 8GB DDR3L 1600MHz (2×4GB)"
+        },
+        {
+          "i": "disk",
+          "t": "هارد HDD سعة 500GB"
+        },
+        {
+          "i": "gpu",
+          "t": "كارت شاشة AMD منفصل 2GB"
+        },
+        {
+          "i": "screen",
+          "t": "شاشة 14 بوصة"
+        },
+        {
+          "i": "tag",
+          "t": "مستعمل، راجع صور الوحدة الفعلية"
+        }
+      ],
+      "en": [
+        {
+          "i": "cpu",
+          "t": "4th Gen Intel Core i7-4610M"
+        },
+        {
+          "i": "ram",
+          "t": "8GB DDR3L 1600MHz (2×4GB)"
+        },
+        {
+          "i": "disk",
+          "t": "500GB HDD"
+        },
+        {
+          "i": "gpu",
+          "t": "Dedicated AMD 2GB graphics"
+        },
+        {
+          "i": "screen",
+          "t": "14-inch display"
+        },
+        {
+          "i": "tag",
+          "t": "Pre-owned; see actual unit photos"
+        }
+      ]
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "الاستخدام والمواصفات",
+          "p": "يناسب المهام اليومية الأساسية بحسب متطلبات البرامج. يحتوي على معالج Intel Core i7-4610M، وRAM 8GB DDR3L، وهارد HDD 500GB، وكارت AMD 2GB."
+        },
+        {
+          "h": "الحالة والملحقات",
+          "p": "الجهاز مستعمل وتظهر آثار استخدام على الهيكل ولوحة اللمس. اسألنا عن حالة البطارية والشاحن والصور الحالية قبل الشراء."
+        },
+        {
+          "h": "السعر والطلب",
+          "p": "السعر الحالي {price}. اطلب الجهاز عبر واتساب."
+        }
+      ],
+      "en": [
+        {
+          "h": "Specifications and uses",
+          "p": "Consider for basic everyday tasks depending on software requirements. This unit has an Intel Core i7-4610M processor, 8GB DDR3L RAM, a 500GB HDD and AMD 2GB graphics."
+        },
+        {
+          "h": "Condition and accessories",
+          "p": "Pre-owned with visible signs of use on the chassis and touchpad. Ask for current images and confirm battery and charger condition before purchase."
+        },
+        {
+          "h": "Price and ordering",
+          "p": "Current price: {price}. Order through WhatsApp."
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "Model",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "Dell Latitude E6440",
+          "en": "Dell Latitude E6440"
+        }
+      },
+      {
+        "k": {
+          "ar": "المعالج",
+          "en": "Processor"
+        },
+        "v": {
+          "ar": "Intel Core i7-4610M، الجيل الرابع: 2 نواة، 3.0 GHz حتى 3.7 GHz",
+          "en": "Intel Core i7-4610M, 4th gen, 2 cores, 3.0–3.7 GHz"
+        }
+      },
+      {
+        "k": {
+          "ar": "الذاكرة (RAM)",
+          "en": "Memory (RAM)"
+        },
+        "v": {
+          "ar": "8GB DDR3L 1600MHz (2×4GB)",
+          "en": "8GB DDR3L 1600MHz (2×4GB)"
+        }
+      },
+      {
+        "k": {
+          "ar": "التخزين",
+          "en": "Storage"
+        },
+        "v": {
+          "ar": "HDD 500GB",
+          "en": "500GB HDD"
+        }
+      },
+      {
+        "k": {
+          "ar": "كارت الشاشة",
+          "en": "Graphics"
+        },
+        "v": {
+          "ar": "AMD 2GB منفصل",
+          "en": "Dedicated AMD 2GB"
+        }
+      },
+      {
+        "k": {
+          "ar": "الشاشة",
+          "en": "Display"
+        },
+        "v": {
+          "ar": "14 بوصة",
+          "en": "14-inch"
+        }
+      },
+      {
+        "k": {
+          "ar": "المنافذ",
+          "en": "Ports"
+        },
+        "v": {
+          "ar": "USB، VGA، مدخل صوت، قارئ أقراص ضوئية ظاهر بالصور",
+          "en": "USB, VGA, audio jack, optical drive visible in photos"
+        }
+      },
+      {
+        "k": {
+          "ar": "الحالة",
+          "en": "Condition"
+        },
+        "v": {
+          "ar": "مستعمل؛ تظهر آثار استعمال في صور الوحدة الفعلية",
+          "en": "Pre-owned; actual unit photos show signs of use"
+        }
+      }
+    ],
+    "seo": {
+      "ar": {
+        "title": "Dell Latitude E6440 i7 RAM 8GB | الصالح للكمبيوتر",
+        "desc": "{price}. لابتوب Dell Latitude E6440 مستعمل في الإسكندرية بمعالج Core i7-4610M وRAM 8GB وهارد HDD 500GB وكارت AMD 2GB."
+      },
+      "en": {
+        "title": "Dell Latitude E6440 i7 8GB | Al-Saleh Computer",
+        "desc": "{price}. Pre-owned Dell Latitude E6440 in Alexandria, Core i7-4610M, 8GB RAM, 500GB HDD and AMD 2GB graphics."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "ما سعر Dell Latitude E6440؟",
+          "en": "What is the price of Dell Latitude E6440?"
+        },
+        "a": {
+          "ar": "السعر الحالي {price}. للطلب تواصل عبر واتساب.",
+          "en": "Current price: {price}. Order through WhatsApp."
+        }
+      },
+      {
+        "q": {
+          "ar": "ما المعالج والرام؟",
+          "en": "What processor and RAM does it have?"
+        },
+        "a": {
+          "ar": "Intel Core i7-4610M من الجيل الرابع و8GB DDR3L بسرعة 1600MHz.",
+          "en": "A 4th-gen Intel Core i7-4610M and 8GB DDR3L at 1600MHz."
+        }
+      },
+      {
+        "q": {
+          "ar": "ما التخزين وكارت الشاشة؟",
+          "en": "What storage and graphics does it have?"
+        },
+        "a": {
+          "ar": "هارد HDD 500GB وكارت شاشة AMD منفصل بسعة 2GB.",
+          "en": "A 500GB HDD and dedicated AMD graphics with 2GB of memory."
+        }
+      },
+      {
+        "q": {
+          "ar": "ما حالة الجهاز؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "مستعمل وتوجد آثار استعمال ظاهرة في صور الوحدة الفعلية.",
+          "en": "Pre-owned, with visible signs of use in the actual unit photos."
+        }
+      },
+      {
+        "q": {
+          "ar": "ما مقاس الشاشة؟",
+          "en": "What is the display size?"
+        },
+        "a": {
+          "ar": "مقاس الشاشة 14 بوصة.",
+          "en": "The display is 14 inches."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلب الجهاز؟",
+          "en": "How can I order it?"
+        },
+        "a": {
+          "ar": "اضغط «اطلبه» لإرسال رسالة باسم الموديل عبر واتساب.",
+          "en": "Use the order button to send a WhatsApp message with the model name."
+        }
+      }
+    ],
+    "group": "",
+    "illustration": true,
+    "explore": {
+      "enabled": false,
+      "items": []
+    }
+  },
+  {
     "id": "probook-650-g2",
     "slug": "hp-probook-650-g2",
     "published": true,

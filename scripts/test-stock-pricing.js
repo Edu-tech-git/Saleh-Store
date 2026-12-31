@@ -4,7 +4,7 @@ const store = require('../src/store');
 const routes = require('../src/routes');
 const products = store.products(), site = store.site();
 const opts = {isStatic:true,siteUrl:'https://edu-tech-git.github.io/Saleh-Store',articles:store.articles(),accessories:store.accessories()};
-const prices = {'dell-precision-5510':18500,'dell-precision-5530':24500,'dell-precision-3540':13500,'hp-zbook-studio-g5':25500,'hp-elitebook-850-g7':17500,'hp-probook-650-g2':10500};
+const prices = {'dell-latitude-e6440':8500,'dell-precision-5510':18500,'dell-precision-5530':24500,'dell-precision-3540':13500,'hp-zbook-studio-g5':25500,'hp-elitebook-850-g7':17500,'hp-probook-650-g2':10500};
 const limited = new Set(['hp-elitebook-850-g7','hp-probook-650-g2']);
 const sold = ['hp-elitebook-850-g5','hp-probook-645-g1'];
 let checks=0;
@@ -45,7 +45,7 @@ for(const lang of ['','/en']){
   check(!home.includes('data-wa-device="'+p.name+'"'),slug+' no hero CTA '+lang);
   check(routes.allPaths(products,site,opts.articles,opts.accessories).includes(lang+'/product/'+slug),slug+' SEO URL retained '+lang);
  }
- check((laptops.match(/data-card="/g)||[]).length===6,'six active laptops '+lang);
+ check((laptops.match(/data-card="/g)||[]).length===7,'seven active laptops '+lang);
  check(home.includes('data-wa-device="Dell Precision 3540"'),'replacement study device '+lang);
 }
 console.log(checks+' stock/pricing assertions PASS');
