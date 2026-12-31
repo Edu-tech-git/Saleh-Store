@@ -158,7 +158,7 @@
         },
         {
           "h": "السعر والطلب",
-          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
+          "p": "السعر الحالي {price} لفترة محدودة للنسختين."
         }
       ],
       "en": [
@@ -176,18 +176,18 @@
         },
         {
           "h": "Price and ordering",
-          "p": "Contact us on WhatsApp for the current price."
+          "p": "The current price is {price} for both configurations for a limited time."
         }
       ]
     },
     "seo": {
       "ar": {
         "title": "HP ProBook 650 G2 استيراد Core i5 | الصالح للكمبيوتر",
-        "desc": "لاب توب HP ProBook 650 G2 استعمال خارج بمعالج i5-6300U وتخزين SSD 256GB. اختر RAM 16GB أو RAM 8GB مع AMD 2GB. اسأل عن السعر."
+        "desc": "{price} لفترة محدودة. لاب توب HP ProBook 650 G2 استعمال خارج بمعالج i5-6300U وتخزين SSD 256GB. اختر RAM 16GB أو RAM 8GB مع AMD 2GB."
       },
       "en": {
         "title": "HP ProBook 650 G2 used Core i5 | Al-Saleh Computer",
-        "desc": "Used HP ProBook 650 G2 with Core i5-6300U and 256GB SSD. Choose 16GB RAM or 8GB RAM with AMD 2GB graphics. Ask for the current price."
+        "desc": "{price} limited-time price. Used HP ProBook 650 G2 with Core i5-6300U and 256GB SSD. Choose 16GB RAM or 8GB RAM with AMD 2GB graphics."
       }
     },
     "faq": [
@@ -197,8 +197,8 @@
           "en": "What is the price of HP ProBook 650 G2 laptop?"
         },
         "a": {
-          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
-          "en": "Contact us on WhatsApp for the current price."
+          "ar": "السعر الحالي {price} لفترة محدودة للنسختين.",
+          "en": "The current price is {price} for both configurations for a limited time."
         }
       },
       {
@@ -302,7 +302,9 @@
     "h1": {
       "ar": "لابتوب HP ProBook 650 G2",
       "en": "HP ProBook 650 G2 laptop"
-    }
+    },
+    "price": 10500,
+    "limitedOffer": true
   },
   {
     "id": "precision-5530",
@@ -461,7 +463,7 @@
         },
         {
           "h": "السعر والطلب",
-          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
+          "p": "السعر الحالي {price}."
         }
       ],
       "en": [
@@ -475,7 +477,7 @@
         },
         {
           "h": "Price and ordering",
-          "p": "Contact us on WhatsApp for the current price."
+          "p": "The current price is {price}."
         }
       ]
     },
@@ -564,11 +566,11 @@
     "seo": {
       "ar": {
         "title": "Dell Precision 5530 استيراد 4K تاتش | الصالح للكمبيوتر",
-        "desc": "Dell Precision 5530 استعمال خارج: Core i7 جيل ثامن، RAM 16GB، SSD 512GB M.2، شاشة 15.6 بوصة 4K تاتش وNVIDIA 4GB. اسأل عن السعر."
+        "desc": "{price}. Dell Precision 5530 استعمال خارج: Core i7 جيل ثامن، RAM 16GB، SSD 512GB M.2، شاشة 15.6 بوصة 4K تاتش وNVIDIA 4GB."
       },
       "en": {
         "title": "Dell Precision 5530 used 4K touch | Al-Saleh Computer",
-        "desc": "Used Dell Precision 5530 workstation with 8th-gen Core i7, 16GB RAM, 512GB SSD, 15.6-inch 4K touchscreen and NVIDIA 4GB graphics. Enquire for pricing."
+        "desc": "{price}. Used Dell Precision 5530 workstation with 8th-gen Core i7, 16GB RAM, 512GB SSD, 15.6-inch 4K touchscreen and NVIDIA 4GB graphics."
       }
     },
     "faq": [
@@ -578,8 +580,8 @@
           "en": "What is the price of Dell Precision 5530 laptop?"
         },
         "a": {
-          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
-          "en": "Contact us on WhatsApp for the current price."
+          "ar": "السعر الحالي {price}.",
+          "en": "The current price is {price}."
         }
       },
       {
@@ -653,7 +655,8 @@
     "h1": {
       "ar": "لابتوب Dell Precision 5530",
       "en": "Dell Precision 5530 laptop"
-    }
+    },
+    "price": 24500
   },
   {
     "id": "precision-5510",
@@ -866,7 +869,7 @@
         },
         {
           "h": "السعر والطلب",
-          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
+          "p": "السعر الحالي {price}."
         }
       ],
       "en": [
@@ -880,7 +883,7 @@
         },
         {
           "h": "Price and ordering",
-          "p": "Contact us on WhatsApp for the current price."
+          "p": "The current price is {price}."
         }
       ]
     },
@@ -969,11 +972,11 @@
     "seo": {
       "ar": {
         "title": "Dell Precision 5510 استيراد 4K تاتش | الصالح للكمبيوتر",
-        "desc": "Dell Precision 5510 وارد الخارج بمعالج Core i7 جيل سادس HQ، RAM 16GB وSSD 512GB M.2، شاشة 4K تاتش 15.6 بوصة وNVIDIA 2GB."
+        "desc": "{price}. Dell Precision 5510 وارد الخارج بمعالج Core i7 جيل سادس HQ، RAM 16GB وSSD 512GB M.2، شاشة 4K تاتش 15.6 بوصة وNVIDIA 2GB."
       },
       "en": {
         "title": "Dell Precision 5510 used 4K touch | Al-Saleh Computer",
-        "desc": "Pre-owned Dell Precision 5510 with 6th-gen Core i7 HQ, 16GB DDR4, 512GB M.2 SSD, 15.6-inch 4K touchscreen and NVIDIA 2GB graphics."
+        "desc": "{price}. Pre-owned Dell Precision 5510 with 6th-gen Core i7 HQ, 16GB DDR4, 512GB M.2 SSD, 15.6-inch 4K touchscreen and NVIDIA 2GB graphics."
       }
     },
     "faq": [
@@ -983,8 +986,8 @@
           "en": "What is the price of Dell Precision 5510 laptop?"
         },
         "a": {
-          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
-          "en": "Contact us on WhatsApp for the current price."
+          "ar": "السعر الحالي {price}.",
+          "en": "The current price is {price}."
         }
       },
       {
@@ -1058,7 +1061,8 @@
     "h1": {
       "ar": "لابتوب Dell Precision 5510",
       "en": "Dell Precision 5510 laptop"
-    }
+    },
+    "price": 18500
   },
   {
     "id": "gamma-gt202",
@@ -3448,8 +3452,8 @@
           "p": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء."
         },
         {
-          "h": "السعر والطلب",
-          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
+          "h": "التوفر",
+          "p": "نفدت الكمية حاليًا. تصفح اللابتوبات المتوفرة."
         }
       ],
       "en": [
@@ -3462,8 +3466,8 @@
           "p": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         },
         {
-          "h": "Price and ordering",
-          "p": "Contact us on WhatsApp for the current price."
+          "h": "Availability",
+          "p": "Currently sold out. Browse available laptops."
         }
       ]
     },
@@ -3552,22 +3556,22 @@
     "seo": {
       "ar": {
         "title": "HP EliteBook 850 G5 استيراد i5 | الصالح للكمبيوتر",
-        "desc": "لابتوب HP EliteBook 850 G5 استعمال خارج، Intel Core i5 الجيل الثامن، 8GB RAM و256GB SSD، شاشة 15.6 بوصة وIntel UHD 620. اسأل عن السعر."
+        "desc": "نفدت الكمية. لابتوب HP EliteBook 850 G5 استعمال خارج، Intel Core i5 الجيل الثامن، 8GB RAM و256GB SSD، شاشة 15.6 بوصة وIntel UHD 620."
       },
       "en": {
         "title": "HP EliteBook 850 G5 used Core i5 | Al-Saleh Computer",
-        "desc": "Used HP EliteBook 850 G5 with 8th-generation Core i5, 8GB RAM, 256GB SSD, 15.6-inch display and Intel UHD 620 graphics. Enquire for pricing."
+        "desc": "Sold out. Used HP EliteBook 850 G5 with 8th-generation Core i5, 8GB RAM, 256GB SSD, 15.6-inch display and Intel UHD 620 graphics."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "ما سعر لابتوب HP EliteBook 850 G5؟",
-          "en": "What is the price of HP EliteBook 850 G5 laptop?"
+          "ar": "هل يمكن شراء الجهاز الآن؟",
+          "en": "Can I buy this device now?"
         },
         "a": {
-          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
-          "en": "Contact us on WhatsApp for the current price."
+          "ar": "نفدت الكمية حاليًا. تصفح اللابتوبات المتوفرة.",
+          "en": "Currently sold out. Browse available laptops."
         }
       },
       {
@@ -3602,12 +3606,12 @@
       },
       {
         "q": {
-          "ar": "كيف أطلبه؟",
-          "en": "How do I order?"
+          "ar": "هل الجهاز متوفر حاليًا؟",
+          "en": "Is this device currently available?"
         },
         "a": {
-          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
-          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
+          "ar": "نفدت الكمية حاليًا. تصفح اللابتوبات المتوفرة.",
+          "en": "Currently sold out. Browse available laptops."
         }
       }
     ],
@@ -3637,7 +3641,8 @@
     "h1": {
       "ar": "لابتوب HP EliteBook 850 G5",
       "en": "HP EliteBook 850 G5 laptop"
-    }
+    },
+    "outOfStock": true
   },
   {
     "id": "precision-3540",
@@ -3850,7 +3855,7 @@
         },
         {
           "h": "السعر والطلب",
-          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
+          "p": "السعر الحالي {price}."
         }
       ],
       "en": [
@@ -3864,7 +3869,7 @@
         },
         {
           "h": "Price and ordering",
-          "p": "Contact us on WhatsApp for the current price."
+          "p": "The current price is {price}."
         }
       ]
     },
@@ -3943,11 +3948,11 @@
     "seo": {
       "ar": {
         "title": "Dell Precision 3540 استيراد تاتش i5 | الصالح للكمبيوتر",
-        "desc": "Dell Precision 3540 استعمال خارج بمعالج Core i5 الجيل الثامن U، RAM 8GB DDR4، SSD 256GB M.2، رسوميات Intel وشاشة تاتش. اسأل عن السعر."
+        "desc": "{price}. Dell Precision 3540 استعمال خارج بمعالج Core i5 الجيل الثامن U، RAM 8GB DDR4، SSD 256GB M.2، رسوميات Intel وشاشة تاتش."
       },
       "en": {
         "title": "Dell Precision 3540 used touch laptop | Al-Saleh Computer",
-        "desc": "Pre-owned Dell Precision 3540 with 8th-gen Core i5 U, 8GB DDR4 RAM, 256GB M.2 SSD, Intel graphics and a touchscreen. Ask for pricing."
+        "desc": "{price}. Pre-owned Dell Precision 3540 with 8th-gen Core i5 U, 8GB DDR4 RAM, 256GB M.2 SSD, Intel graphics and a touchscreen."
       }
     },
     "faq": [
@@ -3957,8 +3962,8 @@
           "en": "What is the price of Dell Precision 3540 laptop?"
         },
         "a": {
-          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
-          "en": "Contact us on WhatsApp for the current price."
+          "ar": "السعر الحالي {price}.",
+          "en": "The current price is {price}."
         }
       },
       {
@@ -4028,7 +4033,8 @@
     "h1": {
       "ar": "لابتوب Dell Precision 3540",
       "en": "Dell Precision 3540 laptop"
-    }
+    },
+    "price": 13500
   },
   {
     "id": "elitedisplay-e243d",
@@ -4644,8 +4650,8 @@
           "p": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء."
         },
         {
-          "h": "السعر والطلب",
-          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
+          "h": "التوفر",
+          "p": "نفدت الكمية حاليًا. تصفح اللابتوبات المتوفرة."
         }
       ],
       "en": [
@@ -4658,8 +4664,8 @@
           "p": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         },
         {
-          "h": "Price and ordering",
-          "p": "Contact us on WhatsApp for the current price."
+          "h": "Availability",
+          "p": "Currently sold out. Browse available laptops."
         }
       ]
     },
@@ -4738,22 +4744,22 @@
     "seo": {
       "ar": {
         "title": "HP ProBook 645 G1 استيراد AMD A8 | الصالح للكمبيوتر",
-        "desc": "HP ProBook 645 G1 استعمال خارج بمعالج AMD A8-4500M، وRAM 8GB DDR3، وHDD 500GB، وAMD Radeon HD 7640G وشاشة 14 بوصة."
+        "desc": "نفدت الكمية. HP ProBook 645 G1 استعمال خارج بمعالج AMD A8-4500M، وRAM 8GB DDR3، وHDD 500GB، وAMD Radeon HD 7640G وشاشة 14 بوصة."
       },
       "en": {
         "title": "HP ProBook 645 G1 used AMD A8 | Al-Saleh Computer",
-        "desc": "Used HP ProBook 645 G1 with AMD A8-4500M, 8GB DDR3 RAM, 500GB HDD, Radeon HD 7640G graphics and a 14-inch display."
+        "desc": "Sold out. Used HP ProBook 645 G1 with AMD A8-4500M, 8GB DDR3 RAM, 500GB HDD, Radeon HD 7640G graphics and a 14-inch display."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "ما سعر لابتوب HP ProBook 645 G1؟",
-          "en": "What is the price of HP ProBook 645 G1 laptop?"
+          "ar": "هل يمكن شراء الجهاز الآن؟",
+          "en": "Can I buy this device now?"
         },
         "a": {
-          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
-          "en": "Contact us on WhatsApp for the current price."
+          "ar": "نفدت الكمية حاليًا. تصفح اللابتوبات المتوفرة.",
+          "en": "Currently sold out. Browse available laptops."
         }
       },
       {
@@ -4788,12 +4794,12 @@
       },
       {
         "q": {
-          "ar": "كيف أطلبه؟",
-          "en": "How do I order?"
+          "ar": "هل الجهاز متوفر حاليًا؟",
+          "en": "Is this device currently available?"
         },
         "a": {
-          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
-          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
+          "ar": "نفدت الكمية حاليًا. تصفح اللابتوبات المتوفرة.",
+          "en": "Currently sold out. Browse available laptops."
         }
       }
     ],
@@ -4822,7 +4828,8 @@
     "h1": {
       "ar": "لابتوب HP ProBook 645 G1",
       "en": "HP ProBook 645 G1 laptop"
-    }
+    },
+    "outOfStock": true
   },
   {
     "id": "elitebook-850-g7",
@@ -5053,7 +5060,7 @@
         },
         {
           "h": "السعر والطلب",
-          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
+          "p": "السعر الحالي {price} لفترة محدودة."
         }
       ],
       "en": [
@@ -5067,7 +5074,7 @@
         },
         {
           "h": "Price and ordering",
-          "p": "Contact us on WhatsApp for the current price."
+          "p": "The current price is {price} for a limited time."
         }
       ]
     },
@@ -5146,11 +5153,11 @@
     "seo": {
       "ar": {
         "title": "HP EliteBook 850 G7 استيراد i5 | الصالح للكمبيوتر",
-        "desc": "HP EliteBook 850 G7 استعمال خارج بمعالج Core i5-10310U الجيل العاشر، 16GB DDR4 و256GB SSD ورسوميات Intel UHD ولوحة مفاتيح عربي/إنجليزي."
+        "desc": "{price} لفترة محدودة. HP EliteBook 850 G7 استعمال خارج بمعالج Core i5-10310U الجيل العاشر، 16GB DDR4 و256GB SSD ورسوميات Intel UHD ولوحة مفاتيح."
       },
       "en": {
         "title": "HP EliteBook 850 G7 used Core i5 | Al-Saleh Computer",
-        "desc": "Pre-owned HP EliteBook 850 G7 with 10th-gen Core i5-10310U, 16GB DDR4, 256GB SSD, Intel UHD graphics and Arabic/English keyboard."
+        "desc": "{price} limited-time price. Pre-owned HP EliteBook 850 G7 with 10th-gen Core i5-10310U, 16GB DDR4, 256GB SSD, Intel UHD graphics and Arabic/English."
       }
     },
     "faq": [
@@ -5160,8 +5167,8 @@
           "en": "What is the price of HP EliteBook 850 G7 laptop?"
         },
         "a": {
-          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
-          "en": "Contact us on WhatsApp for the current price."
+          "ar": "السعر الحالي {price} لفترة محدودة.",
+          "en": "The current price is {price} for a limited time."
         }
       },
       {
@@ -5398,7 +5405,9 @@
     "h1": {
       "ar": "لابتوب HP EliteBook 850 G7",
       "en": "HP EliteBook 850 G7 laptop"
-    }
+    },
+    "price": 17500,
+    "limitedOffer": true
   },
   {
     "id": "zbook-studio-g5",
@@ -5603,7 +5612,7 @@
         },
         {
           "h": "السعر والطلب",
-          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
+          "p": "السعر الحالي {price}."
         }
       ],
       "en": [
@@ -5617,7 +5626,7 @@
         },
         {
           "h": "Price and ordering",
-          "p": "Contact us on WhatsApp for the current price."
+          "p": "The current price is {price}."
         }
       ]
     },
@@ -5686,11 +5695,11 @@
     "seo": {
       "ar": {
         "title": "HP ZBook Studio G5 استيراد Workstation | الصالح للكمبيوتر",
-        "desc": "HP ZBook Studio G5 وارد الخارج بمعالج Core i7 الجيل الثامن H، وRAM 32GB DDR4، وSSD 512GB M.2، وكارت NVIDIA Quadro P1000 4GB."
+        "desc": "{price}. HP ZBook Studio G5 وارد الخارج بمعالج Core i7 الجيل الثامن H، وRAM 32GB DDR4، وSSD 512GB M.2، وكارت NVIDIA Quadro P1000 4GB."
       },
       "en": {
         "title": "HP ZBook Studio G5 used workstation | Al-Saleh Computer",
-        "desc": "Used HP ZBook Studio G5 mobile workstation with 8th-gen Core i7 H, 32GB DDR4 RAM, 512GB M.2 SSD and NVIDIA Quadro P1000 4GB graphics."
+        "desc": "{price}. Used HP ZBook Studio G5 mobile workstation with 8th-gen Core i7 H, 32GB DDR4 RAM, 512GB M.2 SSD and NVIDIA Quadro P1000 4GB graphics."
       }
     },
     "faq": [
@@ -5700,8 +5709,8 @@
           "en": "What is the price of HP ZBook Studio G5 laptop?"
         },
         "a": {
-          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
-          "en": "Contact us on WhatsApp for the current price."
+          "ar": "السعر الحالي {price}.",
+          "en": "The current price is {price}."
         }
       },
       {
@@ -5767,6 +5776,7 @@
     "h1": {
       "ar": "لابتوب HP ZBook Studio G5",
       "en": "HP ZBook Studio G5 laptop"
-    }
+    },
+    "price": 25500
   }
 ]
