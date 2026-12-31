@@ -666,3 +666,14 @@ body.qv-open{overflow:hidden}
 .p-nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid transparent;font-size:12.5px;font-weight:800;color:var(--muted)}
 .p-nav a.on{color:var(--red-deep);background:#FFF1F3;border-color:#F6D7DA}
 #specs,#cond,#faq,#long,#similar{scroll-margin-top:132px}
+
+/* ===== press feedback: a tap should look like it landed ===== */
+/* Phones have no hover, so the only sign a tap registered was the next page. These give the
+   tap itself a small answer: the control gives way a couple of pixels under the finger. */
+.btn-more,.btn-qv,.icon-btn,.g-zoom,.lb-btn,.thumb,.g-arrow,a.c-card,.cat,.acc-tile,.f-pill,a.f-chip,.p-nav a,.xp-spec,.ex-part{transition:transform .12s ease-out}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn-wa:active,.btn-more:active,.btn-qv:active{transform:scale(.985)}
+.icon-btn:active,.g-zoom:active,.lb-btn:active,.thumb:active{transform:scale(.93)}
+.g-arrow:active{transform:translateY(-50%) scale(.93)}
+a.c-card:active,.cat:active,.acc-tile:active{transform:scale(.99)}
+.f-pill:active,a.f-chip:active,.p-nav a:active,.xp-spec:active,.ex-part:active{transform:scale(.96)}
