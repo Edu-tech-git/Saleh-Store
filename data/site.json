@@ -1,127 +1,135 @@
 {
- "name": {
-  "ar": "الصالح للكمبيوتر",
-  "en": "Al-Saleh Computer"
- },
- "siteUrl": "https://example.com",
- "email": "salehlapstore@gmail.com",
- "credit": {
-  "email": "omaredutech@gmail.com"
- },
- "address": {
-  "street": {
-   "ar": "شارع 20، متفرع من شارع أحمد أبو سليمان، بجوار كشري الحرمين",
-   "en": "Street 20, off Ahmed Abu Suleiman Street, next to Koshary El Haramain"
+  "name": {
+    "ar": "الصالح للكمبيوتر",
+    "en": "Al-Saleh Computer"
   },
-  "city": {
-   "ar": "الإسكندرية",
-   "en": "Alexandria"
+  "siteUrl": "https://example.com",
+  "email": "salehlapstore@gmail.com",
+  "credit": {
+    "email": "omaredutech@gmail.com"
   },
-  "country": {
-   "ar": "مصر",
-   "en": "Egypt"
-  },
-  "countryCode": "EG",
-  "mapQuery": "شارع 20، متفرع من شارع أحمد أبو سليمان، بجوار كشري الحرمين، الإسكندرية، مصر"
- },
- "facebook": "",
- "phones": [
-  {
-   "id": "sales",
-   "display": "0128 276 8275",
-   "wa": "201282768275"
-  },
-  {
-   "id": "service",
-   "display": "0122 998 2512",
-   "wa": "201229982512"
-  }
- ],
- "categories": [
-  "laptops",
-  "desktops",
-  "monitors",
-  "accessories"
- ],
- "groups": {
-  "accessories": [
-   {
-    "id": "wired",
-    "name": {
-     "ar": "سلكي للكمبيوتر",
-     "en": "Wired for PC"
+  "address": {
+    "street": {
+      "ar": "شارع 20، متفرع من شارع أحمد أبو سليمان، بجوار كشري الحرمين",
+      "en": "Street 20, off Ahmed Abu Suleiman Street, next to Koshary El Haramain"
     },
-    "note": {
-     "ar": "USB، للكمبيوتر واللابتوب.",
-     "en": "USB, for a PC or laptop."
-    }
-   },
-   {
-    "id": "playstation",
-    "name": {
-     "ar": "PlayStation",
-     "en": "PlayStation"
+    "city": {
+      "ar": "الإسكندرية",
+      "en": "Alexandria"
     },
-    "note": {
-     "ar": "دراعات بلايستيشن ٢ و٣.",
-     "en": "Controllers for PlayStation 2 and 3."
-    }
-   },
-   {
-    "id": "wireless",
-    "name": {
-     "ar": "وايرلس",
-     "en": "Wireless"
+    "country": {
+      "ar": "مصر",
+      "en": "Egypt"
     },
-    "note": {
-     "ar": "2.4GHz، بـ3 ألوان.",
-     "en": "2.4GHz, in three colours."
+    "countryCode": "EG",
+    "mapQuery": "شارع 20، متفرع من شارع أحمد أبو سليمان، بجوار كشري الحرمين، الإسكندرية، مصر"
+  },
+  "facebook": "",
+  "phones": [
+    {
+      "id": "sales",
+      "display": "0128 276 8275",
+      "wa": "201282768275"
+    },
+    {
+      "id": "service",
+      "display": "0122 998 2512",
+      "wa": "201229982512"
     }
-   }
-  ]
- },
- "accessoryTypes": [
-  {
-   "id": "gamepads",
-   "name": {
-    "ar": "دراعات",
-    "en": "Gamepads"
-   }
+  ],
+  "categories": [
+    "laptops",
+    "desktops",
+    "monitors",
+    "accessories"
+  ],
+  "groups": {
+    "accessories": [
+      {
+        "id": "wired",
+        "name": {
+          "ar": "سلكي للكمبيوتر",
+          "en": "Wired for PC"
+        },
+        "note": {
+          "ar": "USB، للكمبيوتر واللابتوب.",
+          "en": "USB, for a PC or laptop."
+        }
+      },
+      {
+        "id": "playstation",
+        "name": {
+          "ar": "PlayStation",
+          "en": "PlayStation"
+        },
+        "note": {
+          "ar": "دراعات بلايستيشن ٢ و٣.",
+          "en": "Controllers for PlayStation 2 and 3."
+        }
+      },
+      {
+        "id": "wireless",
+        "name": {
+          "ar": "وايرلس",
+          "en": "Wireless"
+        },
+        "note": {
+          "ar": "2.4GHz، بـ3 ألوان.",
+          "en": "2.4GHz, in three colours."
+        }
+      }
+    ]
   },
-  {
-   "id": "keyboards",
-   "name": {
-    "ar": "كيبورد",
-    "en": "Keyboards"
-   }
+  "accessoryTypes": [
+    {
+      "id": "gamepads",
+      "name": {
+        "ar": "دراعات",
+        "en": "Gamepads"
+      }
+    },
+    {
+      "id": "keyboards",
+      "name": {
+        "ar": "كيبورد",
+        "en": "Keyboards"
+      }
+    },
+    {
+      "id": "headphones",
+      "name": {
+        "ar": "هيدفون",
+        "en": "Headphones"
+      }
+    },
+    {
+      "id": "mousepads",
+      "name": {
+        "ar": "ماوس باد",
+        "en": "Mouse pads"
+      }
+    },
+    {
+      "id": "cables",
+      "name": {
+        "ar": "كابلات",
+        "en": "Cables"
+      }
+    }
+  ],
+  "maintenance": {
+    "ar": {
+      "desc": "صيانة اللابتوب والكمبيوتر المكتبي في الإسكندرية: شاشة، بطارية، بطء، تنصيب ويندوز وترقية الأجهزة.",
+      "h1a": "صيانة",
+      "fixH": "بنصلح إيه؟"
+    }
   },
-  {
-   "id": "headphones",
-   "name": {
-    "ar": "هيدفون",
-    "en": "Headphones"
-   }
-  },
-  {
-   "id": "mousepads",
-   "name": {
-    "ar": "ماوس باد",
-    "en": "Mouse pads"
-   }
-  },
-  {
-   "id": "cables",
-   "name": {
-    "ar": "كابلات",
-    "en": "Cables"
-   }
+  "hours": {
+    "opens": "14:00",
+    "closes": "23:59",
+    "line": {
+      "ar": "يومياً من 2 العصر لـ12 بالليل، ومفيش يوم إجازة.",
+      "en": "Every day, 2 PM to midnight. No weekly day off."
+    }
   }
- ],
- "maintenance": {
-  "ar": {
-   "desc": "صيانة اللابتوب والكمبيوتر المكتبي في الإسكندرية: شاشة، بطارية، بطء، تنصيب ويندوز وترقية الأجهزة.",
-   "h1a": "صيانة",
-   "fixH": "بنصلح إيه؟"
-  }
- }
 }

@@ -49,7 +49,7 @@ const T = {
     home: {
       title: `الصالح للكمبيوتر | لابتوبات استعمال خارج وصيانة في ${CITY.ar}`,
       desc: `لابتوبات وأجهزة كمبيوتر استيراد استعمال خارج في ${CITY.ar}، بمواصفات مكتوبة لكل جهاز، وصيانة داخل المحل. اسأل عن السعر على واتساب.`,
-      h1a: 'جهازك الجاي', h1b: 'من ', h1hl: 'الصالح', h1c: ' للكمبيوتر',
+      h1a: 'لابتوبات استيراد', h1b: 'وصيانة كمبيوتر في ', h1hl: 'الإسكندرية', h1c: '',
       p: 'لابتوبات وكمبيوترات استعمال خارج، وكل جهاز متجرب ومتشيك عليه قبل ما يطلع من المحل. ولو جهازك تعبان، بنصلحه.',
       shop: 'شوف الأجهزة', wa: 'كلمنا على واتساب',
       stat1: 'بيع', stat1s: 'لابتوب وكمبيوتر', stat2: 'صيانة', stat2s: 'داخل المحل',
@@ -141,7 +141,7 @@ const T = {
       title: 'تواصل معنا | الصالح للكمبيوتر',
       desc: 'تواصل مع الصالح للكمبيوتر على واتساب المبيعات أو واتساب الصيانة والدعم أو البريد الإلكتروني. بنرد على استفسارات الأسعار وحجز الصيانة.',
       h1a: 'كلمنا', h1b: 'على واتساب', p: 'سؤال عن جهاز، أو محتاج صيانة، أو مش عارف تختار؟ ابعتلنا على واتساب.',
-      address: 'العنوان', sales: 'واتساب المبيعات', service: 'واتساب الصيانة', mail: 'البريد الإلكتروني', fb: 'الفيسبوك', fbSoon: 'قريباً',
+      address: 'العنوان', hours: 'مواعيد العمل', sales: 'واتساب المبيعات', service: 'واتساب الصيانة', mail: 'البريد الإلكتروني', fb: 'الفيسبوك', fbSoon: 'قريباً',
       mapTitle: 'موقع المحل على خريطة جوجل', mapOpen: 'افتح الخريطة', openMaps: 'افتح في جوجل ماب',
       salesMsg: 'عايز أسأل عن منتج', serviceMsg: 'عايز أسأل عن صيانة جهاز'
     },
@@ -194,7 +194,7 @@ const T = {
     home: {
       title: `Al-Saleh Computer | Used laptops and repairs in ${CITY.en}`,
       desc: `Imported used laptops and desktop PCs in ${CITY.en}, with the specs written out for every device, plus repairs in the shop. Ask for the price on WhatsApp.`,
-      h1a: 'Your next device', h1b: 'from ', h1hl: 'Al-Saleh', h1c: ' Computer',
+      h1a: 'Imported laptops', h1b: 'and computer repair in ', h1hl: 'Alexandria', h1c: '',
       p: "Used imported laptops and desktops, and every one is tested and checked before it leaves the shop. If your machine is acting up, we'll repair it too.",
       shop: 'See what we have', wa: 'Message us on WhatsApp',
       stat1: 'Sales', stat1s: 'Laptops and desktops', stat2: 'Repairs', stat2s: 'In the shop',
@@ -286,7 +286,7 @@ const T = {
       title: 'Contact | Al-Saleh Computer',
       desc: 'Contact Al-Saleh Computer on the sales WhatsApp, the repairs and support WhatsApp, or by email. We answer price questions and book repairs.',
       h1a: 'Message us', h1b: 'on WhatsApp', p: 'A question about a device, a repair, or not sure what to pick? Send us a message on WhatsApp.',
-      address: 'Address', sales: 'Sales WhatsApp', service: 'Repairs WhatsApp', mail: 'Email', fb: 'Facebook page', fbSoon: 'Coming soon',
+      address: 'Address', hours: 'Opening hours', sales: 'Sales WhatsApp', service: 'Repairs WhatsApp', mail: 'Email', fb: 'Facebook page', fbSoon: 'Coming soon',
       mapTitle: 'Shop location on Google Maps', mapOpen: 'Open the map', openMaps: 'Open in Google Maps',
       salesMsg: 'Hi, I would like to ask about a product.', serviceMsg: 'Hi, I would like to ask about a repair.'
     },

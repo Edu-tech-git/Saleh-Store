@@ -31,8 +31,16 @@ for (const p of routes.allPaths(products, site, articles, accessories)) {
   const f = path.join(dist, p.endsWith('/') ? p : p + '/', 'index.html');
   fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, out.html);
   const key = p === '/' ? '/' : p.replace(/\/+$/, '') + '/';
-  const hash = crypto.createHash('sha1').update(out.html.replace(/v=\d+/g, 'v=X')).digest('hex');
-  seen[key] = previous[key] && previous[key].hash === hash ? previous[key] : { hash, date: today };
+  // The build stamp and the absolute site URL are not content: they must not move lastmod. Normalising
+  // the URL also means a future move to a custom domain does not re-date every page at once.
+  const stamped = out.html.replace(/v=\d+/g, 'v=X');
+  const content = stamped.split(siteUrl || '\u0000').join('{{SITE}}');
+  const hash = crypto.createHash('sha1').update(content).digest('hex');
+  // Older builds hashed the stamped HTML without normalising the site URL. Comparing against both
+  // keeps the dates those builds recorded, so changing the hash rule does not re-date the whole site.
+  const oldHash = crypto.createHash('sha1').update(stamped).digest('hex');
+  const keep = previous[key] && (previous[key].hash === hash || previous[key].hash === oldHash);
+  seen[key] = keep ? { hash, date: previous[key].date } : { hash, date: today };
   lastmod[key] = seen[key].date;
 }
 fs.writeFileSync(datesFile, JSON.stringify(seen, null, 2) + '\n');

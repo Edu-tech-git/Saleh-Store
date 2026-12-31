@@ -39,6 +39,7 @@ const I = {
   pin: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
   fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>',
   chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
   right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
   check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
@@ -185,7 +186,7 @@ function header(ctx, cur) {
   const a = (k, p, cls = '') => `<a href="${ctx.url(p)}"${cur === k ? ' aria-current="page"' : ''}>${t.nav[k]}</a>`;
   return `<header class="header">
 <div class="container">
-  <a class="logo" href="${ctx.url('/')}" aria-label="${esc(ctx.pick(ctx.site.name))}"><img src="${ctx.asset('/img/logo-horizontal.webp')}" width="360" height="111" alt="${esc(ctx.pick(ctx.site.name))}"></a>
+  <a class="logo" href="${ctx.url('/')}" aria-label="${esc(ctx.pick(ctx.site.name))}"><img src="${ctx.asset(ctx.lang === 'ar' ? '/img/logo-horizontal-ar.webp' : '/img/logo-horizontal.webp')}" width="360" height="111" alt="${esc(ctx.pick(ctx.site.name))}"></a>
   <nav class="nav" aria-label="${t.menu}">${links.map(([k, p]) => a(k, p)).join('')}</nav>
   <div class="h-actions">
     <a class="icon-btn" href="${ctx.url('/products')}#q" aria-label="${t.search}">${I.search}</a>
@@ -804,6 +805,7 @@ function contact(ctx) {
   const body = `${innerHero(ctx, 'contact', t.nav.contact, c.h1a, c.h1b, c.p)}
 <div class="container">${map}<div class="contact-list">
 ${site.address ? `<a class="c-card" href="${esc(mapsHref(site))}" target="_blank" rel="noopener"><span class="ic pin">${I.pin}</span><div><b>${c.address}</b><span>${esc(addrFull(ctx))}</span></div></a>` : ''}
+${site.hours ? `<div class="c-card off"><span class="ic pin">${I.clock}</span><div><b>${c.hours}</b><span>${esc(ctx.pick(site.hours.line))}</span></div></div>` : ''}
 ${card('wa', I.wa, c.sales, ctx.phone('sales').display, ctx.waSales(c.salesMsg))}
 ${card('wa', I.wa, c.service, ctx.phone('service').display, ctx.waService(c.serviceMsg))}
 <a class="c-card" href="mailto:${esc(site.email)}"><span class="ic mail">${I.mail}</span><div><b>${c.mail}</b><span class="ltr">${esc(site.email)}</span></div></a>
@@ -852,6 +854,15 @@ function orgLd(ctx) {
     areaServed: { '@type': 'City', name: ctx.t.city },
     contactPoint: s.phones.map(p => ({ '@type': 'ContactPoint', telephone: '+' + p.wa, contactType: p.id === 'sales' ? 'sales' : 'customer support', availableLanguage: ['ar', 'en'] }))
   };
+  if (s.hours) {
+    // Confirmed by the owner: every day 14:00 to midnight, no day off. 23:59 is the standard way to
+    // write "closes at midnight" in openingHoursSpecification.
+    ld.openingHoursSpecification = [{
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: s.hours.opens, closes: s.hours.closes
+    }];
+  }
   if (s.address) {
     ld.address = {
       '@type': 'PostalAddress',
