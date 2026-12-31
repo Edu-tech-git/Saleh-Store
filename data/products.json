@@ -1853,6 +1853,15 @@
     "screen": "0",
     "images": [
       {
+        "src": "/img/pad-black-pair.webp",
+        "thumb": "/img/pad-black-pair-600.webp",
+        "alt": {
+          "ar": "Double Controller Gamepad 2082 أسود، دراعين بره العلبة",
+          "en": "Double Controller Gamepad 2082 in black, two controllers out of the box"
+        },
+        "kind": "unit"
+      },
+      {
         "src": "/img/cougar-2082-black-double.webp",
         "thumb": "/img/cougar-2082-black-double-600.webp",
         "alt": {
@@ -2559,29 +2568,38 @@
     "screen": "0",
     "images": [
       {
-        "src": "/img/point-pt600d-front.webp",
-        "thumb": "/img/point-pt600d-front-600.webp",
+        "src": "/img/pad-blue-pair.webp",
+        "thumb": "/img/pad-blue-pair-600.webp",
         "alt": {
-          "ar": "USB Double Gamepad أزرق، العلبة بذراعين",
-          "en": "USB Double Gamepad in blue, two controllers in the box"
+          "ar": "USB Double Gamepad أزرق، دراعين بره العلبة",
+          "en": "USB Double Gamepad in blue, two controllers out of the box"
         },
         "kind": "unit"
       },
       {
-        "src": "/img/point-pt600d-white-front.webp",
-        "thumb": "/img/point-pt600d-white-front-600.webp",
+        "src": "/img/pad-white-pair.webp",
+        "thumb": "/img/pad-white-pair-600.webp",
         "alt": {
-          "ar": "USB Double Gamepad أبيض، العلبة بذراعين",
-          "en": "USB Double Gamepad in white, two controllers in the box"
+          "ar": "USB Double Gamepad أبيض، دراعين بره العلبة",
+          "en": "USB Double Gamepad in white, two controllers out of the box"
         },
         "kind": "unit"
       },
       {
-        "src": "/img/point-pt600d-back.webp",
-        "thumb": "/img/point-pt600d-back-600.webp",
+        "src": "/img/pad-blue-angle.webp",
+        "thumb": "/img/pad-blue-angle-600.webp",
         "alt": {
-          "ar": "USB Double Gamepad من ورا",
-          "en": "USB Double Gamepad back"
+          "ar": "USB Double Gamepad أزرق من زاوية",
+          "en": "USB Double Gamepad in blue, from an angle"
+        },
+        "kind": "unit"
+      },
+      {
+        "src": "/img/pad-white-detail.webp",
+        "thumb": "/img/pad-white-detail-600.webp",
+        "alt": {
+          "ar": "USB Double Gamepad أبيض، دراع واحد",
+          "en": "USB Double Gamepad in white, one controller"
         },
         "kind": "unit"
       }
@@ -2600,8 +2618,8 @@
           "en": "Point PT-600D"
         },
         "img": {
-          "src": "/img/point-pt600d-front.webp",
-          "thumb": "/img/point-pt600d-front-600.webp",
+          "src": "/img/pad-blue-pair.webp",
+          "thumb": "/img/pad-blue-pair-600.webp",
           "alt": {
             "ar": "USB Double Gamepad أزرق",
             "en": "USB Double Gamepad in blue"
@@ -2641,8 +2659,8 @@
           "en": "COUGAR 2082"
         },
         "img": {
-          "src": "/img/point-pt600d-white-front.webp",
-          "thumb": "/img/point-pt600d-white-front-600.webp",
+          "src": "/img/pad-white-pair.webp",
+          "thumb": "/img/pad-white-pair-600.webp",
           "alt": {
             "ar": "USB Double Gamepad أبيض",
             "en": "USB Double Gamepad in white"
@@ -3281,6 +3299,15 @@
     "storage": "-",
     "screen": "0",
     "images": [
+      {
+        "src": "/img/pad-zero-blue.webp",
+        "thumb": "/img/pad-zero-blue-600.webp",
+        "alt": {
+          "ar": "Zero 7-in-1 أزرق بره العلبة",
+          "en": "Zero 7-in-1 in blue, out of the box"
+        },
+        "kind": "unit"
+      },
       {
         "src": "/img/zero-7in1-red.webp",
         "thumb": "/img/zero-7in1-red-600.webp",
