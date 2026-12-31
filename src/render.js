@@ -369,7 +369,7 @@ function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES, prio = false) {
   const img = p.images[0];
   const href = ctx.url('/product/' + p.slug);
   return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}">
-<a class="p-stage${img ? '' : ' p-ph'}" href="${href}" aria-label="${esc(p.name)}">${img ? `<img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="${prio ? 'eager' : 'lazy'}"${prio ? ' fetchpriority="high"' : ''} decoding="async">` : (CAT_ICON[p.category] || '')}${badges(ctx, p)}</a>
+<a class="p-stage${img ? '' : ' p-ph'}" href="${href}"${img ? '' : ` aria-label="${esc(p.name)}"`}>${img ? `<img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="${prio ? 'eager' : 'lazy'}"${prio ? ' fetchpriority="high"' : ''} decoding="async">` : (CAT_ICON[p.category] || '')}${badges(ctx, p)}</a>
 <div class="p-body">
 <span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span>
 <h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>

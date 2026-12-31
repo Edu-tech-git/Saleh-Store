@@ -295,7 +295,9 @@ a.c-card:hover{transform:translateY(-2px)}
 .ic.pin{background:#FFF0F1;border:1px solid #F6D7DA}.ic.pin svg{stroke:var(--red);fill:none;stroke-width:2}
 .c-card b{font-size:16px;display:block}
 .c-card span{font-size:13px;color:var(--muted)}
-.c-card.off{opacity:.75}
+/* Dimming the whole card pushed the text under the 4.5:1 contrast floor, and the hours card is real
+   information, not a disabled control. A dashed border marks an inactive card without fading its text. */
+.c-card.off{opacity:1;border-style:dashed}
 .notfound{text-align:center;padding:70px 0 40px}
 .notfound h1{font-size:64px;color:var(--red);font-weight:900}
 
