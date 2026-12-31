@@ -272,7 +272,9 @@ function feedback(ctx) {
 
 function feedbackButton(ctx, cls = 'f-chip') {
   const f = ctx.t.fb;
-  return `<button type="button" class="${cls} fb-open" data-fb-open aria-haspopup="dialog" aria-controls="fb">${I.chat}${f.open}</button>`;
+  // PICON holds the line icons; I does not have a chat mark, and using the wrong map printed
+  // "undefined" in front of the label.
+  return `<button type="button" class="${cls} fb-open" data-fb-open aria-haspopup="dialog" aria-controls="fb">${PICON.chat}${f.open}</button>`;
 }
 
 // ----- installed-app intro -----

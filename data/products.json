@@ -139,294 +139,106 @@
       "en": "HP ProBook 650 G2 laptop, Core i5 6th Gen, 256GB SSD"
     },
     "short": {
-      "ar": "HP ProBook 650 G2 استعمال خارج، بمعالج Core i5-6300U من الجيل السادس وSSD سعة 256 جيجا. متاح بنسختين: RAM 16 جيجا من غير كارت شاشة، أو RAM 8 جيجا مع كارت AMD 2 جيجا.",
-      "en": "A used imported HP ProBook 650 G2 with a 6th-gen Core i5-6300U and a 256GB SSD. Two versions: 16GB RAM with no dedicated card, or 8GB RAM with an AMD 2GB card."
+      "ar": "لابتوب HP ProBook 650 G2 من فئة الأعمال بمعالج Intel Core i5-6300U من الجيل السادس، وتخزين SSD بسعة 256 جيجابايت. متاح بنسختين تختلفان في الذاكرة وكارت الشاشة.",
+      "en": "An HP business laptop with a 6th-generation Intel Core i5-6300U and 256GB SSD. Choose between two configurations with different RAM and graphics."
     },
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "من سلسلة ProBook بتاعة HP، ومعمول للشغل"
-            },
-            {
-              "i": "cpu",
-              "t": "معالج Core i5-6300U من الجيل السادس بنواتين، بتردد ٢٫٤ جيجاهرتز، وبيوصل لـ٣٫٠ جيجاهرتز مع Intel Turbo Boost"
-            },
-            {
-              "i": "disk",
-              "t": "SSD سعة 256 جيجا"
-            },
-            {
-              "i": "ram",
-              "t": "RAM من نوع DDR4-2133، وفيه مكانين SODIMM"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "خيار عملي للاستخدام اليومي، وتطبيقات المكتب، والدراسة والتصفح. اختر نسخة الذاكرة الأكبر عند احتياج تعدد المهام، أو راجع متطلبات برنامجك إذا كنت تحتاج كارت شاشة منفصلًا. لا تُجمع مواصفات النسختين."
         },
         {
-          "h": "النسختين",
-          "items": [
-            {
-              "i": "ram",
-              "t": "نسخة RAM 16 جيجا فيها Intel HD Graphics 520 مدمج، من غير كارت منفصل"
-            },
-            {
-              "i": "gpu",
-              "t": "نسخة RAM 8 جيجا ومعاها كارت AMD سعة 2 جيجا"
-            },
-            {
-              "i": "check",
-              "t": "باقي المواصفات واحدة في الاتنين"
-            }
-          ]
+          "h": "اختيارات المنتج والتوافق",
+          "p": "النسخة 16GB بدون كارت منفصل؛ النسخة 8GB مع AMD 2GB. اختر واحدة فقط."
         },
         {
-          "h": "المنافذ",
-          "items": [
-            {
-              "i": "check",
-              "t": "منفذين USB 3.0 (واحد للشحن)، ومنفذ USB-C"
-            },
-            {
-              "i": "check",
-              "t": "DisplayPort وVGA لتوصيل شاشة خارجية"
-            },
-            {
-              "i": "check",
-              "t": "منفذ RJ-45 Ethernet، وقارئ كروت SD، ومدخل مشترك للسماعة والمايك"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء."
         },
         {
-          "h": "الشاحن المتوافق",
-          "items": [
-            {
-              "i": "check",
-              "t": "HP بتذكر شاحن Smart AC بقدرة 65W، خرج 19.5V / 3.33A، وفيشة 4.5 مم."
-            },
-            {
-              "i": "check",
-              "t": "اسألنا عن الشاحن اللي بييجي مع جهازك."
-            }
-          ]
-        },
-        {
-          "h": "نسخ تانية من HP (للمعلومة بس)",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "HP طرحت من نفس الموديل معالجات من الجيل السادس: Core i3، Core i5، Core i7."
-            },
-            {
-              "i": "check",
-              "t": "كانت فيه شاشات HD وFull HD وFull HD تاتش، وخيارات HDD وSSD. دي خيارات المصنع، مش نسخ معروضة للطلب هنا."
-            }
-          ]
-        },
-        {
-          "h": "ينفع لإيه",
-          "items": [
-            {
-              "i": "doc",
-              "t": "شغل مكتبي ودراسة"
-            },
-            {
-              "i": "globe",
-              "t": "تصفح واجتماعات على الإنترنت"
-            },
-            {
-              "i": "sun",
-              "t": "استخدام يومي"
-            }
-          ]
-        },
-        {
-          "h": "الحالة",
-          "items": [
-            {
-              "i": "check",
-              "t": "استعمال خارج (استيراد) · درجة أولى"
-            },
-            {
-              "i": "wrench",
-              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
-            },
-            {
-              "i": "chat",
-              "t": "السعر على واتساب"
-            }
-          ]
+          "h": "السعر والطلب",
+          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
         }
       ],
       "en": [
         {
-          "h": "The machine",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "From HP's ProBook line, built for work"
-            },
-            {
-              "i": "cpu",
-              "t": "6th-generation Core i5-6300U: 2 cores, 2.4GHz base, up to 3.0GHz with Intel Turbo Boost"
-            },
-            {
-              "i": "disk",
-              "t": "256GB SSD"
-            },
-            {
-              "i": "ram",
-              "t": "DDR4-2133 RAM, two SODIMM slots"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "A practical option for office applications, study and browsing. Choose the larger RAM configuration for multitasking, or check your software requirements if dedicated graphics are important. The two configurations are separate."
         },
         {
-          "h": "The two versions",
-          "items": [
-            {
-              "i": "ram",
-              "t": "16GB RAM with integrated Intel HD Graphics 520 and no dedicated card"
-            },
-            {
-              "i": "gpu",
-              "t": "8GB RAM with an AMD 2GB card"
-            },
-            {
-              "i": "check",
-              "t": "Everything else is the same in both"
-            }
-          ]
+          "h": "Configurations and compatibility",
+          "p": "16GB without dedicated graphics; 8GB with AMD 2GB graphics. Select one configuration."
         },
         {
-          "h": "Ports",
-          "items": [
-            {
-              "i": "check",
-              "t": "Two USB 3.0 ports (one charging) and USB-C"
-            },
-            {
-              "i": "check",
-              "t": "DisplayPort and VGA for an external display"
-            },
-            {
-              "i": "check",
-              "t": "RJ-45 Ethernet, SD card reader and a headphone/microphone combo jack"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         },
         {
-          "h": "Compatible charger",
-          "items": [
-            {
-              "i": "check",
-              "t": "HP lists a 65W Smart AC adapter (19.5V, 3.33A, 4.5mm connector)."
-            },
-            {
-              "i": "check",
-              "t": "Ask us which charger comes with your unit."
-            }
-          ]
-        },
-        {
-          "h": "Other factory configurations (reference only)",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "HP listed 6th-gen Core i3, i5 and i7 processors; HD, Full HD and Full HD touch displays; and HDD and SSD options."
-            },
-            {
-              "i": "check",
-              "t": "These are HP factory options, not configurations offered on this page."
-            }
-          ]
-        },
-        {
-          "h": "Good for",
-          "items": [
-            {
-              "i": "doc",
-              "t": "Office work and study"
-            },
-            {
-              "i": "globe",
-              "t": "Browsing and online meetings"
-            },
-            {
-              "i": "sun",
-              "t": "Everyday use"
-            }
-          ]
-        },
-        {
-          "h": "Condition",
-          "items": [
-            {
-              "i": "check",
-              "t": "Used and imported, first grade"
-            },
-            {
-              "i": "wrench",
-              "t": "Tested and checked before it leaves the shop"
-            },
-            {
-              "i": "chat",
-              "t": "Price on WhatsApp"
-            }
-          ]
+          "h": "Price and ordering",
+          "p": "Contact us on WhatsApp for the current price."
         }
       ]
     },
     "seo": {
       "ar": {
-        "title": "لابتوب HP ProBook 650 G2 استعمال خارج | الصالح للكمبيوتر",
-        "desc": "HP ProBook 650 G2 استيراد استعمال خارج: Core i5-6300U جيل سادس وSSD 256 جيجا، بنسختين RAM 16 جيجا أو 8 جيجا مع كارت AMD 2GB. اسأل عن السعر على واتساب."
+        "title": "HP ProBook 650 G2 استيراد Core i5 | الصالح للكمبيوتر",
+        "desc": "لاب توب HP ProBook 650 G2 استعمال خارج بمعالج i5-6300U وتخزين SSD 256GB. اختر RAM 16GB أو RAM 8GB مع AMD 2GB. اسأل عن السعر."
       },
       "en": {
-        "title": "HP ProBook 650 G2 used laptop | Al-Saleh Computer",
-        "desc": "Imported used HP ProBook 650 G2, 6th-gen Core i5-6300U and 256GB SSD, in two versions: 16GB RAM, or 8GB RAM with AMD 2GB. Ask the price on WhatsApp."
+        "title": "HP ProBook 650 G2 used Core i5 | Al-Saleh Computer",
+        "desc": "Used HP ProBook 650 G2 with Core i5-6300U and 256GB SSD. Choose 16GB RAM or 8GB RAM with AMD 2GB graphics. Ask for the current price."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر لابتوب HP ProBook 650 G2؟",
+          "en": "What is the price of HP ProBook 650 G2 laptop?"
         },
         "a": {
-          "ar": "السعر بنقوله على واتساب. دوس على زر اطلب على واتساب، والرسالة بتوصلنا ومعاها النسخة اللي اخترتها.",
-          "en": "We give you the price on WhatsApp. Tap the order button and the message reaches us with the version you picked."
+          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
+          "en": "Contact us on WhatsApp for the current price."
         }
       },
       {
         "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "استعمال خارج (استيراد)، درجة أولى.",
-          "en": "Used and imported, first grade."
+          "ar": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء.",
+          "en": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         }
       },
       {
         "q": {
-          "ar": "إيه الفرق بين النسختين؟",
-          "en": "What is the difference between the versions?"
+          "ar": "ما الفرق بين النسختين؟",
+          "en": "How do the configurations differ?"
         },
         "a": {
-          "ar": "نفس اللابتوب ونفس المعالج Core i5-6300U وSSD 256. الفرق في RAM وكارت الشاشة: نسخة RAM 16 من غير كارت منفصل، ونسخة RAM 8 معاها كارت AMD 2 جيجا.",
-          "en": "Same laptop, same Core i5-6300U and 256GB SSD. The difference is RAM and graphics: 16GB with no dedicated card, or 8GB with an AMD 2GB card."
+          "ar": "نسخة 16GB RAM تحتوي على Intel HD Graphics 520 مدمج دون كارت منفصل. نسخة 8GB RAM تحتوي على كارت AMD بسعة 2GB. المعالج والتخزين المتاحان ثابتان.",
+          "en": "The 16GB RAM unit uses integrated Intel HD Graphics 520, without a dedicated GPU. The 8GB version has an AMD 2GB graphics card. Both use the same processor and storage."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "هل يمكن ترقيته؟",
+          "en": "Can it be upgraded?"
+        },
+        "a": {
+          "ar": "يحتوي الموديل على فتحتي ذاكرة SODIMM ونوع DDR4 بحسب المواصفات المنشورة. اسألنا عن التوافق الفعلي والتكلفة قبل الترقية.",
+          "en": "The model is listed with two DDR4 SODIMM slots. Ask us to confirm compatible upgrades and costs for the actual unit."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا النسخة اللي عايزها، ونكمل معاك.",
-          "en": "Use the button to message us on WhatsApp, tell us the version you want, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
@@ -486,7 +298,11 @@
     },
     "condition": "used",
     "group": "",
-    "illustration": true
+    "illustration": true,
+    "h1": {
+      "ar": "لابتوب HP ProBook 650 G2",
+      "en": "HP ProBook 650 G2 laptop"
+    }
   },
   {
     "id": "precision-5530",
@@ -568,8 +384,8 @@
       "en": "Dell Precision 5530 laptop, Core i7 8th Gen, 4K touch, 512GB SSD"
     },
     "short": {
-      "ar": "Dell Precision 5530 استعمال خارج، بمعالج Core i7 من الجيل الثامن، وRAM 16 جيجا DDR4، وSSD سعة 512 جيجا M.2، وشاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA سعة 4 جيجا.",
-      "en": "A used imported Dell Precision 5530 with an 8th-gen Core i7, 16GB DDR4 RAM, a 512GB M.2 SSD, a 15.6-inch 4K touch IPS screen and 4GB NVIDIA graphics."
+      "ar": "محطة عمل متنقلة Dell Precision 5530 بمعالج Core i7 من الجيل الثامن، وذاكرة DDR4 بسعة 16GB وSSD بسعة 512GB M.2. شاشة 15.6 بوصة IPS بدقة 4K تدعم اللمس، وكارت NVIDIA بسعة 4GB.",
+      "en": "A Dell Precision mobile workstation with an 8th-gen Core i7, 16GB DDR4 RAM, 512GB M.2 SSD, a 15.6-inch 4K IPS touchscreen and NVIDIA 4GB graphics."
     },
     "points": {
       "ar": [
@@ -636,170 +452,30 @@
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "من سلسلة Precision بتاعة Dell، وهي سلسلة المحطات المتنقلة (Mobile Workstations) عند Dell"
-            },
-            {
-              "i": "cpu",
-              "t": "معالج Core i7 من الجيل الثامن"
-            },
-            {
-              "i": "ram",
-              "t": "RAM 16 جيجا DDR4"
-            },
-            {
-              "i": "disk",
-              "t": "SSD سعة 512 جيجا من نوع M.2"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "تتيح الشاشة عالية الدقة مساحة عمل مناسبة للملفات والصور والتطبيقات التي تستفيد من التفاصيل البصرية. وجود كارت مخصص قد يساعد في بعض أعمال التصميم؛ تحقق من اسم الكارت ومتطلبات البرنامج قبل الاعتماد عليه."
         },
         {
-          "h": "الشاشة",
-          "items": [
-            {
-              "i": "screen",
-              "t": "15.6 بوصة، دقة 4K، تاتش، ولوحة IPS"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء."
         },
         {
-          "h": "الكيبورد",
-          "items": [
-            {
-              "i": "check",
-              "t": "كيبورد عربي/إنجليزي"
-            }
-          ]
-        },
-        {
-          "h": "كارت الشاشة",
-          "items": [
-            {
-              "i": "gpu",
-              "t": "كارت NVIDIA سعة 4 جيجا"
-            }
-          ]
-        },
-        {
-          "h": "ينفع لإيه",
-          "items": [
-            {
-              "i": "doc",
-              "t": "شغل مكتبي ودراسة"
-            },
-            {
-              "i": "globe",
-              "t": "تصفح واجتماعات على الإنترنت"
-            },
-            {
-              "i": "sun",
-              "t": "استخدام يومي"
-            }
-          ]
-        },
-        {
-          "h": "الحالة",
-          "items": [
-            {
-              "i": "check",
-              "t": "استعمال خارج (استيراد) · درجة أولى"
-            },
-            {
-              "i": "wrench",
-              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
-            },
-            {
-              "i": "chat",
-              "t": "السعر على واتساب"
-            }
-          ]
+          "h": "السعر والطلب",
+          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
         }
       ],
       "en": [
         {
-          "h": "The machine",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "From Dell's Precision line, the company's mobile workstation family"
-            },
-            {
-              "i": "cpu",
-              "t": "8th-generation Intel Core i7"
-            },
-            {
-              "i": "ram",
-              "t": "16GB DDR4 RAM"
-            },
-            {
-              "i": "disk",
-              "t": "512GB M.2 SSD"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "The high-resolution display is useful for detailed documents, images and visual work. Dedicated graphics can help with some creative tasks; confirm the exact GPU model and your software requirements first."
         },
         {
-          "h": "The screen",
-          "items": [
-            {
-              "i": "screen",
-              "t": "15.6-inch 4K IPS touch display"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         },
         {
-          "h": "The keyboard",
-          "items": [
-            {
-              "i": "check",
-              "t": "Arabic and English keyboard"
-            }
-          ]
-        },
-        {
-          "h": "Graphics",
-          "items": [
-            {
-              "i": "gpu",
-              "t": "4GB NVIDIA graphics"
-            }
-          ]
-        },
-        {
-          "h": "Good for",
-          "items": [
-            {
-              "i": "doc",
-              "t": "Office work and study"
-            },
-            {
-              "i": "globe",
-              "t": "Browsing and online meetings"
-            },
-            {
-              "i": "sun",
-              "t": "Everyday use"
-            }
-          ]
-        },
-        {
-          "h": "Condition",
-          "items": [
-            {
-              "i": "check",
-              "t": "Used and imported, first grade"
-            },
-            {
-              "i": "wrench",
-              "t": "Tested and checked before it leaves the shop"
-            },
-            {
-              "i": "chat",
-              "t": "Price on WhatsApp"
-            }
-          ]
+          "h": "Price and ordering",
+          "p": "Contact us on WhatsApp for the current price."
         }
       ]
     },
@@ -826,8 +502,8 @@
       },
       {
         "k": {
-          "ar": "الرام",
-          "en": "RAM"
+          "ar": "الذاكرة (RAM)",
+          "en": "Memory (RAM)"
         },
         "v": {
           "ar": "16 جيجا DDR4",
@@ -887,53 +563,63 @@
     ],
     "seo": {
       "ar": {
-        "title": "لابتوب Dell Precision 5530 استعمال خارج 4K تاتش | الصالح للكمبيوتر",
-        "desc": "Dell Precision 5530 استيراد استعمال خارج: Core i7 جيل ثامن، RAM 16 جيجا، SSD 512 جيجا، شاشة 15.6 بوصة 4K تاتش، وكارت NVIDIA 4 جيجا. اسأل عن السعر على واتساب."
+        "title": "Dell Precision 5530 استيراد 4K تاتش | الصالح للكمبيوتر",
+        "desc": "Dell Precision 5530 استعمال خارج: Core i7 جيل ثامن، RAM 16GB، SSD 512GB M.2، شاشة 15.6 بوصة 4K تاتش وNVIDIA 4GB. اسأل عن السعر."
       },
       "en": {
-        "title": "Dell Precision 5530 used 4K touch laptop | Al-Saleh Computer",
-        "desc": "Imported used Dell Precision 5530: 8th-gen Core i7, 16GB DDR4, 512GB SSD, 15.6-inch 4K touch screen and 4GB NVIDIA graphics. Ask the price on WhatsApp."
+        "title": "Dell Precision 5530 used 4K touch | Al-Saleh Computer",
+        "desc": "Used Dell Precision 5530 workstation with 8th-gen Core i7, 16GB RAM, 512GB SSD, 15.6-inch 4K touchscreen and NVIDIA 4GB graphics. Enquire for pricing."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر لابتوب Dell Precision 5530؟",
+          "en": "What is the price of Dell Precision 5530 laptop?"
         },
         "a": {
-          "ar": "السعر بنقوله على واتساب. دوس على زر اطلب على واتساب، والرسالة بتوصلنا على طول.",
-          "en": "We give you the price on WhatsApp. Tap the order button and the message reaches us straight away."
+          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
+          "en": "Contact us on WhatsApp for the current price."
         }
       },
       {
         "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
-          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+          "ar": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء.",
+          "en": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "هل الشاشة تاتش ودقتها 4K؟",
+          "en": "Is the screen a 4K touchscreen?"
         },
         "a": {
-          "ar": "Core i7 من الجيل الثامن، RAM 16 جيجا DDR4، SSD 512 جيجا M.2، شاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA سعة 4 جيجا، وكيبورد عربي/إنجليزي.",
-          "en": "8th-gen Core i7, 16GB DDR4 RAM, a 512GB M.2 SSD, a 15.6-inch 4K touch IPS screen, 4GB NVIDIA graphics and an Arabic/English keyboard."
+          "ar": "نعم، النسخة المعروضة موصوفة بشاشة IPS مقاس 15.6 بوصة بدقة 4K تدعم اللمس.",
+          "en": "Yes, the listed configuration has a 15.6-inch 4K IPS touchscreen."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "ما موديل كارت الشاشة تحديدًا؟",
+          "en": "What is the exact GPU model?"
+        },
+        "a": {
+          "ar": "المعلن NVIDIA بذاكرة 4GB. تواصل معنا للتأكد من اسم الكارت في الوحدة المتوفرة.",
+          "en": "The listing specifies NVIDIA 4GB graphics. Ask us to confirm the exact GPU in the available unit."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا إنك عايز الـ5530، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us you want the 5530, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
@@ -963,6 +649,10 @@
           "img": 2
         }
       ]
+    },
+    "h1": {
+      "ar": "لابتوب Dell Precision 5530",
+      "en": "Dell Precision 5530 laptop"
     }
   },
   {
@@ -1099,8 +789,8 @@
       "en": "Dell Precision 5510 laptop, Core i7 6th Gen HQ, 4K touch, 512GB SSD"
     },
     "short": {
-      "ar": "Dell Precision 5510 استعمال خارج، بمعالج Core i7 من الجيل السادس HQ، وRAM 16 جيجا DDR4، وSSD سعة 512 جيجا M.2، وشاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA سعة 2 جيجا.",
-      "en": "A used imported Dell Precision 5510 with a 6th-gen Core i7 HQ, 16GB DDR4 RAM, a 512GB M.2 SSD, a 15.6-inch 4K touch IPS screen and 2GB NVIDIA graphics."
+      "ar": "Dell Precision 5510 محطة عمل متنقلة بمعالج Core i7 من الجيل السادس HQ، وذاكرة 16GB DDR4، وتخزين SSD بسعة 512GB M.2. شاشة IPS بدقة 4K تدعم اللمس، وكارت NVIDIA بسعة 2GB.",
+      "en": "A Dell mobile workstation with 6th-gen Core i7 HQ, 16GB DDR4 RAM, 512GB M.2 SSD, a 4K IPS touchscreen and NVIDIA 2GB graphics."
     },
     "points": {
       "ar": [
@@ -1167,170 +857,30 @@
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "من سلسلة Precision بتاعة Dell، وهي سلسلة المحطات المتنقلة (Mobile Workstations) عند Dell"
-            },
-            {
-              "i": "cpu",
-              "t": "معالج Core i7 من الجيل السادس HQ"
-            },
-            {
-              "i": "ram",
-              "t": "RAM 16 جيجا DDR4"
-            },
-            {
-              "i": "disk",
-              "t": "SSD سعة 512 جيجا من نوع M.2"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "تجمع هذه النسخة بين ذاكرة مناسبة لتعدد المهام وشاشة كبيرة عالية الدقة. يمكن التفكير فيها للأعمال المكتبية وبعض المهام البصرية الخفيفة بحسب البرنامج، مع مراعاة عمر المعالج وسعة كارت الشاشة."
         },
         {
-          "h": "الشاشة",
-          "items": [
-            {
-              "i": "screen",
-              "t": "15.6 بوصة، دقة 4K، تاتش، ولوحة IPS"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء."
         },
         {
-          "h": "الكيبورد",
-          "items": [
-            {
-              "i": "check",
-              "t": "كيبورد عربي/إنجليزي"
-            }
-          ]
-        },
-        {
-          "h": "كارت الشاشة",
-          "items": [
-            {
-              "i": "gpu",
-              "t": "كارت NVIDIA سعة 2 جيجا"
-            }
-          ]
-        },
-        {
-          "h": "ينفع لإيه",
-          "items": [
-            {
-              "i": "doc",
-              "t": "شغل مكتبي ودراسة"
-            },
-            {
-              "i": "globe",
-              "t": "تصفح واجتماعات على الإنترنت"
-            },
-            {
-              "i": "sun",
-              "t": "استخدام يومي"
-            }
-          ]
-        },
-        {
-          "h": "الحالة",
-          "items": [
-            {
-              "i": "check",
-              "t": "استعمال خارج (استيراد) · درجة أولى"
-            },
-            {
-              "i": "wrench",
-              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
-            },
-            {
-              "i": "chat",
-              "t": "السعر على واتساب"
-            }
-          ]
+          "h": "السعر والطلب",
+          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
         }
       ],
       "en": [
         {
-          "h": "The machine",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "From Dell's Precision line, the company's mobile workstation family"
-            },
-            {
-              "i": "cpu",
-              "t": "6th-generation Intel Core i7 HQ"
-            },
-            {
-              "i": "ram",
-              "t": "16GB DDR4 RAM"
-            },
-            {
-              "i": "disk",
-              "t": "512GB M.2 SSD"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "The configuration combines generous memory for everyday multitasking with a high-resolution display. Consider it for office and lighter visual tasks, depending on the software, CPU generation and GPU memory."
         },
         {
-          "h": "The screen",
-          "items": [
-            {
-              "i": "screen",
-              "t": "15.6-inch 4K IPS touch display"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         },
         {
-          "h": "The keyboard",
-          "items": [
-            {
-              "i": "check",
-              "t": "Arabic and English keyboard"
-            }
-          ]
-        },
-        {
-          "h": "Graphics",
-          "items": [
-            {
-              "i": "gpu",
-              "t": "2GB NVIDIA graphics"
-            }
-          ]
-        },
-        {
-          "h": "Good for",
-          "items": [
-            {
-              "i": "doc",
-              "t": "Office work and study"
-            },
-            {
-              "i": "globe",
-              "t": "Browsing and online meetings"
-            },
-            {
-              "i": "sun",
-              "t": "Everyday use"
-            }
-          ]
-        },
-        {
-          "h": "Condition",
-          "items": [
-            {
-              "i": "check",
-              "t": "Used and imported, first grade"
-            },
-            {
-              "i": "wrench",
-              "t": "Tested and checked before it leaves the shop"
-            },
-            {
-              "i": "chat",
-              "t": "Price on WhatsApp"
-            }
-          ]
+          "h": "Price and ordering",
+          "p": "Contact us on WhatsApp for the current price."
         }
       ]
     },
@@ -1357,8 +907,8 @@
       },
       {
         "k": {
-          "ar": "الرام",
-          "en": "RAM"
+          "ar": "الذاكرة (RAM)",
+          "en": "Memory (RAM)"
         },
         "v": {
           "ar": "16 جيجا DDR4",
@@ -1418,53 +968,63 @@
     ],
     "seo": {
       "ar": {
-        "title": "لابتوب Dell Precision 5510 استعمال خارج 4K تاتش | الصالح للكمبيوتر",
-        "desc": "Dell Precision 5510 استعمال خارج: Core i7 جيل سادس HQ، RAM 16 جيجا، SSD 512 جيجا، شاشة 15.6 بوصة 4K تاتش، وكارت NVIDIA 2 جيجا. اسأل عن السعر على واتساب."
+        "title": "Dell Precision 5510 استيراد 4K تاتش | الصالح للكمبيوتر",
+        "desc": "Dell Precision 5510 وارد الخارج بمعالج Core i7 جيل سادس HQ، RAM 16GB وSSD 512GB M.2، شاشة 4K تاتش 15.6 بوصة وNVIDIA 2GB."
       },
       "en": {
-        "title": "Dell Precision 5510 used 4K touch laptop | Al-Saleh Computer",
-        "desc": "Imported used Dell Precision 5510: 6th-gen Core i7 HQ, 16GB DDR4, 512GB SSD, 15.6-inch 4K touch screen and 2GB NVIDIA graphics. Ask the price on WhatsApp."
+        "title": "Dell Precision 5510 used 4K touch | Al-Saleh Computer",
+        "desc": "Pre-owned Dell Precision 5510 with 6th-gen Core i7 HQ, 16GB DDR4, 512GB M.2 SSD, 15.6-inch 4K touchscreen and NVIDIA 2GB graphics."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر لابتوب Dell Precision 5510؟",
+          "en": "What is the price of Dell Precision 5510 laptop?"
         },
         "a": {
-          "ar": "السعر بنقوله على واتساب. دوس على زر اطلب على واتساب، والرسالة بتوصلنا على طول.",
-          "en": "We give you the price on WhatsApp. Tap the order button and the message reaches us straight away."
+          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
+          "en": "Contact us on WhatsApp for the current price."
         }
       },
       {
         "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
-          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+          "ar": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء.",
+          "en": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "ما دقة الشاشة؟",
+          "en": "What is the display specification?"
         },
         "a": {
-          "ar": "Core i7 من الجيل السادس HQ، RAM 16 جيجا DDR4، SSD 512 جيجا M.2، شاشة 15.6 بوصة 4K تاتش IPS، وكارت NVIDIA سعة 2 جيجا، وكيبورد عربي/إنجليزي.",
-          "en": "6th-gen Core i7 HQ, 16GB DDR4 RAM, a 512GB M.2 SSD, a 15.6-inch 4K touch IPS screen, 2GB NVIDIA graphics and an Arabic/English keyboard."
+          "ar": "شاشة 15.6 بوصة IPS بدقة 4K مع دعم اللمس حسب المواصفات المعروضة.",
+          "en": "A listed 15.6-inch 4K IPS touchscreen."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "هل هو مناسب لبرامج التصميم؟",
+          "en": "Is it suitable for design software?"
+        },
+        "a": {
+          "ar": "يعتمد ذلك على البرنامج وإصداره. الكارت المعلن NVIDIA 2GB، واسألنا عن موديله ومتطلبات عملك قبل القرار.",
+          "en": "That depends on the application and version. The listed GPU has 2GB of NVIDIA graphics memory; confirm the exact model and your requirements."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا إنك عايز الـ5510، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us you want the 5510, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
@@ -1494,6 +1054,10 @@
           "img": 4
         }
       ]
+    },
+    "h1": {
+      "ar": "لابتوب Dell Precision 5510",
+      "en": "Dell Precision 5510 laptop"
     }
   },
   {
@@ -1676,152 +1240,98 @@
       "en": "GAMMA GT-202 wired USB gamepad"
     },
     "short": {
-      "ar": "جيم باد سلكي USB 2.0 بـ12 زرار ومن غير اهتزاز، للكمبيوتر واللابتوب.",
-      "en": "A wired USB 2.0 gamepad with 12 buttons and no vibration, for a PC or laptop."
+      "ar": "دراع ألعاب GAMMA GT-202 سلكي بوصلة USB 2.0، يضم 12 زرًا ووضعَي Analog وDigital، ولا يدعم الاهتزاز.",
+      "en": "A wired USB 2.0 game controller with 12 buttons, analog and digital modes, and no vibration."
     },
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "GAMMA GT-202 سلكي بوصلة USB 2.0"
-            },
-            {
-              "i": "check",
-              "t": "من غير اهتزاز"
-            },
-            {
-              "i": "check",
-              "t": "12 زرار"
-            },
-            {
-              "i": "check",
-              "t": "Digital و Analog mode"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "اختيار بسيط للعب على الكمبيوتر واللابتوب بشكل سلكي. لا يحتاج المستخدم إلى شحن الدراع؛ تحقق من دعم اللعبة لوحدة التحكم قبل الطلب."
         },
         {
-          "h": "بيشتغل على إيه",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "USB، للكمبيوتر واللابتوب (Windows)"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب."
         },
         {
-          "h": "السعر",
-          "items": [
-            {
-              "i": "chat",
-              "t": "235 ج.م، واطلبه على واتساب"
-            }
-          ]
+          "h": "السعر والطلب",
+          "p": "السعر المعلن 235 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب."
         }
       ],
       "en": [
         {
-          "h": "The device",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "GAMMA GT-202, wired, USB 2.0"
-            },
-            {
-              "i": "check",
-              "t": "No vibration"
-            },
-            {
-              "i": "check",
-              "t": "12 buttons"
-            },
-            {
-              "i": "check",
-              "t": "Digital and analog mode"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "A straightforward wired controller for supported PC and laptop games. There is no wireless charging requirement; check game controller support before ordering."
         },
         {
-          "h": "What it works with",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "USB, PC and laptop (Windows)"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Listed as new. Confirm device compatibility and included accessories before ordering."
         },
         {
-          "h": "Price",
-          "items": [
-            {
-              "i": "chat",
-              "t": "EGP 235, order it on WhatsApp"
-            }
-          ]
+          "h": "Price and ordering",
+          "p": "The published price is EGP 235. Select your product and order on WhatsApp."
         }
       ]
     },
     "seo": {
       "ar": {
-        "title": "جيم باد GAMMA GT-202 سلكي USB | الصالح للكمبيوتر",
-        "desc": "جيم باد GAMMA GT-202 سلكي USB 2.0 بـ12 زرار وPlug and play، Digital و Analog، ومن غير اهتزاز. السعر 235 ج.م، اطلبه على واتساب."
+        "title": "دراع GAMMA GT-202 USB للكمبيوتر | الصالح للكمبيوتر",
+        "desc": "دراع ألعاب GAMMA GT-202 سلكي USB 2.0 للكمبيوتر واللابتوب، 12 زرًا ووضع Analog وDigital، بدون اهتزاز. السعر 235 جنيهًا."
       },
       "en": {
-        "title": "GAMMA GT-202 wired USB gamepad | Al-Saleh Computer",
-        "desc": "GAMMA GT-202 wired USB 2.0 gamepad: 12 buttons, plug and play, Digital and Analog modes, no vibration. EGP 235, order it on WhatsApp."
+        "title": "GAMMA GT-202 USB gamepad | Al-Saleh Computer",
+        "desc": "GAMMA GT-202 wired USB 2.0 PC gamepad with 12 buttons and analog/digital modes, without vibration. EGP 235."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر دراع ألعاب GAMMA GT-202؟",
+          "en": "What is the price of GAMMA GT-202 gamepad?"
         },
         "a": {
-          "ar": "235 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
-          "en": "EGP 235. Tap order on WhatsApp and the message reaches us with the device name."
+          "ar": "السعر المعلن 235 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب.",
+          "en": "The published price is EGP 235. Select your product and order on WhatsApp."
         }
       },
       {
         "q": {
-          "ar": "بيشتغل على البلايستيشن؟",
-          "en": "Does it work on a PlayStation?"
-        },
-        "a": {
-          "ar": "لأ، ده USB للكمبيوتر واللابتوب.",
-          "en": "No. This one is USB, for a PC or laptop."
-        }
-      },
-      {
-        "q": {
-          "ar": "فيه اهتزاز؟",
-          "en": "Does it vibrate?"
-        },
-        "a": {
-          "ar": "لأ، ده من غير اهتزاز.",
-          "en": "No, it does not vibrate."
-        }
-      },
-      {
-        "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "جديد.",
-          "en": "New."
+          "ar": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب.",
+          "en": "Listed as new. Confirm device compatibility and included accessories before ordering."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "هل الدراع به اهتزاز؟",
+          "en": "Does it have vibration?"
         },
         "a": {
-          "ar": "Model: GAMMA GT-202، الوصلة: USB 2.0، الزراير: 12، Mode: Digital و Analog",
-          "en": "Model: GAMMA GT-202, Connection: USB 2.0, Buttons: 12, Mode: Digital and analog"
+          "ar": "لا، هذا الموديل بدون اهتزاز.",
+          "en": "No, the GT-202 is listed without vibration."
+        }
+      },
+      {
+        "q": {
+          "ar": "هل يعمل على PlayStation؟",
+          "en": "Does it work with PlayStation?"
+        },
+        "a": {
+          "ar": "الموديل معروض للاستخدام على الكمبيوتر واللابتوب عبر USB. لا نؤكد توافق PlayStation.",
+          "en": "It is advertised for PC and laptops over USB. PlayStation compatibility is not confirmed."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       },
       {
@@ -1837,7 +1347,11 @@
     ],
     "group": "wired",
     "condition": "new",
-    "subcat": "gamepads"
+    "subcat": "gamepads",
+    "h1": {
+      "ar": "دراع ألعاب GAMMA GT-202",
+      "en": "GAMMA GT-202 gamepad"
+    }
   },
   {
     "id": "cougar-2082",
@@ -2064,152 +1578,98 @@
       "en": "Double Controller Gamepad 2082 by COUGAR EGY, black"
     },
     "short": {
-      "ar": "باقة فيها كنترولرين USB، Dual analog sticks وABXY واهتزاز، للكمبيوتر واللابتوب.",
-      "en": "A pack with two USB controllers, dual analog sticks, ABXY buttons and vibration, for a PC or laptop."
+      "ar": "طقم دراعين ألعاب COUGAR EGY 2082 باللون الأسود، بوصلة USB سلكية، وعصايات Analog وأزرار حركة وأزرار كتف، مع دعم الاهتزاز.",
+      "en": "A pair of black COUGAR EGY 2082 wired USB controllers with analog sticks, action and shoulder buttons, plus vibration."
     },
     "long": {
       "ar": [
         {
-          "h": "الباقة",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "كنترولرين في باقة واحدة"
-            },
-            {
-              "i": "check",
-              "t": "Dual analog sticks"
-            },
-            {
-              "i": "check",
-              "t": "ABXY وزراير كتف"
-            },
-            {
-              "i": "check",
-              "t": "اهتزاز"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "يوفر الطقم دراعين في باقة واحدة للعب المشترك على الكمبيوتر مع الألعاب التي تدعم لاعبين ووحدات تحكم. الأسود هنا منتج مستقل عن طقم الأزرق أو الأبيض ذي السعر المختلف."
         },
         {
-          "h": "بيشتغل على إيه",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "USB، للكمبيوتر واللابتوب (Windows)"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب."
         },
         {
-          "h": "السعر",
-          "items": [
-            {
-              "i": "chat",
-              "t": "285 ج.م، واطلبه على واتساب"
-            }
-          ]
+          "h": "السعر والطلب",
+          "p": "السعر المعلن 285 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب."
         }
       ],
       "en": [
         {
-          "h": "In the pack",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "Two controllers in one pack"
-            },
-            {
-              "i": "check",
-              "t": "Dual analog sticks"
-            },
-            {
-              "i": "check",
-              "t": "ABXY buttons and shoulder triggers"
-            },
-            {
-              "i": "check",
-              "t": "Vibration"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "The set includes two controllers in one package for compatible local multiplayer PC games. This black set is a separate listing from the higher-priced blue/white set."
         },
         {
-          "h": "What it works with",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "USB, PC and laptop (Windows)"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Listed as new. Confirm device compatibility and included accessories before ordering."
         },
         {
-          "h": "Price",
-          "items": [
-            {
-              "i": "chat",
-              "t": "EGP 285, order it on WhatsApp"
-            }
-          ]
+          "h": "Price and ordering",
+          "p": "The published price is EGP 285. Select your product and order on WhatsApp."
         }
       ]
     },
     "seo": {
       "ar": {
-        "title": "جيم باد COUGAR 2082 أسود | الصالح للكمبيوتر",
-        "desc": "جيم باد Double Controller 2082 من COUGAR EGY أسود: كنترولرين USB في الباقة، Dual analog وABXY واهتزاز، للكمبيوتر واللابتوب. السعر 285 ج.م، اطلبه على واتساب."
+        "title": "دراعين COUGAR 2082 أسود USB | الصالح للكمبيوتر",
+        "desc": "طقم دراعين COUGAR EGY 2082 أسود للكمبيوتر، USB، عصايات Analog وأزرار كتف واهتزاز. السعر 285 جنيهًا للطقم."
       },
       "en": {
-        "title": "COUGAR 2082 double controller gamepad | Al-Saleh Computer",
-        "desc": "COUGAR EGY Double Controller 2082 in black: two USB controllers in the pack, dual analog sticks, ABXY buttons and vibration. EGP 285, order on WhatsApp."
+        "title": "COUGAR 2082 black double USB gamepad | Al-Saleh Computer",
+        "desc": "COUGAR EGY 2082 black double wired USB controller set with analog sticks, action buttons and vibration for PC. EGP 285 per set."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر دراعان COUGAR EGY 2082 أسود؟",
+          "en": "What is the price of COUGAR EGY 2082 black double gamepad?"
         },
         "a": {
-          "ar": "285 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
-          "en": "EGP 285. Tap order on WhatsApp and the message reaches us with the device name."
+          "ar": "السعر المعلن 285 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب.",
+          "en": "The published price is EGP 285. Select your product and order on WhatsApp."
         }
       },
       {
         "q": {
-          "ar": "ينفع نتقاسمها؟",
-          "en": "Can two people play at once?"
-        },
-        "a": {
-          "ar": "أيوه، الباقة فيها كنترولرين.",
-          "en": "Yes, the pack has two controllers."
-        }
-      },
-      {
-        "q": {
-          "ar": "بيشتغل على الكونسول؟",
-          "en": "Does it work on a console?"
-        },
-        "a": {
-          "ar": "لأ، USB للكمبيوتر واللابتوب.",
-          "en": "No, it is USB for a PC or laptop."
-        }
-      },
-      {
-        "q": {
-          "ar": "فيه ألوان تانية؟",
-          "en": "Are there other colours?"
-        },
-        "a": {
-          "ar": "الصفحة دي للأسود بـ285 ج.م. الأبيض بقى في صفحة USB Double Gamepad بـ450 ج.م.",
-          "en": "This page is the black one at EGP 285. White is on the USB Double Gamepad page at EGP 450."
-        }
-      },
-      {
-        "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "جديد.",
-          "en": "New."
+          "ar": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب.",
+          "en": "Listed as new. Confirm device compatibility and included accessories before ordering."
+        }
+      },
+      {
+        "q": {
+          "ar": "هل السعر لدراع واحد؟",
+          "en": "Is the price for one controller?"
+        },
+        "a": {
+          "ar": "السعر 285 جنيهًا للطقم الأسود المكوّن من دراعين.",
+          "en": "EGP 285 is the published price for the black two-controller set."
+        }
+      },
+      {
+        "q": {
+          "ar": "هل اللون الأبيض بنفس السعر؟",
+          "en": "Is the white version the same price?"
+        },
+        "a": {
+          "ar": "لا؛ الأبيض مع المنتج الأزرق/الأبيض بسعر 450 جنيهًا في صفحة USB Double Gamepad مستقلة.",
+          "en": "No. The white option is sold with the EGP 450 blue/white USB Double Gamepad listing."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       },
       {
@@ -2239,7 +1699,11 @@
     },
     "group": "wired",
     "condition": "new",
-    "subcat": "gamepads"
+    "subcat": "gamepads",
+    "h1": {
+      "ar": "دراعان COUGAR EGY 2082 أسود",
+      "en": "COUGAR EGY 2082 black double gamepad"
+    }
   },
   {
     "id": "point-p202",
@@ -2419,140 +1883,108 @@
       "en": "Analog Controller 2 P-202 wired controller"
     },
     "short": {
-      "ar": "كنترولر سلكي بـ Analog mode و4 زراير كتف وD-pad.",
-      "en": "A wired controller with analog mode, four shoulder buttons and a D-pad."
+      "ar": "POINT P-202 هو دراع تحكم سلكي من نوع Analog Controller 2 مزود بأزرار SELECT وANALOG وSTART، وأربعة أزرار كتف ولوحة اتجاهات.",
+      "en": "Point P-202 is a wired Analog Controller 2 with SELECT, ANALOG and START buttons, four shoulder buttons and a directional pad."
     },
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "كنترولر سلكي Analog Controller 2"
-            },
-            {
-              "i": "gamepad",
-              "t": "بيتوصل ببورت الكنترولر في الجهاز"
-            },
-            {
-              "i": "gamepad",
-              "t": "Analog mode"
-            },
-            {
-              "i": "gamepad",
-              "t": "4 زراير كتف، D-pad وزراير الأكشن"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "يستخدم منفذ التحكم المخصص للجهاز. قبل الشراء، أرسل لنا موديل جهاز الألعاب أو صورة المنفذ للتأكد من التوافق؛ لا نفترض أنه USB أو متوافق مع كل الأجهزة."
         },
         {
-          "h": "السعر",
-          "items": [
-            {
-              "i": "chat",
-              "t": "تواصل معنا على واتساب للسعر"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب."
+        },
+        {
+          "h": "السعر والطلب",
+          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
         }
       ],
       "en": [
         {
-          "h": "The device",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "Wired Analog Controller 2"
-            },
-            {
-              "i": "gamepad",
-              "t": "Connects to the console controller port"
-            },
-            {
-              "i": "gamepad",
-              "t": "Analog mode"
-            },
-            {
-              "i": "gamepad",
-              "t": "Four shoulder buttons, D-pad and action buttons"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "It connects to a dedicated controller port. Before ordering, tell us your device model or show us the connector so compatibility can be confirmed; do not assume universal USB support."
         },
         {
-          "h": "Price",
-          "items": [
-            {
-              "i": "chat",
-              "t": "Message us on WhatsApp for the price"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Listed as new. Confirm device compatibility and included accessories before ordering."
+        },
+        {
+          "h": "Price and ordering",
+          "p": "Contact us on WhatsApp for the current price."
         }
       ]
     },
     "seo": {
       "ar": {
-        "title": "كنترولر Analog Controller 2 P-202 سلكي | الصالح للكمبيوتر",
-        "desc": "كنترولر Point Analog Controller 2 موديل P-202 سلكي، بـ Analog mode و4 زراير كتف وD-pad. اسأل عن السعر على واتساب."
+        "title": "دراع POINT P-202 سلكي Analog | الصالح للكمبيوتر",
+        "desc": "دراع POINT P-202 Analog Controller 2 سلكي، مزود بوضع Analog وأزرار كتف وD-pad. تحقق من نوع منفذ جهازك واسأل عن السعر."
       },
       "en": {
-        "title": "Analog Controller 2 P-202 wired controller | Al-Saleh Computer",
-        "desc": "Point Analog Controller 2, model P-202, wired, with analog mode, four shoulder buttons and a D-pad. Ask the price on WhatsApp."
+        "title": "Point P-202 wired analog controller | Al-Saleh Computer",
+        "desc": "Point P-202 Analog Controller 2, wired, with analog mode, D-pad and four shoulder buttons. Confirm connector compatibility and current pricing."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر دراع POINT P-202 Analog Controller 2؟",
+          "en": "What is the price of Point P-202 Analog Controller 2?"
         },
         "a": {
-          "ar": "كلمنا على واتساب وهنقولك السعر. الرسالة بتوصلنا ومعاها اسم الجهاز.",
-          "en": "Message us on WhatsApp and we will tell you the price. The message reaches us with the device name."
+          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
+          "en": "Contact us on WhatsApp for the current price."
         }
       },
       {
         "q": {
-          "ar": "سلكي ولا وايرلس؟",
-          "en": "Wired or wireless?"
-        },
-        "a": {
-          "ar": "سلكي.",
-          "en": "Wired."
-        }
-      },
-      {
-        "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "جديد.",
-          "en": "New."
+          "ar": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب.",
+          "en": "Listed as new. Confirm device compatibility and included accessories before ordering."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "هل الدراع سلكي؟",
+          "en": "Is it wired?"
         },
         "a": {
-          "ar": "Model: P-202، الاسم: Analog Controller 2، الوصلة: سلكي، ببورت الكنترولر، Mode: Analog (SELECT / ANALOG / START)",
-          "en": "Model: P-202, Name: Analog Controller 2, Connection: Wired, to the controller port, Mode: Analog (SELECT / ANALOG / START)"
+          "ar": "نعم، ويتصل بمنفذ الكنترولر الخاص بالجهاز.",
+          "en": "Yes, it uses the device’s controller port."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "هل يعمل على جهازي؟",
+          "en": "Will it work with my device?"
+        },
+        "a": {
+          "ar": "أرسل موديل جهازك أو نوع المنفذ للتأكد من التوافق قبل الطلب.",
+          "en": "Tell us your device model or connector type so we can confirm compatibility."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
     "group": "playstation",
     "condition": "new",
-    "subcat": "gamepads"
+    "subcat": "gamepads",
+    "h1": {
+      "ar": "دراع POINT P-202 Analog Controller 2",
+      "en": "Point P-202 Analog Controller 2"
+    }
   },
   {
     "id": "usb-double-gamepad",
@@ -2831,178 +2263,116 @@
       "en": "USB Double Gamepad, blue or white"
     },
     "short": {
-      "ar": "دراعين USB في علبة واحدة، أزرق أو أبيض، بـ4 axis و12 زرار وTurbo واهتزاز، للكمبيوتر واللابتوب.",
-      "en": "Two USB controllers in one box, blue or white, with 4 axis, 12 buttons, turbo and vibration, for PC and laptop."
+      "ar": "طقم دراعين ألعاب للكمبيوتر واللابتوب بوصلة USB سلكية. اختر الأزرق Point PT-600D أو الأبيض COUGAR 2082؛ سعر كل طقم 450 جنيهًا.",
+      "en": "A wired two-controller set for compatible PCs and laptops. Choose blue Point PT-600D or white COUGAR 2082; each set costs EGP 450."
     },
     "long": {
       "ar": [
         {
-          "h": "أزرق أو أبيض",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "Point PT-600D بوصلة USB"
-            },
-            {
-              "i": "check",
-              "t": "4 axis و12 زرار"
-            },
-            {
-              "i": "check",
-              "t": "Analog و Digital بمؤشر LED"
-            },
-            {
-              "i": "check",
-              "t": "Turbo"
-            },
-            {
-              "i": "check",
-              "t": "D-pad بثمانية اتجاهات"
-            },
-            {
-              "i": "check",
-              "t": "2 موتور اهتزاز"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "يتيح الطقم اللعب المشترك في الألعاب التي تدعم لاعبين ووحدات تحكم. نسخة Point الزرقاء معروضة بأوضاع Analog وDigital وخصائص Turbo والاهتزاز."
         },
         {
-          "h": "بيشتغل على إيه",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "USB، للكمبيوتر واللابتوب (Windows)"
-            }
-          ]
+          "h": "اختيارات المنتج والتوافق",
+          "p": "أزرق: Point PT-600D. أبيض: COUGAR 2082. السعر ثابت للطقمين؛ راجع مواصفات الموديل المحدد."
         },
         {
-          "h": "السعر",
-          "items": [
-            {
-              "i": "chat",
-              "t": "450 ج.م، واطلبه على واتساب"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب."
+        },
+        {
+          "h": "السعر والطلب",
+          "p": "السعر المعلن 450 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب."
         }
       ],
       "en": [
         {
-          "h": "Blue or white",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "Point PT-600D with a USB connection"
-            },
-            {
-              "i": "check",
-              "t": "4 axis and 12 buttons"
-            },
-            {
-              "i": "check",
-              "t": "Analog and digital with an LED indicator"
-            },
-            {
-              "i": "check",
-              "t": "Turbo"
-            },
-            {
-              "i": "check",
-              "t": "Eight-way D-pad"
-            },
-            {
-              "i": "check",
-              "t": "Two vibration motors"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "Each set is intended for supported local multiplayer games. The blue Point configuration is advertised with analog/digital modes, turbo and vibration."
         },
         {
-          "h": "Works on",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "USB, PC and laptop (Windows)"
-            }
-          ]
+          "h": "Configurations and compatibility",
+          "p": "Blue: Point PT-600D. White: COUGAR 2082. Both sets have the same price; check model-specific specifications."
         },
         {
-          "h": "Price",
-          "items": [
-            {
-              "i": "chat",
-              "t": "EGP 450, order it on WhatsApp"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Listed as new. Confirm device compatibility and included accessories before ordering."
+        },
+        {
+          "h": "Price and ordering",
+          "p": "The published price is EGP 450. Select your product and order on WhatsApp."
         }
       ]
     },
     "seo": {
       "ar": {
-        "title": "USB Double Gamepad أزرق أو أبيض | الصالح للكمبيوتر",
-        "desc": "USB Double Gamepad: دراعين USB في علبة واحدة، أزرق أو أبيض، 4 axis و12 زرار وTurbo واهتزاز، للكمبيوتر واللابتوب. السعر 450 ج.م، اطلبه على واتساب."
+        "title": "دراعين USB للكمبيوتر أزرق أو أبيض | الصالح للكمبيوتر",
+        "desc": "طقم دراعين ألعاب USB بسعر 450 جنيهًا، اختر أزرق Point PT-600D أو أبيض COUGAR 2082. للكمبيوتر واللابتوب، مع توضيح مواصفات كل اختيار."
       },
       "en": {
-        "title": "USB Double Gamepad in blue or white | Al-Saleh Computer",
-        "desc": "USB Double Gamepad: two USB controllers in one box, blue or white, 4 axis, 12 buttons, turbo and vibration, for PC and laptop. EGP 450, order on WhatsApp."
+        "title": "USB Double Gamepad blue or white | Al-Saleh Computer",
+        "desc": "Two wired USB controllers per set, EGP 450. Choose blue Point PT-600D or white COUGAR 2082; check the selected configuration for PC compatibility."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر طقم USB Double Gamepad (أزرق أو أبيض)؟",
+          "en": "What is the price of USB Double Gamepad (Blue or White)?"
         },
         "a": {
-          "ar": "450 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
-          "en": "EGP 450. Tap order on WhatsApp and the message reaches us with the device name."
+          "ar": "السعر المعلن 450 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب.",
+          "en": "The published price is EGP 450. Select your product and order on WhatsApp."
         }
       },
       {
         "q": {
-          "ar": "فيه ألوان تانية؟",
-          "en": "Are there other colours?"
-        },
-        "a": {
-          "ar": "أيوه، أزرق أو أبيض، الاتنين بنفس السعر 450 ج.م. الأسود 2082 بـ285 ج.م وله صفحة لوحده.",
-          "en": "Yes, blue or white, both at EGP 450. The black 2082 is EGP 285 on its own page."
-        }
-      },
-      {
-        "q": {
-          "ar": "بيشتغل على الكونسول؟",
-          "en": "Does it work on a console?"
-        },
-        "a": {
-          "ar": "لأ، USB للكمبيوتر واللابتوب.",
-          "en": "No, USB for PC and laptop."
-        }
-      },
-      {
-        "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "جديد.",
-          "en": "New."
+          "ar": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب.",
+          "en": "Listed as new. Confirm device compatibility and included accessories before ordering."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "ما الاختيارات المتاحة؟",
+          "en": "What options are available?"
         },
         "a": {
-          "ar": "Model: Point PT-600D · COUGAR 2082، الوصلة: USB سلكي، العصايات: Dual analog، الزراير: 4 axis و12 زرار وD-pad، الألوان: أزرق أو أبيض",
-          "en": "Model: Point PT-600D · COUGAR 2082, connection: USB wired, sticks: dual analog, buttons: 4 axis, 12 buttons and a D-pad, colours: blue or white"
+          "ar": "أزرق Point PT-600D أو أبيض COUGAR 2082، بسعر 450 جنيهًا لكل طقم من دراعين.",
+          "en": "Blue Point PT-600D or white COUGAR 2082, at EGP 450 per two-controller set."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "ما الفرق عن الأسود 2082؟",
+          "en": "How does the black 2082 differ?"
+        },
+        "a": {
+          "ar": "الطقم الأسود منتج مستقل بسعر 285 جنيهًا. اختر المنتج المناسب بناءً على الصور والمواصفات الفعلية.",
+          "en": "The black set is a separate EGP 285 listing. Compare the actual photos and specifications."
+        }
+      },
+      {
+        "q": {
+          "ar": "هل يعمل على أجهزة الألعاب؟",
+          "en": "Will it work with a console?"
+        },
+        "a": {
+          "ar": "المعروض للاستخدام على الكمبيوتر واللابتوب عبر USB. اسألنا عن جهازك قبل الطلب إذا كان من نوع آخر.",
+          "en": "The listing is for PC and laptop USB use. Ask us before ordering for another device."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
@@ -3014,8 +2384,8 @@
       "en": "Colour"
     },
     "h1": {
-      "ar": "USB Double Gamepad",
-      "en": "USB Double Gamepad"
+      "ar": "طقم USB Double Gamepad (أزرق أو أبيض)",
+      "en": "USB Double Gamepad (Blue or White)"
     },
     "breadcrumb": {
       "ar": "USB Double Gamepad",
@@ -3164,132 +2534,108 @@
       "en": "COUGAR DoubleShock III wired PS3 controller"
     },
     "short": {
-      "ar": "كنترولر سلكي متوافق مع PS3 بتصميم كاموفلاج.",
-      "en": "A wired PS3 compatible controller in camouflage."
+      "ar": "دراع COUGAR DoubleShock III سلكي بتصميم كاموفلاج، مع توافق PlayStation 3 بحسب بيانات المنتج.",
+      "en": "A wired COUGAR DoubleShock III controller with a camouflage design, listed as compatible with PlayStation 3."
     },
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "كنترولر DoubleShock III سلكي"
-            },
-            {
-              "i": "gamepad",
-              "t": "متوافق مع PS3"
-            },
-            {
-              "i": "gamepad",
-              "t": "تصميم كاموفلاج"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "اختيار مخصص لمن يبحث عن وحدة تحكم سلكية لجهاز PS3. إذا كان جهازك أو استخدامك مختلفًا، تأكد من التوافق قبل الطلب."
         },
         {
-          "h": "السعر",
-          "items": [
-            {
-              "i": "chat",
-              "t": "تواصل معنا على واتساب للسعر"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب."
+        },
+        {
+          "h": "السعر والطلب",
+          "p": "السعر المعلن 475 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب."
         }
       ],
       "en": [
         {
-          "h": "The device",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "Wired DoubleShock III controller"
-            },
-            {
-              "i": "gamepad",
-              "t": "PS3 compatible"
-            },
-            {
-              "i": "gamepad",
-              "t": "Camouflage design"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "An option for customers looking for a wired PS3 controller. Ask about compatibility before purchasing for any other system."
         },
         {
-          "h": "Price",
-          "items": [
-            {
-              "i": "chat",
-              "t": "Message us on WhatsApp for the price"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Listed as new. Confirm device compatibility and included accessories before ordering."
+        },
+        {
+          "h": "Price and ordering",
+          "p": "The published price is EGP 475. Select your product and order on WhatsApp."
         }
       ]
     },
     "seo": {
       "ar": {
-        "title": "كنترولر COUGAR DoubleShock III سلكي PS3 | الصالح للكمبيوتر",
-        "desc": "كنترولر COUGAR DoubleShock III سلكي متوافق مع PS3 بتصميم كاموفلاج. السعر 475 ج.م، اطلبه على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز."
+        "title": "دراع COUGAR DoubleShock III PS3 | الصالح للكمبيوتر",
+        "desc": "دراع COUGAR DoubleShock III سلكي بتصميم كاموفلاج، متوافق مع PlayStation 3 حسب بيانات المنتج. السعر 475 جنيهًا، اطلبه عبر واتساب."
       },
       "en": {
-        "title": "COUGAR DoubleShock III wired PS3 controller | Al-Saleh Computer",
-        "desc": "COUGAR DoubleShock III wired controller, PS3 compatible, camouflage design. EGP 475, order it on WhatsApp."
+        "title": "COUGAR DoubleShock III PS3 controller | Al-Saleh Computer",
+        "desc": "COUGAR DoubleShock III wired camouflage controller, listed as compatible with PlayStation 3. EGP 475; contact us to order."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر دراع COUGAR DoubleShock III للـPS3؟",
+          "en": "What is the price of COUGAR DoubleShock III PS3 controller?"
         },
         "a": {
-          "ar": "475 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
-          "en": "EGP 475. Tap order on WhatsApp and the message reaches us with the device name."
+          "ar": "السعر المعلن 475 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب.",
+          "en": "The published price is EGP 475. Select your product and order on WhatsApp."
         }
       },
       {
         "q": {
-          "ar": "بيشتغل على PS3؟",
-          "en": "Does it work on PS3?"
-        },
-        "a": {
-          "ar": "أيوه، متوافق مع PS3 زي المكتوب على العلبة.",
-          "en": "Yes, it is PS3 compatible as printed on the pack."
-        }
-      },
-      {
-        "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "جديد.",
-          "en": "New."
+          "ar": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب.",
+          "en": "Listed as new. Confirm device compatibility and included accessories before ordering."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "هل يعمل على PS3؟",
+          "en": "Does it support PS3?"
         },
         "a": {
-          "ar": "Model: DoubleShock III، الماركة: COUGAR، الوصلة: سلكي، بيشتغل على: PS3",
-          "en": "Model: DoubleShock III, Brand: COUGAR, Connection: Wired, Works with: PS3"
+          "ar": "نعم، التوافق مع PlayStation 3 مذكور في بيانات المنتج.",
+          "en": "Yes, PlayStation 3 compatibility is listed."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "هل يعمل على أجهزة أخرى؟",
+          "en": "Does it support other devices?"
+        },
+        "a": {
+          "ar": "التوافق مع الأنظمة الأخرى غير مؤكد؛ أرسل موديل الجهاز للاستفسار.",
+          "en": "Other systems are not confirmed. Tell us your device model before ordering."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
     "group": "playstation",
     "condition": "new",
-    "subcat": "gamepads"
+    "subcat": "gamepads",
+    "h1": {
+      "ar": "دراع COUGAR DoubleShock III للـPS3",
+      "en": "COUGAR DoubleShock III PS3 controller"
+    }
   },
   {
     "id": "zero-7in1",
@@ -3549,62 +2895,108 @@
       "en": "Zero 2.4G wireless controller 7-in-1"
     },
     "short": {
-      "ar": "دراع وايرلس 7 في 1، Digital و Analog و2 موتور اهتزاز.",
-      "en": "A 7-in-1 wireless controller with digital and analog modes and two vibration motors."
+      "ar": "دراع ألعاب Zero Wireless 7-in-1 بتقنية اتصال لاسلكي 2.4GHz، مع وضعَي Analog وDigital ومحركَي اهتزاز. اختر الأزرق أو الأحمر أو الأبيض.",
+      "en": "A Zero 7-in-1 wireless controller using 2.4GHz connectivity, with analog/digital modes and dual vibration motors. Choose blue, red or white."
     },
     "long": {
-      "ar": [],
-      "en": []
+      "ar": [
+        {
+          "h": "مميزات المنتج واستخدامه",
+          "p": "يعمل ببطاريتين AA غير مرفقتين حسب المواصفات الحالية. تختلف طريقة التوصيل والتوافق حسب الجهاز والملحقات؛ أرسل موديل جهازك قبل الشراء للتأكد من الدعم."
+        },
+        {
+          "h": "الحالة والملحقات",
+          "p": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب."
+        },
+        {
+          "h": "السعر والطلب",
+          "p": "السعر المعلن 650 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب."
+        }
+      ],
+      "en": [
+        {
+          "h": "Features and practical use",
+          "p": "The listing specifies two AA batteries, not included. Connection and compatibility may depend on the target system and accessories; confirm your device before ordering."
+        },
+        {
+          "h": "Condition and included accessories",
+          "p": "Listed as new. Confirm device compatibility and included accessories before ordering."
+        },
+        {
+          "h": "Price and ordering",
+          "p": "The published price is EGP 650. Select your product and order on WhatsApp."
+        }
+      ]
     },
     "seo": {
       "ar": {
-        "title": "دراع Zero وايرلس 7 في 1 | الصالح للكمبيوتر",
-        "desc": "دراع Zero وايرلس 2.4GHz 7 في 1، Digital و Analog و2 موتور اهتزاز، بيشتغل على PC وPS3 وأندرويد، بأحمر أو أبيض أو أزرق. السعر 650 ج.م، اطلبه على واتساب."
+        "title": "دراع Zero 7-in-1 وايرلس 2.4GHz | الصالح للكمبيوتر",
+        "desc": "دراع Zero Wireless 7-in-1 بتوصيل لاسلكي 2.4GHz، وضع Analog وDigital واهتزاز مزدوج، بثلاثة ألوان. السعر 650 جنيهًا."
       },
       "en": {
-        "title": "Zero 2.4G wireless controller 7-in-1 | Al-Saleh Computer",
-        "desc": "Zero 2.4GHz wireless 7-in-1 controller, digital and analog, two vibration motors, for PC, PS3 and Android, in red, white or blue. EGP 650, order on WhatsApp."
+        "title": "Zero 7-in-1 wireless gamepad | Al-Saleh Computer",
+        "desc": "Zero 7-in-1 wireless 2.4GHz gamepad with analog/digital modes, dual vibration and blue, red or white options. EGP 650."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر دراع Zero Wireless 7-in-1؟",
+          "en": "What is the price of Zero Wireless 7-in-1 gamepad?"
         },
         "a": {
-          "ar": "650 ج.م، واللون اللي تختاره بنفس السعر. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اللون اللي عايزه.",
-          "en": "EGP 650, and the colour you pick is the same price. Tap order on WhatsApp and the message reaches us with your colour."
+          "ar": "السعر المعلن 650 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب.",
+          "en": "The published price is EGP 650. Select your product and order on WhatsApp."
         }
       },
       {
         "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "جديد.",
-          "en": "New."
+          "ar": "جديد بحسب وصف المنتج. تأكد معنا من التوافق والملحقات قبل الطلب.",
+          "en": "Listed as new. Confirm device compatibility and included accessories before ordering."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "هل البطاريات مرفقة؟",
+          "en": "Are batteries included?"
         },
         "a": {
-          "ar": "Model: Zero 2.4G Wireless 7 في 1، الوصلة: 2.4GHz وايرلس، Mode: Digital و Analog، الاهتزاز: 2 موتور اهتزاز",
-          "en": "Model: Zero 2.4G Wireless 7-in-1, Connection: 2.4GHz wireless, Mode: Digital and analog, Vibration: Two vibration motors"
+          "ar": "لا، الدراع يحتاج بطاريتين AA غير مرفقتين حسب وصف المنتج.",
+          "en": "No. The listing specifies two AA batteries, not included."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "ما الألوان والسعر؟",
+          "en": "What colours and price are available?"
+        },
+        "a": {
+          "ar": "أزرق أو أحمر أو أبيض بسعر معلن 650 جنيهًا لأي لون.",
+          "en": "Blue, red or white at the same published price of EGP 650."
+        }
+      },
+      {
+        "q": {
+          "ar": "هل يعمل على الكمبيوتر وPS3 وAndroid؟",
+          "en": "Does it work with PC, PS3 and Android?"
+        },
+        "a": {
+          "ar": "هذه الأنظمة مذكورة ضمن التوافق المعلن، لكن تحقق معنا من موديل جهازك وطريقة التوصيل قبل الطلب.",
+          "en": "These systems are listed among compatible devices. Confirm your exact model and connection method before buying."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
@@ -3619,7 +3011,11 @@
       "en": "2.4GHz wireless · digital and analog · two vibration motors"
     },
     "subcat": "gamepads",
-    "variantKind": "color"
+    "variantKind": "color",
+    "h1": {
+      "ar": "دراع Zero Wireless 7-in-1",
+      "en": "Zero Wireless 7-in-1 gamepad"
+    }
   },
   {
     "id": "elitebook-850-g5",
@@ -3728,8 +3124,8 @@
       "en": "HP EliteBook 850 G5 laptop, Core i5 8th Gen, 8GB, 256GB SSD, Windows 11"
     },
     "short": {
-      "ar": "لابتوب HP EliteBook 850 G5 بتصميم احترافي وجودة تصنيع مميزة، مناسب للعمل والدراسة والمهام اليومية",
-      "en": "The HP EliteBook 850 G5 has a professional design and solid build quality, and suits work, study and everyday tasks."
+      "ar": "HP EliteBook 850 G5 لابتوب من فئة الأعمال بمعالج Intel Core i5 من الجيل الثامن، وذاكرة 8GB، وتخزين SSD بسعة 256GB، وشاشة 15.6 بوصة.",
+      "en": "An HP business laptop with an 8th-gen Intel Core i5, 8GB RAM, 256GB SSD and a 15.6-inch display."
     },
     "points": {
       "ar": [
@@ -3812,90 +3208,30 @@
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "معالج Intel Core i5 من الجيل الثامن"
-            },
-            {
-              "i": "ram",
-              "t": "RAM 8 جيجا"
-            },
-            {
-              "i": "disk",
-              "t": "SSD سعة 256 جيجا"
-            },
-            {
-              "i": "gpu",
-              "t": "Intel UHD Graphics 620"
-            },
-            {
-              "i": "screen",
-              "t": "شاشة 15.6 بوصة"
-            },
-            {
-              "i": "check",
-              "t": "ويندوز 11"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "يصلح كخيار للدراسة والتطبيقات المكتبية وتصفح الإنترنت. يوفر SSD استجابة أفضل من التخزين الميكانيكي عادةً، بينما تعتمد سلاسة تشغيل عدة برامج على حجم الذاكرة ومتطلبات استخدامها. الرسوميات مدمجة Intel UHD 620."
         },
         {
-          "h": "الحالة",
-          "items": [
-            {
-              "i": "check",
-              "t": "استعمال خارج · درجة أولى"
-            },
-            {
-              "i": "wrench",
-              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء."
+        },
+        {
+          "h": "السعر والطلب",
+          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
         }
       ],
       "en": [
         {
-          "h": "The machine",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "Intel Core i5, 8th generation"
-            },
-            {
-              "i": "ram",
-              "t": "8GB RAM"
-            },
-            {
-              "i": "disk",
-              "t": "256GB SSD"
-            },
-            {
-              "i": "gpu",
-              "t": "Intel UHD Graphics 620"
-            },
-            {
-              "i": "screen",
-              "t": "15.6-inch screen"
-            },
-            {
-              "i": "check",
-              "t": "Windows 11"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "A practical candidate for study, browsing and office applications. SSD storage generally helps system responsiveness; multitasking depends on memory and application requirements. Graphics are integrated Intel UHD 620."
         },
         {
-          "h": "Condition",
-          "items": [
-            {
-              "i": "check",
-              "t": "Used, imported · First grade"
-            },
-            {
-              "i": "wrench",
-              "t": "Tested and checked before it leaves the shop"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
+        },
+        {
+          "h": "Price and ordering",
+          "p": "Contact us on WhatsApp for the current price."
         }
       ]
     },
@@ -3922,8 +3258,8 @@
       },
       {
         "k": {
-          "ar": "الرام",
-          "en": "RAM"
+          "ar": "الذاكرة (RAM)",
+          "en": "Memory (RAM)"
         },
         "v": {
           "ar": "8 جيجا",
@@ -3983,53 +3319,63 @@
     ],
     "seo": {
       "ar": {
-        "title": "لابتوب HP EliteBook 850 G5 استعمال خارج | الصالح للكمبيوتر",
-        "desc": "HP EliteBook 850 G5: معالج Intel Core i5 جيل ثامن، RAM 8 جيجا، SSD 256 جيجا، Intel UHD Graphics 620، شاشة 15.6 بوصة، ويندوز 11. اسأل عن السعر على واتساب."
+        "title": "HP EliteBook 850 G5 استيراد i5 | الصالح للكمبيوتر",
+        "desc": "لابتوب HP EliteBook 850 G5 استعمال خارج، Intel Core i5 الجيل الثامن، 8GB RAM و256GB SSD، شاشة 15.6 بوصة وIntel UHD 620. اسأل عن السعر."
       },
       "en": {
-        "title": "HP EliteBook 850 G5 used laptop | Al-Saleh Computer",
-        "desc": "HP EliteBook 850 G5: 8th-gen Intel Core i5, 8GB RAM, 256GB SSD, Intel UHD Graphics 620, 15.6-inch screen, Windows 11. Ask the price on WhatsApp."
+        "title": "HP EliteBook 850 G5 used Core i5 | Al-Saleh Computer",
+        "desc": "Used HP EliteBook 850 G5 with 8th-generation Core i5, 8GB RAM, 256GB SSD, 15.6-inch display and Intel UHD 620 graphics. Enquire for pricing."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر لابتوب HP EliteBook 850 G5؟",
+          "en": "What is the price of HP EliteBook 850 G5 laptop?"
         },
         "a": {
-          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
-          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
+          "en": "Contact us on WhatsApp for the current price."
         }
       },
       {
         "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
-          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+          "ar": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء.",
+          "en": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "ما سعة الرام والتخزين؟",
+          "en": "What RAM and storage are included?"
         },
         "a": {
-          "ar": "الموديل: HP EliteBook 850 G5، المعالج: Intel Core i5 جيل ثامن، الرام: 8 جيجا، التخزين: SSD 256 جيجا",
-          "en": "Model: HP EliteBook 850 G5, Processor: Intel Core i5 8th Gen, RAM: 8GB, Storage: 256GB SSD"
+          "ar": "RAM بسعة 8GB وSSD بسعة 256GB في النسخة المعروضة.",
+          "en": "The listed unit has 8GB RAM and a 256GB SSD."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "هل يحتوي على كارت شاشة منفصل؟",
+          "en": "Does it have dedicated graphics?"
+        },
+        "a": {
+          "ar": "الرسوميات المعروضة Intel UHD Graphics 620 مدمجة.",
+          "en": "The listed graphics are integrated Intel UHD Graphics 620."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
@@ -4055,6 +3401,10 @@
           "spec": 5
         }
       ]
+    },
+    "h1": {
+      "ar": "لابتوب HP EliteBook 850 G5",
+      "en": "HP EliteBook 850 G5 laptop"
     }
   },
   {
@@ -4191,8 +3541,8 @@
       "en": "Dell Precision 3540 laptop with touch screen, Core i5 8th Gen, 8GB DDR4, 256GB SSD"
     },
     "short": {
-      "ar": "Dell Precision 3540 استعمال خارج، بمعالج Core i5 من الجيل الثامن U، وRAM 8 جيجا DDR4، وSSD سعة 256 جيجا M.2، وكارت Intel، وشاشة تاتش.",
-      "en": "A used imported Dell Precision 3540 with an 8th-gen Core i5 U processor, 8GB DDR4 RAM, a 256GB M.2 SSD, Intel graphics and a touch screen."
+      "ar": "لابتوب Dell Precision 3540 بمعالج Intel Core i5 من الجيل الثامن U، وذاكرة 8GB DDR4، وتخزين SSD بسعة 256GB M.2. النسخة المعروضة بشاشة تدعم اللمس ورسوميات Intel.",
+      "en": "A Dell Precision 3540 configuration with an 8th-gen Intel Core i5 U, 8GB DDR4 RAM, 256GB M.2 SSD, a touchscreen and Intel graphics."
     },
     "points": {
       "ar": [
@@ -4259,82 +3609,30 @@
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "معالج Intel Core i5 من الجيل الثامن U"
-            },
-            {
-              "i": "ram",
-              "t": "RAM 8 جيجا DDR4"
-            },
-            {
-              "i": "disk",
-              "t": "SSD سعة 256 جيجا M.2"
-            },
-            {
-              "i": "gpu",
-              "t": "كارت Intel"
-            },
-            {
-              "i": "screen",
-              "t": "شاشة تاتش"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "خيار مناسب لمن يحتاج تطبيقات المكتب والدراسة والتنقل بين المستندات باستخدام شاشة تاتش إذا كان يفضلها. لا تُفترض رسوميات منفصلة أو دقة شاشة معينة من اسم Precision وحده."
         },
         {
-          "h": "الحالة",
-          "items": [
-            {
-              "i": "check",
-              "t": "استعمال خارج · درجة أولى"
-            },
-            {
-              "i": "wrench",
-              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء."
+        },
+        {
+          "h": "السعر والطلب",
+          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
         }
       ],
       "en": [
         {
-          "h": "The machine",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "Intel Core i5, 8th generation U"
-            },
-            {
-              "i": "ram",
-              "t": "8GB DDR4 RAM"
-            },
-            {
-              "i": "disk",
-              "t": "256GB M.2 SSD"
-            },
-            {
-              "i": "gpu",
-              "t": "Intel graphics"
-            },
-            {
-              "i": "screen",
-              "t": "Touch screen"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "Consider this configuration for office and study tasks, particularly if touchscreen interaction is useful. The Precision name alone does not imply a dedicated GPU or a specific display resolution."
         },
         {
-          "h": "Condition",
-          "items": [
-            {
-              "i": "check",
-              "t": "Used, imported · First grade"
-            },
-            {
-              "i": "wrench",
-              "t": "Tested and checked before it leaves the shop"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
+        },
+        {
+          "h": "Price and ordering",
+          "p": "Contact us on WhatsApp for the current price."
         }
       ]
     },
@@ -4361,8 +3659,8 @@
       },
       {
         "k": {
-          "ar": "الرام",
-          "en": "RAM"
+          "ar": "الذاكرة (RAM)",
+          "en": "Memory (RAM)"
         },
         "v": {
           "ar": "8 جيجا DDR4",
@@ -4412,53 +3710,63 @@
     ],
     "seo": {
       "ar": {
-        "title": "لابتوب Dell Precision 3540 تاتش استعمال خارج | الصالح للكمبيوتر",
-        "desc": "Dell Precision 3540 شاشة تاتش: معالج Intel Core i5 جيل ثامن U، RAM 8 جيجا DDR4، SSD 256 جيجا M.2، كارت Intel. اسأل عن السعر على واتساب."
+        "title": "Dell Precision 3540 استيراد تاتش i5 | الصالح للكمبيوتر",
+        "desc": "Dell Precision 3540 استعمال خارج بمعالج Core i5 الجيل الثامن U، RAM 8GB DDR4، SSD 256GB M.2، رسوميات Intel وشاشة تاتش. اسأل عن السعر."
       },
       "en": {
         "title": "Dell Precision 3540 used touch laptop | Al-Saleh Computer",
-        "desc": "Dell Precision 3540 with touch screen: 8th-gen Intel Core i5 U, 8GB DDR4, 256GB M.2 SSD, Intel graphics. Ask the price on WhatsApp."
+        "desc": "Pre-owned Dell Precision 3540 with 8th-gen Core i5 U, 8GB DDR4 RAM, 256GB M.2 SSD, Intel graphics and a touchscreen. Ask for pricing."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر لابتوب Dell Precision 3540؟",
+          "en": "What is the price of Dell Precision 3540 laptop?"
         },
         "a": {
-          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
-          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
+          "en": "Contact us on WhatsApp for the current price."
         }
       },
       {
         "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
-          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+          "ar": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء.",
+          "en": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "هل الشاشة تعمل باللمس؟",
+          "en": "Is it a touchscreen model?"
         },
         "a": {
-          "ar": "الموديل: Dell Precision 3540، المعالج: Intel Core i5 جيل ثامن U، الرام: 8 جيجا DDR4، التخزين: SSD 256 جيجا M.2",
-          "en": "Model: Dell Precision 3540, Processor: Intel Core i5 8th Gen U, RAM: 8GB DDR4, Storage: 256GB M.2 SSD"
+          "ar": "نعم، النسخة المعروضة بشاشة تاتش.",
+          "en": "Yes, the advertised configuration has a touchscreen."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "هل يحتوي على كارت NVIDIA؟",
+          "en": "Is NVIDIA graphics included?"
+        },
+        "a": {
+          "ar": "المواصفات الحالية تذكر Intel Graphics فقط.",
+          "en": "The current listing specifies Intel graphics only."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
@@ -4484,6 +3792,10 @@
           "spec": 5
         }
       ]
+    },
+    "h1": {
+      "ar": "لابتوب Dell Precision 3540",
+      "en": "Dell Precision 3540 laptop"
     }
   },
   {
@@ -4566,8 +3878,8 @@
       "en": "HP EliteDisplay E243d 23.8-inch IPS Full HD monitor with docking and webcam"
     },
     "short": {
-      "ar": "شاشة HP EliteDisplay E243d مقاس 23.8 بوصة، IPS LED، دقة Full HD 1920x1080، 60Hz، 7ms، إضاءة 250 nits، تباين 1000:1، زوايا مشاهدة 178°، مضادة للانعكاس، كاميرا HD 720p ومايك مزدوج، ودوكينج داخلي.",
-      "en": "HP EliteDisplay E243d, 23.8-inch IPS LED, Full HD 1920x1080, 60Hz, 7ms, 250 nits, 1000:1 contrast, 178° viewing angles, anti-glare, built-in HD 720p webcam with dual mics and a built-in docking station."
+      "ar": "شاشة HP EliteDisplay E243d مقاس 23.8 بوصة (فئة 24 بوصة)، بلوحة IPS ودقة Full HD ومعدل تحديث 60Hz. تتضمن كاميرا بدقة HD 720p وميكروفونًا مزدوجًا ووظائف توصيل USB-C.",
+      "en": "A 23.8-inch (24-inch class) HP EliteDisplay E243d with a Full HD IPS panel, 60Hz refresh rate, 720p webcam and dual microphones, plus USB-C docking."
     },
     "points": {
       "ar": [
@@ -4642,66 +3954,30 @@
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "screen",
-              "t": "23.8 بوصة، IPS LED، Full HD 1920x1080، 60Hz، 7ms، 250 nits، تباين 1000:1، زوايا 178°، مضادة للانعكاس"
-            },
-            {
-              "i": "chat",
-              "t": "كاميرا HD 720p ومايك مزدوج"
-            },
-            {
-              "i": "gpu",
-              "t": "منافذ: HDMI، VGA، USB Type-C، 4x USB 3.1، DisplayPort out، USB-B upstream، Gigabit LAN، دخول صوت/سماعة"
-            },
-            {
-              "i": "doc",
-              "t": "دوكينج داخلي بشحن حتى 65 واط، ودعم شاشة تانية، وتصميم micro-edge"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "تناسب تجهيز مكتب عمل أو اجتماعات عن بُعد عندما يحتاج المستخدم إلى شاشة خارجية وكاميرا مدمجة. يدعم USB-C نقل الصورة والبيانات والشحن حتى 65 واط مع الأجهزة والكابلات المتوافقة؛ قد تختلف الوظائف حسب اللابتوب."
         },
         {
-          "h": "الحالة",
-          "items": [
-            {
-              "i": "check",
-              "t": "استيراد خارج – بدون كرتونة"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "شاشة وارد الخارج، بدون العبوة الأصلية، وتأتي بقاعدة بديلة. تواصل معنا للتأكد من الملحقات المتوفرة."
+        },
+        {
+          "h": "السعر والطلب",
+          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
         }
       ],
       "en": [
         {
-          "h": "The machine",
-          "items": [
-            {
-              "i": "screen",
-              "t": "23.8-inch IPS LED, Full HD 1920x1080, 60Hz, 7ms, 250 nits, 1000:1, 178°, anti-glare"
-            },
-            {
-              "i": "chat",
-              "t": "HD 720p webcam and dual mics"
-            },
-            {
-              "i": "gpu",
-              "t": "Ports: HDMI, VGA, USB Type-C, 4x USB 3.1, DisplayPort out, USB-B upstream, Gigabit LAN, audio in / headphone out"
-            },
-            {
-              "i": "doc",
-              "t": "Built-in docking with up to 65W charging, second-display support and a micro-edge design"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "A useful option for a desk or video-call setup where an external display and built-in webcam are convenient. USB-C can carry video, data and up to 65W charging with compatible devices and cables."
         },
         {
-          "h": "Condition",
-          "items": [
-            {
-              "i": "check",
-              "t": "Imported, no box"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Imported pre-owned monitor, without its original box and supplied with a replacement stand. Contact us to confirm included accessories."
+        },
+        {
+          "h": "Price and ordering",
+          "p": "Contact us on WhatsApp for the current price."
         }
       ]
     },
@@ -4859,63 +4135,63 @@
     ],
     "seo": {
       "ar": {
-        "title": "شاشة HP EliteDisplay E243d 23.8 بوصة IPS | الصالح للكمبيوتر",
-        "desc": "شاشة HP EliteDisplay E243d 23.8 بوصة IPS Full HD، 60Hz، كاميرا 720p، ودوكينج USB-C بشحن 65 واط. استيراد خارج بدون كرتونة. اسأل عن السعر على واتساب."
+        "title": "شاشة HP E243d استيراد 23.8 بوصة | الصالح للكمبيوتر",
+        "desc": "شاشة HP EliteDisplay E243d استيراد، مقاس 23.8 بوصة IPS Full HD 60Hz، كاميرا HD وUSB-C بشحن حتى 65W. قاعدة بديلة وبدون العبوة الأصلية."
       },
       "en": {
-        "title": "HP EliteDisplay E243d 23.8-inch monitor | Al-Saleh Computer",
-        "desc": "HP EliteDisplay E243d 23.8-inch IPS Full HD 1920x1080, 60Hz, 720p webcam, USB-C docking with up to 65W charging. Imported, no box. Ask the price on WhatsApp."
+        "title": "HP EliteDisplay E243d used monitor | Al-Saleh Computer",
+        "desc": "Pre-owned HP EliteDisplay E243d 23.8-inch IPS Full HD 60Hz monitor with webcam, USB-C docking and up to 65W charging. Replacement stand; no original box."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر شاشة HP EliteDisplay E243d؟",
+          "en": "What is the price of HP EliteDisplay E243d monitor?"
         },
         "a": {
-          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
-          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
+          "en": "Contact us on WhatsApp for the current price."
         }
       },
       {
         "q": {
-          "ar": "حالة الشاشة إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "استيراد خارج – بدون كرتونة.",
-          "en": "Imported, no box."
+          "ar": "شاشة وارد الخارج، بدون العبوة الأصلية، وتأتي بقاعدة بديلة. تواصل معنا للتأكد من الملحقات المتوفرة.",
+          "en": "Imported pre-owned monitor, without its original box and supplied with a replacement stand. Contact us to confirm included accessories."
         }
       },
       {
         "q": {
-          "ar": "حالة الجهاز إيه؟",
-          "en": "What condition is it in?"
+          "ar": "هل المقاس 24 بوصة؟",
+          "en": "Is it a 24-inch monitor?"
         },
         "a": {
-          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
-          "en": "Used and imported, first grade, tested and checked before it leaves the shop."
+          "ar": "المقاس الدقيق 23.8 بوصة، ضمن فئة 24 بوصة.",
+          "en": "Its exact size is 23.8 inches, in the 24-inch class."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "هل USB-C يشحن كل اللابتوبات؟",
+          "en": "Will USB-C charge any laptop?"
         },
         "a": {
-          "ar": "الموديل: HP EliteDisplay E243d، المقاس: 23.8 بوصة، البانل: IPS LED، الدقة: Full HD 1920x1080",
-          "en": "Model: HP EliteDisplay E243d, Screen size: 23.8-inch, Panel: IPS LED, Resolution: Full HD 1920x1080"
+          "ar": "الشحن حتى 65W مع الأجهزة التي تدعم الشحن عبر USB-C. تحقق من توافق اللابتوب قبل الشراء.",
+          "en": "Up to 65W charging is supported for compatible USB-C charging devices. Confirm your laptop’s compatibility."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
@@ -4956,6 +4232,10 @@
           "img": 0
         }
       ]
+    },
+    "h1": {
+      "ar": "شاشة HP EliteDisplay E243d",
+      "en": "HP EliteDisplay E243d monitor"
     }
   },
   {
@@ -5056,8 +4336,8 @@
       "en": "HP ProBook 645 G1 laptop, AMD A8-4500M, 8GB DDR3, 500GB HDD, 14-inch"
     },
     "short": {
-      "ar": "HP ProBook 645 G1 استعمال خارج، بمعالج AMD A8-4500M رباعي النواة 1.9 جيجاهرتز لحد 2.8 جيجاهرتز، وRAM 8 جيجا DDR3، وHDD سعة 500 جيجا، وكارت AMD Radeon HD 7640G، وشاشة 14 بوصة.",
-      "en": "A used imported HP ProBook 645 G1 with an AMD A8-4500M quad-core processor running 1.9GHz up to 2.8GHz, 8GB DDR3 RAM, a 500GB HDD, AMD Radeon HD 7640G graphics and a 14-inch display."
+      "ar": "HP ProBook 645 G1 لابتوب مقاس 14 بوصة بمعالج AMD A8-4500M رباعي النواة، وذاكرة 8GB DDR3، وقرص HDD بسعة 500GB، ورسوميات AMD Radeon HD 7640G.",
+      "en": "A 14-inch HP ProBook with a quad-core AMD A8-4500M, 8GB DDR3 RAM, 500GB HDD and AMD Radeon HD 7640G graphics."
     },
     "points": {
       "ar": [
@@ -5124,82 +4404,30 @@
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "معالج AMD A8-4500M رباعي النواة 1.9 جيجاهرتز لحد 2.8 جيجاهرتز"
-            },
-            {
-              "i": "ram",
-              "t": "RAM 8 جيجا DDR3"
-            },
-            {
-              "i": "disk",
-              "t": "HDD سعة 500 جيجا"
-            },
-            {
-              "i": "gpu",
-              "t": "كارت AMD Radeon HD 7640G"
-            },
-            {
-              "i": "screen",
-              "t": "شاشة 14 بوصة"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "يناسب تقييمه كجهاز للاستخدام الأساسي والخفيف، مثل المستندات والتصفح بحسب متطلبات التطبيقات. لاحظ أن التخزين HDD ميكانيكي وليس SSD، واسألنا عن إمكانية الترقية إذا أردت تحسين الاستجابة."
         },
         {
-          "h": "الحالة",
-          "items": [
-            {
-              "i": "check",
-              "t": "استعمال خارج · درجة أولى"
-            },
-            {
-              "i": "wrench",
-              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء."
+        },
+        {
+          "h": "السعر والطلب",
+          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
         }
       ],
       "en": [
         {
-          "h": "The machine",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "AMD A8-4500M quad-core, 1.9GHz up to 2.8GHz"
-            },
-            {
-              "i": "ram",
-              "t": "8GB DDR3 RAM"
-            },
-            {
-              "i": "disk",
-              "t": "500GB HDD"
-            },
-            {
-              "i": "gpu",
-              "t": "AMD Radeon HD 7640G"
-            },
-            {
-              "i": "screen",
-              "t": "14-inch display"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "Consider it for basic, light tasks such as documents and browsing, depending on application requirements. Its listed storage is a mechanical HDD, not an SSD; ask about compatible upgrades if faster responsiveness is important."
         },
         {
-          "h": "Condition",
-          "items": [
-            {
-              "i": "check",
-              "t": "Used, imported · First grade"
-            },
-            {
-              "i": "wrench",
-              "t": "Tested and checked before it leaves the shop"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
+        },
+        {
+          "h": "Price and ordering",
+          "p": "Contact us on WhatsApp for the current price."
         }
       ]
     },
@@ -5226,8 +4454,8 @@
       },
       {
         "k": {
-          "ar": "الرام",
-          "en": "RAM"
+          "ar": "الذاكرة (RAM)",
+          "en": "Memory (RAM)"
         },
         "v": {
           "ar": "8 جيجا DDR3",
@@ -5277,53 +4505,63 @@
     ],
     "seo": {
       "ar": {
-        "title": "لابتوب HP ProBook 645 G1 استعمال خارج | الصالح للكمبيوتر",
-        "desc": "HP ProBook 645 G1: معالج AMD A8-4500M رباعي النواة، RAM 8 جيجا DDR3، HDD 500 جيجا، كارت Radeon HD 7640G، وشاشة 14 بوصة. اسأل عن السعر على واتساب."
+        "title": "HP ProBook 645 G1 استيراد AMD A8 | الصالح للكمبيوتر",
+        "desc": "HP ProBook 645 G1 استعمال خارج بمعالج AMD A8-4500M، وRAM 8GB DDR3، وHDD 500GB، وAMD Radeon HD 7640G وشاشة 14 بوصة."
       },
       "en": {
-        "title": "HP ProBook 645 G1 used laptop | Al-Saleh Computer",
-        "desc": "HP ProBook 645 G1: AMD A8-4500M quad-core 1.9GHz up to 2.8GHz, 8GB DDR3, 500GB HDD, AMD Radeon HD 7640G, 14-inch display. Ask the price on WhatsApp."
+        "title": "HP ProBook 645 G1 used AMD A8 | Al-Saleh Computer",
+        "desc": "Used HP ProBook 645 G1 with AMD A8-4500M, 8GB DDR3 RAM, 500GB HDD, Radeon HD 7640G graphics and a 14-inch display."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر لابتوب HP ProBook 645 G1؟",
+          "en": "What is the price of HP ProBook 645 G1 laptop?"
         },
         "a": {
-          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
-          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
+          "en": "Contact us on WhatsApp for the current price."
         }
       },
       {
         "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
-          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+          "ar": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء.",
+          "en": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "هل التخزين SSD؟",
+          "en": "Does it have an SSD?"
         },
         "a": {
-          "ar": "الموديل: HP ProBook 645 G1، المعالج: AMD A8-4500M رباعي النواة 1.9 جيجاهرتز لحد 2.8 جيجاهرتز، الرام: 8 جيجا DDR3، التخزين: HDD 500 جيجا",
-          "en": "Model: HP ProBook 645 G1, Processor: AMD A8-4500M quad-core, 1.9GHz up to 2.8GHz, RAM: 8GB DDR3, Storage: 500GB HDD"
+          "ar": "لا، النسخة المعروضة تحتوي على HDD بسعة 500GB.",
+          "en": "No. The advertised unit has a 500GB mechanical HDD."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "ما مقاس الشاشة؟",
+          "en": "What is the screen size?"
+        },
+        "a": {
+          "ar": "14 بوصة حسب بيانات المنتج.",
+          "en": "14 inches according to the listing."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
@@ -5348,6 +4586,10 @@
           "spec": 5
         }
       ]
+    },
+    "h1": {
+      "ar": "لابتوب HP ProBook 645 G1",
+      "en": "HP ProBook 645 G1 laptop"
     }
   },
   {
@@ -5502,8 +4744,8 @@
       "en": "HP EliteBook 850 G7 laptop, Core i5-10310U 10th Gen, 16GB DDR4, 256GB SSD"
     },
     "short": {
-      "ar": "HP EliteBook 850 G7 استعمال خارج، بمعالج Intel Core i5-10310U بسرعة 1.70 جيجاهرتز (الجيل العاشر)، وRAM 16 جيجا DDR4، وSSD سعة 256 جيجا، وكارت Intel UHD، وكيبورد عربي/إنجليزي.",
-      "en": "A used imported HP EliteBook 850 G7 with an Intel Core i5-10310U at 1.70GHz (10th generation), 16GB DDR4 RAM, a 256GB SSD, Intel UHD graphics and an Arabic/English keyboard."
+      "ar": "HP EliteBook 850 G7 من فئة أجهزة الأعمال بمعالج Intel Core i5-10310U من الجيل العاشر، وذاكرة 16GB DDR4، وتخزين SSD بسعة 256GB، ولوحة مفاتيح عربية وإنجليزية.",
+      "en": "A business-class HP laptop with a 10th-gen Intel Core i5-10310U, 16GB DDR4 RAM, 256GB SSD and Arabic/English keyboard."
     },
     "points": {
       "ar": [
@@ -5570,82 +4812,30 @@
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "معالج Intel Core i5-10310U بسرعة 1.70 جيجاهرتز (الجيل العاشر)"
-            },
-            {
-              "i": "ram",
-              "t": "RAM 16 جيجا DDR4"
-            },
-            {
-              "i": "disk",
-              "t": "SSD سعة 256 جيجا"
-            },
-            {
-              "i": "gpu",
-              "t": "كارت Intel UHD"
-            },
-            {
-              "i": "check",
-              "t": "كيبورد عربي/إنجليزي"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "تجعل الذاكرة سعة 16GB هذا الموديل خيارًا جديرًا بالمقارنة لمن يعمل على عدة تطبيقات مكتبية أو يتصفح عددًا من الصفحات خلال اليوم. الرسوميات Intel UHD مدمجة؛ لا يُعرض كجهاز ألعاب متخصص."
         },
         {
-          "h": "الحالة",
-          "items": [
-            {
-              "i": "check",
-              "t": "استعمال خارج · درجة أولى"
-            },
-            {
-              "i": "wrench",
-              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء."
+        },
+        {
+          "h": "السعر والطلب",
+          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
         }
       ],
       "en": [
         {
-          "h": "The machine",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "Intel Core i5-10310U at 1.70GHz (10th generation)"
-            },
-            {
-              "i": "ram",
-              "t": "16GB DDR4 RAM"
-            },
-            {
-              "i": "disk",
-              "t": "256GB SSD"
-            },
-            {
-              "i": "gpu",
-              "t": "Intel UHD graphics"
-            },
-            {
-              "i": "check",
-              "t": "Arabic/English keyboard"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "The 16GB RAM configuration is worth considering for multitasking with office applications and browser tabs. Intel UHD graphics are integrated; it is not marketed as a dedicated gaming laptop."
         },
         {
-          "h": "Condition",
-          "items": [
-            {
-              "i": "check",
-              "t": "Used, imported · First grade"
-            },
-            {
-              "i": "wrench",
-              "t": "Tested and checked before it leaves the shop"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
+        },
+        {
+          "h": "Price and ordering",
+          "p": "Contact us on WhatsApp for the current price."
         }
       ]
     },
@@ -5672,8 +4862,8 @@
       },
       {
         "k": {
-          "ar": "الرام",
-          "en": "RAM"
+          "ar": "الذاكرة (RAM)",
+          "en": "Memory (RAM)"
         },
         "v": {
           "ar": "16 جيجا DDR4",
@@ -5723,53 +4913,63 @@
     ],
     "seo": {
       "ar": {
-        "title": "لابتوب HP EliteBook 850 G7 استعمال خارج | الصالح للكمبيوتر",
-        "desc": "HP EliteBook 850 G7: معالج Intel Core i5-10310U جيل عاشر، RAM 16 جيجا DDR4، SSD 256 جيجا، كارت Intel UHD، كيبورد عربي/إنجليزي. اسأل عن السعر على واتساب."
+        "title": "HP EliteBook 850 G7 استيراد i5 | الصالح للكمبيوتر",
+        "desc": "HP EliteBook 850 G7 استعمال خارج بمعالج Core i5-10310U الجيل العاشر، 16GB DDR4 و256GB SSD ورسوميات Intel UHD ولوحة مفاتيح عربي/إنجليزي."
       },
       "en": {
-        "title": "HP EliteBook 850 G7 used laptop | Al-Saleh Computer",
-        "desc": "HP EliteBook 850 G7: 10th-gen Intel Core i5-10310U, 16GB DDR4, 256GB SSD, Intel UHD graphics, Arabic/English keyboard. Ask the price on WhatsApp."
+        "title": "HP EliteBook 850 G7 used Core i5 | Al-Saleh Computer",
+        "desc": "Pre-owned HP EliteBook 850 G7 with 10th-gen Core i5-10310U, 16GB DDR4, 256GB SSD, Intel UHD graphics and Arabic/English keyboard."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر لابتوب HP EliteBook 850 G7؟",
+          "en": "What is the price of HP EliteBook 850 G7 laptop?"
         },
         "a": {
-          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
-          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
+          "en": "Contact us on WhatsApp for the current price."
         }
       },
       {
         "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
-          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+          "ar": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء.",
+          "en": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "ما مواصفات المعالج؟",
+          "en": "What processor is listed?"
         },
         "a": {
-          "ar": "الموديل: HP EliteBook 850 G7 Notebook PC، المعالج: Intel Core i5-10310U @ 1.70GHz (جيل عاشر)، الرام: 16 جيجا DDR4، التخزين: SSD 256 جيجا",
-          "en": "Model: HP EliteBook 850 G7 Notebook PC, Processor: Intel Core i5-10310U @ 1.70GHz (10th gen), RAM: 16GB DDR4, Storage: 256GB SSD"
+          "ar": "Intel Core i5-10310U من الجيل العاشر، بتردد أساسي 1.70GHz حسب المواصفات المعروضة.",
+          "en": "A 10th-generation Intel Core i5-10310U with a listed base frequency of 1.70GHz."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "هل الكيبورد عربي وإنجليزي؟",
+          "en": "Is the keyboard Arabic/English?"
+        },
+        "a": {
+          "ar": "نعم، النسخة المعروضة موصوفة بلوحة مفاتيح عربية وإنجليزية.",
+          "en": "Yes, that is the advertised keyboard configuration."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
@@ -5962,6 +5162,10 @@
           }
         }
       ]
+    },
+    "h1": {
+      "ar": "لابتوب HP EliteBook 850 G7",
+      "en": "HP EliteBook 850 G7 laptop"
     }
   },
   {
@@ -6098,8 +5302,8 @@
       "en": "HP ZBook Studio G5 laptop, Core i7 8th Gen H, 32GB DDR4, 512GB SSD, Quadro P1000"
     },
     "short": {
-      "ar": "HP ZBook Studio G5 استعمال خارج، بمعالج Core i7 من الجيل الثامن H، وRAM 32 جيجا DDR4، وSSD سعة 512 جيجا M.2، وكارت Intel UHD 630، وكارت NVIDIA Quadro P1000 سعة 4 جيجا.",
-      "en": "A used imported HP ZBook Studio G5 with an 8th-gen Core i7 H processor, 32GB DDR4 RAM, a 512GB M.2 SSD, Intel UHD 630 graphics and an NVIDIA Quadro P1000 4GB."
+      "ar": "HP ZBook Studio G5 محطة عمل متنقلة بمعالج Core i7 من الجيل الثامن H، وذاكرة 32GB DDR4، وتخزين SSD بسعة 512GB M.2، وكارت NVIDIA Quadro P1000 سعة 4GB إلى جانب Intel UHD 630.",
+      "en": "A mobile workstation with an 8th-gen Core i7 H, 32GB DDR4 RAM, 512GB M.2 SSD, NVIDIA Quadro P1000 4GB and Intel UHD 630 graphics."
     },
     "points": {
       "ar": [
@@ -6158,74 +5362,30 @@
     "long": {
       "ar": [
         {
-          "h": "الجهاز",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "معالج Core i7 من الجيل الثامن H"
-            },
-            {
-              "i": "ram",
-              "t": "RAM 32 جيجا DDR4"
-            },
-            {
-              "i": "disk",
-              "t": "SSD سعة 512 جيجا M.2"
-            },
-            {
-              "i": "gpu",
-              "t": "كارت Intel UHD 630، وكارت NVIDIA Quadro P1000 سعة 4 جيجا"
-            }
-          ]
+          "h": "مميزات المنتج واستخدامه",
+          "p": "مواصفاته تستحق المقارنة للأعمال التي تستفيد من الذاكرة الكبيرة والرسوميات المخصصة، مثل بعض مشاريع CAD والتصميم وتحرير الفيديو. الأداء المتوقع يختلف بحسب حجم المشروع والبرنامج؛ تحقق من المتطلبات قبل الشراء."
         },
         {
-          "h": "الحالة",
-          "items": [
-            {
-              "i": "check",
-              "t": "استعمال خارج · درجة أولى"
-            },
-            {
-              "i": "wrench",
-              "t": "متجرب ومتشيك عليه قبل ما يطلع من المحل"
-            }
-          ]
+          "h": "الحالة والملحقات",
+          "p": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء."
+        },
+        {
+          "h": "السعر والطلب",
+          "p": "تواصل معنا على واتساب لمعرفة السعر الحالي."
         }
       ],
       "en": [
         {
-          "h": "The machine",
-          "items": [
-            {
-              "i": "cpu",
-              "t": "Intel Core i7, 8th generation H"
-            },
-            {
-              "i": "ram",
-              "t": "32GB DDR4 RAM"
-            },
-            {
-              "i": "disk",
-              "t": "512GB M.2 SSD"
-            },
-            {
-              "i": "gpu",
-              "t": "Intel UHD 630 and an NVIDIA Quadro P1000 4GB"
-            }
-          ]
+          "h": "Features and practical use",
+          "p": "Its memory and dedicated graphics make it worth evaluating for some CAD, design and video editing workflows. Actual performance depends on project size and application requirements."
         },
         {
-          "h": "Condition",
-          "items": [
-            {
-              "i": "check",
-              "t": "Used, imported · First grade"
-            },
-            {
-              "i": "wrench",
-              "t": "Tested and checked before it leaves the shop"
-            }
-          ]
+          "h": "Condition and included accessories",
+          "p": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
+        },
+        {
+          "h": "Price and ordering",
+          "p": "Contact us on WhatsApp for the current price."
         }
       ]
     },
@@ -6252,8 +5412,8 @@
       },
       {
         "k": {
-          "ar": "الرام",
-          "en": "RAM"
+          "ar": "الذاكرة (RAM)",
+          "en": "Memory (RAM)"
         },
         "v": {
           "ar": "32 جيجا DDR4",
@@ -6293,53 +5453,63 @@
     ],
     "seo": {
       "ar": {
-        "title": "لابتوب HP ZBook Studio G5 استعمال خارج | الصالح للكمبيوتر",
-        "desc": "HP ZBook Studio G5: معالج Core i7 جيل ثامن H، RAM 32 جيجا DDR4، SSD 512 جيجا M.2، Intel UHD 630، NVIDIA Quadro P1000 4 جيجا. اسأل عن السعر على واتساب."
+        "title": "HP ZBook Studio G5 استيراد Workstation | الصالح للكمبيوتر",
+        "desc": "HP ZBook Studio G5 وارد الخارج بمعالج Core i7 الجيل الثامن H، وRAM 32GB DDR4، وSSD 512GB M.2، وكارت NVIDIA Quadro P1000 4GB."
       },
       "en": {
-        "title": "HP ZBook Studio G5 used laptop | Al-Saleh Computer",
-        "desc": "HP ZBook Studio G5: 8th-gen Core i7 H, 32GB DDR4, 512GB M.2 SSD, Intel UHD 630, NVIDIA Quadro P1000 4GB. Ask the price on WhatsApp."
+        "title": "HP ZBook Studio G5 used workstation | Al-Saleh Computer",
+        "desc": "Used HP ZBook Studio G5 mobile workstation with 8th-gen Core i7 H, 32GB DDR4 RAM, 512GB M.2 SSD and NVIDIA Quadro P1000 4GB graphics."
       }
     },
     "faq": [
       {
         "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
+          "ar": "ما سعر لابتوب HP ZBook Studio G5؟",
+          "en": "What is the price of HP ZBook Studio G5 laptop?"
         },
         "a": {
-          "ar": "السعر بنقوله على واتساب. دوس على زرار الواتساب وابعتلنا، وهنرد عليك بالسعر والتفاصيل.",
-          "en": "We give you the price on WhatsApp. Tap the button and message us, and we reply with the price and details."
+          "ar": "تواصل معنا على واتساب لمعرفة السعر الحالي.",
+          "en": "Contact us on WhatsApp for the current price."
         }
       },
       {
         "q": {
-          "ar": "حالة الجهاز إيه؟",
+          "ar": "ما حالة المنتج؟",
           "en": "What condition is it in?"
         },
         "a": {
-          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
-          "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+          "ar": "استعمال خارج، درجة أولى بحسب تصنيف المحل. اسألنا عن الحالة الفعلية للبطارية والشاحن وأي تفاصيل مهمة قبل الشراء.",
+          "en": "Imported pre-owned laptop, listed as Grade A by the shop. Ask about the actual unit’s battery, charger and condition before purchasing."
         }
       },
       {
         "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
+          "ar": "ما كارت الشاشة؟",
+          "en": "What graphics are included?"
         },
         "a": {
-          "ar": "الموديل: HP ZBook Studio G5، المعالج: Intel Core i7 جيل ثامن H، الرام: 32 جيجا DDR4، التخزين: SSD 512 جيجا M.2",
-          "en": "Model: HP ZBook Studio G5, Processor: Intel Core i7 8th Gen H, RAM: 32GB DDR4, Storage: 512GB M.2 SSD"
+          "ar": "NVIDIA Quadro P1000 بسعة 4GB، بالإضافة إلى Intel UHD 630.",
+          "en": "NVIDIA Quadro P1000 with 4GB graphics memory and Intel UHD 630."
         }
       },
       {
         "q": {
-          "ar": "إزاي أطلب؟",
+          "ar": "هل هو من فئة Workstation؟",
+          "en": "Is it a workstation?"
+        },
+        "a": {
+          "ar": "نعم، ZBook Studio G5 من فئة محطات العمل المتنقلة. اسألنا عن توافق برامج عملك مع المعالج والكارت.",
+          "en": "Yes, the ZBook Studio G5 is a mobile workstation. Check your application requirements against its CPU and GPU."
+        }
+      },
+      {
+        "q": {
+          "ar": "كيف أطلبه؟",
           "en": "How do I order?"
         },
         "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+          "ar": "اضغط «اطلب عبر واتساب» أو «اسأل عن السعر» حسب المنتج. أرسل الرسالة التي تحتوي على اسم الموديل والاختيار، وسنتابع معك الطلب.",
+          "en": "Use the order or price enquiry button on WhatsApp. The message includes the model and selected configuration when applicable."
         }
       }
     ],
@@ -6361,6 +5531,10 @@
           "spec": 4
         }
       ]
+    },
+    "h1": {
+      "ar": "لابتوب HP ZBook Studio G5",
+      "en": "HP ZBook Studio G5 laptop"
     }
   }
 ]

@@ -119,9 +119,14 @@
   ],
   "maintenance": {
     "ar": {
-      "desc": "صيانة اللابتوب والكمبيوتر المكتبي في الإسكندرية: شاشة، لوحة مفاتيح، بطارية، تسخين، بطء، تنصيب ويندوز وترقية الأجهزة. كلمنا على واتساب.",
-      "h1a": "صيانة",
-      "fixH": "بنصلح إيه؟"
+      "desc": "فحص وصيانة اللابتوب والكمبيوتر داخل محل الصالح في الإسكندرية: أعطال التشغيل والبطء والحرارة والشاشة والكيبورد والويندوز وترقية RAM وSSD.",
+      "h1a": "صيانة اللابتوب والكمبيوتر",
+      "fixH": "خدمات الصيانة"
+    },
+    "en": {
+      "desc": "In-store laptop and desktop diagnostics and repairs in Alexandria: startup issues, overheating, screens, keyboards, Windows and compatible SSD or RAM upgrades.",
+      "h1a": "Laptop and computer repair",
+      "fixH": "Repair services"
     }
   },
   "hours": {
