@@ -223,7 +223,7 @@ function footer(ctx) {
     <div class="f-col"><h2>${f.pages}</h2>
       <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a></div>
     <div class="f-col"><h2>${f.cats}</h2>
-      ${site.categories.map(c => `<a href="${ctx.catLink(c)}">${ctx.catLabel(c)}</a>`).join('')}</div>
+      ${site.categories.map(c => catCount(ctx, c) ? `<a href="${ctx.catLink(c)}">${ctx.catLabel(c)}</a>` : `<span class="f-off">${ctx.catLabel(c)}</span>`).join('')}</div>
   </div>
   ${site.address ? `<a class="f-addr" href="${esc(mapsHref(site))}" target="_blank" rel="noopener">${I.pin}<span>${esc(addrFull(ctx))}</span></a>` : ''}
   <div class="f-row">
@@ -436,8 +436,11 @@ function home(ctx) {
       ? ctx.products.filter(p => p.category === c && p.images.length).slice(0, 3)
           .map(p => `<img src="${ctx.asset(p.images[0].thumb || p.images[0].src)}" alt="" width="300" height="225" loading="lazy" decoding="async">`).join('')
       : '';
-    const cls = big ? ' cat-lg' : (c === 'accessories' ? ' cat-wide' : '');
-    return `<a class="cat${cls}" href="${ctx.catLink(c)}"><span class="ic">${CAT_ICON[c]}</span><span class="cat-txt"><b>${ctx.catLabel(c)}</b><span>${sub}</span></span>${shots ? `<span class="cat-shots">${shots}</span>` : ''}</a>`;
+    const cls = (big ? ' cat-lg' : (c === 'accessories' ? ' cat-wide' : '')) + (n ? '' : ' cat-soon');
+    const inner = `<span class="ic">${CAT_ICON[c]}</span><span class="cat-txt"><b>${ctx.catLabel(c)}</b><span>${sub}</span></span>${shots ? `<span class="cat-shots">${shots}</span>` : ''}`;
+    // A category with no stock stays visible but is not a link: tapping it would drop the customer
+    // into the full catalogue, which reads as a broken promise.
+    return n ? `<a class="cat${cls}" href="${ctx.catLink(c)}">${inner}</a>` : `<div class="cat${cls}">${inner}</div>`;
   }).join('');
   const hero = `<section class="hero hero-animated">${heroAnim(ctx)}<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
