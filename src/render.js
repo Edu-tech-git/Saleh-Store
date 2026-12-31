@@ -801,7 +801,7 @@ ${faqs ? `<section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div
 ${long ? `<section class="sec2"><details class="fold"><summary>${tp.longH}${I.chev}</summary><div class="long">${long}</div></details></section>` : ''}
 <section class="sec2"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>
 ${readBlock(ctx, p)}</div>
-<div class="stickybar"><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>`;
+<div class="stickybar"><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link data-label="${esc(p.price ? tp.order : tp.ask)}">${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>`;
   const seo = (p.seo && p.seo[ctx.lang]) || {};
   const productLd = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand },

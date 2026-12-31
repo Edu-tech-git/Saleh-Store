@@ -102,6 +102,9 @@
     d.querySelectorAll('[data-wa-link]').forEach(function (a) {
       if (!(root.contains(a) || (root.hasAttribute('data-product') && a.closest('.stickybar')))) return;
       var u = new URL(a.href); u.searchParams.set('text', msg); a.href = u.toString(); a.setAttribute('data-ver', b.getAttribute('data-ver'));
+      // The buyer should see which version they are about to ask about, not just a generic button.
+      var lb = a.getAttribute('data-label'), vt = b.querySelector('.vopt-txt b');
+      if (lb && vt && a.querySelector('span')) a.querySelector('span').textContent = lb + ' · ' + vt.textContent.trim();
     });
   });
   // WhatsApp chooser: the hero button opens a small sheet with sales and repairs
