@@ -1688,6 +1688,36 @@
           "ar": "لأ، ده من غير اهتزاز.",
           "en": "No, it does not vibrate."
         }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "جديد.",
+          "en": "New."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "Model: GAMMA GT-202، الوصلة: USB 2.0، الزراير: 12، Mode: Digital و Analog",
+          "en": "Model: GAMMA GT-202, Connection: USB 2.0, Buttons: 12, Mode: Digital and analog"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+        }
       }
     ],
     "group": "wired",
@@ -2026,6 +2056,36 @@
         "a": {
           "ar": "الصفحة دي للأسود بـ285 ج.م. الأبيض بقى في صفحة USB Double Gamepad بـ450 ج.م.",
           "en": "This page is the black one at EGP 285. White is on the USB Double Gamepad page at EGP 450."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "جديد.",
+          "en": "New."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "Model: 2082، الوصلة: USB، العصايات: Dual analog، الزراير: ABXY وزراير كتف",
+          "en": "Model: 2082, Connection: USB, Sticks: Dual analog, Buttons: ABXY and shoulder triggers"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
         }
       }
     ],
@@ -2475,6 +2535,36 @@
           "ar": "لأ، USB للكمبيوتر واللابتوب.",
           "en": "No, it is USB for a PC or laptop."
         }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "جديد.",
+          "en": "New."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "Model: Point PT-600D أو COUGAR 2082، الوصلة: USB، الباقة: اتنين كنترولر، العصايات: Dual analog",
+          "en": "Model: Point PT-600D or COUGAR 2082, Connection: USB, In the pack: Two controllers, Sticks: Dual analog"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+        }
       }
     ],
     "group": "wired",
@@ -2760,6 +2850,36 @@
           "ar": "سلكي.",
           "en": "Wired."
         }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "جديد.",
+          "en": "New."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "Model: P-202، الاسم: Analog Controller 2، الوصلة: سلكي، ببورت الكنترولر، Mode: Analog (SELECT / ANALOG / START)",
+          "en": "Model: P-202, Name: Analog Controller 2, Connection: Wired, to the controller port, Mode: Analog (SELECT / ANALOG / START)"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+        }
       }
     ],
     "group": "playstation",
@@ -2996,6 +3116,36 @@
         "a": {
           "ar": "أيوه، متوافق مع PS3 زي المكتوب على العلبة.",
           "en": "Yes, it is PS3 compatible as printed on the pack."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "جديد.",
+          "en": "New."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "Model: DoubleShock III، الماركة: COUGAR، الوصلة: سلكي، بيشتغل على: PS3",
+          "en": "Model: DoubleShock III, Brand: COUGAR, Connection: Wired, Works with: PS3"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
         }
       }
     ],
@@ -3262,7 +3412,48 @@
         "desc": "Zero 2.4GHz wireless 7-in-1 controller. EGP 650."
       }
     },
-    "faq": [],
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "السعر بنقوله على واتساب. دوس على زر اطلب على واتساب وابعتلنا اسم الجهاز، وهنرد عليك بالسعر والتفاصيل.",
+          "en": "We give the price on WhatsApp. Tap the order button and send us the device name, and we reply with the price and the details."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "جديد.",
+          "en": "New."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "Model: Zero 2.4G Wireless 7 في 1، الوصلة: 2.4GHz وايرلس، Mode: Digital و Analog، الاهتزاز: 2 موتور اهتزاز",
+          "en": "Model: Zero 2.4G Wireless 7-in-1, Connection: 2.4GHz wireless, Mode: Digital and analog, Vibration: Two vibration motors"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+        }
+      }
+    ],
     "group": "wireless",
     "condition": "new",
     "optLabel": {
@@ -3619,6 +3810,26 @@
           "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
           "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
         }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "الموديل: HP EliteBook 850 G5، المعالج: Intel Core i5 جيل ثامن، الرام: 8 جيجا، التخزين: SSD 256 جيجا",
+          "en": "Model: HP EliteBook 850 G5, Processor: Intel Core i5 8th Gen, RAM: 8GB, Storage: 256GB SSD"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+        }
       }
     ],
     "condition": "used",
@@ -3933,6 +4144,26 @@
         "a": {
           "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
           "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "الموديل: Dell Precision 3540، المعالج: Intel Core i5 جيل ثامن U، الرام: 8 جيجا DDR4، التخزين: SSD 256 جيجا M.2",
+          "en": "Model: Dell Precision 3540, Processor: Intel Core i5 8th Gen U, RAM: 8GB DDR4, Storage: 256GB M.2 SSD"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
         }
       }
     ],
@@ -4302,6 +4533,36 @@
           "ar": "استيراد خارج – بدون كرتونة.",
           "en": "Imported, no box."
         }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
+          "en": "Used and imported, first grade, tested and checked before it leaves the shop."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "الموديل: HP EliteDisplay E243d، المقاس: 23.8 بوصة، البانل: IPS LED، الدقة: Full HD 1920x1080",
+          "en": "Model: HP EliteDisplay E243d, Screen size: 23.8-inch, Panel: IPS LED, Resolution: Full HD 1920x1080"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+        }
       }
     ],
     "condition": "used",
@@ -4620,6 +4881,26 @@
         "a": {
           "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
           "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "الموديل: HP ProBook 645 G1، المعالج: AMD A8-4500M رباعي النواة 1.9 جيجاهرتز لحد 2.8 جيجاهرتز، الرام: 8 جيجا DDR3، التخزين: HDD 500 جيجا",
+          "en": "Model: HP ProBook 645 G1, Processor: AMD A8-4500M quad-core, 1.9GHz up to 2.8GHz, RAM: 8GB DDR3, Storage: 500GB HDD"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
         }
       }
     ],
@@ -4952,6 +5233,26 @@
           "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
           "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
         }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "الموديل: HP EliteBook 850 G7 Notebook PC، المعالج: Intel Core i5-10310U @ 1.70GHz (جيل عاشر)، الرام: 16 جيجا DDR4، التخزين: SSD 256 جيجا",
+          "en": "Model: HP EliteBook 850 G7 Notebook PC, Processor: Intel Core i5-10310U @ 1.70GHz (10th gen), RAM: 16GB DDR4, Storage: 256GB SSD"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+        }
       }
     ],
     "condition": "used",
@@ -5256,6 +5557,26 @@
         "a": {
           "ar": "استعمال خارج (استيراد)، درجة أولى، ومتجرب ومتشيك عليه قبل ما يطلع من المحل.",
           "en": "Used and imported, first grade, and tested and checked before it leaves the shop."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "الموديل: HP ZBook Studio G5، المعالج: Intel Core i7 جيل ثامن H، الرام: 32 جيجا DDR4، التخزين: SSD 512 جيجا M.2",
+          "en": "Model: HP ZBook Studio G5, Processor: Intel Core i7 8th Gen H, RAM: 32GB DDR4, Storage: 512GB M.2 SSD"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
         }
       }
     ],
