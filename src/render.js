@@ -1174,7 +1174,6 @@ function maintForm(ctx) {
 <div class="sec-head"><h2>${esc(f.h2)}</h2></div>
 <p class="mf-lead">${esc(f.lead)}</p>
 <p class="mf-ref"><span>${esc(f.refLabel)}</span> <b data-mf-ref>TK-####</b></p>
-<p class="mf-ref"><span>${esc(f.refLabel)}</span> <b data-mf-ref>TK-####</b></p>
 <form class="mf" data-mf novalidate${attrs}>
 ${box('mf-type', f.type, `<select id="mf-type" name="mf-type" required aria-describedby="mf-type-e">${opts(typeIds, f.types, f.typePh)}</select>`, 'mf-type-e')}
 <div class="mf-grid">
