@@ -1,12 +1,12 @@
 (function () {
   'use strict';
-  // The maintenance form writes a ready message and hands it to the visitor's own WhatsApp or mail
-  // app. Nothing is uploaded, stored or sent by the site, and the page never claims otherwise.
+  // Prepare a draft; the visitor sends it in their own app. Never confirm delivery.
   var form = document.querySelector('[data-mf]');
   if (!form) return;
 
   var d = document;
-  var ref = 'TK-' + (1000 + Math.floor(Math.random() * 9000));
+  var ref = null;
+  var prepared = null;
   var typeEl = form.querySelector('[name="mf-type"]');
   var brandEl = form.querySelector('[name="mf-brand"]');
   var modelEl = form.querySelector('[name="mf-model"]');
@@ -23,40 +23,84 @@
     chan: d.getElementById('mf-channel-e'),
     contact: d.getElementById('mf-contact-e')
   };
+  var fields = { type: typeEl, fault: faultEl, chan: chanEl, contact: contactEl };
   var at = function (k) { return form.getAttribute('data-' + k) || ''; };
+  var en = d.documentElement.lang.toLowerCase().indexOf('en') === 0;
 
-  function setErr(node, text) {
+  function setErr(key, text) {
+    var node = errs[key];
     if (!node) return;
     node.textContent = text || '';
     node.hidden = !text;
+    if (text) fields[key].setAttribute('aria-invalid', 'true');
+    else fields[key].removeAttribute('aria-invalid');
   }
-  function clear() {
-    Object.keys(errs).forEach(function (k) { setErr(errs[k], ''); });
+
+  // Accept Arabic/Persian digits, ordinary Egyptian mobile formatting, and +20/0020.
+  // Never silently strip letters or other invalid characters.
+  function normalizedPhone(value) {
+    var n = value.trim()
+      .replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (c) {
+        return String(c.charCodeAt(0) >= 0x06F0 ? c.charCodeAt(0) - 0x06F0 : c.charCodeAt(0) - 0x0660);
+      })
+      .replace(/[\s()\-]/g, '');
+    if (/^(?:\+20|0020)1\d{9}$/.test(n)) n = '0' + n.replace(/^(?:\+20|0020)/, '');
+    return /^01\d{9}$/.test(n) ? n : null;
   }
+
+  function contactValue() {
+    var value = (contactEl.value || '').trim();
+    return chanEl.value === 'email' ? value : normalizedPhone(value);
+  }
+
+  function updateInputMode() {
+    var email = chanEl.value === 'email';
+    contactEl.setAttribute('inputmode', email ? 'email' : chanEl.value ? 'tel' : 'text');
+    contactEl.setAttribute('autocomplete', email ? 'email' : chanEl.value ? 'tel' : 'off');
+    contactEl.setAttribute('dir', 'ltr');
+  }
+
   function validate() {
     var first = null;
     var req = at('err-req');
-    if (!typeEl.value) { setErr(errs.type, req); first = first || typeEl; } else setErr(errs.type, '');
-    var fault = (faultEl.value || '').trim();
-    if (!fault) { setErr(errs.fault, req); first = first || faultEl; }
-    else if (fault.length < 10) { setErr(errs.fault, at('err-short')); first = first || faultEl; }
-    else setErr(errs.fault, '');
-    if (!chanEl.value) { setErr(errs.chan, req); first = first || chanEl; } else setErr(errs.chan, '');
-    var contact = (contactEl.value || '').trim();
-    if (!contact) { setErr(errs.contact, req); first = first || contactEl; }
-    else if (chanEl.value === 'email') {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) { setErr(errs.contact, at('err-mail')); first = first || contactEl; }
-      else setErr(errs.contact, '');
-    } else {
-      if (!/^01\d{9}$/.test(contact)) { setErr(errs.contact, at('err-phone')); first = first || contactEl; }
-      else setErr(errs.contact, '');
+    function check(key, error) {
+      setErr(key, error);
+      if (error && !first) first = fields[key];
     }
+    check('type', typeEl.value ? '' : req);
+    var fault = (faultEl.value || '').trim();
+    check('fault', !fault ? req : fault.length < 10 ? at('err-short') : '');
+    check('chan', chanEl.value ? '' : req);
+    var contact = (contactEl.value || '').trim();
+    var value = contactValue();
+    var error = '';
+    if (!contact) error = req;
+    else if (chanEl.value === 'email') {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) error = at('err-mail');
+    } else if (chanEl.value && !value) {
+      error = en ? 'Enter a valid Egyptian mobile number (01… or +20 1…).'
+        : 'اكتب رقم موبايل مصري صحيح (01 أو +20 1).';
+    }
+    check('contact', error);
     if (first && first.focus) first.focus();
     return !first;
   }
+
   function pick(el) {
     return el && el.selectedIndex > -1 ? el.options[el.selectedIndex].text : '';
   }
+
+  // 48 random bits, plus a date for easier inbox searches. A reference is allocated only after
+  // valid input and stays stable for retries within this page; it is not a server-side ticket.
+  function newRef() {
+    var date = new Date().toISOString().slice(2, 10).replace(/-/g, '');
+    var bytes = new Uint8Array(6);
+    if (typeof crypto !== 'undefined' && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    var suffix = Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('').toUpperCase();
+    return 'TK-' + date + '-' + suffix;
+  }
+
   function message() {
     var device = ((brandEl.value || '').trim() + ' ' + (modelEl.value || '').trim()).trim() || at('none');
     return [
@@ -64,19 +108,41 @@
       at('l-type') + ': ' + pick(typeEl),
       at('l-device') + ': ' + device,
       at('l-fault') + ': ' + (faultEl.value || '').trim(),
-      at('l-contact') + ': ' + pick(chanEl) + ' — ' + (contactEl.value || '').trim(),
+      at('l-contact') + ': ' + pick(chanEl) + ' — ' + contactValue(),
       at('attach')
     ].join('\n');
   }
-  // The prepared addresses are kept on the form so the message can be checked before it opens.
+
+  function showStatus(text) {
+    doneEl.textContent = text;
+    doneEl.hidden = false;
+  }
+
+  function clearDraft() {
+    prepared = null;
+    sentBtn.disabled = true;
+    doneEl.hidden = true;
+    doneEl.textContent = '';
+    waLink.setAttribute('href', at('wa'));
+    mailLink.setAttribute('href', at('mail'));
+    form.removeAttribute('data-mf-last-wa');
+    form.removeAttribute('data-mf-last-mail');
+  }
+
   function prepare(kind) {
-    if (!validate()) return null;
+    if (!validate()) { clearDraft(); return null; }
+    if (!ref) ref = newRef();
+    var text = message();
     var url = kind === 'wa'
-      ? at('wa') + '?text=' + encodeURIComponent(message())
-      : at('mail') + '?subject=' + encodeURIComponent(at('subject') + ' ' + ref) + '&body=' + encodeURIComponent(message());
+      ? at('wa') + '?text=' + encodeURIComponent(text)
+      : at('mail') + '?subject=' + encodeURIComponent(at('subject') + ' ' + ref) + '&body=' + encodeURIComponent(text);
+    prepared = { kind: kind, text: text };
     form.setAttribute('data-mf-last-' + kind, url);
+    sentBtn.disabled = false;
+    showStatus((en ? 'Draft prepared. Send it in your app. Reference: ' : 'الرسالة جاهزة للإرسال من التطبيق. الرقم المرجعي: ') + ref);
     return url;
   }
+
   waLink.addEventListener('click', function (e) {
     var url = prepare('wa');
     if (!url) { e.preventDefault(); return; }
@@ -87,20 +153,29 @@
     if (!url) { e.preventDefault(); return; }
     mailLink.setAttribute('href', url);
   });
-  // Enter inside a text field must not reload the page with the values in the address bar.
   form.addEventListener('submit', function (e) { e.preventDefault(); validate(); });
-  [typeEl, chanEl].forEach(function (el) {
-    el.addEventListener('change', function () {
-      if (el === typeEl) setErr(errs.type, '');
-      if (el === chanEl) setErr(errs.chan, '');
-    });
+
+  [typeEl, brandEl, modelEl, faultEl, chanEl, contactEl].forEach(function (el) {
+    var key = el === typeEl ? 'type' : el === faultEl ? 'fault' : el === chanEl ? 'chan' : el === contactEl ? 'contact' : null;
+    function changed() {
+      clearDraft();
+      if (key) setErr(key, '');
+      if (el === chanEl) { updateInputMode(); setErr('contact', ''); }
+    }
+    el.addEventListener('input', changed);
+    el.addEventListener('change', changed);
   });
-  [faultEl, contactEl].forEach(function (el) {
-    el.addEventListener('input', function () { setErr(el === faultEl ? errs.fault : errs.contact, ''); });
-  });
+
   sentBtn.addEventListener('click', function () {
-    doneEl.textContent = at('done').replace('{ref}', ref);
-    doneEl.hidden = false;
-    clear();
+    if (!prepared || !validate() || prepared.text !== message()) {
+      clearDraft();
+      return;
+    }
+    // Explicitly the customer's own report that they sent the message, never delivery confirmation.
+    showStatus((en ? 'You marked the message as sent. The site cannot verify delivery. Reference: '
+      : 'سجّلت أنك أرسلت الرسالة. الموقع لا يتحقق من وصولها. الرقم المرجعي: ') + ref);
+    sentBtn.disabled = true;
   });
+  clearDraft();
+  updateInputMode();
 })();
