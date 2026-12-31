@@ -8,7 +8,7 @@ const path = require('path');
 const crypto = require('crypto');
 const store = require('../src/store');
 const routes = require('../src/routes');
-const root = path.join(__dirname, '..'), dist = path.join(root, 'dist');
+const root = path.join(__dirname, '..'), dist = path.join(root, process.env.OUT || 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 // public/admin is the dashboard. It ships as a plain static page: it talks to the GitHub API
