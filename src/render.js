@@ -423,11 +423,22 @@ ${p.condition === 'new' ? '' : `<div class="p-meta"><span><svg viewBox="0 0 24 2
 function home(ctx) {
   const { t } = ctx, h = t.home;
   const cats = ctx.site.categories;
-  const catCards = cats.map(c => {
+  // Bento tiles: the main category takes the large cell and shows two real devices from it, so the
+  // first thing under the hero is a device someone can open, not four identical buttons. Any category
+  // that is not in the list below still gets a tile, so adding stock later needs no code change.
+  const CAT_ORDER = ['laptops', 'accessories', 'monitors', 'desktops'];
+  const ordered = CAT_ORDER.filter(c => cats.includes(c)).concat(cats.filter(c => !CAT_ORDER.includes(c)));
+  const catCards = ordered.map(c => {
     const n = catCount(ctx, c);
     const sub = n ? `${n} ${n === 1 ? t.count1 : t.countN}` : t.soon;
-    return `<a class="cat" href="${ctx.catLink(c)}"><span class="ic">${CAT_ICON[c]}</span><b>${ctx.catLabel(c)}</b><span>${sub}</span></a>`;
-  }).join('') + '';
+    const big = c === 'laptops';
+    const shots = big
+      ? ctx.products.filter(p => p.category === c && p.images.length).slice(0, 3)
+          .map(p => `<img src="${ctx.asset(p.images[0].thumb || p.images[0].src)}" alt="" width="300" height="225" loading="lazy" decoding="async">`).join('')
+      : '';
+    const cls = big ? ' cat-lg' : (c === 'accessories' ? ' cat-wide' : '');
+    return `<a class="cat${cls}" href="${ctx.catLink(c)}"><span class="ic">${CAT_ICON[c]}</span><span class="cat-txt"><b>${ctx.catLabel(c)}</b><span>${sub}</span></span>${shots ? `<span class="cat-shots">${shots}</span>` : ''}</a>`;
+  }).join('');
   const hero = `<section class="hero hero-animated">${heroAnim(ctx)}<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
 <p>${h.p}</p>
