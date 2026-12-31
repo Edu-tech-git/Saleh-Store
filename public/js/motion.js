@@ -135,7 +135,15 @@
         el.classList.add('mq-mag-on');
         if (!raf) raf = w.requestAnimationFrame(apply);
       });
-      on(el, 'pointerleave', function () { el.classList.remove('mq-mag-on'); el.style.transform = ''; });
+      // A pointerleave can land in the same frame as the last move. Cancel the queued frame and
+      // clear the transform, otherwise the button stays nudged after the pointer has gone.
+      function rest() {
+        if (raf) { w.cancelAnimationFrame(raf); raf = 0; }
+        tx = 0; ty = 0;
+        el.classList.remove('mq-mag-on');
+        el.style.transform = '';
+      }
+      ['pointerleave', 'pointercancel', 'blur'].forEach(function (t) { on(el, t, rest); });
     });
   })();
 
@@ -207,6 +215,7 @@
       var src = wrap.getAttribute('data-map-src');
       if (!src) return;
       if (b.getAttribute('aria-busy') === 'true') return;
+      var label = (b.textContent || '').trim();
       b.classList.add('mq-loading');
       b.setAttribute('aria-busy', 'true');
       var bar = d.createElement('span');
@@ -227,12 +236,35 @@
         if (settled) return;
         settled = true;
         wrap.textContent = '';
-        f.style.transition = 'opacity .3s';
+        if (!calm()) f.style.transition = 'opacity .3s';
         f.style.opacity = '1';
         wrap.appendChild(f);
+        // A frame can fire load and still paint nothing when the request was blocked. Keep a real
+        // route to the place beside the map, so a blank frame is never a dead end and never reads as
+        // a map that worked.
+        var direct = d.querySelector('a.c-card[href*="maps"]');
+        var link = d.createElement('a');
+        link.className = 'map-fallback';
+        link.href = direct ? direct.getAttribute('href') : '';
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = label;
+        if (link.href) wrap.appendChild(link);
+      }
+      // A map that never loads is a failure, not a wait that ended. Put the button back, drop the
+      // progress bar, and leave the address card below as the route that always works.
+      function fail() {
+        if (settled) return;
+        settled = true;
+        if (f.parentNode) f.parentNode.removeChild(f);
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        b.classList.remove('mq-loading');
+        b.removeAttribute('aria-busy');
+        b.classList.add('mq-map-failed');
       }
       on(f, 'load', show);
-      setTimeout(show, 12000);
+      on(f, 'error', fail);
+      setTimeout(function () { if (!settled) fail(); }, 12000);
       wrap.insertBefore(f, b.nextSibling);
     }, true);
   })();
@@ -246,9 +278,20 @@
       var op = near(e.target, OPENERS);
       if (!op) return;
       setTimeout(function () {
+        // One click opens one panel. aria-controls names it; anything else on screen is unrelated and
+        // must not inherit the origin, or the sheet animates out of the wrong element.
+        var target = null;
+        var id = op.getAttribute && op.getAttribute('aria-controls');
+        if (id) target = d.getElementById(id);
+        if (!target) {
+          target = PANELS.map(function (sel) { return d.querySelector(sel); }).filter(function (p) {
+            return p && !p.hidden;
+          })[0] || null;
+        }
         PANELS.forEach(function (sel) {
           var p = d.querySelector(sel);
-          if (!p || p.hidden) return;
+          if (!p) return;
+          if (p !== target) { p.classList.remove('mq-origin'); return; }
           var pr = p.getBoundingClientRect();
           if (!pr.width) return;
           var br = op.getBoundingClientRect();
@@ -292,9 +335,16 @@
         card.classList.add('mq-tilt-on');
         if (!raf) raf = w.requestAnimationFrame(apply);
       }
-      function reset() { card.classList.remove('mq-tilt-on'); card.style.transform = ''; }
+      function reset() {
+        if (raf) { w.cancelAnimationFrame(raf); raf = 0; }
+        rx = 0; ry = 0;
+        card.classList.remove('mq-tilt-on');
+        card.style.transform = '';
+      }
       on(card, 'pointermove', function (e) { if (!e.pointerType || e.pointerType === 'mouse') move(e.clientX, e.clientY); });
       on(card, 'pointerleave', reset);
+      on(card, 'pointercancel', reset);
+      on(w, 'blur', reset);
       on(card, 'touchmove', function (e) { var t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: true });
       on(card, 'touchend', reset);
       on(card, 'touchcancel', reset);
