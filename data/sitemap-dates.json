@@ -1,10 +1,10 @@
 {
   "/": {
-    "hash": "6a228097f6bfab7554b5755b1167de1fc5b74e04",
+    "hash": "5f3c146cfceaa92580db949772368e8228042125",
     "date": "2026-12-31"
   },
   "/products/": {
-    "hash": "b7a9c570cf752088f8e3e8907fa3af3c21ee8a37",
+    "hash": "d7b08cb8a6e7d68d877ec5ac6d70e3d4d74f02d0",
     "date": "2026-12-31"
   },
   "/maintenance/": {
@@ -24,7 +24,7 @@
     "date": "2026-12-31"
   },
   "/accessories/": {
-    "hash": "b6dca2866b9e0b076ffbea4009214a5d67c44e44",
+    "hash": "531de11bea14a275241c0a99825cac946a10fe6d",
     "date": "2026-12-31"
   },
   "/product/dell-latitude-e6440/": {
@@ -44,19 +44,19 @@
     "date": "2026-12-31"
   },
   "/product/gamma-gt202/": {
-    "hash": "a0fa7da2d5d7d6df7179794adf78142e6ad26d68",
+    "hash": "eaf3717803e7ec006127cbb577a43e7e77ff680b",
     "date": "2026-12-31"
   },
   "/product/cougar-2082/": {
-    "hash": "6df5a6768b694645cd9e069f074fb5fb7c2d621a",
+    "hash": "516496941061fa1f72914ddb761542189fbb3128",
     "date": "2026-12-31"
   },
   "/product/point-p202/": {
-    "hash": "2c7daf2e7182b270ec44e0a47a88cfde46e84009",
+    "hash": "c2f7dae3dcc1257d0aed786a2b9d92ac560a6b55",
     "date": "2026-12-31"
   },
   "/product/usb-double-gamepad/": {
-    "hash": "9029f25f65f80a85bd73d9279b7a4c92c8f78e42",
+    "hash": "43690935aef4d1235902017462a1c966d689c904",
     "date": "2026-12-31"
   },
   "/product/cougar-doubleshock-3/": {
@@ -92,11 +92,11 @@
     "date": "2026-12-31"
   },
   "/en/": {
-    "hash": "13a665e27adc5c4770c40517d144932ff49dfe2f",
+    "hash": "7aba34d28b6c2ccdb90342954f1a2f4abc89deda",
     "date": "2026-12-31"
   },
   "/en/products/": {
-    "hash": "dda8096282ecddee71dd459d8b2c22cff28cc237",
+    "hash": "0c5dfcdaae0473e922e0d857bedaeedd2bc7491d",
     "date": "2026-12-31"
   },
   "/en/maintenance/": {
@@ -116,7 +116,7 @@
     "date": "2026-12-31"
   },
   "/en/accessories/": {
-    "hash": "0502a8f5ef27afdd54358c81fbdd1607d6e53be8",
+    "hash": "4d8f52a4bb4e7af68e09c9304c00ddb1f07e128c",
     "date": "2026-12-31"
   },
   "/en/product/dell-latitude-e6440/": {
@@ -136,19 +136,19 @@
     "date": "2026-12-31"
   },
   "/en/product/gamma-gt202/": {
-    "hash": "a54ada2386b40ca60f1a8fed8184b9fc4c23f27c",
+    "hash": "ad91f5b5c9f1b7eb62a629cf74ad1710474ebaf2",
     "date": "2026-12-31"
   },
   "/en/product/cougar-2082/": {
-    "hash": "fc2ecb2d96a1b29499ba1df96ba50d7e6e8e1f5d",
+    "hash": "543b34ea02438b551faf7972ef3e7330509b4cae",
     "date": "2026-12-31"
   },
   "/en/product/point-p202/": {
-    "hash": "b34ba045a60b38932595aeed06d8eb9009e351fc",
+    "hash": "7efc0b5b798d92d0f359ddfe87213a93ca93b99d",
     "date": "2026-12-31"
   },
   "/en/product/usb-double-gamepad/": {
-    "hash": "7a866ec21ed86525b9bc0241611c5c0168b7e81a",
+    "hash": "326bc03ec93fc2aac8eaeb12bd31e5ecd383bdd4",
     "date": "2026-12-31"
   },
   "/en/product/cougar-doubleshock-3/": {

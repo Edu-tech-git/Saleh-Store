@@ -2394,6 +2394,16 @@
         "var": "blue"
       },
       {
+        "src": "/img/cougar-2082-white-catalog.webp",
+        "thumb": "/img/cougar-2082-white-catalog-600.webp",
+        "alt": {
+          "ar": "طقم COUGAR 2082 الأبيض على خلفية بيضاء، صورة توضيحية للموديل",
+          "en": "White COUGAR 2082 controller pair on white, model illustration"
+        },
+        "kind": "illustration",
+        "var": "white"
+      },
+      {
         "src": "/img/pad-white-pair.webp",
         "thumb": "/img/pad-white-pair-600.webp",
         "alt": {
@@ -2588,11 +2598,11 @@
           "en": "COUGAR 2082"
         },
         "img": {
-          "src": "/img/pad-white-pair.webp",
-          "thumb": "/img/pad-white-pair-600.webp",
+          "src": "/img/cougar-2082-white-catalog.webp",
+          "thumb": "/img/cougar-2082-white-catalog-600.webp",
           "alt": {
-            "ar": "USB Double Gamepad أبيض",
-            "en": "USB Double Gamepad in white"
+            "ar": "طقم COUGAR 2082 الأبيض على خلفية بيضاء، صورة توضيحية للموديل",
+            "en": "White COUGAR 2082 controller pair on white, model illustration"
           }
         },
         "msg": {

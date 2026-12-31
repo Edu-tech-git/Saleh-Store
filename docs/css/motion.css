@@ -83,3 +83,10 @@
   .mq-glide{display:none}
   .mq-mag,.mq-tilt{transform:none!important}
 }
+
+/* A map that failed is not a wait in progress: the button returns to its normal state. */
+.map-open.mq-map-failed .mq-bar{display:none}
+.map-open.mq-map-failed{opacity:1}
+
+/* Beside a loaded map, the same route as the address card: a blank frame is never a dead end. */
+.map-fallback{display:inline-block;margin-top:8px;font-size:13px;color:var(--red-deep)}
