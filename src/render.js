@@ -794,7 +794,10 @@ function maintenance(ctx) {
 <section class="sec2"><div class="sec-head"><h2>${m.faqH}</h2></div>${faqs}</section>
 <section class="redcta"><h3>${m.ctaH}</h3><p>${m.ctaP}</p><a class="btn btn-main js-wa" href="${esc(ctx.waService(m.msg))}" rel="noopener" data-track="maintenance">${I.wa}${m.ctaBtn}</a></section>
 </div>`;
-  const ld = [orgLd(ctx), { '@context': 'https://schema.org', '@type': 'Service', name: m.h1a + ' ' + m.h1b, provider: { '@type': 'Organization', name: ctx.pick(ctx.site.name) } }];
+  const ld = [orgLd(ctx), { '@context': 'https://schema.org', '@type': 'Service', name: m.h1a + ' ' + m.h1b, provider: { '@type': 'Organization', name: ctx.pick(ctx.site.name) } },
+    // The page shows these questions and answers, so the same three go into FAQPage. Tags are stripped
+    // because the schema wants plain text.
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: m.faq.map(f => ({ '@type': 'Question', name: String(f[0]).replace(/<[^>]*>/g, ''), acceptedAnswer: { '@type': 'Answer', text: String(f[1]).replace(/<[^>]*>/g, '') } })) }];
   return layout(ctx, { title: m.title, desc: m.desc, path: '/maintenance', cur: 'maintenance', ld }, body);
 }
 
