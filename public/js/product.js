@@ -22,7 +22,9 @@
     for (var k = 0; k < thumbs.length; k++) thumbs[k].setAttribute('aria-current', k === i ? 'true' : 'false');
     if (counter) counter.textContent = (i + 1) + ' / ' + thumbs.length;
     if (lbCount) lbCount.textContent = (i + 1) + ' / ' + thumbs.length;
-    if (lbImg) { lbImg.src = t.getAttribute('data-src'); lbImg.alt = t.getAttribute('data-alt'); resetZoom(); }
+    // Only the viewer that is actually on screen needs the full-size file; while it is closed the
+    // image element stays empty so opening a product page never fetches it.
+    if (lbImg && !lb.hidden) { lbImg.src = t.getAttribute('data-src'); lbImg.alt = t.getAttribute('data-alt'); resetZoom(); }
   }
   function show(n) {
     if (!thumbs.length) return;
@@ -97,6 +99,7 @@
     opener = document.activeElement && document.activeElement !== document.body ? document.activeElement : zoomBtn;
     lb.hidden = false;
     lb.setAttribute('aria-hidden', 'false');
+    if (lbImg) { var t = thumbs[i]; lbImg.src = t.getAttribute('data-src'); lbImg.alt = t.getAttribute('data-alt'); resetZoom(); }
     document.documentElement.classList.add('lb-open');
     paint();
     (lb.querySelector('[data-lb-close]') || lb).focus();
