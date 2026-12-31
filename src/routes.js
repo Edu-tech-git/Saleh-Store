@@ -40,7 +40,7 @@ function render(pathname, site, products, opts) {
   }
   const m = p.match(/^\/product\/([a-z0-9-]+)$/);
   if (m) {
-    const prod = ctx.products.find(x => x.slug === m[1]);
+    const prod = ctx.allProducts.find(x => x.slug === m[1]);
     if (prod) return { status: 200, html: R.productPage(ctx, prod) };
   }
   return { status: 404, html: R.notFound(ctx) };

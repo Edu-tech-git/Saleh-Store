@@ -83,7 +83,7 @@ function makeCtx(lang, site, products, opts = {}) {
   const siteUrl = (process.env.SITE_URL || opts.siteUrl || '').replace(/\/$/, '');
   const base = basePath(siteUrl);
   const ctx = {
-    lang, t, site, products: pub, articles: (opts.articles || []).filter(a => a.published !== false),
+    lang, t, site, allProducts: pub, products: pub.filter(p => p.outOfStock !== true), articles: (opts.articles || []).filter(a => a.published !== false),
     accessories: (opts.accessories && opts.accessories.categories) || [],
     isStatic: !!opts.isStatic, siteUrl, v: opts.v || '1', base,
     asset: (p = '/') => base + p,
@@ -405,7 +405,7 @@ function fillPrice(ctx, text, p) {
   const str = String(text == null ? '' : text);
   if (str.indexOf('{price') < 0) return str;
   return str.replace(/\{price(?::([A-Za-z0-9-]+))?\}/g, (m, slug) => {
-    const src = slug ? (ctx.products.find(x => x.slug === slug || x.id === slug) || p) : p;
+    const src = slug ? (ctx.allProducts.find(x => x.slug === slug || x.id === slug) || p) : p;
     return priceText(ctx, src.price);
   });
 }
@@ -417,6 +417,10 @@ function copyBlocks(blocks) {
 
 function priceOf(ctx, p) {
   const tp = ctx.t.product;
+  if (p.outOfStock === true) {
+    const status = ctx.lang === 'ar' ? 'نفدت الكمية' : 'Sold out';
+    return { main: status, hint: '', short: status, multi: false };
+  }
   // Versions can carry their own price (8GB vs 16GB). The headline then reads "from" the
   // lowest one, and each version button shows its own price.
   const vp = (p.versions || []).map(v => v.price).filter(n => Number.isFinite(n) && n > 0);
@@ -428,7 +432,8 @@ function priceOf(ctx, p) {
   const fmt = n => (ctx.lang === 'ar' ? `${Number(n).toLocaleString('en-US')} ج.م` : `EGP ${Number(n).toLocaleString('en-US')}`);
   const multi = !!(lo && hi && hi > lo);
   const from = multi ? (tp.priceFrom || '') : '';
-  return { main: tp.priceIs + from + fmt(base), hint: tp.priceSetHint, short: from + fmt(base), multi };
+  const promo = p.limitedOffer ? (ctx.lang === 'ar' ? 'لفترة محدودة' : 'Limited time') : '';
+  return { main: tp.priceIs + from + fmt(base), hint: promo || tp.priceSetHint, short: from + fmt(base) + (promo ? ' · ' + promo : ''), multi };
 }
 function chipsFor(ctx, p, v) {
   // A version may carry its own chips: the EGP 450 gamepad offers two different models, so the
@@ -541,7 +546,7 @@ function home(ctx) {
   // Every panel is in the HTML, so a crawler reads all three devices; only one is shown at a time.
   // Nothing here is a dark card, and nothing claims what a machine can run.
   const SHOW = [
-    { key: 'study', id: 'elitebook-850-g5', specs: [['المعالج', 'Processor'], ['الرام', 'RAM', 'الذاكرة (RAM)', 'Memory (RAM)'], ['التخزين', 'Storage'], ['الشاشة', 'Display']] },
+    { key: 'study', id: 'precision-3540', specs: [['المعالج', 'Processor'], ['الرام', 'RAM', 'الذاكرة (RAM)', 'Memory (RAM)'], ['التخزين', 'Storage'], ['الشاشة', 'Display']] },
     { key: 'office', id: 'elitebook-850-g7', specs: [['المعالج', 'Processor'], ['الرام', 'RAM', 'الذاكرة (RAM)', 'Memory (RAM)'], ['التخزين', 'Storage'], ['الكيبورد', 'Keyboard']] },
     { key: 'design', id: 'zbook-studio-g5', specs: [['المعالج', 'Processor'], ['الرام', 'RAM', 'الذاكرة (RAM)', 'Memory (RAM)'], ['التخزين', 'Storage'], ['كارت الشاشة', 'Graphics']] }
   ].map(f => ({ ...f, p: ctx.products.find(x => x.id === f.id) })).filter(f => f.p);
@@ -570,7 +575,7 @@ function home(ctx) {
 <a class="btn btn-red" href="${ctx.url('/product/' + p.slug)}">${h.show.cta}</a>
 <button type="button" class="btn show-wa" data-wa-choose data-wa-msg="${esc(ctx.waSales(ctx.pick(p.versions[0].msg)))}" data-wa-device="${esc(p.name)}" aria-haspopup="dialog" aria-controls="wa-choose" aria-expanded="false">${I.wa}${h.show.ask}</button>
 </div>
-<p class="show-price">${h.show.price}</p>
+<p class="show-price">${esc(p.price ? priceOf(ctx, p).short : h.show.price)}</p>
 </article>`;
   }).join('');
   const hero = `<section class="show" aria-labelledby="show-h">
@@ -1012,6 +1017,8 @@ function productPage(ctx, p) {
   // product the shop actually sells reads as filler.
   const similar = others.length ? `<div class="pgrid">${others.map((o, i) => productCard(ctx, o, i)).join('')}</div>` : '';
   const msg = ctx.pick(v.msg);
+  const soldOut = p.outOfStock === true;
+  const availableLabel = ctx.lang === 'ar' ? 'شوف اللابتوبات المتوفرة' : 'Browse available laptops';
   const body = `<div class="container">
 <nav class="p-nav" aria-label="${tp.navLabel}"><div class="p-nav-in">${[
       `<a href="#specs">${tp.specsH}</a>`,
@@ -1052,7 +1059,7 @@ ${useProbookPicker ? probookPicker(ctx, p) + '<div data-probook-fallback>' : ''}
 ${versionButtons(ctx, p)}${useProbookPicker ? '</div>' : ''}
 <div class="price-row${p.price ? ' has' : ''}${priceOf(ctx, p).multi ? ' long' : ''}"><b>${priceOf(ctx, p).main}</b><span>${priceOf(ctx, p).hint}</span></div>
 ${pointsHtml(ctx, p)}
-<div class="p-foot buy"><a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>
+<div class="p-foot buy">${soldOut ? `<a class="btn btn-red big" href="${ctx.catLink(p.category)}">${availableLabel}</a>` : `<a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a>`}</div>
 </div></div>
 <section class="sec2" id="specs"><h2>${tp.specsH}</h2>${specTables(ctx, p, tp, p.specs && p.specs.some(r => /^(الحالة|Condition)$/i.test(ctx.pick(r.k).trim())) ? '' : `<div><span>${tp.rCond}</span><b>${p.condition === 'new' ? tp.condNew : tp.condUsed}</b></div>`)}</section>
 ${exploreSection(ctx, p)}
@@ -1062,7 +1069,7 @@ ${faqs ? `<section class="sec2" id="faq"><h2>${tp.faqH}</h2><div class="gap">${f
 ${long ? `<section class="sec2" id="long"><details class="fold"><summary>${tp.longH}${I.chev}</summary><div class="long">${long}</div></details></section>` : ''}
 ${similar ? `<section class="sec2" id="similar"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>` : ''}
 ${readBlock(ctx, p)}</div>
-<div class="stickybar"><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link data-label="${esc(p.price ? tp.order : tp.ask)}">${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>`;
+<div class="stickybar">${soldOut ? `<a class="btn btn-red" href="${ctx.catLink(p.category)}">${availableLabel}</a>` : `<a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link data-label="${esc(p.price ? tp.order : tp.ask)}">${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a>`}</div>`;
   const seo = (p.seo && p.seo[ctx.lang]) || {};
   const productLd = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand },
@@ -1093,7 +1100,7 @@ ${readBlock(ctx, p)}</div>
       if (v.img) one.image = [(ctx.siteUrl || '') + v.img.src];
       if (ctx.siteUrl) one.url = ctx.siteUrl + ctx.langPath('/product/' + p.slug) + '?variant=' + v.id;
       const vPrice = Number(v.price) > 0 ? Number(v.price) : (Number(p.price) || 0);
-      if (vPrice) one.offers = {
+      if (vPrice && !soldOut) one.offers = {
         '@type': 'Offer', price: vPrice, priceCurrency: 'EGP',
         availability: 'https://schema.org/InStock',
         itemCondition: p.condition === 'new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
@@ -1104,7 +1111,7 @@ ${readBlock(ctx, p)}</div>
   }
   // Priced items only. An Offer with no price is invalid schema, and a product without a price says
   // "ask on WhatsApp" on the page, so it must not claim a price here either.
-  if (p.price) {
+  if (p.price && !soldOut) {
     const vp = (p.versions || []).map(v => v.price).filter(n => Number.isFinite(n) && n > 0);
     const lo = vp.length ? Math.min.apply(null, vp) : Number(p.price);
     const hi = vp.length ? Math.max.apply(null, vp) : Number(p.price);
