@@ -63,6 +63,12 @@ const T = {
       shop: 'شوف الأجهزة', wa: 'كلمنا على واتساب',
       stat1: 'بيع', stat1s: 'لابتوبات وشاشات', stat2: 'صيانة', stat2s: 'داخل المحل',
       catsH: "تسوّق حسب احتياجك", allCats: 'كل الأقسام', newH: 'آخر اللي وصل', allProducts: 'شوف كل الأجهزة', all: 'الكل',
+      show: {
+        tabsLabel: "اختار استخدامك",
+        use: { study: "للدراسة", office: "للشغل المكتبي", design: "للتصميم" },
+        cta: "شوف الجهاز", ask: "اسأل على واتساب", price: "السعر على واتساب",
+        all: "تصفح كل الأجهزة"
+      },
       needH: "تسوّق حسب احتياجك",
       needPs: [
         "استعرض اللابتوبات المتاحة للدراسة والعمل والاستخدام اليومي، وأجهزة Workstation للأعمال التي تتطلب مواصفات أعلى.",
@@ -244,6 +250,12 @@ const T = {
       shop: 'See what we have', wa: 'Message us on WhatsApp',
       stat1: 'Sales', stat1s: 'Laptops and monitors', stat2: 'Repairs', stat2s: 'In the shop',
       catsH: "Shop by your needs", allCats: 'All categories', newH: 'Latest in the shop', allProducts: 'See everything', all: 'All',
+      show: {
+        tabsLabel: "Choose what you will use it for",
+        use: { study: "For study", office: "For office work", design: "For design" },
+        cta: "See the device", ask: "Ask on WhatsApp", price: "Price on WhatsApp",
+        all: "Browse all devices"
+      },
       needH: "Shop by your needs",
       needPs: [
         "Explore laptops for study, office work and everyday computing, plus mobile workstations for more demanding tasks.",

@@ -536,12 +536,51 @@ function home(ctx) {
     // into the full catalogue, which reads as a broken promise.
     return n ? `<a class="cat${cls}" href="${ctx.catLink(c)}">${inner}</a>` : `<div class="cat${cls}">${inner}</div>`;
   }).join('');
-  const hero = `<section class="hero hero-animated">${heroAnim(ctx)}<div class="container"><div class="hero-copy">
-<h1>${h.h1a} <br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
-<p>${h.p}</p>
-<div class="hero-cta"><a class="btn btn-main" href="${ctx.url('/products')}">${h.shop}</a><button type="button" class="btn btn-ghost" data-wa-choose aria-haspopup="dialog" aria-controls="wa-choose" aria-expanded="false">${I.wa}${h.wa}</button></div>
-<div class="hero-stats"><div><b>${h.stat1}</b><span>${h.stat1s}</span></div><div><b>${h.stat2}</b><span>${h.stat2s}</span></div></div>
-</div></div></section>`;
+  // Home hero: an interactive showroom. White ground, one large device on it, three small choices
+  // above, and the four specs as chips beside the machine on a wide screen and under it on a phone.
+  // Every panel is in the HTML, so a crawler reads all three devices; only one is shown at a time.
+  // Nothing here is a dark card, and nothing claims what a machine can run.
+  const SHOW = [
+    { key: 'study', id: 'elitebook-850-g5', specs: [['المعالج', 'Processor'], ['الرام', 'RAM', 'الذاكرة (RAM)', 'Memory (RAM)'], ['التخزين', 'Storage'], ['الشاشة', 'Display']] },
+    { key: 'office', id: 'elitebook-850-g7', specs: [['المعالج', 'Processor'], ['الرام', 'RAM', 'الذاكرة (RAM)', 'Memory (RAM)'], ['التخزين', 'Storage'], ['الكيبورد', 'Keyboard']] },
+    { key: 'design', id: 'zbook-studio-g5', specs: [['المعالج', 'Processor'], ['الرام', 'RAM', 'الذاكرة (RAM)', 'Memory (RAM)'], ['التخزين', 'Storage'], ['كارت الشاشة', 'Graphics']] }
+  ].map(f => ({ ...f, p: ctx.products.find(x => x.id === f.id) })).filter(f => f.p);
+  const specChip = (p, k) => {
+    const row = (p.specs || []).find(x => k.includes(x.k.ar) || k.includes(x.k.en));
+    return row ? `<li><b>${esc(ctx.pick(row.k))}</b><span>${esc(ctx.pick(row.v))}</span></li>` : '';
+  };
+  const showPicks = SHOW.map((f, i) => {
+    const shot = f.p.images.find(x => /right-angle/.test(x.src)) || f.p.images.find(x => /angle/.test(x.src)) || f.p.images[0];
+    return `<button type="button" class="show-pick" role="tab" id="fd-t-${f.key}" aria-controls="fd-p-${f.key}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-fd-tab>
+<span class="sp-art"><img src="${ctx.asset(shot.thumb || shot.src)}" alt="" width="168" height="126"${i ? ' loading="lazy"' : ''} decoding="async"></span>
+<span class="sp-tx"><b>${esc(f.p.name)}</b><small>${h.show.use[f.key]}</small></span>
+</button>`;
+  }).join('');
+  const showCards = SHOW.map((f, i) => {
+    const p = f.p;
+    const shot = p.images.find(x => /right-angle/.test(x.src)) || p.images.find(x => /angle/.test(x.src)) || p.images[0];
+    const src = ctx.asset(shot.thumb || shot.src), full = ctx.asset(shot.src);
+    const chips = f.specs.map(k => specChip(p, k)).join('');
+    const half = f.specs.length / 2;
+    return `<article class="show-card" id="fd-p-${f.key}" role="tabpanel" aria-labelledby="fd-t-${f.key}"${i ? ' hidden' : ''}>
+<ul class="show-specs sp-a">${f.specs.slice(0, half).map(k => specChip(p, k)).join('')}</ul>
+<div class="show-art"><img src="${src}" srcset="${src} 600w, ${full} 1200w" sizes="(min-width:1024px) 560px, 86vw" width="1200" height="900" alt="${esc(shot.alt ? ctx.pick(shot.alt) : p.name)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></div>
+<ul class="show-specs sp-b">${f.specs.slice(half).map(k => specChip(p, k)).join('')}</ul>
+<div class="show-actions">
+<a class="btn btn-red" href="${ctx.url('/product/' + p.slug)}">${h.show.cta}</a>
+<button type="button" class="btn show-wa" data-wa-choose aria-haspopup="dialog" aria-controls="wa-choose" aria-expanded="false">${I.wa}${h.show.ask}</button>
+</div>
+<p class="show-price">${h.show.price}</p>
+</article>`;
+  }).join('');
+  const hero = `<section class="show" aria-labelledby="show-h">
+<div class="container">
+<h1 id="show-h">${h.h1a} <br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
+<p class="show-sub">${h.p}</p>
+<div class="show-picks" role="tablist" aria-label="${esc(h.show.tabsLabel)}">${showPicks}</div>
+<div class="show-panels">${showCards}</div>
+<a class="show-all" href="${ctx.url('/products')}">${h.show.all}<span aria-hidden="true">←</span></a>
+</div></section>`;
   const body = `${hero}
 <section class="section"><div class="container">
 <div class="cats">${catCards}</div></div></section>
@@ -558,7 +597,7 @@ ${ctaStrip(ctx)}</div>`;
   const ld = [orgLd(ctx)];
   // The home hero is drawn in CSS now, so the share card is a real 1200x630 crop of it rather than
   // the old video poster: the preview matches the page someone lands on, in the page's own language.
-  return layout(ctx, { title: h.title, desc: h.desc, path: '/', cur: 'home', splash: true, ld, image: `/img/og-home-${ctx.lang}.jpg` }, body);
+  return layout(ctx, { title: h.title, desc: h.desc, path: '/', cur: 'home', splash: true, ld, script: '/js/finder.js', image: `/img/og-home-${ctx.lang}.jpg` }, body);
 }
 
 function ctaStrip(ctx) {
