@@ -233,3 +233,47 @@
     w.appendChild(f);
   });
 })();
+
+// Quick look sheet: filled from the card that was tapped, closed by the button, the backdrop or Escape.
+(function () {
+  var d = document, last = null;
+  function q(root, sel) { return root.querySelector(sel); }
+  function close() {
+    var box = d.getElementById('qv');
+    if (!box || box.hasAttribute('hidden')) return;
+    box.classList.remove('on');
+    setTimeout(function () { box.setAttribute('hidden', ''); d.body.classList.remove('qv-open'); }, 160);
+    if (last && last.focus) last.focus();
+  }
+  function open(card, trigger) {
+    var box = d.getElementById('qv');
+    if (!box || !card) return;
+    var img = q(card, '.p-stage img'), src = q(card, '.p-stage');
+    var wa = q(card, '.js-wa'), more = q(card, '.btn-more'), price = q(card, '.p-priceline .p-price') || q(card, '.p-meta .p-price') || q(card, '.p-price');
+    var box2 = q(box, '[data-qv-img]');
+    if (img) { box2.src = img.currentSrc || img.src; box2.srcset = img.getAttribute('srcset') || ''; box2.alt = img.alt || ''; box2.style.display = ''; }
+    else if (src) { box2.removeAttribute('src'); box2.removeAttribute('srcset'); box2.alt = ''; box2.style.display = 'none'; }
+    q(box, '[data-qv-cat]').textContent = (q(card, '.p-cat') || {}).textContent || '';
+    q(box, '[data-qv-name]').textContent = (q(card, '.p-body h3 a, .p-body h2 a, .p-body h4 a') || {}).textContent || '';
+    q(box, '[data-qv-specs]').innerHTML = (q(card, '.specs') || {}).innerHTML || '';
+    q(box, '[data-qv-price]').textContent = price ? price.textContent : '';
+    q(box, '[data-qv-price]').style.display = price ? '' : 'none';
+    var w = q(box, '[data-qv-wa]'), m = q(box, '[data-qv-more]');
+    if (wa) { w.href = wa.href; w.innerHTML = wa.innerHTML; w.style.display = ''; } else w.style.display = 'none';
+    if (more) { m.href = more.href; m.textContent = more.textContent; m.style.display = ''; } else m.style.display = 'none';
+    last = trigger || null;
+    box.removeAttribute('hidden');
+    requestAnimationFrame(function () { box.classList.add('on'); });
+    d.body.classList.add('qv-open');
+    var x = q(box, '.qv-x'); if (x) x.focus();
+  }
+  d.addEventListener('click', function (e) {
+    var t = e.target;
+    var b = t.closest ? t.closest('[data-qv]') : null;
+    if (b) { e.preventDefault(); open(b.closest('.p-card'), b); return; }
+    if (t.closest && t.closest('[data-qv-close]')) { close(); return; }
+    var box = d.getElementById('qv');
+    if (box && t === box) close();
+  });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.keyCode === 27) close(); });
+})();

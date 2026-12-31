@@ -627,3 +627,28 @@ html.app-intro #intro{display:flex}
   .hero-anim .pl{opacity:0}
   .hero-anim .dot{opacity:.6}
 }
+
+/* ===== quick look sheet ===== */
+.btn-qv{background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;min-height:44px}
+.btn-qv:hover{color:var(--red-deep);border-color:#F3C9CF}
+.qv{position:fixed;inset:0;z-index:220;display:flex;align-items:flex-end;justify-content:center;background:rgba(14,3,7,.55);opacity:0;transition:opacity .16s}
+.qv[hidden]{display:none}
+.qv.on{opacity:1}
+.qv-panel{position:relative;width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:14px 14px 18px;transform:translateY(14px);transition:transform .2s ease}
+.qv.on .qv-panel{transform:none}
+.qv-x{position:absolute;inset-inline-end:8px;top:8px;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.qv-x svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+.qv-media img{width:100%;height:auto;border-radius:14px;background:#FBF6F7;display:block}
+.qv-body h2{font-size:17px;margin:8px 0 10px;line-height:1.4}
+.qv-body .p-priceline .p-price,.qv-body .p-price{font-size:19px}
+.qv-body .p-priceline{margin:10px 0 0}
+.qv-cta{display:flex;gap:8px;margin-top:14px}
+.qv-cta .btn{flex:1 1 0;min-width:0}
+body.qv-open{overflow:hidden}
+@media (min-width:768px){
+  .qv{align-items:center}
+  .qv-panel{max-width:780px;border-radius:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px;max-height:84vh}
+  .qv-body h2{font-size:19px}
+  .qv-body{padding-top:42px}
+  .qv-cta{flex-wrap:wrap}
+}

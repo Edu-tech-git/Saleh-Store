@@ -260,6 +260,7 @@ ${header(ctx, o.cur)}
 <main id="main">
 ${body}
 </main>
+${body.includes('data-qv') ? quickView(ctx) : ''}
 ${footer(ctx)}
 ${waSheet(ctx)}
 <script src="${ctx.asset('/js/app.js')}?v=${ctx.v}" defer></script>
@@ -397,6 +398,25 @@ function badges(ctx, p) {
   return `<span class="p-cond">${label}</span>`;
 }
 
+// Quick look: one sheet for every card on the page. It is filled from the card the customer tapped,
+// so nothing is duplicated in the HTML and the WhatsApp link keeps the version already chosen there.
+function quickView(ctx) {
+  const tp = ctx.t.product;
+  return `<div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qv-h" hidden>
+<div class="qv-panel">
+<button class="qv-x" type="button" data-qv-close aria-label="${esc(tp.qvClose)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="qv-media"><img alt="" width="600" height="450" data-qv-img></div>
+<div class="qv-body">
+<span class="p-cat" data-qv-cat></span>
+<h2 id="qv-h" data-qv-name></h2>
+<div class="specs" data-qv-specs></div>
+<div class="p-priceline"><b class="p-price" data-qv-price></b></div>
+<div class="qv-cta"><a class="btn btn-wa" data-qv-wa rel="noopener"></a><a class="btn btn-more" data-qv-more></a></div>
+</div>
+</div>
+</div>`;
+}
+
 function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES, prio = false) {
   const t = ctx.t, tp = t.product;
   const v = p.versions[0];
@@ -413,6 +433,7 @@ ${p.condition === 'new' ? `<div class="p-priceline"><b class="p-price">${esc(pri
 <div class="p-foot">
 <a class="btn btn-wa js-wa" href="${esc(ctx.waSales(ctx.pick(v.msg)))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a>
 <a class="btn btn-more" href="${href}">${tp.details}</a>
+<button class="btn btn-qv" type="button" data-qv aria-haspopup="dialog" aria-controls="qv">${tp.quick}</button>
 </div>
 ${p.condition === 'new' ? '' : `<div class="p-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>${tp.inStore}</span><span class="p-price">${priceOf(ctx, p).short}</span></div>`}
 </div>
