@@ -859,3 +859,75 @@ a.c-card:active,.cat:active,.acc-tile:active{transform:scale(.99)}
 /* Facet counts keep their distance from the label and stay secondary. */
 .opt em{padding-inline-start:12px}
 .f-pill .n{margin-inline-start:7px}
+
+/* U.C: compact storefront cards, based on the approved Bootstrap preview direction.
+   CSS only: keep the existing card markup, controls, data attributes, and motion hooks. */
+.container:has(>.listing){max-width:1320px}
+.listing .results{min-width:0}
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px;justify-content:stretch}
+.p-card{min-width:0;container-type:inline-size;border:1px solid #E6E7EA;border-radius:20px;box-shadow:0 5px 18px rgba(44,43,52,.055);background:#fff}
+.p-card .p-stage{margin:9px 9px 0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;max-height:220px;background:#fff;border:1px solid #F0F0F1}
+.p-card .p-stage img{object-fit:contain;object-position:center}
+.p-card .p-cond{top:7px;inset-inline-start:7px;max-width:calc(100% - 14px);font-family:var(--font-alt);font-size:10.5px;white-space:normal;line-height:1.3;padding:4px 8px;border-radius:8px;background:#fff;color:#555C67;border-color:#ECEDEF;box-shadow:none}
+.p-card .p-body{padding:9px 11px 11px;min-width:0;gap:0}
+.p-card .p-cat{font-family:var(--font-alt);font-size:11px;color:var(--red);font-weight:700}
+.p-card .p-body h2,.p-card .p-body h3{font-family:var(--font-head);font-size:15px;line-height:1.4;min-height:2.8em;margin:2px 0 7px;overflow-wrap:anywhere}
+.p-card .specs{gap:4px;margin-bottom:8px}
+.p-card .spec{font-family:var(--font-alt);font-size:11px;border:0;background:#F3F4F6;color:#4B535F;padding:3px 7px;border-radius:7px;white-space:normal;max-width:100%;overflow-wrap:anywhere;line-height:1.4}
+.p-card .vsel{gap:5px;margin:0 0 8px}
+.p-card .vopt{padding:5px 6px;border-radius:10px;min-height:44px}
+.p-card .vopt-txt b,.p-card .vopt-txt small{font-family:var(--font-alt);white-space:normal;overflow:visible;line-height:1.25;overflow-wrap:anywhere}
+.p-card .vopt-txt b{font-size:12px}
+.p-card .vopt-txt small{font-size:10.5px}
+.p-card .p-foot{grid-template-columns:1.12fr 1fr 1fr;gap:5px;margin-top:auto}
+.p-card .p-foot .btn{font-family:var(--font-alt);min-height:44px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;padding:0 6px;border-radius:11px;box-shadow:none}
+.p-card .p-foot .btn-more{color:var(--red);background:#FFF0F3;border-color:#F2D7DF}
+.p-card .p-foot .btn-more:hover{background:var(--red);color:#fff}
+.p-card .p-foot .btn-qv{background:#fff;color:#606774;border-color:#E0E2E6}
+.p-card .p-foot .btn-qv:hover{color:var(--red);border-color:var(--red)}
+.p-card .p-meta{margin-top:7px;padding-top:7px;gap:4px 7px;line-height:1.35}
+.p-card .p-meta span{font-family:var(--font-alt);font-size:10.5px;white-space:normal}
+.p-card .p-priceline{margin:2px 0 7px}
+.p-card .p-priceline .p-price{font-family:var(--font-head);font-size:18px;line-height:1.35}
+.p-card .p-foot .btn:focus-visible,.p-card .vopt:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.rail{gap:12px}
+.rail>.p-card{flex-basis:72vw;max-width:286px}
+.solo>.p-card{width:min(100%,320px)}
+@media(min-width:768px){.rail{gap:14px}.rail>.p-card{flex-basis:286px}}
+@media(min-width:1024px){.listing{grid-template-columns:235px minmax(0,1fr);gap:20px}.listing .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1180px){.listing .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:599px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.p-card{border-radius:15px}.p-card .p-stage{margin:6px 6px 0;border-radius:10px}.p-card .p-body{padding:7px 7px 8px}.p-card .p-body h2,.p-card .p-body h3{font-size:13px}.p-card .p-cond{font-size:9.5px;top:4px;inset-inline-start:4px;padding:3px 5px;max-width:calc(100% - 8px)}.p-card .spec{font-size:10px;padding:3px 5px}.p-card .p-cat{font-size:10px}.p-card .p-meta span{font-size:10px}.p-card .p-priceline .p-price{font-size:16px}}
+/* On narrow cards, preserve accessible quick view and all 44px touch targets with icon-only
+   quick view and two rows only when three text buttons cannot fit. The text remains in DOM. */
+@container(max-width:260px){
+  .p-card .p-foot{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 44px;gap:4px}
+  .p-card .p-foot .btn{font-size:12px;padding:0 4px}
+  .p-card .p-foot .btn-qv{font-size:0;position:relative}
+  .p-card .p-foot .btn-qv::before{content:"";width:20px;height:20px;display:block;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555C67' stroke-width='1.8'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+}
+@container(max-width:205px){
+  .p-card .p-foot{grid-template-columns:minmax(0,1fr) 44px;gap:5px}
+  .p-card .p-foot .btn-wa{grid-column:span 2}
+  .p-card .p-body h2,.p-card .p-body h3{min-height:2.8em}
+  .p-card .vsel{display:grid;grid-template-columns:1fr}
+  .p-card .vopt{padding:5px}
+}
+/* Keep favorites in the photo corner (as in the preview), without spending a separate row. */
+.p-card{position:relative}
+.p-card .p-stage{max-height:195px}
+.p-card .p-head{display:block;min-height:0}
+.p-card .p-head .fav{position:absolute;top:13px;inset-inline-end:13px;z-index:4;width:44px;height:44px;background:#fff;border:1px solid #ECEDEF;border-radius:50%;box-shadow:0 2px 7px rgba(44,43,52,.07)}
+.p-card .p-cond{max-width:calc(100% - 62px)}
+/* Internal pages: move the complete text block to the reading-start edge, not just text-align. */
+.ihero h1,.ihero p{margin-inline-start:0;margin-inline-end:auto;text-align:start}
+@media(max-width:599px){.p-card .p-head .fav{top:10px;inset-inline-end:10px}.p-card .p-cond{max-width:calc(100% - 57px)}}
+.ihero .container>h1,.ihero .container>p{margin-inline-start:0;margin-inline-end:auto}
+@container(max-width:205px){
+  .p-card .vsel{display:flex;gap:4px}
+  .p-card .vopt{flex:1 1 0;padding:5px 3px;gap:3px;min-height:44px}
+  .p-card .vopt-dot{width:12px;height:12px;flex-basis:12px}
+  .p-card .vopt-txt b{font-size:10.5px}
+  .p-card .vopt-txt small{font-size:9.5px}
+  .p-card .vsel:has(.vopt:nth-child(3)) .vopt-dot{display:none}
+  .p-card .p-meta span:first-child:not(.p-price){display:none}
+}
