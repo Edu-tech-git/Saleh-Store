@@ -185,7 +185,10 @@
       }
       if (img.complete && img.naturalWidth) return;
       st.classList.add('mq-wait');
-      if (img.complete) done(); else { on(img, 'load', done); on(img, 'error', done); }
+      // the listener goes on before the state is read, so an image that finishes in between is not missed
+      on(img, 'load', done);
+      on(img, 'error', done);
+      if (img.complete) done();
     });
   })();
 
