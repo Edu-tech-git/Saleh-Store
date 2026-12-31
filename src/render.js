@@ -289,6 +289,33 @@ ${card('service', ctx.waService(t.contact.serviceMsg), w.service, ctx.phone('ser
 </div></div>`;
 }
 
+// The home hero is a light animated layer instead of a big poster: technical lines, a soft red
+// glow and a gradient, all CSS/SVG, no video file and nothing that has to download first. Text
+// paints immediately, which is also what makes the largest paint on this page the headline.
+function heroAnim(ctx) {
+  // Motion only: no video, no image, nothing to buffer. Every path is drawn twice - a quiet base
+  // line plus one bright pulse travelling along it - so the section reads as a technical schematic
+  // whether or not the animation is running, and sits completely still under prefers-reduced-motion.
+  const paths = [
+    'M0 470 L260 470 L320 410 L620 410',
+    'M1200 120 L900 120 L840 180 L520 180',
+    'M1200 520 L980 520 L940 480 L700 480',
+    'M0 150 L180 150 L220 190 L420 190',
+    'M0 300 L120 300 L170 350 L360 350',
+    'M1200 320 L1040 320 L990 270 L820 270',
+    'M120 600 L120 540 L200 540',
+    'M1080 0 L1080 60 L960 60',
+  ];
+  const dots = [[620,410],[520,180],[700,480],[420,190],[360,350],[820,270]];
+  const base = paths.map(d => `<path class="ln" d="${d}"/>`).join('');
+  const pulse = paths.map(d => `<path class="pl" d="${d}"/>`).join('');
+  return `<div class="hero-anim" aria-hidden="true">
+<span class="glow"></span><span class="glow g2"></span>
+<span class="grid"></span>
+<svg class="lines" viewBox="0 0 1200 600" preserveAspectRatio="none">${base}${pulse}${dots.map(([x,y]) => `<circle class="dot" cx="${x}" cy="${y}" r="3.5"/>`).join('')}</svg>
+</div>`;
+}
+
 function mediaHero(ctx, kind, cls, inner, poster, eager) {
   return `<section class="${cls}" data-vid="${kind}">
 <img class="bgvid" src="${ctx.asset(poster)}" width="960" height="540" alt="" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>
@@ -401,12 +428,12 @@ function home(ctx) {
     const sub = n ? `${n} ${n === 1 ? t.count1 : t.countN}` : t.soon;
     return `<a class="cat" href="${ctx.catLink(c)}"><span class="ic">${CAT_ICON[c]}</span><b>${ctx.catLabel(c)}</b><span>${sub}</span></a>`;
   }).join('') + '';
-  const hero = mediaHero(ctx, 'flame', 'hero', `<div class="container"><div class="hero-copy">
+  const hero = `<section class="hero hero-animated">${heroAnim(ctx)}<div class="container"><div class="hero-copy">
 <h1>${h.h1a}<br>${h.h1b}<span class="hl">${h.h1hl}</span>${h.h1c}</h1>
 <p>${h.p}</p>
 <div class="hero-cta"><a class="btn btn-main" href="${ctx.url('/products')}">${h.shop}</a><button type="button" class="btn btn-ghost" data-wa-choose aria-haspopup="dialog" aria-controls="wa-choose" aria-expanded="false">${I.wa}${h.wa}</button></div>
 <div class="hero-stats"><div><b>${h.stat1}</b><span>${h.stat1s}</span></div><div><b>${h.stat2}</b><span>${h.stat2s}</span></div></div>
-</div></div>`, '/img/poster-flame.webp', true);
+</div></div></section>`;
   const body = `${hero}
 <section class="section"><div class="container">
 <div class="cats">${catCards}</div></div></section>
@@ -420,7 +447,7 @@ ${cats.map(c => {
 <div class="srv"><span class="ic">${I.cart}</span><div><b>${h.srv2}</b><span>${h.srv2s}</span></div></div></div></section>
 ${ctaStrip(ctx)}</div>`;
   const ld = [orgLd(ctx)];
-  return layout(ctx, { title: h.title, desc: h.desc, path: '/', cur: 'home', preloadImg: '/img/poster-flame.webp', splash: true, ld }, body);
+  return layout(ctx, { title: h.title, desc: h.desc, path: '/', cur: 'home', splash: true, ld }, body);
 }
 
 function ctaStrip(ctx) {
