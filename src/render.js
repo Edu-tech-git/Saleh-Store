@@ -546,7 +546,7 @@ ${acc.image ? `<div class="acc-hero-pic"><img src="${ctx.asset(acc.image)}" srcs
 ${acc.credit && ctx.pick(acc.credit) ? `<p class="acc-credit">${a.credit}${esc(ctx.pick(acc.credit))}</p>` : ''}
 <a class="btn btn-red" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(acc.slug)}">${I.wa}<span>${a.ask}</span></a>
 </div></div></section>`}
-${P.length ? `<section class="sec2">${rail(ctx, P.map((p, i) => productCard(ctx, p, i, 3, RAIL_SIZES)).join(''))}</section>` : ''}
+${P.length ? `<section class="sec2"><h2 class="sr-only">${esc(name)}</h2>${rail(ctx, P.map((p, i) => productCard(ctx, p, i, 3, RAIL_SIZES)).join(''))}</section>` : ''}
 ${others.length ? `<div class="filters-row">${others.map(x => `<a class="f-pill" href="${ctx.page('/' + x.slug)}">${esc(ctx.pick(x.name))}</a>`).join('')}</div>` : ''}
 ${ctaStrip(ctx)}
 </div>`;
