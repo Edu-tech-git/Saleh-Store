@@ -1,9 +1,7 @@
 # Builds the static site and publishes it with GitHub's own Pages deployment, the supported flow
 # when the site is not served from a branch. Nothing is committed back: the Action uploads the
 # built site as an artifact and GitHub Pages serves that artifact.
-#
-# The dashboard in /admin commits data and photos through the GitHub API. This is what turns those
-# commits into a live page, with no human in the loop.
+
 name: Build and publish
 
 on:

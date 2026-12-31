@@ -1,7 +1,7 @@
 'use strict';
 // Exports the whole site as plain HTML files into ./dist so it can be hosted on any static host
-// (Netlify, Cloudflare Pages, GitHub Pages, a shared hosting plan...). The dashboard in /admin
-// is static too: it commits through the GitHub API, so no server is needed anywhere.
+// (Netlify, Cloudflare Pages, GitHub Pages, a shared hosting plan...). The credential-entry
+// dashboard was removed from the project, so nothing admin-shaped is exported.
 //   SITE_URL=https://your-domain.com node scripts/build-static.js
 const fs = require('fs');
 const path = require('path');
@@ -11,8 +11,8 @@ const routes = require('../src/routes');
 const root = path.join(__dirname, '..'), dist = path.join(root, process.env.OUT || 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-// public/admin is the dashboard. It ships as a plain static page: it talks to the GitHub API
-// directly and holds no data of its own, so there is nothing on the server side of it.
+// Fail closed if the retired credential-entry dashboard is ever restored accidentally.
+if (fs.existsSync(path.join(root, 'public', 'admin'))) throw new Error('Retired public admin must not be published');
 fs.cpSync(path.join(root, 'public'), dist, { recursive: true });
 const site = store.site(), products = store.products(), articles = store.articles();
 const accessories = store.accessories();
@@ -82,11 +82,4 @@ fs.writeFileSync(path.join(dist, 'robots.txt'), routes.robots(siteUrl));
 if (siteUrl) fs.writeFileSync(path.join(dist, 'sitemap.xml'), routes.sitemap(siteUrl, products, site, articles, accessories, lastmod));
 fs.writeFileSync(path.join(dist, 'manifest.webmanifest'), routes.manifest(site, siteUrl));
 fs.writeFileSync(path.join(dist, '_headers'), `/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=31536000, immutable\n/video/*\n  Cache-Control: public, max-age=31536000, immutable\n/css/*\n  Cache-Control: public, max-age=31536000\n/js/*\n  Cache-Control: public, max-age=31536000\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
-// The dashboard shows the site's current labels and page copy so he edits real text, not blanks.
-const T = require('../src/i18n');
-const defaults = {
-  cats: Object.keys(T.ar.cats).reduce((o, c) => { o[c] = { ar: T.ar.cats[c], en: T.en.cats[c] }; return o; }, {}),
-  maint: { ar: T.ar.maint, en: T.en.maint }
-};
-fs.writeFileSync(path.join(dist, 'admin', 'defaults.json'), JSON.stringify(defaults));
 console.log('Static site written to', dist);
