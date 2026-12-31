@@ -462,7 +462,7 @@ function versionButtons(ctx, p, idPrefix) {
   // the visible text, so a card never grows into a wrapped sentence.
   if (p.versions.length < 2) return '';
   return `<div class="vsel" role="group" aria-label="${ctx.t.product.chooseVersion}">${p.versions.map((v, i) =>
-    `<button type="button" class="vopt" data-ver="${esc(v.id)}" aria-pressed="${i === 0}" data-msg="${esc(ctx.pick(v.msg))}" data-chips="${jsonAttr(chipsFor(ctx, p, v))}"${v.brand ? ` data-brand="${esc(v.brand)}"` : ''}${v.img ? ` data-img="${ctx.asset(v.img.thumb)}" data-imgset="${esc(imgSet(ctx, v.img))}"` : ''}><span class="vopt-dot" aria-hidden="true">${I.check}</span><span class="vopt-txt"><b>${esc(ctx.pick(v.label))}</b><small>${esc(ctx.pick(v.sub))}</small></span></button>`).join('')}</div>`;
+    `<button type="button" class="vopt" data-ver="${esc(v.id)}" aria-pressed="${i === 0}" data-msg="${esc(ctx.pick(v.msg))}" data-chips="${jsonAttr(chipsFor(ctx, p, v))}"${v.brand ? ` data-brand="${esc(v.brand)}"` : ''}${v.img ? ` data-img="${ctx.asset(v.img.thumb)}" data-imgset="${esc(imgSet(ctx, v.img))}" data-alt="${esc(ctx.pick(v.img.alt))}"` : ''}><span class="vopt-dot" aria-hidden="true">${I.check}</span><span class="vopt-txt"><b>${esc(ctx.pick(v.label))}</b><small>${esc(ctx.pick(v.sub))}</small></span></button>`).join('')}</div>`;
 }
 // One badge only: the condition. Every device in the shop is used and imported, so a "just
 // arrived" badge would claim something that is not true.
@@ -568,7 +568,7 @@ function home(ctx) {
 <ul class="show-specs sp-b">${f.specs.slice(half).map(k => specChip(p, k)).join('')}</ul>
 <div class="show-actions">
 <a class="btn btn-red" href="${ctx.url('/product/' + p.slug)}">${h.show.cta}</a>
-<button type="button" class="btn show-wa" data-wa-choose aria-haspopup="dialog" aria-controls="wa-choose" aria-expanded="false">${I.wa}${h.show.ask}</button>
+<button type="button" class="btn show-wa" data-wa-choose data-wa-msg="${esc(ctx.waSales(ctx.pick(p.versions[0].msg)))}" data-wa-device="${esc(p.name)}" aria-haspopup="dialog" aria-controls="wa-choose" aria-expanded="false">${I.wa}${h.show.ask}</button>
 </div>
 <p class="show-price">${h.show.price}</p>
 </article>`;
@@ -620,9 +620,9 @@ function facet(title, name, opts) {
 function catalogData(ctx) {
   const tp = ctx.t.products;
   return ctx.products.map((p, i) => ({
-    id: p.id, order: i, cat: p.category, brand: p.brand, brands: (p.versions || []).map(v => v.brand).filter(Boolean).length ? [...new Set(p.versions.map(v => v.brand).filter(Boolean))] : [p.brand], cpu: p.cpuFamily, storage: p.storage,
+    id: p.id, order: i, cat: p.category, ty: p.category === 'accessories' ? 'acc:' + (p.subcat || '') + ':' + (p.group || '') : p.category, brand: p.brand, brands: (p.versions || []).map(v => v.brand).filter(Boolean).length ? [...new Set(p.versions.map(v => v.brand).filter(Boolean))] : [p.brand], cpu: p.cpuFamily, storage: p.storage,
     ram: [...new Set(p.versions.map(v => v.ram))], gpu: [...new Set(p.versions.map(v => v.gpu))],
-    versions: p.versions.map(v => ({ id: v.id, ram: v.ram, gpu: v.gpu })),
+    versions: p.versions.map(v => ({ id: v.id, ram: v.ram, gpu: v.gpu, brand: v.brand || '' })),
     name: p.name,
     text: [p.name, p.brand, p.cpu, p.cpuFamily, p.storage, String(p.screen || ''), ...p.versions.flatMap(v => [ctx.pick(v.label), ctx.pick(v.sub), v.ram + 'gb', ctx.t.product.gpuChip[v.gpu]]), ...(p.chips ? [].concat(p.chips.ar || [], p.chips.en || []) : [])].join(' ').toLowerCase()
   }));
@@ -650,7 +650,18 @@ function listing(ctx) {
   const stor = uniq(p => [p.storage], PL).map(([v, n]) => ({ v, l: v, n }));
   const gpuLabel = { none: tp.gpuNone, amd2: tp.gpuAmd2, nvidia2: tp.gpuNvidia2, nvidia4: tp.gpuNvidia4 };
   const gpus = uniq(p => [...new Set(p.versions.map(v => v.gpu))], PL).map(([v, n]) => ({ v, l: gpuLabel[v] || tp.gpuAmd2, n }));
-  const catalog = { lang: ctx.lang, cats: t.cats, items: catalogData(ctx), s: { count1: tp.countWord, countN: tp.countWords, show: tp.show, empty: tp.empty, clear: tp.clear, chips: t.js.chips, filter: tp.filter, gpu: { none: tp.gpuNone, amd2: tp.gpuAmd2, nvidia2: tp.gpuNvidia2, nvidia4: tp.gpuNvidia4 }, ram: ctx.lang === 'ar' ? ' جيجا' : 'GB' } };
+  // Sort by type follows the shop's real taxonomy: category, then an accessory's own type, then its
+  // group (wired / PlayStation / wireless) in the order the site already lists them.
+  const typeOrder = [];
+  (ctx.site.categories || []).forEach(c => {
+    if (c === 'accessories') {
+      const groups = (ctx.site.groups && ctx.site.groups.accessories) || [];
+      const subs = (ctx.site.accessoryTypes || []).map(x => x.id);
+      subs.forEach(sub => groups.forEach(g => typeOrder.push('acc:' + sub + ':' + g.id)));
+      if (!typeOrder.length) typeOrder.push(c);
+    } else typeOrder.push(c);
+  });
+  const catalog = { lang: ctx.lang, cats: t.cats, items: catalogData(ctx), typeOrder, s: { count1: tp.countWord, countN: tp.countWords, show: tp.show, empty: tp.empty, clear: tp.clear, chips: t.js.chips, filter: tp.filter, gpu: { none: tp.gpuNone, amd2: tp.gpuAmd2, nvidia2: tp.gpuNvidia2, nvidia4: tp.gpuNvidia4 }, ram: ctx.lang === 'ar' ? ' جيجا' : 'GB' } };
   const body = `${innerHero(ctx, 'products', t.nav.products, tp.h1a, tp.h1b, tp.p)}
 <div class="container">
 <div class="listing">
@@ -666,7 +677,7 @@ ${facet(tp.fCat, 'cat', cats)}${facet(tp.fBrand, 'brand', brands)}${facet(tp.fCp
 <div class="results">
 <form class="search" role="search" id="search-form"><svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><label class="sr-only" for="q">${t.search}</label><input id="q" name="q" type="search" placeholder="${tp.searchPh}" autocomplete="off"></form>
 <div class="toolbar"><button type="button" class="tb on filter-open" data-open aria-controls="filters">${I.filt}${tp.filter} <span class="cnt" data-fcount hidden>0</span></button>
-<label class="tb">${I.sort}<span class="sr-only">${tp.sort}</span><select id="sort" aria-label="${tp.sort}"><option value="recent">${tp.sort}: ${tp.sortNew}</option><option value="name">${tp.sort}: ${tp.sortName}</option></select></label></div>
+<label class="tb">${I.sort}<span class="sr-only">${tp.sort}</span><select id="sort" aria-label="${tp.sort}"><option value="recent">${tp.sort}: ${tp.sortNew}</option><option value="name">${tp.sort}: ${tp.sortName}</option><option value="type">${tp.sort}: ${tp.sortType}</option></select></label></div>
 <div class="chips" data-chips></div>
 <p class="count" aria-live="polite" data-count><b>${P.length}</b> ${P.length === 1 ? tp.countWord : tp.countWords}</p>
 <a class="f-reset" href="${ctx.url('/products')}" data-freset hidden>${esc(tp.clearFilters)}</a>

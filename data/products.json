@@ -1074,6 +1074,15 @@
     "screen": "0",
     "images": [
       {
+        "src": "/img/gamma-gt202-front-out.webp",
+        "thumb": "/img/gamma-gt202-front-out-600.webp",
+        "alt": {
+          "ar": "دراع GAMMA GT-202 الأسود من الأمام خارج العلبة",
+          "en": "GAMMA GT-202 black gamepad, front view, out of the box"
+        },
+        "kind": "illustration"
+      },
+      {
         "src": "/img/gamma-gt202-front.webp",
         "thumb": "/img/gamma-gt202-front-600.webp",
         "alt": {
@@ -2591,6 +2600,15 @@
     "screen": "0",
     "images": [
       {
+        "src": "/img/ds3-front-out.webp",
+        "thumb": "/img/ds3-front-out-600.webp",
+        "alt": {
+          "ar": "دراع COUGAR DoubleShock III الكامو من الأمام خارج العلبة",
+          "en": "COUGAR DoubleShock III camo controller, front view, out of the box"
+        },
+        "kind": "illustration"
+      },
+      {
         "src": "/img/ds3-front.webp",
         "thumb": "/img/ds3-front-600.webp",
         "alt": {
@@ -2845,6 +2863,24 @@
         "var": "blue"
       },
       {
+        "src": "/img/zero-7in1-red-out.webp",
+        "thumb": "/img/zero-7in1-red-out-600.webp",
+        "alt": {
+          "ar": "Zero 7 في 1 اللون أحمر خارج العلبة",
+          "en": "Zero 7-in-1 in red, out of the box"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/zero-7in1-white-out.webp",
+        "thumb": "/img/zero-7in1-white-out-600.webp",
+        "alt": {
+          "ar": "Zero 7 في 1 اللون أبيض خارج العلبة",
+          "en": "Zero 7-in-1 in white, out of the box"
+        },
+        "kind": "illustration"
+      },
+      {
         "src": "/img/zero-7in1-red.webp",
         "thumb": "/img/zero-7in1-red-600.webp",
         "alt": {
@@ -2914,11 +2950,11 @@
           "en": ""
         },
         "img": {
-          "src": "/img/zero-7in1-red.webp",
-          "thumb": "/img/zero-7in1-red-600.webp",
+          "src": "/img/zero-7in1-red-out.webp",
+          "thumb": "/img/zero-7in1-red-out-600.webp",
           "alt": {
-            "ar": "Zero 7 في 1 اللون أحمر",
-            "en": "Zero 7 in 1 in Red"
+            "ar": "Zero 7 في 1 اللون أحمر خارج العلبة",
+            "en": "Zero 7-in-1 in red, out of the box"
           }
         },
         "msg": {
@@ -2939,11 +2975,11 @@
           "en": ""
         },
         "img": {
-          "src": "/img/zero-7in1-white.webp",
-          "thumb": "/img/zero-7in1-white-600.webp",
+          "src": "/img/zero-7in1-white-out.webp",
+          "thumb": "/img/zero-7in1-white-out-600.webp",
           "alt": {
-            "ar": "Zero 7 في 1 اللون أبيض",
-            "en": "Zero 7 in 1 in White"
+            "ar": "Zero 7 في 1 اللون أبيض خارج العلبة",
+            "en": "Zero 7-in-1 in white, out of the box"
           }
         },
         "msg": {

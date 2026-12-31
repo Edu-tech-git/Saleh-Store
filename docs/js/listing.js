@@ -37,7 +37,7 @@
   function readURL() {
     var p = params();
     q.value = p.get('q') || '';
-    sortEl.value = p.get('sort') === 'name' ? 'name' : 'recent';
+    var so = p.get('sort'); sortEl.value = so === 'name' ? 'name' : (so === 'type' ? 'type' : 'recent');
     form.querySelectorAll('input').forEach(function (i) { i.checked = false; });
     keys.forEach(function (k) {
       p.getAll(k).forEach(function (v) {
@@ -84,9 +84,15 @@
       el.hidden = !ok;
       if (ok) {
         shown.push(it);
-        // preselect the version that matches the chosen RAM / graphics
-        if (s.ram.length || s.gpu.length) {
-          var v = it.versions.filter(function (v) { return (!s.ram.length || s.ram.indexOf(String(v.ram)) > -1) && (!s.gpu.length || s.gpu.indexOf(v.gpu) > -1); })[0];
+        // preselect the version the filters actually describe: the same brand, RAM and graphics.
+        // A brand filter is a version filter too, so COUGAR lands on the white pad it sells, not on
+        // the blue one the other brand sells.
+        if (s.ram.length || s.gpu.length || s.brand.length) {
+          var v = it.versions.filter(function (v) {
+            return (!s.brand.length || s.brand.indexOf(v.brand) > -1) &&
+                   (!s.ram.length || s.ram.indexOf(String(v.ram)) > -1) &&
+                   (!s.gpu.length || s.gpu.indexOf(v.gpu) > -1);
+          })[0];
           if (v) { var b = el.querySelector('.vsel button[data-ver="' + v.id + '"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }
           // The details link carries the version the filter picked, so opening the page does not
           // throw the choice away and land the customer back on the default one.
@@ -99,7 +105,12 @@
         }
       }
     });
-    shown.sort(function (a, b) { return s.sort === 'name' ? a.name.localeCompare(b.name) : a.order - b.order; });
+    if (s.sort === 'type') {
+      var ord = (C.typeOrder || []), rank = function (t) { var i = ord.indexOf(t); return i < 0 ? ord.length : i; };
+      shown.sort(function (a, b) { return (rank(a.ty) - rank(b.ty)) || a.name.localeCompare(b.name); });
+    } else {
+      shown.sort(function (a, b) { return s.sort === 'name' ? a.name.localeCompare(b.name) : a.order - b.order; });
+    }
     shown.forEach(function (it) { grid.appendChild(cards[it.id]); });
     var n = shown.length;
     countEl.innerHTML = '<b>' + n + '</b> ' + (n === 1 ? S.count1 : S.countN);
@@ -117,6 +128,10 @@
     // The clear button only exists when there is something to clear.
     var clearBtn = d.querySelector('[data-clear]');
     if (clearBtn) clearBtn.hidden = (nSel + (s.q ? 1 : 0)) === 0;
+    // The "clear filters" link follows the same rule even when the state arrived in the URL rather
+    // than from a keystroke, so a filtered link never lands on a page with no way back.
+    var freset = d.querySelector('[data-freset]');
+    if (freset) freset.hidden = (nSel + (s.q ? 1 : 0)) === 0;
     if (s.q) chip('“' + q.value.trim() + '”', function () { q.value = ''; apply(); });
     if (nSel + (s.q ? 1 : 0) > 1) chip(S.clear, clearAll, true);
     writeURL(s);

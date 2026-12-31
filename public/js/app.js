@@ -115,7 +115,7 @@
     // cards further down and rewrite one of them instead of the gallery.
     var card = b.closest('[data-card]');
     var st = card ? card.querySelector('.p-stage img') : null;
-    if (pic && st) { st.src = pic; st.srcset = set || ''; }
+    if (pic && st) { st.src = pic; st.srcset = set || ''; var al = b.getAttribute('data-alt'); if (al) st.alt = al; }
     // Product pages keep one gallery state: the chosen version moves the gallery to its photo through
     // the thumbnail's own click, so main image, srcset, alt, counter, thumbnail and zoom all follow.
     else if (set) {
@@ -179,18 +179,24 @@
     if (ll) { var lu2 = new URL(ll.href, location.href); lu2.searchParams.set('variant', want); ll.href = lu2.toString(); }
   })();
   // WhatsApp chooser: the hero button opens a small sheet with sales and repairs
-  var ws = d.getElementById('wa-choose'), wb = d.querySelector('[data-wa-choose]');
-  if (ws && wb) {
-    var back = null;
+  var ws = d.getElementById('wa-choose'), wbs = [].slice.call(d.querySelectorAll('[data-wa-choose]'));
+  if (ws && wbs.length) {
+    var back = null, opener = null;
     var wclose = function () {
       ws.hidden = true; d.body.classList.remove('wa-open');
-      wb.setAttribute('aria-expanded', 'false');
+      if (opener) opener.setAttribute('aria-expanded', 'false');
       if (back && back.focus) back.focus();
     };
+    // Every hero panel has its own button, and each one carries the device it shows, so the sales
+    // message names that device and the repairs card is never mistaken for it.
+    wbs.forEach(function (wb) {
     wb.addEventListener('click', function () {
-      back = d.activeElement; ws.hidden = false; d.body.classList.add('wa-open');
+      opener = wb; back = d.activeElement; ws.hidden = false; d.body.classList.add('wa-open');
       wb.setAttribute('aria-expanded', 'true');
+      var msg = wb.getAttribute('data-wa-msg'), sales = ws.querySelector('a.sales');
+      if (msg && sales) sales.setAttribute('href', msg);
       var first = ws.querySelector('a,button'); if (first) first.focus();
+    });
     });
     ws.addEventListener('click', function (e) { if (e.target.closest('[data-wa-close]')) wclose(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ws.hidden) wclose(); });

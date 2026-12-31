@@ -568,6 +568,7 @@ html.app-intro #intro{display:flex}
 .gal-ph svg{width:30%;height:auto;stroke:#B9B9C0;fill:none;stroke-width:1.4}
 
 /* Only shown when a filter or a search is active: one tap back to the full catalogue. */
+.f-reset[hidden]{display:none}
 .f-reset{display:inline-flex;align-items:center;min-height:32px;padding:6px 2px;font-family:var(--font-alt);font-size:12.5px;font-weight:700;color:var(--red-deep);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 
 /* Explore section: the spec table made pressable. Quiet by design: no badges, no overlays except the
@@ -804,3 +805,22 @@ a.c-card:active,.cat:active,.acc-tile:active{transform:scale(.99)}
 .footer .f-row{gap:8px;flex-wrap:wrap;justify-content:center}
 
 .ihero .crumbs,.ihero h1,.ihero p{text-align:start}
+
+
+/* ===== Lighter product cards: one image size, one title height, one row of 44px buttons ===== */
+.p-card{border-radius:18px;box-shadow:0 8px 20px rgba(120,10,28,.06)}
+.p-body{padding:12px 13px 13px}
+.p-body h2,.p-body h3{font-size:15.5px;line-height:1.35;margin:2px 0 8px;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p-cat{font-size:10.5px}
+.specs{gap:5px;margin-bottom:10px}
+.spec{font-size:11px;padding:3px 8px;border-radius:7px}
+.p-priceline{margin:0 0 8px}
+.p-priceline .p-price{font-size:19px}
+.vsel{gap:6px;margin:0 0 10px}
+.vsel .vopt{padding:7px 8px;min-height:44px;border-radius:12px}
+.vopt-txt b{font-size:12px}
+.p-foot{display:grid;grid-template-columns:1.1fr .95fr .95fr;gap:6px;margin-top:auto}
+.p-foot .btn{min-width:0;min-height:44px;padding:0 8px;font-size:12px;border-radius:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-foot .btn svg{width:15px;height:15px}
+.p-meta{margin-top:9px;padding-top:9px;gap:9px}
+.p-meta span{font-size:11px}
