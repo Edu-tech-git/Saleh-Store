@@ -15,17 +15,28 @@
         "src": "/img/probook-front.webp",
         "thumb": "/img/probook-front-600.webp",
         "alt": {
-          "ar": "لابتوب HP ProBook 650 G2 من الأمام",
-          "en": "HP ProBook 650 G2 laptop, front view"
-        }
+          "ar": "HP ProBook 650 G2 مفتوح من الأمام، صورة المحل",
+          "en": "HP ProBook 650 G2 open, front view, shop photo"
+        },
+        "kind": "unit"
       },
       {
         "src": "/img/probook-lid.webp",
         "thumb": "/img/probook-lid-600.webp",
         "alt": {
-          "ar": "غطاء لابتوب HP ProBook 650 G2",
-          "en": "HP ProBook 650 G2 laptop lid"
-        }
+          "ar": "HP ProBook 650 G2 والغطاء مقفول، صورة المحل",
+          "en": "HP ProBook 650 G2 with the lid closed, shop photo"
+        },
+        "kind": "unit"
+      },
+      {
+        "src": "/img/v2-hp-probook-650-g2-home-front.webp",
+        "thumb": "/img/v2-hp-probook-650-g2-home-front-600.webp",
+        "alt": {
+          "ar": "HP ProBook 650 G2 من الأمام، صورة تعريفية للموديل",
+          "en": "HP ProBook 650 G2, front view, model illustration"
+        },
+        "kind": "illustration"
       }
     ],
     "versions": [
@@ -411,7 +422,8 @@
       ]
     },
     "condition": "used",
-    "group": ""
+    "group": "",
+    "illustration": true
   },
   {
     "id": "precision-5530",
@@ -426,60 +438,31 @@
     "screen": "15.6",
     "images": [
       {
-        "src": "/img/precision-5530-front.webp",
-        "thumb": "/img/precision-5530-front-600.webp",
+        "src": "/img/v2-dell-precision-5530-home-front.webp",
+        "thumb": "/img/v2-dell-precision-5530-home-front-600.webp",
         "alt": {
-          "ar": "لابتوب Dell Precision 5530 من الأمام والشاشة شغالة",
-          "en": "Dell Precision 5530 laptop, front view with the screen on"
-        }
+          "ar": "Dell Precision 5530 من الأمام، صورة تعريفية للموديل",
+          "en": "Dell Precision 5530, front view, model illustration"
+        },
+        "kind": "illustration"
       },
       {
-        "src": "/img/precision-5530-angle.webp",
-        "thumb": "/img/precision-5530-angle-600.webp",
+        "src": "/img/v2-dell-precision-5530-angle.webp",
+        "thumb": "/img/v2-dell-precision-5530-angle-600.webp",
         "alt": {
-          "ar": "لابتوب Dell Precision 5530 مفتوح من زاوية",
-          "en": "Dell Precision 5530 laptop, angled open view"
-        }
+          "ar": "Dell Precision 5530 من زاوية",
+          "en": "Dell Precision 5530, angled view"
+        },
+        "kind": "illustration"
       },
       {
-        "src": "/img/precision-5530-keyboard.webp",
-        "thumb": "/img/precision-5530-keyboard-600.webp",
+        "src": "/img/v2-dell-precision-5530-keyboard.webp",
+        "thumb": "/img/v2-dell-precision-5530-keyboard-600.webp",
         "alt": {
-          "ar": "كيبورد وتاتش باد لابتوب Dell Precision 5530",
-          "en": "Dell Precision 5530 keyboard and touchpad"
-        }
-      },
-      {
-        "src": "/img/precision-5530-lid.webp",
-        "thumb": "/img/precision-5530-lid-600.webp",
-        "alt": {
-          "ar": "غطاء لابتوب Dell Precision 5530",
-          "en": "Dell Precision 5530 lid"
-        }
-      },
-      {
-        "src": "/img/precision-5530-lid-angle.webp",
-        "thumb": "/img/precision-5530-lid-angle-600.webp",
-        "alt": {
-          "ar": "غطاء لابتوب Dell Precision 5530 من زاوية",
-          "en": "Dell Precision 5530 lid, angled view"
-        }
-      },
-      {
-        "src": "/img/precision-5530-side-left.webp",
-        "thumb": "/img/precision-5530-side-left-600.webp",
-        "alt": {
-          "ar": "منافذ جنب لابتوب Dell Precision 5530",
-          "en": "Dell Precision 5530 side ports"
-        }
-      },
-      {
-        "src": "/img/precision-5530-side-right.webp",
-        "thumb": "/img/precision-5530-side-right-600.webp",
-        "alt": {
-          "ar": "منافذ الجنب التاني للابتوب Dell Precision 5530",
-          "en": "Dell Precision 5530 ports on the other side"
-        }
+          "ar": "Dell Precision 5530 الكيبورد",
+          "en": "Dell Precision 5530, keyboard"
+        },
+        "kind": "illustration"
       }
     ],
     "versions": [
@@ -892,7 +875,8 @@
       }
     ],
     "condition": "used",
-    "group": ""
+    "group": "",
+    "illustration": true
   },
   {
     "id": "precision-5510",
@@ -907,68 +891,85 @@
     "screen": "15.6",
     "images": [
       {
-        "src": "/img/precision-5510-front.webp",
-        "thumb": "/img/precision-5510-front-600.webp",
+        "src": "/img/v2-dell-precision-5510-home-angle.webp",
+        "thumb": "/img/v2-dell-precision-5510-home-angle-600.webp",
         "alt": {
-          "ar": "لابتوب Dell Precision 5510 من الأمام والشاشة شغالة",
-          "en": "Dell Precision 5510 front view with the screen on"
-        }
+          "ar": "Dell Precision 5510 من زاوية، صورة تعريفية للموديل",
+          "en": "Dell Precision 5510, angled view, model illustration"
+        },
+        "kind": "illustration"
       },
       {
-        "src": "/img/precision-5510-angle.webp",
-        "thumb": "/img/precision-5510-angle-600.webp",
+        "src": "/img/v2-dell-precision-5510-front.webp",
+        "thumb": "/img/v2-dell-precision-5510-front-600.webp",
         "alt": {
-          "ar": "لابتوب Dell Precision 5510 مفتوح من زاوية",
-          "en": "Dell Precision 5510 angled open view"
-        }
+          "ar": "Dell Precision 5510 من الأمام",
+          "en": "Dell Precision 5510, front view"
+        },
+        "kind": "illustration"
       },
       {
-        "src": "/img/precision-5510-keyboard.webp",
-        "thumb": "/img/precision-5510-keyboard-600.webp",
+        "src": "/img/v2-dell-precision-5510-angle-other.webp",
+        "thumb": "/img/v2-dell-precision-5510-angle-other-600.webp",
         "alt": {
-          "ar": "لابتوب Dell Precision 5510 كيبورد وتاتش باد",
-          "en": "Dell Precision 5510 keyboard and touchpad"
-        }
+          "ar": "Dell Precision 5510 من زاوية تانية",
+          "en": "Dell Precision 5510, second angle"
+        },
+        "kind": "illustration"
       },
       {
-        "src": "/img/precision-5510-lid.webp",
-        "thumb": "/img/precision-5510-lid-600.webp",
+        "src": "/img/v2-dell-precision-5510-back-angle.webp",
+        "thumb": "/img/v2-dell-precision-5510-back-angle-600.webp",
         "alt": {
-          "ar": "لابتوب Dell Precision 5510 غطاء",
-          "en": "Dell Precision 5510 lid"
-        }
+          "ar": "Dell Precision 5510 من ورا ومن زاوية",
+          "en": "Dell Precision 5510, rear angle"
+        },
+        "kind": "illustration"
       },
       {
-        "src": "/img/precision-5510-lid-angle.webp",
-        "thumb": "/img/precision-5510-lid-angle-600.webp",
+        "src": "/img/v2-dell-precision-5510-keyboard.webp",
+        "thumb": "/img/v2-dell-precision-5510-keyboard-600.webp",
         "alt": {
-          "ar": "لابتوب Dell Precision 5510 غطاء من زاوية",
-          "en": "Dell Precision 5510 lid, angled view"
-        }
+          "ar": "Dell Precision 5510 الكيبورد",
+          "en": "Dell Precision 5510, keyboard"
+        },
+        "kind": "illustration"
       },
       {
-        "src": "/img/precision-5510-side-left.webp",
-        "thumb": "/img/precision-5510-side-left-600.webp",
+        "src": "/img/v2-dell-precision-5510-lid.webp",
+        "thumb": "/img/v2-dell-precision-5510-lid-600.webp",
         "alt": {
-          "ar": "لابتوب Dell Precision 5510 منافذ جنب",
-          "en": "Dell Precision 5510 side ports"
-        }
+          "ar": "Dell Precision 5510 الغطاء مقفول",
+          "en": "Dell Precision 5510, lid closed"
+        },
+        "kind": "illustration"
       },
       {
-        "src": "/img/precision-5510-side-right.webp",
-        "thumb": "/img/precision-5510-side-right-600.webp",
+        "src": "/img/v2-dell-precision-5510-closed-side.webp",
+        "thumb": "/img/v2-dell-precision-5510-closed-side-600.webp",
         "alt": {
-          "ar": "لابتوب Dell Precision 5510 منافذ الجنب التاني",
-          "en": "Dell Precision 5510 ports on the other side"
-        }
+          "ar": "Dell Precision 5510 من الجنب والغطاء مقفول",
+          "en": "Dell Precision 5510, side, lid closed"
+        },
+        "kind": "illustration"
       },
       {
-        "src": "/img/precision-5510-bottom.webp",
-        "thumb": "/img/precision-5510-bottom-600.webp",
+        "src": "/img/v2-dell-precision-5510-side.webp",
+        "thumb": "/img/v2-dell-precision-5510-side-600.webp",
         "alt": {
-          "ar": "لابتوب Dell Precision 5510 قاعدة من تحت",
-          "en": "Dell Precision 5510 bottom cover"
-        }
+          "ar": "Dell Precision 5510 الجنب",
+          "en": "Dell Precision 5510, side view"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-dell-precision-5510-side-other.webp",
+        "thumb": "/img/v2-dell-precision-5510-side-other-600.webp",
+        "alt": {
+          "ar": "Dell Precision 5510 side-other",
+          "en": "Dell Precision 5510, side-other"
+        },
+        "kind": "illustration"
       }
     ],
     "versions": [
@@ -1381,7 +1382,8 @@
       }
     ],
     "condition": "used",
-    "group": ""
+    "group": "",
+    "illustration": true
   },
   {
     "id": "gamma-gt202",
@@ -1402,7 +1404,8 @@
         "alt": {
           "ar": "GAMMA GT-202 من قدام",
           "en": "GAMMA GT-202 front"
-        }
+        },
+        "kind": "unit"
       },
       {
         "src": "/img/gamma-gt202-back.webp",
@@ -1410,7 +1413,8 @@
         "alt": {
           "ar": "GAMMA GT-202 من ورا",
           "en": "GAMMA GT-202 back"
-        }
+        },
+        "kind": "unit"
       }
     ],
     "versions": [
@@ -1743,7 +1747,8 @@
         "alt": {
           "ar": "Double Controller Gamepad 2082 من قدام",
           "en": "Double Controller Gamepad 2082 front"
-        }
+        },
+        "kind": "unit"
       },
       {
         "src": "/img/cougar-2082-back.webp",
@@ -1751,7 +1756,8 @@
         "alt": {
           "ar": "Double Controller Gamepad 2082 من ورا",
           "en": "Double Controller Gamepad 2082 back"
-        }
+        },
+        "kind": "unit"
       }
     ],
     "versions": [
@@ -2116,7 +2122,8 @@
         "alt": {
           "ar": "Point PT-600D أزرق، USB Double Gamepad",
           "en": "Point PT-600D in blue, USB Double Gamepad"
-        }
+        },
+        "kind": "unit"
       },
       {
         "src": "/img/point-pt600d-back.webp",
@@ -2124,7 +2131,8 @@
         "alt": {
           "ar": "Point PT-600D من ورا",
           "en": "Point PT-600D back"
-        }
+        },
+        "kind": "unit"
       }
     ],
     "versions": [
@@ -2578,7 +2586,8 @@
         "alt": {
           "ar": "Analog Controller 2 P-202 من قدام",
           "en": "Analog Controller 2 P-202 front"
-        }
+        },
+        "kind": "unit"
       },
       {
         "src": "/img/p202-back.webp",
@@ -2586,7 +2595,8 @@
         "alt": {
           "ar": "Analog Controller 2 P-202 العلبة من ورا",
           "en": "Analog Controller 2 P-202 back of the box"
-        }
+        },
+        "kind": "unit"
       }
     ],
     "versions": [
@@ -2889,7 +2899,8 @@
         "alt": {
           "ar": "COUGAR DoubleShock III علبة كاموفلاج",
           "en": "COUGAR DoubleShock III camouflage pack"
-        }
+        },
+        "kind": "unit"
       }
     ],
     "versions": [
@@ -3156,7 +3167,8 @@
         "alt": {
           "ar": "Zero 7 في 1 اللون أحمر",
           "en": "Zero 7 in 1 in Red"
-        }
+        },
+        "kind": "unit"
       },
       {
         "src": "/img/zero-7in1-white.webp",
@@ -3164,7 +3176,8 @@
         "alt": {
           "ar": "Zero 7 في 1 اللون أبيض",
           "en": "Zero 7 in 1 in White"
-        }
+        },
+        "kind": "unit"
       },
       {
         "src": "/img/zero-7in1-blue.webp",
@@ -3172,7 +3185,8 @@
         "alt": {
           "ar": "Zero 7 في 1 اللون أزرق",
           "en": "Zero 7 in 1 in Blue"
-        }
+        },
+        "kind": "unit"
       }
     ],
     "versions": [
@@ -3463,12 +3477,58 @@
     "screen": "15.6",
     "images": [
       {
-        "src": "/img/elitebook-850-g5-front.webp",
-        "thumb": "/img/elitebook-850-g5-front-600.webp",
+        "src": "/img/v2-hp-elitebook-850-g5-home-front.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g5-home-front-600.webp",
         "alt": {
-          "ar": "لابتوب HP EliteBook 850 G5",
-          "en": "HP EliteBook 850 G5 laptop"
-        }
+          "ar": "HP EliteBook 850 G5 من الأمام، صورة تعريفية للموديل",
+          "en": "HP EliteBook 850 G5, front view, model illustration"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g5-angle.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g5-angle-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G5 من زاوية",
+          "en": "HP EliteBook 850 G5, angled view"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g5-angle-other.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g5-angle-other-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G5 من زاوية تانية",
+          "en": "HP EliteBook 850 G5, second angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g5-lid-angle.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g5-lid-angle-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G5 الغطاء من زاوية",
+          "en": "HP EliteBook 850 G5, lid, angled"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g5-side.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g5-side-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G5 الجنب",
+          "en": "HP EliteBook 850 G5, side view"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g5-other-side.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g5-other-side-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G5 الجنب التاني",
+          "en": "HP EliteBook 850 G5, other side"
+        },
+        "kind": "illustration"
       }
     ],
     "versions": [
@@ -3817,7 +3877,8 @@
       }
     ],
     "condition": "used",
-    "group": ""
+    "group": "",
+    "illustration": true
   },
   {
     "id": "precision-3540",
@@ -3832,12 +3893,85 @@
     "screen": "",
     "images": [
       {
-        "src": "/img/precision-3540-front.webp",
-        "thumb": "/img/precision-3540-front-600.webp",
+        "src": "/img/v2-dell-precision-3540-home-front.webp",
+        "thumb": "/img/v2-dell-precision-3540-home-front-600.webp",
         "alt": {
-          "ar": "لابتوب Dell Precision 3540 شاشة تاتش",
-          "en": "Dell Precision 3540 laptop with touch screen"
-        }
+          "ar": "Dell Precision 3540 من الأمام، صورة تعريفية للموديل",
+          "en": "Dell Precision 3540, front view, model illustration"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-dell-precision-3540-angle.webp",
+        "thumb": "/img/v2-dell-precision-3540-angle-600.webp",
+        "alt": {
+          "ar": "Dell Precision 3540 من زاوية",
+          "en": "Dell Precision 3540, angled view"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-dell-precision-3540-angle-other.webp",
+        "thumb": "/img/v2-dell-precision-3540-angle-other-600.webp",
+        "alt": {
+          "ar": "Dell Precision 3540 من زاوية تانية",
+          "en": "Dell Precision 3540, second angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-dell-precision-3540-keyboard.webp",
+        "thumb": "/img/v2-dell-precision-3540-keyboard-600.webp",
+        "alt": {
+          "ar": "Dell Precision 3540 الكيبورد",
+          "en": "Dell Precision 3540, keyboard"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-dell-precision-3540-lid-angle.webp",
+        "thumb": "/img/v2-dell-precision-3540-lid-angle-600.webp",
+        "alt": {
+          "ar": "Dell Precision 3540 الغطاء من زاوية",
+          "en": "Dell Precision 3540, lid, angled"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-dell-precision-3540-lid-angle-other.webp",
+        "thumb": "/img/v2-dell-precision-3540-lid-angle-other-600.webp",
+        "alt": {
+          "ar": "Dell Precision 3540 الغطاء من زاوية تانية",
+          "en": "Dell Precision 3540, lid, second angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-dell-precision-3540-lid.webp",
+        "thumb": "/img/v2-dell-precision-3540-lid-600.webp",
+        "alt": {
+          "ar": "Dell Precision 3540 الغطاء مقفول",
+          "en": "Dell Precision 3540, lid closed"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-dell-precision-3540-side.webp",
+        "thumb": "/img/v2-dell-precision-3540-side-600.webp",
+        "alt": {
+          "ar": "Dell Precision 3540 الجنب",
+          "en": "Dell Precision 3540, side view"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-dell-precision-3540-side-other.webp",
+        "thumb": "/img/v2-dell-precision-3540-side-other-600.webp",
+        "alt": {
+          "ar": "Dell Precision 3540 side-other",
+          "en": "Dell Precision 3540, side-other"
+        },
+        "kind": "illustration"
       }
     ],
     "versions": [
@@ -4152,7 +4286,8 @@
       }
     ],
     "condition": "used",
-    "group": ""
+    "group": "",
+    "illustration": true
   },
   {
     "id": "elitedisplay-e243d",
@@ -4165,7 +4300,53 @@
     "cpu": "-",
     "storage": "-",
     "screen": "23.8",
-    "images": [],
+    "images": [
+      {
+        "src": "/img/v2-hp-elitedisplay-e243d-home-front.webp",
+        "thumb": "/img/v2-hp-elitedisplay-e243d-home-front-600.webp",
+        "alt": {
+          "ar": "HP EliteDisplay E243d من الأمام، صورة تعريفية للموديل",
+          "en": "HP EliteDisplay E243d, front view, model illustration"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitedisplay-e243d-angle.webp",
+        "thumb": "/img/v2-hp-elitedisplay-e243d-angle-600.webp",
+        "alt": {
+          "ar": "HP EliteDisplay E243d من زاوية",
+          "en": "HP EliteDisplay E243d, angled view"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitedisplay-e243d-angle-other.webp",
+        "thumb": "/img/v2-hp-elitedisplay-e243d-angle-other-600.webp",
+        "alt": {
+          "ar": "HP EliteDisplay E243d من زاوية تانية",
+          "en": "HP EliteDisplay E243d, second angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitedisplay-e243d-back.webp",
+        "thumb": "/img/v2-hp-elitedisplay-e243d-back-600.webp",
+        "alt": {
+          "ar": "HP EliteDisplay E243d من ورا",
+          "en": "HP EliteDisplay E243d, rear view"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitedisplay-e243d-side.webp",
+        "thumb": "/img/v2-hp-elitedisplay-e243d-side-600.webp",
+        "alt": {
+          "ar": "HP EliteDisplay E243d الجنب",
+          "en": "HP EliteDisplay E243d, side view"
+        },
+        "kind": "illustration"
+      }
+    ],
     "versions": [
       {
         "id": "std",
@@ -4554,7 +4735,8 @@
       "ar": "استيراد خارج – بدون كرتونة",
       "en": "Imported, no box"
     },
-    "group": ""
+    "group": "",
+    "illustration": true
   },
   {
     "id": "probook-645-g1",
@@ -4574,7 +4756,8 @@
         "alt": {
           "ar": "لابتوب HP ProBook 645 G1",
           "en": "HP ProBook 645 G1 laptop"
-        }
+        },
+        "kind": "unit"
       }
     ],
     "versions": [
@@ -4904,28 +5087,103 @@
     "screen": "",
     "images": [
       {
+        "src": "/img/v2-hp-elitebook-850-g7-home-front.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g7-home-front-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G7 من الأمام، صورة تعريفية للموديل",
+          "en": "HP EliteBook 850 G7, front view, model illustration"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g7-angle.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g7-angle-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G7 من زاوية",
+          "en": "HP EliteBook 850 G7, angled view"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g7-angle-other.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g7-angle-other-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G7 من زاوية تانية",
+          "en": "HP EliteBook 850 G7, second angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g7-keyboard-angle.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g7-keyboard-angle-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G7 الكيبورد من زاوية",
+          "en": "HP EliteBook 850 G7, keyboard, angled"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g7-lid-angle.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g7-lid-angle-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G7 الغطاء من زاوية",
+          "en": "HP EliteBook 850 G7, lid, angled"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g7-lid.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g7-lid-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G7 الغطاء مقفول",
+          "en": "HP EliteBook 850 G7, lid closed"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g7-side.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g7-side-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G7 الجنب",
+          "en": "HP EliteBook 850 G7, side view"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/v2-hp-elitebook-850-g7-other-side.webp",
+        "thumb": "/img/v2-hp-elitebook-850-g7-other-side-600.webp",
+        "alt": {
+          "ar": "HP EliteBook 850 G7 الجنب التاني",
+          "en": "HP EliteBook 850 G7, other side"
+        },
+        "kind": "illustration"
+      },
+      {
         "src": "/img/elitebook-850-g7-angle.webp",
         "thumb": "/img/elitebook-850-g7-angle-600.webp",
         "alt": {
-          "ar": "لابتوب HP EliteBook 850 G7 من زاوية والغطاء مفتوح جزئياً",
-          "en": "HP EliteBook 850 G7 at an angle with the lid part open"
-        }
+          "ar": "HP EliteBook 850 G7 من زاوية والغطاء مفتوح جزئياً، صورة المحل",
+          "en": "HP EliteBook 850 G7 at an angle, shop photo"
+        },
+        "kind": "unit"
       },
       {
         "src": "/img/elitebook-850-g7-lid.webp",
         "thumb": "/img/elitebook-850-g7-lid-600.webp",
         "alt": {
-          "ar": "لابتوب HP EliteBook 850 G7 والغطاء مقفول",
-          "en": "HP EliteBook 850 G7 with the lid closed"
-        }
+          "ar": "HP EliteBook 850 G7 والغطاء مقفول، صورة المحل",
+          "en": "HP EliteBook 850 G7 with the lid closed, shop photo"
+        },
+        "kind": "unit"
       },
       {
         "src": "/img/elitebook-850-g7-open.webp",
         "thumb": "/img/elitebook-850-g7-open-600.webp",
         "alt": {
-          "ar": "لابتوب HP EliteBook 850 G7 مفتوح من زاوية والكيبورد ظاهر",
-          "en": "HP EliteBook 850 G7 open at an angle with the keyboard visible"
-        }
+          "ar": "HP EliteBook 850 G7 مفتوح من زاوية والكيبورد ظاهر، صورة المحل",
+          "en": "HP EliteBook 850 G7 open at an angle, shop photo"
+        },
+        "kind": "unit"
       }
     ],
     "versions": [
@@ -5402,7 +5660,8 @@
           }
         }
       ]
-    }
+    },
+    "illustration": true
   },
   {
     "id": "zbook-studio-g5",
@@ -5422,7 +5681,8 @@
         "alt": {
           "ar": "لابتوب HP ZBook Studio G5 مفتوح وشاشة الدخول ظاهرة",
           "en": "HP ZBook Studio G5 open showing the sign-in screen"
-        }
+        },
+        "kind": "unit"
       },
       {
         "src": "/img/zbook-studio-g5-open.webp",
@@ -5430,7 +5690,8 @@
         "alt": {
           "ar": "لابتوب HP ZBook Studio G5 مفتوح من زاوية والكيبورد ظاهر",
           "en": "HP ZBook Studio G5 open at an angle with the keyboard visible"
-        }
+        },
+        "kind": "unit"
       },
       {
         "src": "/img/zbook-studio-g5-lid.webp",
@@ -5438,7 +5699,8 @@
         "alt": {
           "ar": "لابتوب HP ZBook Studio G5 والغطاء مقفول",
           "en": "HP ZBook Studio G5 with the lid closed"
-        }
+        },
+        "kind": "unit"
       }
     ],
     "versions": [

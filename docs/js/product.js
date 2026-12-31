@@ -6,8 +6,14 @@
   var g = document.querySelector('[data-gallery]');
   if (!g) return;
   var main = g.querySelector('[data-main]');
-  var thumbs = [].slice.call(g.querySelectorAll('[data-thumb]'));
+  // The thumbnails are grouped by kind (real unit photos, then model illustrations), so their order
+  // in the page is not the order of the photo list. Sort by the index each one carries, and every
+  // other use of `thumbs[i]` stays in step with the product's image array.
+  var thumbs = [].slice.call(g.querySelectorAll('[data-thumb]')).sort(function (a, b) {
+    return Number(a.getAttribute('data-thumb')) - Number(b.getAttribute('data-thumb'));
+  });
   var counter = g.querySelector('[data-count]');
+  var illoBadge = g.querySelector('[data-illo-badge]');
   var rtl = document.documentElement.dir === 'rtl';
   var i = 0;
   if (!main || !thumbs.length) return;
@@ -21,6 +27,7 @@
     if (ss) main.setAttribute('srcset', ss); else main.removeAttribute('srcset');
     for (var k = 0; k < thumbs.length; k++) thumbs[k].setAttribute('aria-current', k === i ? 'true' : 'false');
     if (counter) counter.textContent = (i + 1) + ' / ' + thumbs.length;
+    if (illoBadge) illoBadge.hidden = t.getAttribute('data-kind') !== 'illustration';
     if (lbCount) lbCount.textContent = (i + 1) + ' / ' + thumbs.length;
     // Only the viewer that is actually on screen needs the full-size file; while it is closed the
     // image element stays empty so opening a product page never fetches it.

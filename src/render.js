@@ -374,7 +374,7 @@ function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES, prio = false) {
   const img = p.images[0];
   const href = ctx.url('/product/' + p.slug);
   return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}">
-<a class="p-stage${img ? '' : ' p-ph'}" href="${href}"${img ? '' : ` aria-label="${esc(p.name)}"`}>${img ? `<img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="${prio ? 'eager' : 'lazy'}"${prio ? ' fetchpriority="high"' : ''} decoding="async">` : (CAT_ICON[p.category] || '')}${badges(ctx, p)}</a>
+<a class="p-stage${img ? '' : ' p-ph'}" href="${href}"${img ? '' : ` aria-label="${esc(p.name)}"`}>${img ? `<img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="${prio ? 'eager' : 'lazy'}"${prio ? ' fetchpriority="high"' : ''} decoding="async">` : (CAT_ICON[p.category] || '')}${badges(ctx, p)}${img && img.kind === 'illustration' ? `<span class="p-cond illo-badge">${esc(tp.illoBadge)}</span>` : ''}</a>
 <div class="p-body">
 <span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span>
 <h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
@@ -764,10 +764,21 @@ function productPage(ctx, p) {
 <nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.catLink(p.category)}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.name)}</b></nav>
 <div class="pp" data-product="${esc(p.id)}"${gallerySync ? ' data-gallery-sync' : ''}>
 <div class="gal" data-gallery>
-<div class="gal-main"><div class="g-badges">${badges(ctx, p)}</div>
+<div class="gal-main"><div class="g-badges">${badges(ctx, p)}<span class="p-cond illo-badge" data-illo-badge${galleryImgs[0] && galleryImgs[0].kind === 'illustration' ? '' : ' hidden'}>${esc(tp.illoBadge)}</span></div>
 ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir="l" aria-label="${ctx.lang === 'ar' ? tp.next : tp.prev}">${I.left}</button><button type="button" class="g-arrow next" data-dir="r" aria-label="${ctx.lang === 'ar' ? tp.prev : tp.next}">${I.right}</button><span class="g-count" data-count aria-live="polite">1 / ${galleryImgs.length}</span>` : ''}
 ${galleryImgs.length ? `<img data-main src="${ctx.asset(galleryImgs[0].src)}" srcset="${imgSet(ctx, galleryImgs[0])}" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async"><button type="button" class="g-zoom" data-zoom aria-label="${esc(tp.zoomOpen)}">${I.zoom}</button>` : `<div class="gal-ph">${CAT_ICON[p.category] || ''}</div>`}</div>
-<div class="thumbs"${galleryImgs.length ? '' : ' hidden'}>${galleryImgs.map((im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-src="${ctx.asset(im.src)}" data-srcset="${imgSet(ctx, im)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`).join('')}</div>
+${p.illustration ? `<p class="gal-note">${esc(tp.illo)}</p>` : ''}
+${(() => {
+    const thumb = (im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-kind="${esc(im.kind || 'unit')}" data-src="${ctx.asset(im.src)}" data-srcset="${imgSet(ctx, im)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`;
+    const unit = galleryImgs.map((im, i) => [im, i]).filter(([im]) => im.kind === 'unit');
+    const illo = galleryImgs.map((im, i) => [im, i]).filter(([im]) => im.kind === 'illustration');
+    // The shop's own photos of the unit and the manufacturer's illustrations never share a row, so a
+    // visitor can see at a glance which pictures are of the machine they would actually buy.
+    const groups = [];
+    if (unit.length) groups.push(`<div class="tgroup"><span class="tgroup-h">${esc(tp.grpUnit)}</span><div class="thumbs">${unit.map(([im, i]) => thumb(im, i)).join('')}</div></div>`);
+    if (illo.length) groups.push(`<div class="tgroup"><span class="tgroup-h">${esc(tp.grpIllo)}</span><div class="thumbs">${illo.map(([im, i]) => thumb(im, i)).join('')}</div></div>`);
+    return `<div class="thumbs-wrap"${galleryImgs.length ? '' : ' hidden'}>${groups.join('')}</div>`;
+  })()}
 </div>
 ${galleryImgs.length ? lightbox(ctx, galleryImgs.length > 1) : ''}
 <div class="pt">

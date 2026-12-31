@@ -258,6 +258,10 @@ html.lb-open{overflow:hidden}
 @media (min-width:1024px){.lb-nav.prev{left:26px}.lb-nav.next{right:26px}}
 .g-count{position:absolute;bottom:12px;inset-inline-start:14px;z-index:2;font-size:11px;font-weight:800;background:rgba(26,27,34,.7);color:#fff;padding:3px 10px;border-radius:999px;direction:ltr}
 .thumbs{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.gal-note{margin:10px 2px 0;font-size:11.5px;line-height:1.7;color:var(--muted);font-family:var(--font-alt)}
+.illo-badge{background:#fff;border:1px solid #D9C7CA;color:#7A1A24}
+.tgroup{margin-top:12px}
+.tgroup-h{display:block;font-size:11px;font-weight:800;color:var(--muted);font-family:var(--font-alt);margin-bottom:6px}
 .thumb{width:84px;height:63px;overflow:hidden;border-radius:14px;border:2px solid #E3D9DB;padding:0;background:#fff}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb[aria-current="true"]{border-color:var(--red)}

@@ -112,6 +112,8 @@ const T = {
       exOpen: 'استكشف المكونات', exReset: 'عرض الجهاز بالكامل', exPart: 'الجزء',
       exChoose: 'اختر مكوّنًا', exPick: 'الجهاز من الداخل', exPickHint: 'اختر الرام أو الـSSD أو البطارية أو أي جزء من القائمة.',
       exFull: 'العرض الكامل', exFullHint: 'اختر أي مكوّن من القائمة.',
+      illo: 'الصور دي صور تعريفية للموديل من المصنّع، مش صور الجهاز اللي في المخزن. اطلب صور الجهاز الفعلي على واتساب.',
+      illoBadge: 'صورة توضيحية للموديل', grpIllo: 'صور توضيحية للموديل', grpUnit: 'صور الجهاز الحقيقي',
       exNote: 'المخطط مرجعي بيوضّح مكان القطعة، مش إثبات لحالة الجهاز الفعلية. المواصفات المكتوبة من إعلان المحل، وسعة البطارية وصحتها ونوع الـSSD تحتاج فحص الجهاز.',
     },
     art: {
@@ -264,6 +266,8 @@ const T = {
       exOpen: 'Explore the parts', exReset: 'Show the whole machine', exPart: 'Part',
       exChoose: 'Pick a part', exPick: 'Inside the machine', exPickHint: 'Pick the RAM, the SSD, the battery or any part from the list.',
       exFull: 'Whole machine', exFullHint: 'Pick any part from the list.',
+      illo: 'These are manufacturer photos of the model, not photos of the unit in stock. Ask on WhatsApp for photos of the actual machine.',
+      illoBadge: 'Model illustration', grpIllo: 'Model illustrations', grpUnit: 'Photos of the actual machine',
       exNote: 'The drawing is a reference for where a part sits, not evidence of the condition of this unit. The specs shown come from the shop listing; battery capacity and health, and the exact SSD type, need a check on the machine itself.',
     },
     art: {
