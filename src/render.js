@@ -393,6 +393,28 @@ const PICON = {
 
 // One price rule for every page: a product with a price shows it, a product without one shows the
 // contact line. Both go to the same WhatsApp button.
+// One price value per product. Copy never carries a second, independent number: it carries {price}
+// and this fills it from p.price, so changing the price in the data changes the text, the FAQ and the
+// meta description with it. {price:slug} pulls another product's price (the black 2082 next to the set).
+function priceText(ctx, n) {
+  const num = Number(n) || 0;
+  if (!num) return ctx.lang === 'ar' ? 'على واتساب' : 'on WhatsApp';
+  return ctx.lang === 'ar' ? `${num.toLocaleString('en-US')} ج.م` : `EGP ${num.toLocaleString('en-US')}`;
+}
+function fillPrice(ctx, text, p) {
+  const str = String(text == null ? '' : text);
+  if (str.indexOf('{price') < 0) return str;
+  return str.replace(/\{price(?::([A-Za-z0-9-]+))?\}/g, (m, slug) => {
+    const src = slug ? (ctx.products.find(x => x.slug === slug || x.id === slug) || p) : p;
+    return priceText(ctx, src.price);
+  });
+}
+// A plain copy block: a heading and paragraphs, using the section spacing the pages already have.
+function copyBlocks(blocks) {
+  if (!blocks || !blocks.length) return '';
+  return `<section class="sec2 copy-blocks">${blocks.map(b => `<h2>${esc(b.h)}</h2>${(b.ps || []).map(t => `<p>${esc(t)}</p>`).join('')}`).join('')}</section>`;
+}
+
 function priceOf(ctx, p) {
   const tp = ctx.t.product;
   // Versions can carry their own price (8GB vs 16GB). The headline then reads "from" the
@@ -423,15 +445,24 @@ function pointList(items) {
   return `<ul class="plist">${items.map(x => `<li><span class="ic" aria-hidden="true">${PICON[x.i] || ''}</span><span>${esc(x.t)}</span></li>`).join('')}</ul>`;
 }
 function pointsHtml(ctx, p) {
+  // The three-line summary follows the chosen version when the versions are different models, so the
+  // blue model's buttons and turbo never sit under the white one.
+  const perVersion = (p.versions || []).some(v => v.points);
+  if (perVersion) {
+    return p.versions.map((v, i) => {
+      const pts = v.points ? (v.points[ctx.lang] || v.points.ar) : ((p.points && p.points[ctx.lang]) || null);
+      return `<div data-points-ver="${esc(v.id)}"${i ? ' hidden' : ''}>${pts ? pointList(pts) : `<p class="short">${esc(fillPrice(ctx, ctx.pick(p.short), p))}</p>`}</div>`;
+    }).join('');
+  }
   const pts = (p.points && p.points[ctx.lang]) || null;
-  return pts ? pointList(pts) : `<p class="short">${esc(ctx.pick(p.short))}</p>`;
+  return pts ? pointList(pts) : `<p class="short">${esc(fillPrice(ctx, ctx.pick(p.short), p))}</p>`;
 }
 function versionButtons(ctx, p, idPrefix) {
   // Short spec cards only. The order message itself lives in the WhatsApp link (data-msg), never in
   // the visible text, so a card never grows into a wrapped sentence.
   if (p.versions.length < 2) return '';
   return `<div class="vsel" role="group" aria-label="${ctx.t.product.chooseVersion}">${p.versions.map((v, i) =>
-    `<button type="button" class="vopt" data-ver="${esc(v.id)}" aria-pressed="${i === 0}" data-msg="${esc(ctx.pick(v.msg))}" data-chips="${jsonAttr(chipsFor(ctx, p, v))}"${v.img ? ` data-img="${ctx.asset(v.img.thumb)}" data-imgset="${esc(imgSet(ctx, v.img))}"` : ''}><span class="vopt-dot" aria-hidden="true">${I.check}</span><span class="vopt-txt"><b>${esc(ctx.pick(v.label))}</b><small>${esc(ctx.pick(v.sub))}</small></span></button>`).join('')}</div>`;
+    `<button type="button" class="vopt" data-ver="${esc(v.id)}" aria-pressed="${i === 0}" data-msg="${esc(ctx.pick(v.msg))}" data-chips="${jsonAttr(chipsFor(ctx, p, v))}"${v.brand ? ` data-brand="${esc(v.brand)}"` : ''}${v.img ? ` data-img="${ctx.asset(v.img.thumb)}" data-imgset="${esc(imgSet(ctx, v.img))}"` : ''}><span class="vopt-dot" aria-hidden="true">${I.check}</span><span class="vopt-txt"><b>${esc(ctx.pick(v.label))}</b><small>${esc(ctx.pick(v.sub))}</small></span></button>`).join('')}</div>`;
 }
 // One badge only: the condition. Every device in the shop is used and imported, so a "just
 // arrived" badge would claim something that is not true.
@@ -519,6 +550,7 @@ ${cats.map(c => {
     if (!items.length) return '';
     return `<section class="section"><div class="container"><h2 class="rail-h">${ctx.catLabel(c)}</h2>${soloOrRail(ctx, items)}</div></section>`;
   }).join('')}
+<div class="container">${copyBlocks([{ h: h.needH, ps: h.needPs }])}</div>
 <div class="container"><section class="services"><h2>${h.srvH}</h2><p>${h.srvP}</p><div class="srv-list">
 <div class="srv"><span class="ic">${I.wrench}</span><div><b>${h.srv1}</b><span>${h.srv1s}</span></div></div>
 <div class="srv"><span class="ic">${I.cart}</span><div><b>${h.srv2}</b><span>${h.srv2s}</span></div></div></div></section>
@@ -707,6 +739,7 @@ function category(ctx, cat) {
   const body = `${innerHero(ctx, cat === 'accessories' ? 'accessories' : 'products', ctx.catLabel(cat), cp.h1a, cp.h1b, cp.p)}
 <div class="container">
 ${listing}
+${copyBlocks(cp.blocks)}
 ${others.length ? `<div class="filters-row">${others.map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${ctx.catLabel(c)} <span class="n">${catCount(ctx, c)}</span></a>`).join('')}</div>` : ''}
 ${artsBlock(ctx, cat)}
 ${ctaStrip(ctx)}
@@ -810,6 +843,19 @@ ${others.length ? `<section class="sec2"><div class="sec-head"><h2>${ar.more}</h
   return layout(ctx, { title: ctx.pick(a.title), desc: ctx.pick(a.desc), path, cur: 'articles', preloadImg: '/img/poster-hero.webp', ld }, body);
 }
 
+// A product whose versions are different models (the 450 set: blue Point PT-600D, white COUGAR 2082)
+// gets one spec table per version, and the picker shows the chosen one. A product with one model keeps
+// a single table, exactly as before.
+function specTables(ctx, p, tp, condRow) {
+  const perVersion = (p.versions || []).some(v => v.specs && v.specs.length);
+  const rowsOf = list => list.map(r => `<div><span>${esc(ctx.pick(r.k))}</span><b>${esc(ctx.pick(r.v))}</b></div>`).join('');
+  if (!perVersion) return `<div class="tbl">${specRows(ctx, p, tp)}${condRow}</div>`;
+  return p.versions.map((v, i) => {
+    const rows = (v.specs && v.specs.length) ? rowsOf(v.specs) : specRows(ctx, p, tp);
+    return `<div class="tbl" data-specs-ver="${esc(v.id)}"${i ? ' hidden' : ''}>${rows}${condRow}</div>`;
+  }).join('');
+}
+
 function specRows(ctx, p, tp) {
   if (p.specs) return p.specs.map(r => `<div><span>${esc(ctx.pick(r.k))}</span><b>${esc(ctx.pick(r.v))}</b></div>`).join('\n');
   return `<div><span>${tp.rModel}</span><b>${esc(p.name)}</b></div>
@@ -905,11 +951,13 @@ function productPage(ctx, p) {
   const galleryImgs = p.images;
   // Version buttons that own a gallery photo: picking a version jumps the gallery to it.
   const gallerySync = p.versions.length > 1 && p.versions.every(v => v.img && galleryImgs.some(img => img.src === v.img.src));
-  const faqs = p.faq.map((f, i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(ctx.pick(f.q))}${I.chev.replace('<svg', '<svg')}</summary><div class="a">${esc(ctx.pick(f.a))}</div></details>`).join('');
-  const long = ctx.pick(p.long).map(b => `${b.h ? `<h3>${esc(b.h)}</h3>` : ''}${b.items ? pointList(b.items) : `<p>${esc(b.p)}</p>`}`).join('');
+  const faqs = p.faq.map((f, i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(fillPrice(ctx, ctx.pick(f.q), p))}${I.chev.replace('<svg', '<svg')}</summary><div class="a">${esc(fillPrice(ctx, ctx.pick(f.a), p))}</div></details>`).join('');
+  const long = ctx.pick(p.long).map(b => `${b.h ? `<h3>${esc(b.h)}</h3>` : ''}${b.items ? pointList(b.items) : `<p>${esc(fillPrice(ctx, b.p, p))}</p>`}`).join('');
   const others = ctx.products.filter(x => x.id !== p.id && x.category === p.category).slice(0, 3);
   const soonCard = `<div class="soon-card"><span class="p-cat">${t.soon}</span><h3>${tp.similarSoon}</h3></div>`;
-  const similar = others.length ? `<div class="pgrid">${others.map((o, i) => productCard(ctx, o, i)).join('')}</div>` : `<div class="similar">${soonCard}${soonCard}</div>`;
+  // No real sibling to show means no section at all: a row of "coming soon" placeholders under a
+  // product the shop actually sells reads as filler.
+  const similar = others.length ? `<div class="pgrid">${others.map((o, i) => productCard(ctx, o, i)).join('')}</div>` : '';
   const msg = ctx.pick(v.msg);
   const body = `<div class="container">
 <nav class="p-nav" aria-label="${tp.navLabel}"><div class="p-nav-in">${[
@@ -917,7 +965,7 @@ function productPage(ctx, p) {
       p.condition === 'new' ? '' : `<a href="#cond">${tp.navCond}</a>`,
       faqs ? `<a href="#faq">${tp.faqH}</a>` : '',
       long ? `<a href="#long">${tp.details}</a>` : '',
-      `<a href="#similar">${tp.similarH}</a>`
+      similar ? `<a href="#similar">${tp.similarH}</a>` : ''
     ].filter(Boolean).join('')}</div></nav>
 <nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.catLink(p.category)}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.breadcrumb ? ctx.pick(p.breadcrumb) : p.name)}</b></nav>
 <div class="pp" data-product="${esc(p.id)}"${gallerySync ? ' data-gallery-sync' : ''}>
@@ -943,9 +991,9 @@ ${(() => {
 </div>
 ${galleryImgs.length ? lightbox(ctx, galleryImgs.length > 1) : ''}
 <div class="pt">
-<span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span>
+<span class="p-cat">${ctx.catLabel(p.category)} • <span data-brand-slot>${esc(p.brand)}</span></span>
 <h1>${esc(p.h1 ? ctx.pick(p.h1) : p.name)}</h1>
-<p class="p-sub">${esc(title)}</p>
+<p class="p-sub">${esc(fillPrice(ctx, ctx.pick(p.short), p))}</p>
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
 ${useProbookPicker ? probookPicker(ctx, p) + '<div data-probook-fallback>' : ''}${p.versions.length > 1 ? `<div class="fg-h">${p.optLabel ? ctx.pick(p.optLabel) : tp.chooseVersion}</div>` : ''}
 ${versionButtons(ctx, p)}${useProbookPicker ? '</div>' : ''}
@@ -953,21 +1001,19 @@ ${versionButtons(ctx, p)}${useProbookPicker ? '</div>' : ''}
 ${pointsHtml(ctx, p)}
 <div class="p-foot buy"><a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>
 </div></div>
-<section class="sec2" id="specs"><h2>${tp.specsH}</h2><div class="tbl">
-${specRows(ctx, p, tp)}
-${p.specs && p.specs.some(r => /^(الحالة|Condition)$/i.test(ctx.pick(r.k).trim())) ? '' : `<div><span>${tp.rCond}</span><b>${p.condition === 'new' ? tp.condNew : tp.condUsed}</b></div>`}</div></section>
+<section class="sec2" id="specs"><h2>${tp.specsH}</h2>${specTables(ctx, p, tp, p.specs && p.specs.some(r => /^(الحالة|Condition)$/i.test(ctx.pick(r.k).trim())) ? '' : `<div><span>${tp.rCond}</span><b>${p.condition === 'new' ? tp.condNew : tp.condUsed}</b></div>`)}</section>
 ${exploreSection(ctx, p)}
 ${explodedSection(ctx, p)}
 ${p.condition === 'new' ? '' : `<section class="sec2" id="cond"><h2>${tp.condH}</h2><div class="cond-box"><b>${tp.condUsed}</b><span>${tp.checked}</span><p>${tp.condP}</p></div></section>`}
 ${faqs ? `<section class="sec2" id="faq"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>` : ''}
 ${long ? `<section class="sec2" id="long"><details class="fold"><summary>${tp.longH}${I.chev}</summary><div class="long">${long}</div></details></section>` : ''}
-<section class="sec2" id="similar"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>
+${similar ? `<section class="sec2" id="similar"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>` : ''}
 ${readBlock(ctx, p)}</div>
 <div class="stickybar"><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link data-label="${esc(p.price ? tp.order : tp.ask)}">${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>`;
   const seo = (p.seo && p.seo[ctx.lang]) || {};
   const productLd = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand },
-    description: ctx.pick(p.short), category: t.cats[p.category],
+    description: fillPrice(ctx, ctx.pick(p.short), p), category: t.cats[p.category],
     itemCondition: p.condition === 'new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition', sku: p.id
   };
   // A product with no photo yet (the E243d monitor) must not publish an empty image list.
@@ -1025,8 +1071,8 @@ ${readBlock(ctx, p)}</div>
   }
   const ld = [orgLd(ctx), siteLd(ctx), productLd,
     crumbsLd(ctx, [{ name: tp.home, path: '/' }, { name: tp.products, path: '/products' }, { name: t.cats[p.category], path: '/' + p.category }, { name: p.name, path: '/product/' + p.slug }]),
-    ...(p.faq.length ? [faqLd(ctx, p.faq)] : [])];
-  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', explore: !!(p.explore && p.explore.enabled), probookPicker: useProbookPicker, cougarGallery: gallerySync, exploded: !!(p.exploded && p.exploded.enabled && p.exploded.image), image: p.images.length ? p.images[0].src : undefined, ld }, body);
+    ...(p.faq.length ? [faqLd(ctx, p.faq, p)] : [])];
+  return layout(ctx, { title: fillPrice(ctx, seo.title, p) || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: fillPrice(ctx, seo.desc, p) || clip(fillPrice(ctx, ctx.pick(p.short), p), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', explore: !!(p.explore && p.explore.enabled), probookPicker: useProbookPicker, cougarGallery: gallerySync, exploded: !!(p.exploded && p.exploded.enabled && p.exploded.image), image: p.images.length ? p.images[0].src : undefined, ld }, body);
 }
 
 function maintenance(ctx) {
@@ -1067,7 +1113,7 @@ ${site.hours ? `<div class="c-card off"><span class="ic pin">${I.clock}</span><d
 ${card('wa', I.wa, c.sales, ctx.phone('sales').display, ctx.waSales(c.salesMsg))}
 ${card('wa', I.wa, c.service, ctx.phone('service').display, ctx.waService(c.serviceMsg))}
 <a class="c-card" href="mailto:${esc(site.email)}"><span class="ic mail">${I.mail}</span><div><b>${c.mail}</b><span class="ltr">${esc(site.email)}</span></div></a>
-${site.facebook ? `<a class="c-card" href="${esc(site.facebook)}" rel="noopener"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span class="ltr">Facebook</span></div></a>` : `<div class="c-card off"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span>${c.fbSoon}</span></div></div>`}
+${site.facebook ? `<a class="c-card" href="${esc(site.facebook)}" rel="noopener"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span class="ltr">Facebook</span></div></a>` : ''}
 </div>
 <div class="fb-cta">${feedbackButton(ctx, 'btn btn-more fb-open')}</div>
 </div>`;
@@ -1159,10 +1205,15 @@ function crumbsLd(ctx, items) {
   };
 }
 
-function faqLd(ctx, faq) {
+function faqLd(ctx, faq, p) {
   return {
     '@context': 'https://schema.org', '@type': 'FAQPage',
-    mainEntity: faq.map(f => ({ '@type': 'Question', name: ctx.pick(f.q), acceptedAnswer: { '@type': 'Answer', text: ctx.pick(f.a) } }))
+    // The visible answer and the schema answer are the same sentence, price included, so the markup
+    // can never quote a number the page does not show.
+    mainEntity: faq.map(f => ({
+      '@type': 'Question', name: fillPrice(ctx, ctx.pick(f.q), p),
+      acceptedAnswer: { '@type': 'Answer', text: fillPrice(ctx, ctx.pick(f.a), p) }
+    }))
   };
 }
 

@@ -706,3 +706,10 @@ a.c-card:active,.cat:active,.acc-tile:active{transform:scale(.99)}
 .fb-actions{display:flex;gap:10px}
 .fb-actions .btn{flex:1}
 @media (min-width:768px){.fbm{align-items:center}.fb-panel{border-radius:22px;padding:24px 22px}}
+
+/* ===== plain copy blocks under the catalogue ===== */
+.copy-blocks{padding-bottom:6px}
+.copy-blocks h2{font-family:var(--font-head);font-size:19px;line-height:1.35;margin:0 0 8px;color:var(--ink)}
+.copy-blocks h2:not(:first-child){margin-top:18px}
+.copy-blocks p{font-size:14.5px;line-height:1.8;color:var(--muted);margin:0 0 8px;max-width:74ch}
+@media (min-width:768px){.copy-blocks h2{font-size:22px}.copy-blocks p{font-size:15.5px}}

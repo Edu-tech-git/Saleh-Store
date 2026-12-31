@@ -1255,7 +1255,7 @@
         },
         {
           "h": "السعر والطلب",
-          "p": "السعر المعلن 235 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب."
+          "p": "السعر المعلن {price}. اختر المنتج واطلبه عبر واتساب."
         }
       ],
       "en": [
@@ -1269,18 +1269,18 @@
         },
         {
           "h": "Price and ordering",
-          "p": "The published price is EGP 235. Select your product and order on WhatsApp."
+          "p": "The published price is {price}. Select your product and order on WhatsApp."
         }
       ]
     },
     "seo": {
       "ar": {
         "title": "دراع GAMMA GT-202 USB للكمبيوتر | الصالح للكمبيوتر",
-        "desc": "دراع ألعاب GAMMA GT-202 سلكي USB 2.0 للكمبيوتر واللابتوب، 12 زرًا ووضع Analog وDigital، بدون اهتزاز. السعر 235 جنيهًا."
+        "desc": "دراع ألعاب GAMMA GT-202 سلكي USB 2.0 للكمبيوتر واللابتوب، 12 زرًا ووضع Analog وDigital، بدون اهتزاز. السعر {price}."
       },
       "en": {
         "title": "GAMMA GT-202 USB gamepad | Al-Saleh Computer",
-        "desc": "GAMMA GT-202 wired USB 2.0 PC gamepad with 12 buttons and analog/digital modes, without vibration. EGP 235."
+        "desc": "GAMMA GT-202 wired USB 2.0 PC gamepad with 12 buttons and analog/digital modes, without vibration. {price}."
       }
     },
     "faq": [
@@ -1290,8 +1290,8 @@
           "en": "What is the price of GAMMA GT-202 gamepad?"
         },
         "a": {
-          "ar": "السعر المعلن 235 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب.",
-          "en": "The published price is EGP 235. Select your product and order on WhatsApp."
+          "ar": "السعر المعلن {price}. اختر المنتج واطلبه عبر واتساب.",
+          "en": "The published price is {price}. Select your product and order on WhatsApp."
         }
       },
       {
@@ -1593,7 +1593,7 @@
         },
         {
           "h": "السعر والطلب",
-          "p": "السعر المعلن 285 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب."
+          "p": "السعر المعلن {price}. اختر المنتج واطلبه عبر واتساب."
         }
       ],
       "en": [
@@ -1607,18 +1607,18 @@
         },
         {
           "h": "Price and ordering",
-          "p": "The published price is EGP 285. Select your product and order on WhatsApp."
+          "p": "The published price is {price}. Select your product and order on WhatsApp."
         }
       ]
     },
     "seo": {
       "ar": {
         "title": "دراعين COUGAR 2082 أسود USB | الصالح للكمبيوتر",
-        "desc": "طقم دراعين COUGAR EGY 2082 أسود للكمبيوتر، USB، عصايات Analog وأزرار كتف واهتزاز. السعر 285 جنيهًا للطقم."
+        "desc": "طقم دراعين COUGAR EGY 2082 أسود للكمبيوتر، USB، عصايات Analog وأزرار كتف واهتزاز. السعر {price} للطقم."
       },
       "en": {
         "title": "COUGAR 2082 black double USB gamepad | Al-Saleh Computer",
-        "desc": "COUGAR EGY 2082 black double wired USB controller set with analog sticks, action buttons and vibration for PC. EGP 285 per set."
+        "desc": "COUGAR EGY 2082 black double wired USB controller set with analog sticks, action buttons and vibration for PC. {price} per set."
       }
     },
     "faq": [
@@ -1628,8 +1628,8 @@
           "en": "What is the price of COUGAR EGY 2082 black double gamepad?"
         },
         "a": {
-          "ar": "السعر المعلن 285 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب.",
-          "en": "The published price is EGP 285. Select your product and order on WhatsApp."
+          "ar": "السعر المعلن {price}. اختر المنتج واطلبه عبر واتساب.",
+          "en": "The published price is {price}. Select your product and order on WhatsApp."
         }
       },
       {
@@ -1648,8 +1648,8 @@
           "en": "Is the price for one controller?"
         },
         "a": {
-          "ar": "السعر 285 جنيهًا للطقم الأسود المكوّن من دراعين.",
-          "en": "EGP 285 is the published price for the black two-controller set."
+          "ar": "السعر {price} للطقم الأسود المكوّن من دراعين.",
+          "en": "{price} is the published price for the black two-controller set."
         }
       },
       {
@@ -1658,8 +1658,8 @@
           "en": "Is the white version the same price?"
         },
         "a": {
-          "ar": "لا؛ الأبيض مع المنتج الأزرق/الأبيض بسعر 450 جنيهًا في صفحة USB Double Gamepad مستقلة.",
-          "en": "No. The white option is sold with the EGP 450 blue/white USB Double Gamepad listing."
+          "ar": "لا؛ الأبيض مع المنتج الأزرق/الأبيض بسعر {price} في صفحة USB Double Gamepad مستقلة.",
+          "en": "No. The white option is sold with the {price} blue/white USB Double Gamepad listing."
         }
       },
       {
@@ -2080,6 +2080,115 @@
             "Turbo",
             "Two vibration motors"
           ]
+        },
+        "specs": [
+          {
+            "k": {
+              "ar": "Model",
+              "en": "Model"
+            },
+            "v": {
+              "ar": "Point PT-600D",
+              "en": "Point PT-600D"
+            }
+          },
+          {
+            "k": {
+              "ar": "الوصلة",
+              "en": "Connection"
+            },
+            "v": {
+              "ar": "USB سلكي",
+              "en": "Wired USB"
+            }
+          },
+          {
+            "k": {
+              "ar": "العصايات",
+              "en": "Sticks"
+            },
+            "v": {
+              "ar": "Dual analog",
+              "en": "Dual analog"
+            }
+          },
+          {
+            "k": {
+              "ar": "الزراير",
+              "en": "Buttons"
+            },
+            "v": {
+              "ar": "4 axis و12 زرار وD-pad",
+              "en": "4 axis, 12 buttons and a D-pad"
+            }
+          },
+          {
+            "k": {
+              "ar": "الاهتزاز",
+              "en": "Vibration"
+            },
+            "v": {
+              "ar": "أيوه",
+              "en": "Yes"
+            }
+          },
+          {
+            "k": {
+              "ar": "بيشتغل على",
+              "en": "Works with"
+            },
+            "v": {
+              "ar": "USB، كمبيوتر ولابتوب (Windows)",
+              "en": "USB, PC and laptop (Windows)"
+            }
+          }
+        ],
+        "brand": "Point",
+        "points": {
+          "ar": [
+            {
+              "i": "gamepad",
+              "t": "دراعين USB في علبة واحدة، أزرق Point PT-600D"
+            },
+            {
+              "i": "cpu",
+              "t": "4 axis و12 زرار"
+            },
+            {
+              "i": "check",
+              "t": "Analog و Digital بمؤشر LED"
+            },
+            {
+              "i": "check",
+              "t": "Turbo وD-pad بثمانية اتجاهات"
+            },
+            {
+              "i": "check",
+              "t": "USB، للكمبيوتر واللابتوب"
+            }
+          ],
+          "en": [
+            {
+              "i": "gamepad",
+              "t": "Two USB controllers in one box, blue Point PT-600D"
+            },
+            {
+              "i": "cpu",
+              "t": "4 axis and 12 buttons"
+            },
+            {
+              "i": "check",
+              "t": "Analog and digital with an LED indicator"
+            },
+            {
+              "i": "check",
+              "t": "Turbo and an 8-way D-pad"
+            },
+            {
+              "i": "check",
+              "t": "USB, for PC and laptop"
+            }
+          ]
         }
       },
       {
@@ -2109,17 +2218,92 @@
         "chips": {
           "ar": [
             "USB",
-            "4 axis · 12 buttons",
-            "Analog و Digital",
-            "Turbo",
-            "2 موتور اهتزاز"
+            "Analog"
           ],
           "en": [
             "USB",
-            "4 axis · 12 buttons",
-            "Analog and digital",
-            "Turbo",
-            "Two vibration motors"
+            "Analog"
+          ]
+        },
+        "specs": [
+          {
+            "k": {
+              "ar": "Model",
+              "en": "Model"
+            },
+            "v": {
+              "ar": "COUGAR 2082",
+              "en": "COUGAR 2082"
+            }
+          },
+          {
+            "k": {
+              "ar": "الوصلة",
+              "en": "Connection"
+            },
+            "v": {
+              "ar": "USB سلكي",
+              "en": "Wired USB"
+            }
+          },
+          {
+            "k": {
+              "ar": "العصايات",
+              "en": "Sticks"
+            },
+            "v": {
+              "ar": "Analog",
+              "en": "Analog"
+            }
+          },
+          {
+            "k": {
+              "ar": "الألوان",
+              "en": "Colour"
+            },
+            "v": {
+              "ar": "أبيض",
+              "en": "White"
+            }
+          }
+        ],
+        "brand": "COUGAR",
+        "points": {
+          "ar": [
+            {
+              "i": "gamepad",
+              "t": "دراعين USB في علبة واحدة، أبيض COUGAR 2082"
+            },
+            {
+              "i": "check",
+              "t": "USB سلكي، للكمبيوتر واللابتوب"
+            },
+            {
+              "i": "check",
+              "t": "عصايات Analog"
+            },
+            {
+              "i": "check",
+              "t": "اسألنا عن باقي التفاصيل قبل الطلب"
+            }
+          ],
+          "en": [
+            {
+              "i": "gamepad",
+              "t": "Two USB controllers in one box, white COUGAR 2082"
+            },
+            {
+              "i": "check",
+              "t": "Wired USB, for PC and laptop"
+            },
+            {
+              "i": "check",
+              "t": "Analog sticks"
+            },
+            {
+              "i": "check",
+              "t": "Ask us for the rest before ordering"
+            }
           ]
         }
       }
@@ -2263,8 +2447,8 @@
       "en": "USB Double Gamepad, blue or white"
     },
     "short": {
-      "ar": "طقم دراعين ألعاب للكمبيوتر واللابتوب بوصلة USB سلكية. اختر الأزرق Point PT-600D أو الأبيض COUGAR 2082؛ سعر كل طقم 450 جنيهًا.",
-      "en": "A wired two-controller set for compatible PCs and laptops. Choose blue Point PT-600D or white COUGAR 2082; each set costs EGP 450."
+      "ar": "طقم دراعين ألعاب للكمبيوتر واللابتوب بوصلة USB سلكية. اختر الأزرق Point PT-600D أو الأبيض COUGAR 2082؛ سعر كل طقم {price}.",
+      "en": "A wired two-controller set for compatible PCs and laptops. Choose blue Point PT-600D or white COUGAR 2082; each set costs {price}."
     },
     "long": {
       "ar": [
@@ -2282,7 +2466,7 @@
         },
         {
           "h": "السعر والطلب",
-          "p": "السعر المعلن 450 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب."
+          "p": "السعر المعلن {price}. اختر المنتج واطلبه عبر واتساب."
         }
       ],
       "en": [
@@ -2300,18 +2484,18 @@
         },
         {
           "h": "Price and ordering",
-          "p": "The published price is EGP 450. Select your product and order on WhatsApp."
+          "p": "The published price is {price}. Select your product and order on WhatsApp."
         }
       ]
     },
     "seo": {
       "ar": {
         "title": "دراعين USB للكمبيوتر أزرق أو أبيض | الصالح للكمبيوتر",
-        "desc": "طقم دراعين ألعاب USB بسعر 450 جنيهًا، اختر أزرق Point PT-600D أو أبيض COUGAR 2082. للكمبيوتر واللابتوب، مع توضيح مواصفات كل اختيار."
+        "desc": "طقم دراعين ألعاب USB بسعر {price}، اختر أزرق Point PT-600D أو أبيض COUGAR 2082. للكمبيوتر واللابتوب، مع توضيح مواصفات كل اختيار."
       },
       "en": {
         "title": "USB Double Gamepad blue or white | Al-Saleh Computer",
-        "desc": "Two wired USB controllers per set, EGP 450. Choose blue Point PT-600D or white COUGAR 2082; check the selected configuration for PC compatibility."
+        "desc": "Two wired USB controllers per set, {price}. Choose blue Point PT-600D or white COUGAR 2082; check the selected configuration for PC compatibility."
       }
     },
     "faq": [
@@ -2321,8 +2505,8 @@
           "en": "What is the price of USB Double Gamepad (Blue or White)?"
         },
         "a": {
-          "ar": "السعر المعلن 450 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب.",
-          "en": "The published price is EGP 450. Select your product and order on WhatsApp."
+          "ar": "السعر المعلن {price}. اختر المنتج واطلبه عبر واتساب.",
+          "en": "The published price is {price}. Select your product and order on WhatsApp."
         }
       },
       {
@@ -2341,8 +2525,8 @@
           "en": "What options are available?"
         },
         "a": {
-          "ar": "أزرق Point PT-600D أو أبيض COUGAR 2082، بسعر 450 جنيهًا لكل طقم من دراعين.",
-          "en": "Blue Point PT-600D or white COUGAR 2082, at EGP 450 per two-controller set."
+          "ar": "أزرق Point PT-600D أو أبيض COUGAR 2082، بسعر {price} لكل طقم من دراعين.",
+          "en": "Blue Point PT-600D or white COUGAR 2082, at {price} per two-controller set."
         }
       },
       {
@@ -2351,8 +2535,8 @@
           "en": "How does the black 2082 differ?"
         },
         "a": {
-          "ar": "الطقم الأسود منتج مستقل بسعر 285 جنيهًا. اختر المنتج المناسب بناءً على الصور والمواصفات الفعلية.",
-          "en": "The black set is a separate EGP 285 listing. Compare the actual photos and specifications."
+          "ar": "الطقم الأسود منتج مستقل بسعر {price:cougar-2082}. اختر المنتج المناسب بناءً على الصور والمواصفات الفعلية.",
+          "en": "The black set is a separate {price:cougar-2082} listing. Compare the actual photos and specifications."
         }
       },
       {
@@ -2549,7 +2733,7 @@
         },
         {
           "h": "السعر والطلب",
-          "p": "السعر المعلن 475 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب."
+          "p": "السعر المعلن {price}. اختر المنتج واطلبه عبر واتساب."
         }
       ],
       "en": [
@@ -2563,18 +2747,18 @@
         },
         {
           "h": "Price and ordering",
-          "p": "The published price is EGP 475. Select your product and order on WhatsApp."
+          "p": "The published price is {price}. Select your product and order on WhatsApp."
         }
       ]
     },
     "seo": {
       "ar": {
         "title": "دراع COUGAR DoubleShock III PS3 | الصالح للكمبيوتر",
-        "desc": "دراع COUGAR DoubleShock III سلكي بتصميم كاموفلاج، متوافق مع PlayStation 3 حسب بيانات المنتج. السعر 475 جنيهًا، اطلبه عبر واتساب."
+        "desc": "دراع COUGAR DoubleShock III سلكي بتصميم كاموفلاج، متوافق مع PlayStation 3 حسب بيانات المنتج. السعر {price}، اطلبه عبر واتساب."
       },
       "en": {
         "title": "COUGAR DoubleShock III PS3 controller | Al-Saleh Computer",
-        "desc": "COUGAR DoubleShock III wired camouflage controller, listed as compatible with PlayStation 3. EGP 475; contact us to order."
+        "desc": "COUGAR DoubleShock III wired camouflage controller, listed as compatible with PlayStation 3. {price}; contact us to order."
       }
     },
     "faq": [
@@ -2584,8 +2768,8 @@
           "en": "What is the price of COUGAR DoubleShock III PS3 controller?"
         },
         "a": {
-          "ar": "السعر المعلن 475 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب.",
-          "en": "The published price is EGP 475. Select your product and order on WhatsApp."
+          "ar": "السعر المعلن {price}. اختر المنتج واطلبه عبر واتساب.",
+          "en": "The published price is {price}. Select your product and order on WhatsApp."
         }
       },
       {
@@ -2910,7 +3094,7 @@
         },
         {
           "h": "السعر والطلب",
-          "p": "السعر المعلن 650 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب."
+          "p": "السعر المعلن {price}. اختر المنتج واطلبه عبر واتساب."
         }
       ],
       "en": [
@@ -2924,18 +3108,18 @@
         },
         {
           "h": "Price and ordering",
-          "p": "The published price is EGP 650. Select your product and order on WhatsApp."
+          "p": "The published price is {price}. Select your product and order on WhatsApp."
         }
       ]
     },
     "seo": {
       "ar": {
         "title": "دراع Zero 7-in-1 وايرلس 2.4GHz | الصالح للكمبيوتر",
-        "desc": "دراع Zero Wireless 7-in-1 بتوصيل لاسلكي 2.4GHz، وضع Analog وDigital واهتزاز مزدوج، بثلاثة ألوان. السعر 650 جنيهًا."
+        "desc": "دراع Zero Wireless 7-in-1 بتوصيل لاسلكي 2.4GHz، وضع Analog وDigital واهتزاز مزدوج، بثلاثة ألوان. السعر {price}."
       },
       "en": {
         "title": "Zero 7-in-1 wireless gamepad | Al-Saleh Computer",
-        "desc": "Zero 7-in-1 wireless 2.4GHz gamepad with analog/digital modes, dual vibration and blue, red or white options. EGP 650."
+        "desc": "Zero 7-in-1 wireless 2.4GHz gamepad with analog/digital modes, dual vibration and blue, red or white options. {price}."
       }
     },
     "faq": [
@@ -2945,8 +3129,8 @@
           "en": "What is the price of Zero Wireless 7-in-1 gamepad?"
         },
         "a": {
-          "ar": "السعر المعلن 650 جنيهًا مصريًا. اختر المنتج واطلبه عبر واتساب.",
-          "en": "The published price is EGP 650. Select your product and order on WhatsApp."
+          "ar": "السعر المعلن {price}. اختر المنتج واطلبه عبر واتساب.",
+          "en": "The published price is {price}. Select your product and order on WhatsApp."
         }
       },
       {
@@ -2975,8 +3159,8 @@
           "en": "What colours and price are available?"
         },
         "a": {
-          "ar": "أزرق أو أحمر أو أبيض بسعر معلن 650 جنيهًا لأي لون.",
-          "en": "Blue, red or white at the same published price of EGP 650."
+          "ar": "أزرق أو أحمر أو أبيض بسعر معلن {price} لأي لون.",
+          "en": "Blue, red or white at the same published price of {price}."
         }
       },
       {

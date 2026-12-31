@@ -8,7 +8,7 @@ const T = {
     city: CITY.ar,
     storeDesc: `بيع وصيانة اللابتوبات وأجهزة الكمبيوتر الاستيراد في ${CITY.ar}. المواصفات مكتوبة لكل جهاز، والطلب والاستفسار على واتساب.`,
     skip: 'تخطي إلى المحتوى',
-    nav: { home: 'الرئيسية', products: 'المنتجات', accessories: 'اكسسوارات', maintenance: 'الصيانة', contact: 'تواصل معنا', articles: 'مقالات' },
+    nav: { home: 'الرئيسية', products: 'المنتجات', accessories: 'الإكسسوارات', maintenance: 'الصيانة', contact: 'تواصل معنا', articles: 'مقالات' },
     menu: 'القائمة', search: 'بحث',
     cats: { laptops: 'لابتوبات', desktops: 'كمبيوتر مكتبي', accessories: 'اكسسوارات', monitors: 'شاشات' },
     // One page per category, built only when the category has at least one published product.
@@ -18,6 +18,15 @@ const T = {
         desc: `تصفح لابتوبات HP وDell استعمال خارج في ${CITY.ar}، بمعالجات Core i5 وCore i7 وخيارات ذاكرة وتخزين مختلفة. استعرض المواصفات واسأل عن السعر.`,
         h1a: "لابتوبات استيراد (استعمال خارج)", h1b: `في ${CITY.ar}`,
         p: "تجد هنا لابتوبات HP وDell وارد الخارج، بمواصفات كل جهاز وخياراته المتوفرة. اختر حسب طبيعة عملك أو دراستك والميزانية التي تناسبك.",
+        blocks: [
+          { h: "كيف تختار اللابتوب المناسب؟", ps: [
+            "للدراسة والعمل المكتبي: قارن المعالج والذاكرة وسعة التخزين. وجود SSD يساعد عادةً على سرعة تشغيل النظام والبرامج.",
+            "للمهام الأكثر تطلبًا: قارن معالجات Core i7 والذاكرة وكروت الشاشة المخصصة في أجهزة Workstation، وتحقق من متطلبات برامجك قبل الاختيار."
+          ] },
+          { h: "قبل الشراء", ps: [
+            "راجع المواصفات والحالة المعلنة لكل جهاز، واسألنا عن السعر الحالي والتفاصيل الخاصة بالوحدة مثل البطارية والشاحن."
+          ] }
+        ],
         listH: 'اللابتوبات اللي عندنا',
       },
       desktops: {
@@ -54,6 +63,11 @@ const T = {
       shop: 'شوف الأجهزة', wa: 'كلمنا على واتساب',
       stat1: 'بيع', stat1s: 'لابتوبات وشاشات', stat2: 'صيانة', stat2s: 'داخل المحل',
       catsH: "تسوّق حسب احتياجك", allCats: 'كل الأقسام', newH: 'آخر اللي وصل', allProducts: 'شوف كل الأجهزة', all: 'الكل',
+      needH: "تسوّق حسب احتياجك",
+      needPs: [
+        "استعرض اللابتوبات المتاحة للدراسة والعمل والاستخدام اليومي، وأجهزة Workstation للأعمال التي تتطلب مواصفات أعلى.",
+        "شاشات كمبيوتر وارد الخارج، وملحقات وأذرع تحكم للكمبيوتر بحسب المتوفر."
+      ],
       srvH: "صيانة الكمبيوتر واللابتوب", srvP: "هل يعاني جهازك من بطء أو ارتفاع الحرارة أو مشكلة في التشغيل؟ تواصل معنا لتحديد موعد الفحص ومعرفة خيارات الإصلاح أو الترقية.",
       srv1: 'صيانة لابتوب وكمبيوتر', srv1s: 'شاشة مكسورة، لوحة مفاتيح مش شغالة، بطارية بتخلص بسرعة، سخونة، بطء، أو الجهاز مش بيفتح.',
       srv2: "محتار تختار أي جهاز؟", srv2s: "أرسل لنا استخدامك الأساسي وميزانيتك على واتساب، وسنساعدك على مقارنة الخيارات المتاحة."
@@ -185,6 +199,15 @@ const T = {
         desc: `Browse pre-owned HP and Dell laptops in ${CITY.en}, including Core i5 and i7 models with different RAM and storage configurations. Ask for current pricing.`,
         h1a: "Used imported laptops", h1b: `in ${CITY.en}`,
         p: "Compare available HP and Dell laptops by model, processor, memory and storage. Find a configuration that suits your work, studies and budget.",
+        blocks: [
+          { h: "Choosing the right laptop", ps: [
+            "For study and office tasks, compare the processor, RAM and storage. An SSD generally improves startup and application loading.",
+            "For more demanding work, compare workstation processors, memory and dedicated graphics against your software requirements."
+          ] },
+          { h: "Before you buy", ps: [
+            "Review the advertised condition and configuration, then contact us for current pricing and unit-specific battery or charger details."
+          ] }
+        ],
         listH: 'The laptops we have',
       },
       desktops: {
@@ -221,6 +244,11 @@ const T = {
       shop: 'See what we have', wa: 'Message us on WhatsApp',
       stat1: 'Sales', stat1s: 'Laptops and monitors', stat2: 'Repairs', stat2s: 'In the shop',
       catsH: "Shop by your needs", allCats: 'All categories', newH: 'Latest in the shop', allProducts: 'See everything', all: 'All',
+      needH: "Shop by your needs",
+      needPs: [
+        "Explore laptops for study, office work and everyday computing, plus mobile workstations for more demanding tasks.",
+        "Browse available monitors and gaming controllers."
+      ],
       srvH: "Laptop and PC repair", srvP: "Slow performance, overheating or a device that will not start? Contact us to discuss diagnosis, repair or upgrade options.",
       srv1: 'Laptop and desktop repairs', srv1s: 'Cracked screen, dead keyboard, a battery that dies fast, overheating, slow, or it will not turn on.',
       srv2: "Need help choosing?", srv2s: "Tell us your budget and intended use on WhatsApp. We can help you compare the available options."

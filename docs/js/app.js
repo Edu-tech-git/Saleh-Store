@@ -126,9 +126,18 @@
     }
     var sp = root.querySelector('[data-specs]');
     if (sp && chips.length) { sp.textContent = ''; chips.forEach(function (c) { var s = d.createElement('span'); s.className = 'spec'; s.textContent = c; sp.appendChild(s); }); }
+    var chosen = b.getAttribute('data-ver');
+    // A product whose versions are different models carries one spec table per version, plus its own
+    // brand, so the table under the picker never describes the model that is not selected.
+    // The spec table lives outside the .pp block, so it is found on the page, not inside the root.
+    var tbls = d.querySelectorAll('[data-specs-ver]');
+    for (var ti2 = 0; ti2 < tbls.length; ti2++) tbls[ti2].hidden = tbls[ti2].getAttribute('data-specs-ver') !== chosen;
+    var ptss = d.querySelectorAll('[data-points-ver]');
+    for (var pi = 0; pi < ptss.length; pi++) ptss[pi].hidden = ptss[pi].getAttribute('data-points-ver') !== chosen;
+    var bslot = root.querySelector('[data-brand-slot]'), bname = b.getAttribute('data-brand');
+    if (bslot && bname) bslot.textContent = bname;
     // The chosen version goes into the address, so a reload, a shared link or a language switch
     // keeps it instead of dropping back to the default one.
-    var chosen = b.getAttribute('data-ver');
     if (chosen) {
       var cur = new URL(location.href);
       if (cur.searchParams.get('variant') !== chosen) {
