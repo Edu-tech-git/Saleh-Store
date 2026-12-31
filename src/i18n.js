@@ -88,6 +88,17 @@ const T = {
       descTail: 'اسأل عن المتوفر على واتساب.',
       footH: 'الملحقات'
     },
+    fb: {
+      open: 'رأيك يهمنا', title: 'رأيك يهمنا', lead: 'تقييمك بيساعدنا نصلح اللي محتاج تصليح. الرسالة بتتجهز هنا وتتبعت من بريدك انت.',
+      rate: 'تقييمك من 1 لـ5', rate5: 'ممتاز', rate1: 'ضعيف',
+      comment: 'اكتبلنا رأيك', commentPh: 'إيه اللي عجبك، وإيه اللي محتاج يتحسن؟',
+      name: 'الاسم (اختياري)', contact: 'وسيلة تواصل (اختياري)', contactPh: 'تليفون أو إيميل',
+      kind: 'رأيك بخصوص', sale: 'بيع', service: 'صيانة',
+      cancel: 'إلغاء', send: 'افتح الرسالة في بريدي',
+      note: 'مفيش إرسال من الموقع نفسه: الرسالة بتتفتح جاهزة في برنامج البريد عندك وانت اللي بتدوس إرسال. التقييمات مش بتتنشر على الموقع.',
+      need: 'اكتب رأيك الأول، وبعدها ابعت.',
+      opened: 'الرسالة اتجهزت في برنامج البريد عندك. دوس إرسال من هناك.'
+    },
     product: {
       home: 'الرئيسية', products: 'المنتجات',
       chooseVersion: 'اختار النسخة', price: 'السعر: تواصل معنا', priceHint: 'اسأل وهنقولك', priceIs: 'السعر: ', priceFrom: 'من ', priceSetHint: 'اطلب على واتساب',
@@ -243,6 +254,17 @@ const T = {
       waMsg: 'Hi, I would like to ask what is in stock in the category',
       descTail: 'Ask what is in stock on WhatsApp.',
       footH: 'Accessories'
+    },
+    fb: {
+      open: 'Your opinion matters', title: 'Your opinion matters', lead: 'What you tell us is what we fix. The message is written here and sent from your own mail app.',
+      rate: 'Your rating, 1 to 5', rate5: 'Excellent', rate1: 'Poor',
+      comment: 'Tell us what you think', commentPh: 'What worked, and what should be better?',
+      name: 'Name (optional)', contact: 'How to reach you (optional)', contactPh: 'Phone or email',
+      kind: 'This is about', sale: 'Sales', service: 'Repair',
+      cancel: 'Cancel', send: 'Open the message in my mail app',
+      note: 'Nothing is sent from the site itself: the message opens ready in your mail app and you press send. Reviews are not published on the site.',
+      need: 'Write your comment first, then send.',
+      opened: 'The message is ready in your mail app. Press send there.'
     },
     product: {
       home: 'Home', products: 'Products',

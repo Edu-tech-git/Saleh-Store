@@ -232,12 +232,47 @@ function footer(ctx) {
   <div class="f-row">
     ${ph.map(p => `<a class="f-chip num" href="${ctx.wa(p.wa, '')}" rel="noopener" aria-label="${f.wa} ${t.phoneRole[p.id] || ''} ${p.display}">${I.wa}<span class="ltr">${p.display}</span></a>`).join('')}
     <a class="f-chip round mail" href="mailto:${esc(site.email)}" aria-label="${f.email}">${I.mail}</a>
+    ${feedbackButton(ctx)}
     ${fb}
   </div>
   <div class="f-copy">© ${new Date().getFullYear()} ${esc(ctx.pick(site.name))} | ${f.rights}</div>
   ${site.credit && site.credit.email ? `<div class="f-credit">${f.credit} · <a href="mailto:${esc(site.credit.email)}">${esc(site.credit.email)}</a></div>` : ''}
 </div>
 </footer>`;
+}
+
+// Feedback: a plain mailto form. Nothing is posted from the site, no key lives in the repo, and no
+// "sent" message is shown, because the site cannot know whether the mail app actually sent anything.
+function feedback(ctx) {
+  const f = ctx.t.fb, to = (ctx.site.feedbackEmail || '').trim();
+  const star = n => `<label class="fb-rate-i"><input type="radio" name="fb-rating" value="${n}"${n === 5 ? ' checked' : ''}><span aria-hidden="true">${n}</span><em>${n === 5 ? f.rate5 : (n === 1 ? f.rate1 : '')}</em></label>`;
+  return `<div class="fbm" id="fb" role="dialog" aria-modal="true" aria-labelledby="fb-h" hidden data-fb-to="${esc(to)}">
+<div class="fb-panel">
+<button class="fb-x" type="button" data-fb-close aria-label="${esc(f.cancel)}">${I.x}</button>
+<h2 id="fb-h">${f.title}</h2>
+<p class="fb-lead">${f.lead}</p>
+<form data-fb-form novalidate>
+<fieldset class="fb-rate"><legend>${f.rate}</legend>${[5, 4, 3, 2, 1].map(star).join('')}</fieldset>
+<label class="fb-f"><span>${f.comment}</span><textarea name="fb-comment" rows="4" required placeholder="${esc(f.commentPh)}"></textarea></label>
+<div class="fb-two">
+<label class="fb-f"><span>${f.name}</span><input name="fb-name" type="text" autocomplete="name"></label>
+<label class="fb-f"><span>${f.contact}</span><input name="fb-contact" type="text" autocomplete="email" placeholder="${esc(f.contactPh)}"></label>
+</div>
+<fieldset class="fb-kind"><legend>${f.kind}</legend>
+<label><input type="radio" name="fb-kind" value="sale" checked> ${f.sale}</label>
+<label><input type="radio" name="fb-kind" value="service"> ${f.service}</label>
+</fieldset>
+<p class="fb-note">${f.note}</p>
+<p class="fb-msg" data-fb-msg role="status" hidden></p>
+<div class="fb-actions"><button type="button" class="btn btn-more" data-fb-close>${f.cancel}</button><button type="submit" class="btn btn-red">${f.send}</button></div>
+</form>
+</div>
+</div>`;
+}
+
+function feedbackButton(ctx, cls = 'f-chip') {
+  const f = ctx.t.fb;
+  return `<button type="button" class="${cls} fb-open" data-fb-open aria-haspopup="dialog" aria-controls="fb">${I.chat}${f.open}</button>`;
 }
 
 // ----- installed-app intro -----
@@ -265,8 +300,10 @@ ${body}
 </main>
 ${body.includes('data-qv') ? quickView(ctx) : ''}
 ${footer(ctx)}
+${feedback(ctx)}
 ${waSheet(ctx)}
 <script src="${ctx.asset('/js/app.js')}?v=${ctx.v}" defer></script>
+<script src="${ctx.asset('/js/feedback.js')}?v=${ctx.v}" defer></script>
 ${o.script ? `<script src="${ctx.asset(o.script)}?v=${ctx.v}" defer></script>` : ''}${o.probookPicker ? `
 <script src="${ctx.asset('/js/probook-picker.js')}?v=${ctx.v}" defer></script>` : ''}${o.cougarGallery ? `
 <script src="${ctx.asset('/js/cougar-gallery.js')}?v=${ctx.v}" defer></script>` : ''}${o.exploded ? `
@@ -1029,7 +1066,9 @@ ${card('wa', I.wa, c.sales, ctx.phone('sales').display, ctx.waSales(c.salesMsg))
 ${card('wa', I.wa, c.service, ctx.phone('service').display, ctx.waService(c.serviceMsg))}
 <a class="c-card" href="mailto:${esc(site.email)}"><span class="ic mail">${I.mail}</span><div><b>${c.mail}</b><span class="ltr">${esc(site.email)}</span></div></a>
 ${site.facebook ? `<a class="c-card" href="${esc(site.facebook)}" rel="noopener"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span class="ltr">Facebook</span></div></a>` : `<div class="c-card off"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span>${c.fbSoon}</span></div></div>`}
-</div></div>`;
+</div>
+<div class="fb-cta">${feedbackButton(ctx, 'btn btn-more fb-open')}</div>
+</div>`;
   return layout(ctx, { title: c.title, desc: c.desc, path: '/contact', cur: 'contact', ld: [orgLd(ctx)] }, body);
 }
 
