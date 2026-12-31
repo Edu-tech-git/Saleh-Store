@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>الصالح للكمبيوتر | معاينة تصميم جديدة</title>
+<style>
+@font-face{font-family:Cairo;src:url("https://edu-tech-git.github.io/Saleh-Store/fonts/cairo-arabic.woff2") format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;src:url("https://edu-tech-git.github.io/Saleh-Store/fonts/cairo-latin.woff2") format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0100-024F,U+2000-206F}
+@font-face{font-family:Tajawal;src:url("https://edu-tech-git.github.io/Saleh-Store/fonts/tajawal-arabic-500.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{--ink:#252831;--muted:#686f79;--red:#c90030;--red2:#e22145;--surface:#f6f6f5;--line:#e5e7e9;--white:#fff;--radius:28px;--shadow:0 8px 26px rgba(45,35,38,.055)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,Arial,sans-serif;color:var(--ink);background:var(--white);font-size:15px;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none} button,input{font:inherit} button,a{touch-action:manipulation} img{max-width:100%;display:block}
+button{border:0;cursor:pointer;color:inherit;background:transparent} button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e22145;outline-offset:3px}
+.wrap{width:min(1320px,calc(100% - 72px));margin-inline:auto}
+.previewbar{background:#fff6f7;font-size:11px;color:#8b2337;border-bottom:1px solid #f6dfe5;text-align:center;padding:4px 12px;font-weight:800;letter-spacing:.035em}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.navbar{min-height:76px;display:flex;align-items:center;gap:28px;justify-content:space-between}
+.logo{flex:0 0 185px;display:flex;align-items:center}.logo img{width:173px;height:auto}
+nav{display:flex;align-items:center;gap:30px;font-weight:700;font-size:14px;white-space:nowrap}
+nav a{position:relative;padding-block:10px}
+nav a.active{color:var(--red)}nav a.active:after{content:"";position:absolute;inset-inline:0;bottom:2px;height:2px;border-radius:99px;background:var(--red)}
+.nav-tools{display:flex;align-items:center;gap:9px}
+.iconbtn{width:44px;height:44px;border:1px solid var(--line);border-radius:15px;display:grid;place-items:center;font-weight:800;background:#fff;transition:background .2s,border-color .2s}
+.iconbtn:hover{border-color:var(--red);background:#fff5f6}
+.iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.mobmenu{display:none}
+.search-panel{display:none;padding:0 0 14px;gap:10px}
+.search-panel.open{display:flex;animation:enter .24s ease both}
+.search-panel input{width:100%;min-width:0;border:1px solid #d7dade;border-radius:14px;padding:10px 16px;background:#f8f8f8}
+.small-btn{padding:10px 16px;background:var(--red);color:#fff;border:0;border-radius:14px;font-weight:800;white-space:nowrap}
+main{padding-top:24px}
+.hero{min-height:465px;display:grid;grid-template-columns:.91fr 1.09fr;position:relative;isolation:isolate;overflow:hidden;background:#f4f5f5;border:1px solid #edefef;border-radius:var(--radius)}
+.hero-copy{padding:50px 38px 38px;align-self:center;z-index:2}
+.stamp{color:var(--muted);font-size:12px;font-weight:700;display:flex;gap:8px;align-items:center;line-height:1.4;margin-bottom:17px}
+.stamp::before{content:"";width:22px;height:2px;background:var(--red);display:inline-block}
+h1{font-size:clamp(35px,3.6vw,59px);line-height:1.28;font-weight:900;letter-spacing:-.055em;margin:0 0 15px;max-width:13em}
+h1 em{font-style:normal;color:var(--red);display:block}
+.hero-copy p{font-size:16px;line-height:1.9;color:var(--muted);max-width:32em;margin:0 0 24px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;min-height:49px;border-radius:15px;align-items:center;justify-content:center;gap:9px;white-space:nowrap;font-size:14px;font-weight:800;padding:10px 20px;transition:transform .22s,box-shadow .22s,background .22s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 8px 18px #c9003025}
+.btn-primary:hover{background:#ad0029}
+.btn-outline{border:1px solid #d6d9dc;background:#fff;color:var(--ink)}
+.arrow{font-size:19px;line-height:1;display:inline-block;transition:transform .22s}
+a:hover .arrow{transform:translateX(-4px)}
+[dir=ltr] .arrow{transform:scaleX(-1)} [dir=ltr] a:hover .arrow{transform:scaleX(-1) translateX(-4px)}
+.proof{display:flex;gap:13px;align-items:center;margin-top:29px;font-size:12px;font-weight:700;color:var(--muted)}
+.proof strong{color:var(--red);font-weight:900;font-size:19px}.proof .divider{height:28px;width:1px;background:#d9dbde}
+.stage{position:relative;min-height:465px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage .orbit{height:74%;aspect-ratio:1;border-radius:50%;position:absolute;border:1px solid #e4b9c0;inset-inline-start:9%;top:8%;opacity:.8;z-index:-1}
+.stage .orbit:before{content:"";position:absolute;border-radius:inherit;inset:19px;border:1px solid #e4d7d8}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#f4f5f5 55%,#f4f5f5 100%);z-index:-2}
+.stage::after{content:"";position:absolute;inset:auto 10% 15% 12%;height:32%;border-radius:50%;background:#d9dbdc40;filter:blur(18px);z-index:-1}
+.hero-photo{width:95%;height:100%;max-height:410px;object-fit:contain;mix-blend-mode:multiply;transform:translateY(-12px);animation:appear .6s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 20px 14px #242b361a)}
+.stage-no{position:absolute;top:22px;inset-inline-end:24px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;color:#6b6e75;direction:ltr}
+.stage-no b{color:var(--red);font-size:22px;line-height:1}
+.stage-info{position:absolute;bottom:19px;inset-inline:26px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:#ffffffeb;box-shadow:var(--shadow);border:1px solid #fff;border-radius:17px}
+.stage-info .description{min-width:0}
+.stage-info .model{font-size:16px;font-weight:900;line-height:1.25;display:block;direction:ltr;text-align:start}
+.stage-info small{font-size:11px;color:var(--muted);font-weight:700}
+.stage-info a{width:43px;height:43px;flex:0 0 43px;border-radius:14px;display:grid;place-items:center;background:#fce9ed;color:var(--red);font-weight:900;font-size:22px;transition:background .2s,color .2s}
+.stage-info a:hover{background:var(--red);color:#fff}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:35px 0 16px}
+h2{margin:0;line-height:1.3;font-size:clamp(23px,2.4vw,34px);letter-spacing:-.04em;font-weight:900}
+.section-heading p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.text-link{font-weight:800;font-size:14px;color:var(--red);display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+.category-grid{display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:12px}
+.cat{min-height:184px;position:relative;overflow:hidden;isolation:isolate;border-radius:22px;display:flex;align-items:start;padding:23px 19px;background:#f3f4f5;border:1px solid #eceeef;transition:transform .22s,background .22s}
+.cat:hover{transform:translateY(-3px);background:#f9eff0}
+.cat-copy{position:relative;z-index:2;max-width:55%}
+.cat h3{font-size:22px;font-weight:900;line-height:1.35;margin:0 0 8px}
+.cat p{font-size:12px;color:var(--muted);margin:0;font-weight:600}
+.cat img{position:absolute;width:57%;height:99%;bottom:-8%;inset-inline-end:-6%;object-fit:contain;mix-blend-mode:multiply;transition:transform .35s}
+.cat:hover img{transform:scale(1.07)}
+.cat-num{display:block;color:var(--red);font-size:11px;font-weight:800;margin-bottom:8px;direction:ltr;text-align:start}
+.cat .go{position:absolute;bottom:15px;inset-inline-start:19px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid #d5d8db;background:#fff;font-weight:800}
+.cat.feature{background:#f9e9ec;border-color:#f5dce1}.cat.feature img{width:65%;inset-inline-end:-9%;bottom:-2%}
+.shelf-head{margin-top:42px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;padding:4px;background:#f3f4f5;border-radius:16px;max-width:max-content;align-items:center}
+.pill{border-radius:12px;min-height:39px;padding:6px 15px;font-size:13px;font-weight:800;color:#626975}
+.pill[aria-pressed=true]{background:#fff;box-shadow:0 3px 10px #20252c0d;color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.card{border:1px solid var(--line);border-radius:21px;overflow:hidden;padding:10px;background:#fff;transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column;min-width:0}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #232a3111}
+.card-media{background:#f4f5f5;border-radius:15px;aspect-ratio:4/3;overflow:hidden;position:relative}
+.card-media img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.card-tag{position:absolute;inset-inline-start:9px;top:9px;background:#fff;border-radius:8px;padding:4px 8px;font-size:10px;font-weight:800;color:#59616c}
+.card-body{padding:10px 4px 4px;display:flex;flex:1;flex-direction:column;gap:5px}
+.card-category{font-size:11px;color:var(--red);font-weight:800}
+.card-name{font-size:17px;line-height:1.35;font-weight:900;direction:ltr;text-align:start;display:block;margin:0;overflow-wrap:anywhere;min-height:46px}
+.specs{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.specs span{font-size:11px;background:#f5f6f6;color:#4e5560;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:auto;padding-top:12px}
+.price{font-size:12px;font-weight:800;color:var(--muted)}.price.actual{font-size:17px;color:var(--ink)}
+.details{background:#fbe8ec;color:var(--red);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:900;min-height:40px;display:flex;align-items:center;gap:5px}
+.details:hover{background:var(--red);color:white}
+.card[hidden]{display:none}
+.service-band{margin:38px 0 44px;display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#f7f7f7;border:1px solid #e9eaeb;border-radius:24px;padding:31px 34px;align-items:center}
+.service-band .eyebrow{font-size:11px;color:var(--red);font-weight:800;margin-bottom:7px}
+.service-band h2{font-size:30px}.service-band p{font-size:14px;color:var(--muted);margin:10px 0 0;max-width:500px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:center}
+.step{border-inline-start:1px solid #dbdee0;padding:0 12px;display:flex;flex-direction:column;gap:3px}
+.step b{font-size:25px;color:var(--red);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.step span{font-size:12px;font-weight:800}
+footer{border-top:1px solid var(--line);padding:25px 0 30px;color:var(--muted);font-size:12px}
+.footrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.footrow img{width:147px;height:auto}.footrow a{font-weight:800;color:var(--red)}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(-12px)}}
+@keyframes enter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){.wrap{width:calc(100% - 40px)}.navbar{gap:15px}nav{gap:13px;font-size:12px}.logo{flex-basis:150px}.logo img{width:150px}.hero{min-height:400px}.stage{min-height:400px}.hero-copy{padding:28px 22px}.hero-copy p{font-size:14px}.hero-photo{max-height:360px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cat h3{font-size:18px}.cat{min-height:155px}.category-grid{gap:9px}}
+@media(max-width:700px){.wrap{width:calc(100% - 30px)}.previewbar{font-size:10px}.navbar{min-height:62px;gap:10px}.logo{flex-basis:130px}.logo img{width:130px}.nav-tools{gap:6px}.iconbtn{width:40px;height:40px;border-radius:12px;font-size:12px}.mobmenu{display:grid}nav{display:none;position:absolute;inset-inline:15px;top:100%;background:#fff;box-shadow:0 12px 25px #30333c18;border:1px solid var(--line);border-radius:15px;padding:12px;flex-direction:column;align-items:stretch;white-space:normal;gap:0;font-size:14px}nav.open{display:flex}nav a{padding:9px 13px}nav a.active:after{display:none}main{padding-top:14px}.hero{grid-template-columns:1fr;min-height:0;border-radius:22px}.hero-copy{padding:24px 20px 0}.stamp{font-size:11px;margin-bottom:10px}h1{font-size:clamp(32px,8.2vw,44px);margin-bottom:10px;letter-spacing:-.03em}.hero-copy p{font-size:13px;line-height:1.8;margin-bottom:16px}.btn{min-height:44px;padding:9px 13px;font-size:12px;border-radius:13px}.actions{gap:7px}.proof{margin-top:16px;gap:9px;font-size:11px}.proof strong{font-size:18px}.proof .divider{height:22px}.stage{min-height:240px;height:260px}.stage .orbit{height:70%;top:4%;inset-inline-start:15%}.stage-no{font-size:10px;top:14px;inset-inline-end:16px}.stage-no b{font-size:17px}.hero-photo{max-height:240px;width:100%;transform:translateY(-8px)}.stage-info{bottom:12px;inset-inline:13px;padding:9px 11px;border-radius:13px}.stage-info .model{font-size:12px}.stage-info small{font-size:10px}.stage-info a{width:35px;height:35px;flex-basis:35px;font-size:18px;border-radius:11px}.section-heading{margin:27px 0 12px}.section-heading p{font-size:12px}.text-link{font-size:12px}.category-grid{grid-template-columns:1fr 1fr;gap:8px}.cat{border-radius:17px;min-height:145px;padding:13px}.cat.feature{grid-column:span 2;min-height:160px}.cat h3{font-size:17px}.cat p{font-size:11px}.cat-num{font-size:10px;margin-bottom:6px}.cat-copy{max-width:62%}.cat img{width:58%;height:78%;inset-inline-end:-9%;bottom:-3%}.cat.feature img{width:58%;height:116%;inset-inline-end:-4%;bottom:-15%}.cat .go{inset-inline-start:13px;bottom:11px;width:29px;height:29px}.shelf-head{align-items:start;flex-wrap:wrap;margin-top:31px}.pills{gap:2px;padding:3px;max-width:100%}.pill{min-height:36px;font-size:11px;padding:6px 11px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{border-radius:15px;padding:6px}.card-media{border-radius:11px}.card-tag{font-size:9px;top:6px;inset-inline-start:6px;padding:2px 5px}.card-body{padding:8px 2px 2px;gap:4px}.card-category{font-size:10px}.card-name{font-size:13px;min-height:35px}.specs{gap:4px}.specs span{font-size:9px;padding:2px 5px}.card-bottom{flex-direction:column;align-items:stretch;padding-top:8px}.price{font-size:11px}.price.actual{font-size:14px}.details{justify-content:center;min-height:40px;font-size:11px}.service-band{grid-template-columns:1fr;padding:20px 16px;border-radius:18px;gap:20px;margin:28px 0}.service-band h2{font-size:24px}.service-band p{font-size:12px}.step{padding:0 8px}.step b{font-size:23px}.step span{font-size:11px}.footrow{gap:10px}.footrow img{width:120px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="previewbar" data-ar="معاينة تصميم مقترح · غير منشورة على الموقع" data-en="Design preview · not published on the live website">معاينة تصميم مقترح · غير منشورة على الموقع</div>
+<header><div class="wrap">
+<div class="navbar">
+<a class="logo" href="#" aria-label="الصالح للكمبيوتر"><img data-logo src="https://edu-tech-git.github.io/Saleh-Store/img/logo-horizontal-ar.webp" alt="Al-Saleh Computer"></a>
+<nav id="nav" aria-label="Main navigation">
+<a class="active" href="#" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+<a data-route="products/" href="https://edu-tech-git.github.io/Saleh-Store/products/" data-ar="المنتجات" data-en="Products">المنتجات</a>
+<a data-route="accessories/" href="https://edu-tech-git.github.io/Saleh-Store/accessories/" data-ar="الإكسسوارات" data-en="Accessories">الإكسسوارات</a>
+<a data-route="maintenance/" href="https://edu-tech-git.github.io/Saleh-Store/maintenance/" data-ar="الصيانة" data-en="Repair">الصيانة</a>
+<a data-route="contact/" href="https://edu-tech-git.github.io/Saleh-Store/contact/" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+</nav>
+<div class="nav-tools">
+<button class="iconbtn" id="lang" aria-label="Switch language">EN</button>
+<button class="iconbtn" id="searchToggle" aria-controls="searchPanel" aria-expanded="false" aria-label="بحث / Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+<button class="iconbtn mobmenu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="القائمة / Menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+</div>
+</div>
+<form class="search-panel" id="searchPanel" action="https://edu-tech-git.github.io/Saleh-Store/products/" method="get"><input type="search" name="q" aria-label="Search products" placeholder="ابحث عن موديل أو ماركة"><button class="small-btn" type="submit" data-ar="بحث" data-en="Search">بحث</button></form>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<div class="stamp" data-ar="حلول الكمبيوتر · الإسكندرية" data-en="COMPUTER SOLUTIONS · ALEXANDRIA">حلول الكمبيوتر · الإسكندرية</div>
+<h1 id="hero-title"><span data-ar="لابتوبات استيراد" data-en="Imported laptops.">لابتوبات استيراد</span><br><span data-ar="وصيانة كمبيوتر" data-en="Computer repair.">وصيانة كمبيوتر</span><em data-ar="في الإسكندرية." data-en="In Alexandria.">في الإسكندرية.</em></h1>
+<p data-ar="جهّز شغلك بجهاز يناسب احتياجك. لابتوبات وشاشات مستعملة، وإكسسوارات جديدة، وخدمة فحص وصيانة في المحل." data-en="Build a setup that works for you. Imported laptops and monitors, new accessories, and in-store diagnostics and repair.">جهّز شغلك بجهاز يناسب احتياجك. لابتوبات وشاشات مستعملة، وإكسسوارات جديدة، وخدمة فحص وصيانة في المحل.</p>
+<div class="actions">
+<a class="btn btn-primary" data-route="products/" href="https://edu-tech-git.github.io/Saleh-Store/products/"><span data-ar="تصفح الأجهزة" data-en="Explore devices">تصفح الأجهزة</span><span class="arrow">←</span></a>
+<a class="btn btn-outline" href="https://wa.me/201282768275" target="_blank" rel="noopener" ><span data-ar="كلمنا على واتساب" data-en="Chat on WhatsApp">كلمنا على واتساب</span></a>
+</div>
+<div class="proof"><strong>8</strong><span data-ar="لابتوبات متاحة بالكتالوج" data-en="Laptops in the catalog">لابتوبات متاحة بالكتالوج</span><span class="divider"></span><strong data-ar="2م–12ص" data-en="2PM–12AM">2م–12ص</strong><span data-ar="مواعيد العمل يوميًا" data-en="Daily opening hours">مواعيد العمل يوميًا</span></div>
+</div>
+<div class="stage">
+<div class="orbit" aria-hidden="true"></div>
+<div class="stage-no"><b>01</b><span> / </span><span data-ar="مختارات الكتالوج" data-en="CATALOG SPOTLIGHT">مختارات الكتالوج</span></div>
+<img class="hero-photo" src="https://edu-tech-git.github.io/Saleh-Store/img/v2-hp-elitebook-850-g7-angle.webp" width="1200" height="900" alt="HP EliteBook 850 G7">
+<div class="stage-info"><div class="description"><span class="model">HP EliteBook 850 G7</span><small dir="ltr">Core i5 10th Gen · 16GB RAM · 256GB SSD</small></div><a data-route="product/hp-elitebook-850-g7/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-elitebook-850-g7/" aria-label="HP EliteBook 850 G7 details"><span class="arrow">←</span></a></div>
+</div></section>
+
+<div class="section-heading"><div><h2 data-ar="اختار قسمك" data-en="Shop by category">اختار قسمك</h2><p data-ar="كل اللي تحتاجه لشغلك ولعبك في مكان واحد." data-en="Everything for your work and play, in one place.">كل اللي تحتاجه لشغلك ولعبك في مكان واحد.</p></div><a class="text-link" data-route="products/" href="https://edu-tech-git.github.io/Saleh-Store/products/"><span data-ar="كل المنتجات" data-en="All products">كل المنتجات</span><span class="arrow">←</span></a></div>
+<div class="category-grid">
+<a class="cat feature" data-route="laptops/" href="https://edu-tech-git.github.io/Saleh-Store/laptops/"><div class="cat-copy"><span class="cat-num" data-ar="01 / لابتوبات" data-en="01 / LAPTOPS">01 / لابتوبات</span><h3 data-ar="لابتوبات" data-en="Laptops">لابتوبات</h3><p data-ar="للدراسة والشغل والتصميم" data-en="Study, work and design">للدراسة والشغل والتصميم</p></div><img src="https://edu-tech-git.github.io/Saleh-Store/img/zbook-g5-02-left-angle-800.webp" width="800" height="600" alt="HP ZBook Studio G5"><span class="go arrow">←</span></a>
+<a class="cat" data-route="monitors/" href="https://edu-tech-git.github.io/Saleh-Store/monitors/"><div class="cat-copy"><span class="cat-num" data-ar="02 / شاشات" data-en="02 / MONITORS">02 / شاشات</span><h3 data-ar="شاشات" data-en="Monitors">شاشات</h3><p data-ar="مساحة أكبر لشغلك" data-en="More room to work">مساحة أكبر لشغلك</p></div><img src="https://edu-tech-git.github.io/Saleh-Store/img/e243d-front-800.webp" width="800" height="600" alt="HP EliteDisplay E243d"><span class="go arrow">←</span></a>
+<a class="cat" data-route="accessories/" href="https://edu-tech-git.github.io/Saleh-Store/accessories/"><div class="cat-copy"><span class="cat-num" data-ar="03 / إكسسوارات" data-en="03 / ACCESSORIES">03 / إكسسوارات</span><h3 data-ar="إكسسوارات" data-en="Accessories">إكسسوارات</h3><p data-ar="كمّل تجهيزاتك" data-en="Complete your setup">كمّل تجهيزاتك</p></div><img src="https://edu-tech-git.github.io/Saleh-Store/img/pad-zero-blue-800.webp" width="800" height="600" alt="Zero 7-in-1"><span class="go arrow">←</span></a>
+</div>
+<div class="section-heading shelf-head"><div><h2 data-ar="من الكتالوج" data-en="From our catalog">من الكتالوج</h2><p data-ar="شوف التفاصيل والمواصفات قبل ما تختار." data-en="Compare specifications before you choose.">شوف التفاصيل والمواصفات قبل ما تختار.</p></div>
+<div class="pills" role="group" aria-label="Filter products">
+<button class="pill" data-filter="all" aria-pressed="true" data-ar="الكل" data-en="All">الكل</button><button class="pill" data-filter="laptop" aria-pressed="false" data-ar="لابتوب" data-en="Laptops">لابتوب</button><button class="pill" data-filter="monitor" aria-pressed="false" data-ar="شاشة" data-en="Monitors">شاشة</button><button class="pill" data-filter="accessory" aria-pressed="false" data-ar="إكسسوارات" data-en="Accessories">إكسسوارات</button>
+</div></div>
+<div class="cards" id="cards">
+<article class="card" data-cat="laptop"><a class="card-media" data-route="product/hp-elitebook-850-g7/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-elitebook-850-g7/"><img src="https://edu-tech-git.github.io/Saleh-Store/img/v2-hp-elitebook-850-g7-home-front-600.webp" width="600" height="450" alt="HP EliteBook 850 G7" loading="lazy"><span class="card-tag" data-ar="استعمال خارج" data-en="Imported used">استعمال خارج</span></a><div class="card-body"><span class="card-category" data-ar="لابتوب" data-en="Laptop">لابتوب</span><h3 class="card-name"><a data-route="product/hp-elitebook-850-g7/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-elitebook-850-g7/">HP EliteBook 850 G7</a></h3><div class="specs"><span>Core i5 10th</span><span>16GB RAM</span><span>256 SSD</span></div><div class="card-bottom"><span class="price " data-ar="السعر عند الطلب" data-en="Ask for price">السعر عند الطلب</span><a class="details" data-route="product/hp-elitebook-850-g7/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-elitebook-850-g7/"><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><span class="arrow">←</span></a></div></div></article>
+<article class="card" data-cat="laptop"><a class="card-media" data-route="product/hp-zbook-studio-g5/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-zbook-studio-g5/"><img src="https://edu-tech-git.github.io/Saleh-Store/img/zbook-g5-01-home-front-600.webp" width="600" height="450" alt="HP ZBook Studio G5" loading="lazy"><span class="card-tag" data-ar="استعمال خارج" data-en="Imported used">استعمال خارج</span></a><div class="card-body"><span class="card-category" data-ar="لابتوب" data-en="Laptop">لابتوب</span><h3 class="card-name"><a data-route="product/hp-zbook-studio-g5/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-zbook-studio-g5/">HP ZBook Studio G5</a></h3><div class="specs"><span>Core i7 8th</span><span>32GB RAM</span><span>Quadro P1000</span></div><div class="card-bottom"><span class="price " data-ar="السعر عند الطلب" data-en="Ask for price">السعر عند الطلب</span><a class="details" data-route="product/hp-zbook-studio-g5/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-zbook-studio-g5/"><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><span class="arrow">←</span></a></div></div></article>
+<article class="card" data-cat="laptop"><a class="card-media" data-route="product/hp-elitebook-850-g5/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-elitebook-850-g5/"><img src="https://edu-tech-git.github.io/Saleh-Store/img/v2-hp-elitebook-850-g5-home-front-600.webp" width="600" height="450" alt="HP EliteBook 850 G5" loading="lazy"><span class="card-tag" data-ar="استعمال خارج" data-en="Imported used">استعمال خارج</span></a><div class="card-body"><span class="card-category" data-ar="لابتوب" data-en="Laptop">لابتوب</span><h3 class="card-name"><a data-route="product/hp-elitebook-850-g5/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-elitebook-850-g5/">HP EliteBook 850 G5</a></h3><div class="specs"><span>Core i5 8th</span><span>8GB RAM</span><span>256 SSD</span></div><div class="card-bottom"><span class="price " data-ar="السعر عند الطلب" data-en="Ask for price">السعر عند الطلب</span><a class="details" data-route="product/hp-elitebook-850-g5/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-elitebook-850-g5/"><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><span class="arrow">←</span></a></div></div></article>
+<article class="card" data-cat="laptop"><a class="card-media" data-route="product/dell-precision-5530/" href="https://edu-tech-git.github.io/Saleh-Store/product/dell-precision-5530/"><img src="https://edu-tech-git.github.io/Saleh-Store/img/v2-dell-precision-5530-home-front-600.webp" width="600" height="450" alt="Dell Precision 5530" loading="lazy"><span class="card-tag" data-ar="استعمال خارج" data-en="Imported used">استعمال خارج</span></a><div class="card-body"><span class="card-category" data-ar="لابتوب" data-en="Laptop">لابتوب</span><h3 class="card-name"><a data-route="product/dell-precision-5530/" href="https://edu-tech-git.github.io/Saleh-Store/product/dell-precision-5530/">Dell Precision 5530</a></h3><div class="specs"><span>Core i7 8th</span><span>16GB RAM</span><span>512 SSD</span></div><div class="card-bottom"><span class="price " data-ar="السعر عند الطلب" data-en="Ask for price">السعر عند الطلب</span><a class="details" data-route="product/dell-precision-5530/" href="https://edu-tech-git.github.io/Saleh-Store/product/dell-precision-5530/"><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><span class="arrow">←</span></a></div></div></article>
+<article class="card" data-cat="monitor"><a class="card-media" data-route="product/hp-elitedisplay-e243d/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-elitedisplay-e243d/"><img src="https://edu-tech-git.github.io/Saleh-Store/img/e243d-front-600.webp" width="600" height="450" alt="HP EliteDisplay E243d" loading="lazy"><span class="card-tag" data-ar="استعمال خارج" data-en="Imported used">استعمال خارج</span></a><div class="card-body"><span class="card-category" data-ar="شاشة" data-en="Monitor">شاشة</span><h3 class="card-name"><a data-route="product/hp-elitedisplay-e243d/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-elitedisplay-e243d/">HP EliteDisplay E243d</a></h3><div class="specs"><span>23.8″ IPS</span><span>FHD</span><span>60Hz</span></div><div class="card-bottom"><span class="price " data-ar="السعر عند الطلب" data-en="Ask for price">السعر عند الطلب</span><a class="details" data-route="product/hp-elitedisplay-e243d/" href="https://edu-tech-git.github.io/Saleh-Store/product/hp-elitedisplay-e243d/"><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><span class="arrow">←</span></a></div></div></article>
+<article class="card" data-cat="accessory"><a class="card-media" data-route="product/zero-7in1/" href="https://edu-tech-git.github.io/Saleh-Store/product/zero-7in1/"><img src="https://edu-tech-git.github.io/Saleh-Store/img/pad-zero-blue-600.webp" width="600" height="450" alt="Zero 2.4G Wireless Controller 7 in 1" loading="lazy"><span class="card-tag" data-ar="جديد" data-en="New">جديد</span></a><div class="card-body"><span class="card-category" data-ar="إكسسوارات" data-en="Accessory">إكسسوارات</span><h3 class="card-name"><a data-route="product/zero-7in1/" href="https://edu-tech-git.github.io/Saleh-Store/product/zero-7in1/">Zero 2.4G Wireless Controller 7 in 1</a></h3><div class="specs"><span>2.4GHz</span><span>7 in 1</span><span>Wireless</span></div><div class="card-bottom"><span class="price actual" data-ar="650 ج.م" data-en="EGP 650">650 ج.م</span><a class="details" data-route="product/zero-7in1/" href="https://edu-tech-git.github.io/Saleh-Store/product/zero-7in1/"><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><span class="arrow">←</span></a></div></div></article>
+<article class="card" data-cat="accessory"><a class="card-media" data-route="product/usb-double-gamepad/" href="https://edu-tech-git.github.io/Saleh-Store/product/usb-double-gamepad/"><img src="https://edu-tech-git.github.io/Saleh-Store/img/pad-blue-pair-600.webp" width="600" height="450" alt="USB Double Gamepad" loading="lazy"><span class="card-tag" data-ar="جديد" data-en="New">جديد</span></a><div class="card-body"><span class="card-category" data-ar="إكسسوارات" data-en="Accessory">إكسسوارات</span><h3 class="card-name"><a data-route="product/usb-double-gamepad/" href="https://edu-tech-git.github.io/Saleh-Store/product/usb-double-gamepad/">USB Double Gamepad</a></h3><div class="specs"><span>USB</span><span>2 players</span><span>Blue / White</span></div><div class="card-bottom"><span class="price actual" data-ar="450 ج.م" data-en="EGP 450">450 ج.م</span><a class="details" data-route="product/usb-double-gamepad/" href="https://edu-tech-git.github.io/Saleh-Store/product/usb-double-gamepad/"><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><span class="arrow">←</span></a></div></div></article>
+<article class="card" data-cat="accessory"><a class="card-media" data-route="product/gamma-gt202/" href="https://edu-tech-git.github.io/Saleh-Store/product/gamma-gt202/"><img src="https://edu-tech-git.github.io/Saleh-Store/img/gamma-gt202-front-out-600.webp" width="600" height="450" alt="GAMMA GT-202" loading="lazy"><span class="card-tag" data-ar="جديد" data-en="New">جديد</span></a><div class="card-body"><span class="card-category" data-ar="إكسسوارات" data-en="Accessory">إكسسوارات</span><h3 class="card-name"><a data-route="product/gamma-gt202/" href="https://edu-tech-git.github.io/Saleh-Store/product/gamma-gt202/">GAMMA GT-202</a></h3><div class="specs"><span>USB 2.0</span><span>12 buttons</span><span>Wired</span></div><div class="card-bottom"><span class="price actual" data-ar="235 ج.م" data-en="EGP 235">235 ج.م</span><a class="details" data-route="product/gamma-gt202/" href="https://edu-tech-git.github.io/Saleh-Store/product/gamma-gt202/"><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><span class="arrow">←</span></a></div></div></article>
+</div>
+<section class="service-band">
+<div><div class="eyebrow" data-ar="قسم الصيانة" data-en="REPAIR SERVICE">قسم الصيانة</div><h2 data-ar="جهازك محتاج فحص؟" data-en="Need a device diagnostic?">جهازك محتاج فحص؟</h2><p data-ar="وصف العطل وصور الجهاز تساعدنا نحدد الخطوة المناسبة قبل الفحص داخل المحل." data-en="A description and photos help us identify the next step before an in-store inspection.">وصف العطل وصور الجهاز تساعدنا نحدد الخطوة المناسبة قبل الفحص داخل المحل.</p><div class="actions" style="margin-top:16px"><a class="btn btn-primary" data-route="maintenance/#send" href="https://edu-tech-git.github.io/Saleh-Store/maintenance/#send" data-ar="ابعث مشكلة جهازك" data-en="Tell us what’s wrong">ابعث مشكلة جهازك</a></div></div>
+<div class="steps"><div class="step"><b>01</b><span data-ar="وصف المشكلة" data-en="Describe issue">وصف المشكلة</span></div><div class="step"><b>02</b><span data-ar="فحص الجهاز" data-en="Inspect device">فحص الجهاز</span></div><div class="step"><b>03</b><span data-ar="توضيح الحل" data-en="Explain solution">توضيح الحل</span></div></div>
+</section>
+</main>
+<footer><div class="wrap footrow"><img src="https://edu-tech-git.github.io/Saleh-Store/img/logo-horizontal-ar.webp" data-logo alt="Al-Saleh Computer"><span data-ar="شارع 20، متفرع من أحمد أبو سليمان، الإسكندرية" data-en="20 Street, off Ahmed Abu Suleiman, Alexandria">شارع 20، متفرع من أحمد أبو سليمان، الإسكندرية</span><a data-route="contact/" href="https://edu-tech-git.github.io/Saleh-Store/contact/" data-ar="معلومات التواصل" data-en="Contact information">معلومات التواصل</a></div></footer>
+<script>
+(()=>{const BASE='https://edu-tech-git.github.io/Saleh-Store/';let lang='ar';
+const logoAr='https://edu-tech-git.github.io/Saleh-Store/img/logo-horizontal-ar.webp',logoEn='https://edu-tech-git.github.io/Saleh-Store/img/logo-horizontal.webp';
+const $=sel=>document.querySelector(sel),all=sel=>[...document.querySelectorAll(sel)];
+function language(next){lang=next;document.documentElement.lang=next;document.documentElement.dir=next==='ar'?'rtl':'ltr';all('[data-ar][data-en]').forEach(el=>el.textContent=el.dataset[next]);all('[data-route]').forEach(el=>el.href=BASE+(next==='en'?'en/':'')+el.dataset.route);all('[data-logo]').forEach(el=>el.src=next==='ar'?logoAr:logoEn);$('#lang').textContent=next==='ar'?'EN':'عربي';$('#lang').setAttribute('aria-label',next==='ar'?'Switch to English':'اللغة العربية');$('#searchPanel').action=BASE+(next==='en'?'en/':'')+'products/';$('#searchPanel input').placeholder=next==='ar'?'ابحث عن موديل أو ماركة':'Search model or brand';document.title=next==='ar'?'الصالح للكمبيوتر | معاينة تصميم جديدة':'Al-Saleh Computer | Design preview';}
+$('#lang').addEventListener('click',()=>language(lang==='ar'?'en':'ar'));
+function toggle(btn, panel){const open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));return open;}
+$('#searchToggle').addEventListener('click',()=>{if(toggle($('#searchToggle'),$('#searchPanel')))$('#searchPanel input').focus();});
+$('#menu').addEventListener('click',()=>toggle($('#menu'),$('#nav')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#searchPanel').classList.contains('open')){toggle($('#searchToggle'),$('#searchPanel'));$('#searchToggle').focus();}if($('#nav').classList.contains('open')){toggle($('#menu'),$('#nav'));$('#menu').focus();}}});
+all('.pill').forEach(btn=>btn.addEventListener('click',()=>{all('.pill').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));all('.card').forEach(c=>c.hidden=btn.dataset.filter!=='all'&&c.dataset.cat!==btn.dataset.filter);}));
+language('ar');})();
+</script>
+</body></html>
