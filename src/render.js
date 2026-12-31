@@ -447,7 +447,9 @@ ${cats.map(c => {
 <div class="srv"><span class="ic">${I.cart}</span><div><b>${h.srv2}</b><span>${h.srv2s}</span></div></div></div></section>
 ${ctaStrip(ctx)}</div>`;
   const ld = [orgLd(ctx)];
-  return layout(ctx, { title: h.title, desc: h.desc, path: '/', cur: 'home', splash: true, ld }, body);
+  // The home hero is drawn in CSS now, so the share card is a real 1200x630 crop of it rather than
+  // the old video poster: the preview matches the page someone lands on, in the page's own language.
+  return layout(ctx, { title: h.title, desc: h.desc, path: '/', cur: 'home', splash: true, ld, image: `/img/og-home-${ctx.lang}.jpg` }, body);
 }
 
 function ctaStrip(ctx) {
