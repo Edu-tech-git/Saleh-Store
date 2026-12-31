@@ -680,6 +680,7 @@ ${facet(tp.fCat, 'cat', cats)}${facet(tp.fBrand, 'brand', brands)}${facet(tp.fCp
 <div class="toolbar"><button type="button" class="tb on filter-open" data-open aria-controls="filters">${I.filt}${tp.filter} <span class="cnt" data-fcount hidden>0</span></button>
 <label class="tb">${I.sort}<span class="sr-only">${tp.sort}</span><select id="sort" aria-label="${tp.sort}"><option value="recent">${tp.sort}: ${tp.sortNew}</option><option value="name">${tp.sort}: ${tp.sortName}</option><option value="type">${tp.sort}: ${tp.sortType}</option></select></label></div>
 <div class="fav-bar" data-fav-bar hidden><span class="fav-n"><b data-fav-n>0</b> <span data-fav-word data-w1="${esc(t.fav.w1)}" data-wn="${esc(t.fav.wn)}"></span></span><span class="fav-note">${esc(t.fav.local)}</span><button class="fav-clear" type="button" data-fav-clear aria-describedby="fav-hold"><span class="fav-tx">${esc(t.fav.clear)}</span><span class="fav-ring" aria-hidden="true"></span></button><span class="sr-only" id="fav-hold">${esc(t.fav.hold)}. ${esc(t.fav.holdKey)}</span></div>
+<p class="fav-done" data-fav-done role="status" aria-live="polite" hidden>${esc(t.fav.cleared)}</p>
 <div class="chips" data-chips></div>
 <p class="count" aria-live="polite" data-count><b>${P.length}</b> ${P.length === 1 ? tp.countWord : tp.countWords}</p>
 <a class="f-reset" href="${ctx.url('/products')}" data-freset hidden>${esc(tp.clearFilters)}</a>

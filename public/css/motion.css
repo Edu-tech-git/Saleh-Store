@@ -23,6 +23,8 @@
 .fav-clear.holding{color:#fff}
 .fav-clear.holding::after{content:'';position:absolute;inset:0;background:rgba(217,4,41,.18);pointer-events:none}
 .fav-clear .fav-tx{position:relative;z-index:1}
+.fav-done{font-size:12.5px;font-weight:800;color:var(--red-deep);margin:-6px 0 12px}
+.fav-done[hidden]{display:none}
 
 /* ---- 3. Magnetic Button ---- */
 .mq-mag{transition:transform .22s cubic-bezier(.2,.7,.3,1);will-change:transform}
@@ -31,7 +33,7 @@
 /* ---- 4. Tab Pill Glide ---- */
 .mq-glide{position:absolute;z-index:0;left:0;top:0;border-radius:14px;background:rgba(217,4,41,.10);box-shadow:inset 0 0 0 1.5px rgba(217,4,41,.22);transition:left .28s cubic-bezier(.3,.8,.3,1),width .28s cubic-bezier(.3,.8,.3,1),top .2s,height .2s;pointer-events:none}
 .show-picks,.acc-filters{position:relative}
-.show-picks>*,.acc-filters>*{position:relative;z-index:1}
+.show-picks>*:not(.mq-glide),.acc-filters>*:not(.mq-glide){position:relative;z-index:1}
 .mq-glide-idle{opacity:0}
 
 /* ---- 5. Skeleton Handoff ---- */

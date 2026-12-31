@@ -83,6 +83,6 @@ function robots(siteUrl) {
   // /api/, under a subdirectory (today: GitHub Pages /Saleh-Store) they carry that prefix, which is
   // what a crawler actually matches against. Moving to a custom domain needs no edit here.
   const base = siteUrl ? new URL(siteUrl).pathname.replace(/\/+$/, '') : '';
-  return `User-agent: *\nAllow: /\nDisallow: ${base}/admin\nDisallow: ${base}/api/\n${siteUrl ? `Sitemap: ${siteUrl.replace(/\/+$/, '')}/sitemap.xml\n` : ''}`;
+  return `User-agent: *\nAllow: /\nDisallow: ${base}/admin\nDisallow: ${base}/api/\nDisallow: ${base}/preview/\n${siteUrl ? `Sitemap: ${siteUrl.replace(/\/+$/, '')}/sitemap.xml\n` : ''}`;
 }
 module.exports = { render, allPaths, manifest, sitemap, robots, resolve, catSlugs };
