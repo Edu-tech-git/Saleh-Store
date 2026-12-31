@@ -178,6 +178,31 @@ const T = {
       ],
       ctaH: 'جهازك فيه مشكلة؟', ctaP: 'ابعتلنا المشكلة على واتساب، وهنرد عليك.', ctaBtn: 'كلمنا على واتساب',
       msg: 'عايز أسأل عن صيانة جهاز'
+,
+      form: {
+        h2: 'ابعث مشكلة جهازك',
+        lead: 'قولنا الجهاز فيه إيه، واختار تبعت على واتساب الصيانة أو الإيميل. الصور والفيديو ترفقهم بنفسك في التطبيق قبل ما تبعت.',
+        type: 'نوع الجهاز', typePh: 'اختار نوع الجهاز',
+        types: ['لابتوب', 'كمبيوتر مكتبي', 'شاشة', 'جهاز آخر'],
+        brand: 'الماركة', brandPh: 'HP / Dell / Lenovo',
+        model: 'الموديل', modelPh: 'EliteBook 850 G5',
+        fault: 'وصف العطل', faultPh: 'مثال: الجهاز بيسخن وبيفصل بعد نص ساعة',
+        channel: 'وسيلة التواصل المناسبة', channelPh: 'اختار وسيلة التواصل',
+        channels: ['واتساب', 'تليفون', 'بريد إلكتروني'],
+        contact: 'رقم أو بريد للتواصل', contactPh: '01xxxxxxxxx أو بريدك',
+        photos: 'صورة للجهاز وصورة للعطل بتوضح أكتر من الوصف. ترفقهم في واتساب أو الإيميل قبل ما تبعت.',
+        wa: 'واتساب الصيانة', mail: 'البريد الإلكتروني',
+        mailFallback: 'لو مافتحش، ابعت على salehlapstore@gmail.com واكتب الرقم المرجعي في أول الرسالة.',
+        honest: 'واتساب أو الإيميل هيفتح برسالة فيها كل التفاصيل، لكن الصور والفيديو لازم ترفقهم انت قبل ما تبعت. الموقع مش بيبعت حاجة لوحده.',
+        askSent: 'اتبعت الرسالة؟', sent: 'اتبعت',
+        done: 'تمام. لو لسه مرفقتش الصور، ارفقها في نفس المحادثة. رقمك المرجعي: {ref}.',
+        errReq: 'الحقل ده مطلوب.',
+        errShort: 'اكتب وصف أطول شوية للعطل.',
+        errPhone: 'اكتب رقم موبايل صحيح (11 رقم يبدأ بـ 01).',
+        errMail: 'اكتب بريد صحيح.',
+        msgFirst: 'طلب صيانة', msgType: 'نوع الجهاز', msgDevice: 'الجهاز', msgFault: 'العطل', msgContact: 'التواصل',
+        msgAttach: 'هرفق صور الجهاز في نفس المحادثة.', subject: 'طلب صيانة', none: '—'
+      }
     },
     contact: {
       title: `تواصل مع الصالح للكمبيوتر في ${CITY.ar}`,
@@ -365,6 +390,31 @@ const T = {
       ],
       ctaH: 'Something wrong with your machine?', ctaP: "Send us the problem on WhatsApp and we'll reply.", ctaBtn: 'Message us on WhatsApp',
       msg: 'Hi, I would like to ask about a repair.'
+,
+      form: {
+        h2: 'Send us your device problem',
+        lead: 'Tell us what the machine is doing, then send it on maintenance WhatsApp or email. You attach the photos and video yourself in the app before sending.',
+        type: 'Device type', typePh: 'Choose a device type',
+        types: ['Laptop', 'Desktop PC', 'Monitor', 'Other device'],
+        brand: 'Brand', brandPh: 'HP / Dell / Lenovo',
+        model: 'Model', modelPh: 'EliteBook 850 G5',
+        fault: 'What is wrong', faultPh: 'e.g. it heats up and shuts down after half an hour',
+        channel: 'Best way to reach you', channelPh: 'Choose a way to reach you',
+        channels: ['WhatsApp', 'Phone call', 'Email'],
+        contact: 'Phone or email', contactPh: '01xxxxxxxxx or your email',
+        photos: 'A photo of the device and one of the fault says more than words. Attach them in WhatsApp or email before sending.',
+        wa: 'Maintenance WhatsApp', mail: 'Email',
+        mailFallback: 'If it does not open, send to salehlapstore@gmail.com and put the reference number at the start of your message.',
+        honest: 'WhatsApp or email opens with all the details in the message, but you attach the photos and video yourself before sending. The site never sends anything by itself.',
+        askSent: 'Did you send it?', sent: 'I sent it',
+        done: 'Done. If you have not attached the photos yet, add them in the same conversation. Your reference: {ref}.',
+        errReq: 'This field is required.',
+        errShort: 'Please describe the fault in a bit more detail.',
+        errPhone: 'Enter a valid Egyptian mobile number (11 digits starting 01).',
+        errMail: 'Enter a valid email.',
+        msgFirst: 'Repair request', msgType: 'Device type', msgDevice: 'Device', msgFault: 'Fault', msgContact: 'Contact',
+        msgAttach: 'I will attach the device photos in this conversation.', subject: 'Repair request', none: '—'
+      }
     },
     contact: {
       title: `Contact Al-Saleh Computer in ${CITY.en}`,

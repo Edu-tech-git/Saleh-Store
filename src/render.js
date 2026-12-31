@@ -1131,6 +1131,51 @@ ${readBlock(ctx, p)}</div>
   return layout(ctx, { title: fillPrice(ctx, seo.title, p) || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: fillPrice(ctx, seo.desc, p) || clip(fillPrice(ctx, ctx.pick(p.short), p), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', explore: !!(p.explore && p.explore.enabled), probookPicker: useProbookPicker, cougarGallery: gallerySync, exploded: !!(p.exploded && p.exploded.enabled && p.exploded.image), image: p.images.length ? p.images[0].src : undefined, ld }, body);
 }
 
+// ----- lightweight maintenance request form -----
+// It writes a ready message and hands it to the visitor's own WhatsApp or mail app. No database, no
+// storage, no upload field and no sending service: the site cannot know whether the message left, so
+// nothing here says it did. The reference number is made in the browser on load and only ever names
+// the conversation between the customer and the shop.
+function maintForm(ctx) {
+  const m = ctx.maint(), f = m.form, svc = ctx.phone('service'), mail = (ctx.site.email || '').trim();
+  const typeIds = ['laptop', 'desktop', 'monitor', 'other'], chanIds = ['wa', 'phone', 'email'];
+  const opts = (ids, labels, ph) => `<option value="">${esc(ph)}</option>` +
+    ids.map((id, i) => `<option value="${id}">${esc(labels[i])}</option>`).join('');
+  const err = id => `<em class="mf-err" id="${id}" hidden></em>`;
+  const box = (id, label, control, described) => `<label class="mf-f" for="${id}"><span class="mf-l">${esc(label)}</span>${control}${described ? err(described) : ''}</label>`;
+  const data = {
+    first: f.msgFirst, 'l-type': f.msgType, 'l-device': f.msgDevice, 'l-fault': f.msgFault, 'l-contact': f.msgContact,
+    attach: f.msgAttach, none: f.none, subject: f.subject,
+    'err-req': f.errReq, 'err-short': f.errShort, 'err-phone': f.errPhone, 'err-mail': f.errMail, done: f.done,
+    wa: ctx.wa(svc.wa), mail: 'mailto:' + mail
+  };
+  const attrs = Object.keys(data).map(k => ` data-${k}="${esc(data[k])}"`).join('');
+  const body = `<section class="sec2" id="send">
+<div class="sec-head"><h2>${esc(f.h2)}</h2></div>
+<p class="mf-lead">${esc(f.lead)}</p>
+<form class="mf" data-mf novalidate${attrs}>
+${box('mf-type', f.type, `<select id="mf-type" name="mf-type" required aria-describedby="mf-type-e">${opts(typeIds, f.types, f.typePh)}</select>`, 'mf-type-e')}
+<div class="mf-grid">
+${box('mf-brand', f.brand, `<input id="mf-brand" name="mf-brand" type="text" autocomplete="organization" placeholder="${esc(f.brandPh)}">`)}
+${box('mf-model', f.model, `<input id="mf-model" name="mf-model" type="text" autocomplete="off" placeholder="${esc(f.modelPh)}">`)}
+</div>
+${box('mf-fault', f.fault, `<textarea id="mf-fault" name="mf-fault" rows="4" required aria-describedby="mf-fault-e" placeholder="${esc(f.faultPh)}"></textarea>`, 'mf-fault-e')}
+${box('mf-channel', f.channel, `<select id="mf-channel" name="mf-channel" required aria-describedby="mf-channel-e">${opts(chanIds, f.channels, f.channelPh)}</select>`, 'mf-channel-e')}
+${box('mf-contact', f.contact, `<input id="mf-contact" name="mf-contact" type="text" required aria-describedby="mf-contact-e" placeholder="${esc(f.contactPh)}">`, 'mf-contact-e')}
+<p class="mf-photos">${esc(f.photos)}</p>
+<div class="mf-actions">
+<a class="btn btn-wa mf-btn" href="${esc(ctx.wa(svc.wa))}" target="_blank" rel="noopener" data-mf-wa>${I.wa}<span>${esc(f.wa)}<small class="mf-num ltr">${esc(svc.display)}</small></span></a>
+<a class="btn btn-more mf-btn" href="mailto:${esc(mail)}" data-mf-mail>${I.mail}<span>${esc(f.mail)}<small class="mf-num ltr">${esc(mail)}</small></span></a>
+</div>
+<p class="mf-fallback">${esc(f.mailFallback)}</p>
+<p class="mf-honest">${esc(f.honest)}</p>
+<div class="mf-sent"><span>${esc(f.askSent)}</span><button type="button" class="btn btn-more mf-sent-btn" data-mf-sent>${esc(f.sent)}</button></div>
+<p class="mf-done" data-mf-done role="status" aria-live="polite" hidden></p>
+</form>
+</section>`;
+  return body;
+}
+
 function maintenance(ctx) {
   const { t } = ctx, m = ctx.maint();
   const svc = [[I.laptop, m.s1, m.s1s], [I.desktop, m.s2, m.s2s], [I.reset, m.s3, m.s3s], [I.bolt, m.s4, m.s4s]]
@@ -1142,6 +1187,7 @@ function maintenance(ctx) {
 <div class="container">
 <section class="sec2"><div class="sec-head"><h2>${m.fixH}</h2></div><div class="svc-list">${svc}</div></section>
 <section class="sec2"><div class="sec-head"><h2>${m.startH}</h2></div><div class="steps">${steps}</div></section>
+${maintForm(ctx)}
 <section class="sec2"><div class="sec-head"><h2>${m.faqH}</h2></div>${faqs}</section>
 <section class="redcta"><h3>${m.ctaH}</h3><p>${m.ctaP}</p><a class="btn btn-main js-wa" href="${esc(ctx.waService(m.msg))}" rel="noopener" data-track="maintenance">${I.wa}${m.ctaBtn}</a></section>
 </div>`;
@@ -1149,7 +1195,7 @@ function maintenance(ctx) {
     // The page shows these questions and answers, so the same three go into FAQPage. Tags are stripped
     // because the schema wants plain text.
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: m.faq.map(f => ({ '@type': 'Question', name: String(f[0]).replace(/<[^>]*>/g, ''), acceptedAnswer: { '@type': 'Answer', text: String(f[1]).replace(/<[^>]*>/g, '') } })) }];
-  return layout(ctx, { title: m.title, desc: m.desc, path: '/maintenance', cur: 'maintenance', ld }, body);
+  return layout(ctx, { title: m.title, desc: m.desc, path: '/maintenance', cur: 'maintenance', ld, script: '/js/maint-form.js' }, body);
 }
 
 function contact(ctx) {
