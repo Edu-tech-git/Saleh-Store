@@ -87,7 +87,9 @@ function makeCtx(lang, site, products, opts = {}) {
     accessories: (opts.accessories && opts.accessories.categories) || [],
     isStatic: !!opts.isStatic, siteUrl, v: opts.v || '1', base,
     asset: (p = '/') => base + p,
-    url: (p = '/') => base + (lang === 'en' ? (p === '/' ? '/en/' : '/en' + p) : p),
+    // Internal links use the same shape the host actually serves (trailing slash), so a click never
+    // costs a 301 hop: the crawl found 38 of them pointing at the bare path.
+    url: (p = '/') => ctx.page(p),
     // The alternate-language URL for the page the visitor is on. Always ends in a slash so it matches
     // the canonical form instead of sending the browser through a redirect.
     other: (p = '/') => {
@@ -498,8 +500,11 @@ function innerHero(ctx, cur, crumb, h1a, h1b, p) {
 }
 
 function facet(title, name, opts) {
-  if (!opts.length) return '';
-  return `<div class="fg" role="group" aria-label="${title}"><div class="fg-h">${title}</div>${opts.map(o => `<label class="opt${o.n ? '' : ' off'}"><input type="checkbox" name="${name}" value="${esc(o.v)}"> ${esc(o.l)} <em>${o.n}</em></label>`).join('')}</div>`;
+  // A facet with nothing behind it is not shown at all. It comes back on its own the moment a
+  // product lands in that category or carries that spec, so no page ever offers a dead filter.
+  const live = opts.filter(o => o.n > 0);
+  if (!live.length) return '';
+  return `<div class="fg" role="group" aria-label="${title}"><div class="fg-h">${title}</div>${live.map(o => `<label class="opt"><input type="checkbox" name="${name}" value="${esc(o.v)}"> ${esc(o.l)} <em>${o.n}</em></label>`).join('')}</div>`;
 }
 
 function catalogData(ctx) {
@@ -883,7 +888,10 @@ ${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir=
 ${galleryImgs.length ? `<img data-main src="${ctx.asset(galleryImgs[0].src)}" srcset="${imgSet(ctx, galleryImgs[0])}" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async"><button type="button" class="g-zoom" data-zoom aria-label="${esc(tp.zoomOpen)}">${I.zoom}</button>` : `<div class="gal-ph">${CAT_ICON[p.category] || ''}</div>`}</div>
 
 ${(() => {
-    const thumb = (im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-kind="${esc(im.kind || 'unit')}" data-src="${ctx.asset(im.src)}" data-srcset="${imgSet(ctx, im)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`;
+    // A photo that belongs to a version (a colour, a model) says so, so the gallery and the version
+    // picker can never disagree about which one is showing.
+    const owner = im2 => im2.var || ((p.versions || []).find(x => x.img && x.img.src === im2.src) || {}).id || '';
+    const thumb = (im, i) => `<button type="button" class="thumb" data-thumb="${i}"${owner(im) ? ` data-var="${esc(owner(im))}"` : ''} data-kind="${esc(im.kind || 'unit')}" data-src="${ctx.asset(im.src)}" data-srcset="${imgSet(ctx, im)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`;
     const unit = galleryImgs.map((im, i) => [im, i]).filter(([im]) => im.kind === 'unit');
     const illo = galleryImgs.map((im, i) => [im, i]).filter(([im]) => im.kind === 'illustration');
     // The shop's own photos of the unit and the manufacturer's illustrations never share a row, so a

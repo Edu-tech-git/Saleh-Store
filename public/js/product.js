@@ -16,9 +16,35 @@
   var rtl = document.documentElement.dir === 'rtl';
   var i = 0;
   if (!main || !thumbs.length) return;
+  // Open on the photo that belongs to the version named in the address, so a shared or reloaded link
+  // starts on the colour the customer picked instead of the default one.
+  var wantVar = new URLSearchParams(location.search).get('variant');
+  if (wantVar) {
+    var startAt = -1;
+    for (var k = 0; k < thumbs.length; k++) if (thumbs[k].getAttribute('data-var') === wantVar) { startAt = k; break; }
+    if (startAt > -1) i = startAt;
+  }
 
+  // Which version (colour, model) the picker currently has, kept here so the gallery can never sit
+  // on one colour's photo while the buttons and the WhatsApp message still say another.
+  var vsel = document.querySelector('.pp .vsel') || document.querySelector('.vsel');
+  function variantButton(id) {
+    if (!vsel || !id) return null;
+    return vsel.querySelector('button[data-ver="' + id + '"]');
+  }
+  function currentVariant() {
+    var on = vsel && vsel.querySelector('button[aria-pressed="true"]');
+    return on ? on.getAttribute('data-ver') : '';
+  }
   function paint() {
     var t = thumbs[i];
+    // Moving the gallery onto a photo that belongs to another version selects that version, so the
+    // photo, the counter, the thumbnails, the chips and the order message stay one state.
+    var owner = t.getAttribute('data-var');
+    if (owner && owner !== currentVariant()) {
+      var vb = variantButton(owner);
+      if (vb) vb.click();
+    }
     main.src = t.getAttribute('data-src');
     main.alt = t.getAttribute('data-alt');
     // A browser keeps painting the previous srcset candidate when only src changes, so swap both.

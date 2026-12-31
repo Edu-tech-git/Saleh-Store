@@ -126,6 +126,30 @@
     }
     var sp = root.querySelector('[data-specs]');
     if (sp && chips.length) { sp.textContent = ''; chips.forEach(function (c) { var s = d.createElement('span'); s.className = 'spec'; s.textContent = c; sp.appendChild(s); }); }
+    // The chosen version goes into the address, so a reload, a shared link or a language switch
+    // keeps it instead of dropping back to the default one.
+    var chosen = b.getAttribute('data-ver');
+    if (chosen) {
+      var cur = new URL(location.href);
+      if (cur.searchParams.get('variant') !== chosen) {
+        cur.searchParams.set('variant', chosen);
+        history.replaceState(null, '', cur.toString());
+      }
+      // On a listing card the details link is the way into the product, so it carries the colour too.
+      if (card) {
+        card.querySelectorAll('a.p-stage, a.btn-more, h2 a, h3 a, h4 a').forEach(function (a) {
+          var cu = new URL(a.href, location.href);
+          cu.searchParams.set('variant', chosen);
+          a.href = cu.toString();
+        });
+      }
+      var langLink = d.querySelector('a.icon-btn.lang');
+      if (langLink) {
+        var lu = new URL(langLink.href, location.href);
+        lu.searchParams.set('variant', chosen);
+        langLink.href = lu.toString();
+      }
+    }
     d.querySelectorAll('[data-wa-link]').forEach(function (a) {
       if (!(root.contains(a) || (root.hasAttribute('data-product') && a.closest('.stickybar')))) return;
       var u = new URL(a.href); u.searchParams.set('text', msg); a.href = u.toString(); a.setAttribute('data-ver', b.getAttribute('data-ver'));
@@ -134,6 +158,17 @@
       if (lb && vt && a.querySelector('span')) a.querySelector('span').textContent = lb + ' · ' + vt.textContent.trim();
     });
   });
+  // A ?variant= in the address is applied on load, before anything else touches the picker.
+  (function () {
+    var want = new URLSearchParams(location.search).get('variant');
+    if (!want) return;
+    d.querySelectorAll('.vsel').forEach(function (vs) {
+      var b = vs.querySelector('button[data-ver="' + String(want).replace(/["\\]/g, '\\$&') + '"]');
+      if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
+    });
+    var ll = d.querySelector('a.icon-btn.lang');
+    if (ll) { var lu2 = new URL(ll.href, location.href); lu2.searchParams.set('variant', want); ll.href = lu2.toString(); }
+  })();
   // WhatsApp chooser: the hero button opens a small sheet with sales and repairs
   var ws = d.getElementById('wa-choose'), wb = d.querySelector('[data-wa-choose]');
   if (ws && wb) {

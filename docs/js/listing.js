@@ -67,8 +67,14 @@
     if (s.brand.length && s.brand.indexOf(it.brand) < 0) return false;
     if (s.cpu.length && s.cpu.indexOf(it.cpu) < 0) return false;
     if (s.storage.length && s.storage.indexOf(it.storage) < 0) return false;
-    if (s.ram.length && !it.ram.some(function (r) { return s.ram.indexOf(String(r)) > -1; })) return false;
-    if (s.gpu.length && !it.gpu.some(function (g) { return s.gpu.indexOf(g) > -1; })) return false;
+    // RAM and graphics describe a version, not the whole product, so both have to be true of the
+    // same version: 16GB with a 2GB card only matches a machine that really ships that way.
+    if (s.ram.length || s.gpu.length) {
+      var okVariant = it.versions.some(function (v) {
+        return (!s.ram.length || s.ram.indexOf(String(v.ram)) > -1) && (!s.gpu.length || s.gpu.indexOf(v.gpu) > -1);
+      });
+      if (!okVariant) return false;
+    }
     return true;
   }
   function apply() {
@@ -82,6 +88,14 @@
         if (s.ram.length || s.gpu.length) {
           var v = it.versions.filter(function (v) { return (!s.ram.length || s.ram.indexOf(String(v.ram)) > -1) && (!s.gpu.length || s.gpu.indexOf(v.gpu) > -1); })[0];
           if (v) { var b = el.querySelector('.vsel button[data-ver="' + v.id + '"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }
+          // The details link carries the version the filter picked, so opening the page does not
+          // throw the choice away and land the customer back on the default one.
+          if (v) {
+            var links = el.querySelectorAll('a.p-stage, a.btn-more, h2 a, h3 a, h4 a');
+            [].forEach.call(links, function (a) {
+              var u = new URL(a.href, location.href); u.searchParams.set('variant', v.id); a.href = u.toString();
+            });
+          }
         }
       }
     });

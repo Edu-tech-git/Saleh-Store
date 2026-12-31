@@ -54,9 +54,9 @@ const REDIRECTS = {
   '/en/playstation/': '/en/accessories/',
   // The white COUGAR 2082 and the blue Point PT-600D are one product now (USB Double Gamepad,
   // blue or white, EGP 450), so both old addresses point at the merged page.
-  '/product/cougar-2082-white/': '/product/usb-double-gamepad/',
+  '/product/cougar-2082-white/': '/product/usb-double-gamepad/?variant=white',
   '/product/point-pt600d/': '/product/usb-double-gamepad/',
-  '/en/product/cougar-2082-white/': '/en/product/usb-double-gamepad/',
+  '/en/product/cougar-2082-white/': '/en/product/usb-double-gamepad/?variant=white',
   '/en/product/point-pt600d/': '/en/product/usb-double-gamepad/'
 };
 const basePath = siteUrl ? new URL(siteUrl).pathname.replace(/\/+$/, '') : '';
