@@ -109,7 +109,12 @@
     root.querySelectorAll('.vsel button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     var msg = b.getAttribute('data-msg'), chips = [];
     try { chips = JSON.parse(b.getAttribute('data-chips')); } catch (_) {}
-    var pic = b.getAttribute('data-img'), set = b.getAttribute('data-imgset'), st = root.querySelector('.p-stage img');
+    var pic = b.getAttribute('data-img'), set = b.getAttribute('data-imgset');
+    // Only a listing card swaps a stage image directly. On a product page the gallery owns the
+    // photo, and a plain root.querySelector('.p-stage img') would reach into the "other devices"
+    // cards further down and rewrite one of them instead of the gallery.
+    var card = b.closest('[data-card]');
+    var st = card ? card.querySelector('.p-stage img') : null;
     if (pic && st) { st.src = pic; st.srcset = set || ''; }
     // Product pages keep one gallery state: the chosen version moves the gallery to its photo through
     // the thumbnail's own click, so main image, srcset, alt, counter, thumbnail and zoom all follow.

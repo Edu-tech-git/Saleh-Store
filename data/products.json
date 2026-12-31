@@ -2233,776 +2233,6 @@
     "subcat": "gamepads"
   },
   {
-    "id": "cougar-2082-white",
-    "slug": "cougar-2082-white",
-    "published": true,
-    "category": "accessories",
-    "brand": "COUGAR EGY",
-    "name": "COUGAR 2082",
-    "price": 450,
-    "cpuFamily": "-",
-    "cpu": "-",
-    "storage": "-",
-    "screen": "0",
-    "images": [
-      {
-        "src": "/img/cougar-2082-white-double.webp",
-        "thumb": "/img/cougar-2082-white-double-600.webp",
-        "alt": {
-          "ar": "Double Controller Gamepad 2082 أبيض، العلبة بذراعين",
-          "en": "Double Controller Gamepad 2082 in white, two controllers in the box"
-        },
-        "kind": "illustration"
-      },
-      {
-        "src": "/img/cougar-2082-white-detail.webp",
-        "thumb": "/img/cougar-2082-white-detail-600.webp",
-        "alt": {
-          "ar": "Double Controller Gamepad 2082 أبيض، تفاصيل الذراع",
-          "en": "Double Controller Gamepad 2082 in white, controller detail"
-        },
-        "kind": "illustration"
-      }
-    ],
-    "versions": [
-      {
-        "id": "white",
-        "ram": 0,
-        "gpu": "none",
-        "label": {
-          "ar": "أبيض",
-          "en": "White"
-        },
-        "sub": {
-          "ar": "",
-          "en": ""
-        },
-        "img": {
-          "src": "/img/cougar-2082-white-double.webp",
-          "thumb": "/img/cougar-2082-white-double-600.webp",
-          "alt": {
-            "ar": "Double Controller Gamepad 2082 أبيض",
-            "en": "Double Controller Gamepad 2082 in white"
-          }
-        },
-        "msg": {
-          "ar": "عايز أسأل عن Double Controller Gamepad 2082 من COUGAR EGY، اللون: أبيض",
-          "en": "Hi, I would like to ask about the COUGAR EGY Double Controller Gamepad 2082, colour: White"
-        }
-      }
-    ],
-    "chips": {
-      "ar": [
-        "USB",
-        "Dual analog sticks",
-        "ABXY",
-        "Vibration",
-        "2 لاعبين"
-      ],
-      "en": [
-        "USB",
-        "Dual analog sticks",
-        "ABXY",
-        "Vibration",
-        "Two players"
-      ]
-    },
-    "points": {
-      "ar": [
-        {
-          "i": "gamepad",
-          "t": "اتنين كنترولر في باقة واحدة"
-        },
-        {
-          "i": "check",
-          "t": "Dual analog sticks"
-        },
-        {
-          "i": "check",
-          "t": "ABXY وزراير كتف"
-        },
-        {
-          "i": "check",
-          "t": "اهتزاز"
-        },
-        {
-          "i": "laptop",
-          "t": "USB، للكمبيوتر واللابتوب"
-        }
-      ],
-      "en": [
-        {
-          "i": "gamepad",
-          "t": "Two controllers in one pack"
-        },
-        {
-          "i": "check",
-          "t": "Dual analog sticks"
-        },
-        {
-          "i": "check",
-          "t": "ABXY buttons and shoulder triggers"
-        },
-        {
-          "i": "check",
-          "t": "Vibration"
-        },
-        {
-          "i": "laptop",
-          "t": "USB, for a PC or laptop"
-        }
-      ]
-    },
-    "specs": [
-      {
-        "k": {
-          "ar": "Model",
-          "en": "Model"
-        },
-        "v": {
-          "ar": "2082",
-          "en": "2082"
-        }
-      },
-      {
-        "k": {
-          "ar": "الوصلة",
-          "en": "Connection"
-        },
-        "v": {
-          "ar": "USB",
-          "en": "USB"
-        }
-      },
-      {
-        "k": {
-          "ar": "العصايات",
-          "en": "Sticks"
-        },
-        "v": {
-          "ar": "Dual analog",
-          "en": "Dual analog"
-        }
-      },
-      {
-        "k": {
-          "ar": "الزراير",
-          "en": "Buttons"
-        },
-        "v": {
-          "ar": "ABXY وزراير كتف",
-          "en": "ABXY and shoulder triggers"
-        }
-      },
-      {
-        "k": {
-          "ar": "الاهتزاز",
-          "en": "Vibration"
-        },
-        "v": {
-          "ar": "أيوه",
-          "en": "Yes"
-        }
-      },
-      {
-        "k": {
-          "ar": "بيشتغل على",
-          "en": "Works with"
-        },
-        "v": {
-          "ar": "USB، كمبيوتر ولابتوب (Windows)",
-          "en": "USB, PC and laptop (Windows)"
-        }
-      },
-      {
-        "k": {
-          "ar": "الألوان",
-          "en": "Colours"
-        },
-        "v": {
-          "ar": "أبيض",
-          "en": "White"
-        }
-      }
-    ],
-    "title": {
-      "ar": "COUGAR 2082 أبيض",
-      "en": "COUGAR 2082 White"
-    },
-    "short": {
-      "ar": "باقة فيها كنترولرين USB أبيض، Dual analog sticks وABXY واهتزاز، للكمبيوتر واللابتوب.",
-      "en": "Two white USB controllers in one pack, with dual analog sticks, ABXY buttons and vibration, for PC and laptop."
-    },
-    "long": {
-      "ar": [
-        {
-          "h": "الباقة",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "كنترولرين أبيض في باقة واحدة"
-            },
-            {
-              "i": "check",
-              "t": "Dual analog sticks"
-            },
-            {
-              "i": "check",
-              "t": "ABXY وزراير كتف"
-            },
-            {
-              "i": "check",
-              "t": "اهتزاز"
-            }
-          ]
-        },
-        {
-          "h": "بيشتغل على إيه",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "USB، للكمبيوتر واللابتوب (Windows)"
-            }
-          ]
-        },
-        {
-          "h": "السعر",
-          "items": [
-            {
-              "i": "chat",
-              "t": "450 ج.م، واطلبه على واتساب"
-            }
-          ]
-        }
-      ],
-      "en": [
-        {
-          "h": "In the pack",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "Two white controllers in one pack"
-            },
-            {
-              "i": "check",
-              "t": "Dual analog sticks"
-            },
-            {
-              "i": "check",
-              "t": "ABXY buttons and shoulder triggers"
-            },
-            {
-              "i": "check",
-              "t": "Vibration"
-            }
-          ]
-        },
-        {
-          "h": "Works on",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "USB, PC and laptop (Windows)"
-            }
-          ]
-        },
-        {
-          "h": "Price",
-          "items": [
-            {
-              "i": "chat",
-              "t": "EGP 450, order it on WhatsApp"
-            }
-          ]
-        }
-      ]
-    },
-    "seo": {
-      "ar": {
-        "title": "جيم باد COUGAR 2082 أبيض | الصالح للكمبيوتر",
-        "desc": "COUGAR 2082 باللون الأبيض: كنترولرين USB في الباقة، Dual analog وABXY واهتزاز، للكمبيوتر واللابتوب. السعر 450 ج.م، اطلبه على واتساب."
-      },
-      "en": {
-        "title": "COUGAR 2082 White gamepad | Al-Saleh Computer",
-        "desc": "COUGAR 2082 in white: two USB controllers in the pack, dual analog sticks, ABXY buttons and vibration, for PC and laptop. EGP 450, order on WhatsApp."
-      }
-    },
-    "faq": [
-      {
-        "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
-        },
-        "a": {
-          "ar": "450 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
-          "en": "EGP 450. Tap order on WhatsApp and the message reaches us with the device name."
-        }
-      },
-      {
-        "q": {
-          "ar": "ينفع نتقاسمها؟",
-          "en": "Can two people share it?"
-        },
-        "a": {
-          "ar": "أيوه، الباقة فيها كنترولرين.",
-          "en": "Yes, the pack has two controllers."
-        }
-      },
-      {
-        "q": {
-          "ar": "بيشتغل على الكونسول؟",
-          "en": "Does it work on a console?"
-        },
-        "a": {
-          "ar": "لأ، USB للكمبيوتر واللابتوب.",
-          "en": "No, USB for PC and laptop."
-        }
-      },
-      {
-        "q": {
-          "ar": "فيه ألوان تانية؟",
-          "en": "Are there other colours?"
-        },
-        "a": {
-          "ar": "الصفحة دي للأبيض بـ450 ج.م. الأسود بـ285 ج.م وله صفحة لوحده.",
-          "en": "This page is the white one at EGP 450. The black one is EGP 285 on its own page."
-        }
-      },
-      {
-        "q": {
-          "ar": "حالة الجهاز إيه؟",
-          "en": "What condition is it in?"
-        },
-        "a": {
-          "ar": "جديد.",
-          "en": "New."
-        }
-      },
-      {
-        "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
-        },
-        "a": {
-          "ar": "Model: 2082، الوصلة: USB، العصايات: Dual analog، الزراير: ABXY وزراير كتف",
-          "en": "Model: 2082, connection: USB, sticks: dual analog, buttons: ABXY and shoulder triggers"
-        }
-      },
-      {
-        "q": {
-          "ar": "إزاي أطلب؟",
-          "en": "How do I order?"
-        },
-        "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
-        }
-      }
-    ],
-    "optLabel": {
-      "ar": "اللون",
-      "en": "Colour"
-    },
-    "group": "wired",
-    "condition": "new",
-    "subcat": "gamepads",
-    "breadcrumb": {
-      "ar": "COUGAR 2082 أبيض",
-      "en": "COUGAR 2082 White"
-    },
-    "h1": {
-      "ar": "COUGAR 2082 أبيض",
-      "en": "COUGAR 2082 White"
-    }
-  },
-  {
-    "id": "point-pt600d",
-    "slug": "point-pt600d",
-    "published": true,
-    "category": "accessories",
-    "brand": "Point · COUGAR EGY",
-    "name": "USB Double Gamepad",
-    "price": 450,
-    "cpuFamily": "-",
-    "cpu": "-",
-    "storage": "-",
-    "screen": "0",
-    "images": [
-      {
-        "src": "/img/point-pt600d-front.webp",
-        "thumb": "/img/point-pt600d-front-600.webp",
-        "alt": {
-          "ar": "Point PT-600D أزرق، USB Double Gamepad",
-          "en": "Point PT-600D in blue, USB Double Gamepad"
-        },
-        "kind": "unit"
-      },
-      {
-        "src": "/img/point-pt600d-back.webp",
-        "thumb": "/img/point-pt600d-back-600.webp",
-        "alt": {
-          "ar": "Point PT-600D من ورا",
-          "en": "Point PT-600D back"
-        },
-        "kind": "unit"
-      }
-    ],
-    "versions": [
-      {
-        "id": "blue",
-        "ram": 0,
-        "gpu": "none",
-        "label": {
-          "ar": "أزرق",
-          "en": "Blue"
-        },
-        "sub": {
-          "ar": "Point PT-600D",
-          "en": "Point PT-600D"
-        },
-        "img": {
-          "src": "/img/point-pt600d-front.webp",
-          "thumb": "/img/point-pt600d-front-600.webp",
-          "alt": {
-            "ar": "Point PT-600D أزرق، USB Double Gamepad",
-            "en": "Point PT-600D in blue, USB Double Gamepad"
-          }
-        },
-        "msg": {
-          "ar": "عايز أسأل عن USB Double Gamepad، الموديل: Point PT-600D، اللون: أزرق",
-          "en": "Hi, I would like to ask about the USB Double Gamepad, model: Point PT-600D, colour: Blue"
-        },
-        "chips": {
-          "ar": [
-            "USB",
-            "4 axis · 12 buttons",
-            "Analog و Digital",
-            "Turbo",
-            "2 موتور اهتزاز"
-          ],
-          "en": [
-            "USB",
-            "4 axis · 12 buttons",
-            "Analog and digital",
-            "Turbo",
-            "Two vibration motors"
-          ]
-        }
-      }
-    ],
-    "chips": {
-      "ar": [
-        "USB",
-        "4 axis · 12 buttons",
-        "Analog و Digital",
-        "Turbo",
-        "2 موتور اهتزاز"
-      ],
-      "en": [
-        "USB",
-        "4 axis · 12 buttons",
-        "Analog and digital",
-        "Turbo",
-        "Two vibration motors"
-      ]
-    },
-    "points": {
-      "ar": [
-        {
-          "i": "gamepad",
-          "t": "دراع USB سلكي من Point"
-        },
-        {
-          "i": "check",
-          "t": "4 axis و12 زرار"
-        },
-        {
-          "i": "check",
-          "t": "Analog و Digital بمؤشر LED"
-        },
-        {
-          "i": "check",
-          "t": "Turbo وD-pad بثمانية اتجاهات"
-        },
-        {
-          "i": "laptop",
-          "t": "USB، للكمبيوتر واللابتوب"
-        }
-      ],
-      "en": [
-        {
-          "i": "gamepad",
-          "t": "Wired USB gamepad from Point"
-        },
-        {
-          "i": "check",
-          "t": "4 axis and 12 buttons"
-        },
-        {
-          "i": "check",
-          "t": "Analog and digital with an LED indicator"
-        },
-        {
-          "i": "check",
-          "t": "Turbo and an eight-way D-pad"
-        },
-        {
-          "i": "laptop",
-          "t": "USB, PC and laptop"
-        }
-      ]
-    },
-    "specs": [
-      {
-        "k": {
-          "ar": "Model",
-          "en": "Model"
-        },
-        "v": {
-          "ar": "Point PT-600D",
-          "en": "Point PT-600D"
-        }
-      },
-      {
-        "k": {
-          "ar": "الوصلة",
-          "en": "Connection"
-        },
-        "v": {
-          "ar": "USB سلكي",
-          "en": "USB, wired"
-        }
-      },
-      {
-        "k": {
-          "ar": "العصايات",
-          "en": "Sticks"
-        },
-        "v": {
-          "ar": "Dual analog",
-          "en": "Dual analog"
-        }
-      },
-      {
-        "k": {
-          "ar": "الزراير",
-          "en": "Buttons"
-        },
-        "v": {
-          "ar": "4 axis و12 زرار وD-pad",
-          "en": "4 axis, 12 buttons and a D-pad"
-        }
-      },
-      {
-        "k": {
-          "ar": "الاهتزاز",
-          "en": "Vibration"
-        },
-        "v": {
-          "ar": "أيوه",
-          "en": "Yes"
-        }
-      },
-      {
-        "k": {
-          "ar": "بيشتغل على",
-          "en": "Works on"
-        },
-        "v": {
-          "ar": "USB، كمبيوتر ولابتوب (Windows)",
-          "en": "USB, PC and laptop (Windows)"
-        }
-      },
-      {
-        "k": {
-          "ar": "الألوان",
-          "en": "Colours"
-        },
-        "v": {
-          "ar": "أزرق",
-          "en": "Blue"
-        }
-      }
-    ],
-    "title": {
-      "ar": "جيم باد Point PT-600D سلكي USB، أزرق",
-      "en": "Point PT-600D wired USB gamepad, blue"
-    },
-    "short": {
-      "ar": "دراع USB سلكي أزرق من Point، بـ4 axis و12 زرار وTurbo واهتزاز، للكمبيوتر واللابتوب.",
-      "en": "A blue wired USB gamepad from Point, with 4 axis, 12 buttons, turbo and vibration, for PC and laptop."
-    },
-    "long": {
-      "ar": [
-        {
-          "h": "أزرق · Point PT-600D",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "Point PT-600D بوصلة USB"
-            },
-            {
-              "i": "check",
-              "t": "4 axis و12 زرار"
-            },
-            {
-              "i": "check",
-              "t": "Analog و Digital بمؤشر LED"
-            },
-            {
-              "i": "check",
-              "t": "Turbo"
-            },
-            {
-              "i": "check",
-              "t": "D-pad بثمانية اتجاهات"
-            },
-            {
-              "i": "check",
-              "t": "2 موتور اهتزاز"
-            }
-          ]
-        },
-        {
-          "h": "بيشتغل على إيه",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "USB، للكمبيوتر واللابتوب (Windows)"
-            }
-          ]
-        },
-        {
-          "h": "السعر",
-          "items": [
-            {
-              "i": "chat",
-              "t": "450 ج.م، واطلبه على واتساب"
-            }
-          ]
-        }
-      ],
-      "en": [
-        {
-          "h": "Blue · Point PT-600D",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "Point PT-600D with a USB connection"
-            },
-            {
-              "i": "check",
-              "t": "4 axis and 12 buttons"
-            },
-            {
-              "i": "check",
-              "t": "Analog and digital with an LED indicator"
-            },
-            {
-              "i": "check",
-              "t": "Turbo"
-            },
-            {
-              "i": "check",
-              "t": "Eight-way D-pad"
-            },
-            {
-              "i": "check",
-              "t": "Two vibration motors"
-            }
-          ]
-        },
-        {
-          "h": "Works on",
-          "items": [
-            {
-              "i": "laptop",
-              "t": "USB, PC and laptop (Windows)"
-            }
-          ]
-        },
-        {
-          "h": "Price",
-          "items": [
-            {
-              "i": "chat",
-              "t": "EGP 450, order it on WhatsApp"
-            }
-          ]
-        }
-      ]
-    },
-    "seo": {
-      "ar": {
-        "title": "جيم باد Point PT-600D سلكي USB أزرق | الصالح للكمبيوتر",
-        "desc": "Point PT-600D أزرق بوصلة USB سلكي: 4 axis و12 زرار وTurbo وD-pad بثمانية اتجاهات و2 موتور اهتزاز، للكمبيوتر واللابتوب. السعر 450 ج.م، اطلبه على واتساب."
-      },
-      "en": {
-        "title": "Point PT-600D blue wired USB gamepad | Al-Saleh Computer",
-        "desc": "Blue Point PT-600D wired USB gamepad: 4 axis, 12 buttons, turbo, an eight-way D-pad and two vibration motors, for PC and laptop. EGP 450, order on WhatsApp."
-      }
-    },
-    "faq": [
-      {
-        "q": {
-          "ar": "السعر كام؟",
-          "en": "How much is it?"
-        },
-        "a": {
-          "ar": "450 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
-          "en": "EGP 450. Tap order on WhatsApp and the message reaches us with the device name."
-        }
-      },
-      {
-        "q": {
-          "ar": "بيشتغل على الكونسول؟",
-          "en": "Does it work on a console?"
-        },
-        "a": {
-          "ar": "لأ، USB للكمبيوتر واللابتوب.",
-          "en": "No, USB for PC and laptop."
-        }
-      },
-      {
-        "q": {
-          "ar": "حالة الجهاز إيه؟",
-          "en": "What condition is it in?"
-        },
-        "a": {
-          "ar": "جديد.",
-          "en": "New."
-        }
-      },
-      {
-        "q": {
-          "ar": "مواصفات الجهاز إيه؟",
-          "en": "What are the specs?"
-        },
-        "a": {
-          "ar": "Model: Point PT-600D، الوصلة: USB سلكي، العصايات: Dual analog، الزراير: 4 axis و12 زرار وD-pad",
-          "en": "Model: Point PT-600D, connection: USB wired, sticks: dual analog, buttons: 4 axis, 12 buttons and a D-pad"
-        }
-      },
-      {
-        "q": {
-          "ar": "إزاي أطلب؟",
-          "en": "How do I order?"
-        },
-        "a": {
-          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
-          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
-        }
-      }
-    ],
-    "group": "wired",
-    "condition": "new",
-    "subcat": "gamepads",
-    "optLabel": {
-      "ar": "الموديل واللون",
-      "en": "Model and colour"
-    }
-  },
-  {
     "id": "point-p202",
     "slug": "point-p202",
     "published": true,
@@ -3314,6 +2544,461 @@
     "group": "playstation",
     "condition": "new",
     "subcat": "gamepads"
+  },
+  {
+    "id": "usb-double-gamepad",
+    "slug": "usb-double-gamepad",
+    "published": true,
+    "category": "accessories",
+    "brand": "Point · COUGAR EGY",
+    "name": "USB Double Gamepad",
+    "price": 450,
+    "cpuFamily": "-",
+    "cpu": "-",
+    "storage": "-",
+    "screen": "0",
+    "images": [
+      {
+        "src": "/img/point-pt600d-front.webp",
+        "thumb": "/img/point-pt600d-front-600.webp",
+        "alt": {
+          "ar": "USB Double Gamepad أزرق، العلبة بذراعين",
+          "en": "USB Double Gamepad in blue, two controllers in the box"
+        },
+        "kind": "unit"
+      },
+      {
+        "src": "/img/point-pt600d-white-front.webp",
+        "thumb": "/img/point-pt600d-white-front-600.webp",
+        "alt": {
+          "ar": "USB Double Gamepad أبيض، العلبة بذراعين",
+          "en": "USB Double Gamepad in white, two controllers in the box"
+        },
+        "kind": "unit"
+      },
+      {
+        "src": "/img/point-pt600d-back.webp",
+        "thumb": "/img/point-pt600d-back-600.webp",
+        "alt": {
+          "ar": "USB Double Gamepad من ورا",
+          "en": "USB Double Gamepad back"
+        },
+        "kind": "unit"
+      }
+    ],
+    "versions": [
+      {
+        "id": "blue",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "أزرق",
+          "en": "Blue"
+        },
+        "sub": {
+          "ar": "Point PT-600D",
+          "en": "Point PT-600D"
+        },
+        "img": {
+          "src": "/img/point-pt600d-front.webp",
+          "thumb": "/img/point-pt600d-front-600.webp",
+          "alt": {
+            "ar": "USB Double Gamepad أزرق",
+            "en": "USB Double Gamepad in blue"
+          }
+        },
+        "msg": {
+          "ar": "عايز أسأل عن USB Double Gamepad، اللون: أزرق (Point PT-600D)",
+          "en": "Hi, I would like to ask about the USB Double Gamepad, colour: Blue (Point PT-600D)"
+        },
+        "chips": {
+          "ar": [
+            "USB",
+            "4 axis · 12 buttons",
+            "Analog و Digital",
+            "Turbo",
+            "2 موتور اهتزاز"
+          ],
+          "en": [
+            "USB",
+            "4 axis · 12 buttons",
+            "Analog and digital",
+            "Turbo",
+            "Two vibration motors"
+          ]
+        }
+      },
+      {
+        "id": "white",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "أبيض",
+          "en": "White"
+        },
+        "sub": {
+          "ar": "COUGAR 2082",
+          "en": "COUGAR 2082"
+        },
+        "img": {
+          "src": "/img/point-pt600d-white-front.webp",
+          "thumb": "/img/point-pt600d-white-front-600.webp",
+          "alt": {
+            "ar": "USB Double Gamepad أبيض",
+            "en": "USB Double Gamepad in white"
+          }
+        },
+        "msg": {
+          "ar": "عايز أسأل عن USB Double Gamepad، اللون: أبيض (COUGAR 2082)",
+          "en": "Hi, I would like to ask about the USB Double Gamepad, colour: White (COUGAR 2082)"
+        },
+        "chips": {
+          "ar": [
+            "USB",
+            "4 axis · 12 buttons",
+            "Analog و Digital",
+            "Turbo",
+            "2 موتور اهتزاز"
+          ],
+          "en": [
+            "USB",
+            "4 axis · 12 buttons",
+            "Analog and digital",
+            "Turbo",
+            "Two vibration motors"
+          ]
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "USB",
+        "4 axis · 12 buttons",
+        "Analog و Digital",
+        "Turbo",
+        "2 موتور اهتزاز"
+      ],
+      "en": [
+        "USB",
+        "4 axis · 12 buttons",
+        "Analog and digital",
+        "Turbo",
+        "Two vibration motors"
+      ]
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "gamepad",
+          "t": "دراعين USB في علبة واحدة، أزرق أو أبيض"
+        },
+        {
+          "i": "check",
+          "t": "4 axis و12 زرار"
+        },
+        {
+          "i": "check",
+          "t": "Analog و Digital بمؤشر LED"
+        },
+        {
+          "i": "check",
+          "t": "Turbo وD-pad بثمانية اتجاهات"
+        },
+        {
+          "i": "laptop",
+          "t": "USB، للكمبيوتر واللابتوب"
+        }
+      ],
+      "en": [
+        {
+          "i": "gamepad",
+          "t": "Two USB controllers in one box, blue or white"
+        },
+        {
+          "i": "check",
+          "t": "4 axis and 12 buttons"
+        },
+        {
+          "i": "check",
+          "t": "Analog and digital with an LED indicator"
+        },
+        {
+          "i": "check",
+          "t": "Turbo and an eight-way D-pad"
+        },
+        {
+          "i": "laptop",
+          "t": "USB, PC and laptop"
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "Model",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "Point PT-600D · COUGAR 2082",
+          "en": "Point PT-600D · COUGAR 2082"
+        }
+      },
+      {
+        "k": {
+          "ar": "الوصلة",
+          "en": "Connection"
+        },
+        "v": {
+          "ar": "USB سلكي",
+          "en": "USB, wired"
+        }
+      },
+      {
+        "k": {
+          "ar": "العصايات",
+          "en": "Sticks"
+        },
+        "v": {
+          "ar": "Dual analog",
+          "en": "Dual analog"
+        }
+      },
+      {
+        "k": {
+          "ar": "الزراير",
+          "en": "Buttons"
+        },
+        "v": {
+          "ar": "4 axis و12 زرار وD-pad",
+          "en": "4 axis, 12 buttons and a D-pad"
+        }
+      },
+      {
+        "k": {
+          "ar": "الاهتزاز",
+          "en": "Vibration"
+        },
+        "v": {
+          "ar": "أيوه",
+          "en": "Yes"
+        }
+      },
+      {
+        "k": {
+          "ar": "بيشتغل على",
+          "en": "Works on"
+        },
+        "v": {
+          "ar": "USB، كمبيوتر ولابتوب (Windows)",
+          "en": "USB, PC and laptop (Windows)"
+        }
+      },
+      {
+        "k": {
+          "ar": "الألوان",
+          "en": "Colours"
+        },
+        "v": {
+          "ar": "أزرق أو أبيض",
+          "en": "Blue or white"
+        }
+      }
+    ],
+    "title": {
+      "ar": "USB Double Gamepad، أزرق أو أبيض",
+      "en": "USB Double Gamepad, blue or white"
+    },
+    "short": {
+      "ar": "دراعين USB في علبة واحدة، أزرق أو أبيض، بـ4 axis و12 زرار وTurbo واهتزاز، للكمبيوتر واللابتوب.",
+      "en": "Two USB controllers in one box, blue or white, with 4 axis, 12 buttons, turbo and vibration, for PC and laptop."
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "أزرق أو أبيض",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "Point PT-600D بوصلة USB"
+            },
+            {
+              "i": "check",
+              "t": "4 axis و12 زرار"
+            },
+            {
+              "i": "check",
+              "t": "Analog و Digital بمؤشر LED"
+            },
+            {
+              "i": "check",
+              "t": "Turbo"
+            },
+            {
+              "i": "check",
+              "t": "D-pad بثمانية اتجاهات"
+            },
+            {
+              "i": "check",
+              "t": "2 موتور اهتزاز"
+            }
+          ]
+        },
+        {
+          "h": "بيشتغل على إيه",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "USB، للكمبيوتر واللابتوب (Windows)"
+            }
+          ]
+        },
+        {
+          "h": "السعر",
+          "items": [
+            {
+              "i": "chat",
+              "t": "450 ج.م، واطلبه على واتساب"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "Blue or white",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "Point PT-600D with a USB connection"
+            },
+            {
+              "i": "check",
+              "t": "4 axis and 12 buttons"
+            },
+            {
+              "i": "check",
+              "t": "Analog and digital with an LED indicator"
+            },
+            {
+              "i": "check",
+              "t": "Turbo"
+            },
+            {
+              "i": "check",
+              "t": "Eight-way D-pad"
+            },
+            {
+              "i": "check",
+              "t": "Two vibration motors"
+            }
+          ]
+        },
+        {
+          "h": "Works on",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "USB, PC and laptop (Windows)"
+            }
+          ]
+        },
+        {
+          "h": "Price",
+          "items": [
+            {
+              "i": "chat",
+              "t": "EGP 450, order it on WhatsApp"
+            }
+          ]
+        }
+      ]
+    },
+    "seo": {
+      "ar": {
+        "title": "USB Double Gamepad أزرق أو أبيض | الصالح للكمبيوتر",
+        "desc": "USB Double Gamepad: دراعين USB في علبة واحدة، أزرق أو أبيض، 4 axis و12 زرار وTurbo واهتزاز، للكمبيوتر واللابتوب. السعر 450 ج.م، اطلبه على واتساب."
+      },
+      "en": {
+        "title": "USB Double Gamepad in blue or white | Al-Saleh Computer",
+        "desc": "USB Double Gamepad: two USB controllers in one box, blue or white, 4 axis, 12 buttons, turbo and vibration, for PC and laptop. EGP 450, order on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "450 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
+          "en": "EGP 450. Tap order on WhatsApp and the message reaches us with the device name."
+        }
+      },
+      {
+        "q": {
+          "ar": "فيه ألوان تانية؟",
+          "en": "Are there other colours?"
+        },
+        "a": {
+          "ar": "أيوه، أزرق أو أبيض، الاتنين بنفس السعر 450 ج.م. الأسود 2082 بـ285 ج.م وله صفحة لوحده.",
+          "en": "Yes, blue or white, both at EGP 450. The black 2082 is EGP 285 on its own page."
+        }
+      },
+      {
+        "q": {
+          "ar": "بيشتغل على الكونسول؟",
+          "en": "Does it work on a console?"
+        },
+        "a": {
+          "ar": "لأ، USB للكمبيوتر واللابتوب.",
+          "en": "No, USB for PC and laptop."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "جديد.",
+          "en": "New."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "Model: Point PT-600D · COUGAR 2082، الوصلة: USB سلكي، العصايات: Dual analog، الزراير: 4 axis و12 زرار وD-pad، الألوان: أزرق أو أبيض",
+          "en": "Model: Point PT-600D · COUGAR 2082, connection: USB wired, sticks: dual analog, buttons: 4 axis, 12 buttons and a D-pad, colours: blue or white"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+        }
+      }
+    ],
+    "group": "wired",
+    "condition": "new",
+    "subcat": "gamepads",
+    "optLabel": {
+      "ar": "اللون",
+      "en": "Colour"
+    },
+    "h1": {
+      "ar": "USB Double Gamepad",
+      "en": "USB Double Gamepad"
+    },
+    "breadcrumb": {
+      "ar": "USB Double Gamepad",
+      "en": "USB Double Gamepad"
+    }
   },
   {
     "id": "cougar-doubleshock-3",

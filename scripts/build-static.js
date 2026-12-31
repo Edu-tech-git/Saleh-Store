@@ -51,21 +51,28 @@ const REDIRECTS = {
   '/gamepad/': '/accessories/',
   '/playstation/': '/accessories/',
   '/en/gamepad/': '/en/accessories/',
-  '/en/playstation/': '/en/accessories/'
+  '/en/playstation/': '/en/accessories/',
+  // The white COUGAR 2082 and the blue Point PT-600D are one product now (USB Double Gamepad,
+  // blue or white, EGP 450), so both old addresses point at the merged page.
+  '/product/cougar-2082-white/': '/product/usb-double-gamepad/',
+  '/product/point-pt600d/': '/product/usb-double-gamepad/',
+  '/en/product/cougar-2082-white/': '/en/product/usb-double-gamepad/',
+  '/en/product/point-pt600d/': '/en/product/usb-double-gamepad/'
 };
 const basePath = siteUrl ? new URL(siteUrl).pathname.replace(/\/+$/, '') : '';
 for (const from of Object.keys(REDIRECTS)) {
   const to = REDIRECTS[from];
   const target = basePath + to;
   const abs = siteUrl ? siteUrl.replace(/\/+$/, '') + to : target;
-  const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+  const en = from.startsWith('/en/');
+  const html = `<!doctype html><html lang="${en ? 'en' : 'ar'}" dir="${en ? 'ltr' : 'rtl'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الصالح للكمبيوتر</title>
+<title>${en ? 'Al-Saleh Computer' : 'الصالح للكمبيوتر'}</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="${abs}">
 <meta http-equiv="refresh" content="0;url=${target}">
 <script>location.replace(${JSON.stringify(target)})</script>
-</head><body><p><a href="${target}">الصفحة اتغيرت مكانها</a></p></body></html>`;
+</head><body><p><a href="${target}">${en ? 'This page has moved' : 'الصفحة اتغيرت مكانها'}</a></p></body></html>`;
   const f = path.join(dist, from, 'index.html');
   fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html);
 }
