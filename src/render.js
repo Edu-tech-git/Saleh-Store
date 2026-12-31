@@ -84,7 +84,12 @@ function makeCtx(lang, site, products, opts = {}) {
     isStatic: !!opts.isStatic, siteUrl, v: opts.v || '1', base,
     asset: (p = '/') => base + p,
     url: (p = '/') => base + (lang === 'en' ? (p === '/' ? '/en/' : '/en' + p) : p),
-    other: (p = '/') => base + (lang === 'en' ? p : (p === '/' ? '/en/' : '/en' + p)),
+    // The alternate-language URL for the page the visitor is on. Always ends in a slash so it matches
+    // the canonical form instead of sending the browser through a redirect.
+    other: (p = '/') => {
+      const q = p === '/' ? '/' : (p.endsWith('/') ? p : p + '/');
+      return base + (lang === 'en' ? q : (q === '/' ? '/en/' : '/en' + q));
+    },
     pick: o => (o && typeof o === 'object' ? (o[lang] ?? o.ar) : o),
     // A category label the owner can rename in the dashboard. Falls back to the built-in text.
     catLabel: c => {
@@ -564,7 +569,7 @@ function category(ctx, cat) {
   const grid = items => rail(ctx, items.map((p, i) => productCard(ctx, p, i, 3, RAIL_SIZES)).join(''));
   const listing = groups.length
     ? groups.map(g => { const items = P.filter(p => p.group === g.id); return items.length ? `<section class="sec2"><div class="sec-head"><h2>${esc(ctx.pick(g.name))}</h2></div>${g.note ? `<p class="grp-note">${esc(ctx.pick(g.note))}</p>` : ''}${grid(items)}</section>` : ''; }).join('')
-    : `<section class="sec2">${grid(P)}</section>`;
+    : `<section class="sec2"><h2 class="sr-only">${esc(ctx.catLabel(cat))}</h2>${grid(P)}</section>`;
   const body = `${innerHero(ctx, cat === 'accessories' ? 'accessories' : 'products', ctx.catLabel(cat), cp.h1a, cp.h1b, cp.p)}
 <div class="container">
 ${listing}
