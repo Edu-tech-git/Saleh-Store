@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav a:hover{background:#FFF0F1;color:var(--red)}
 .nav a[aria-current="page"]{color:var(--red);background:#FFF0F1}
 .h-actions{display:flex;gap:10px;align-items:center}
-.icon-btn{min-width:40px;height:40px;padding:0 4px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(200,16,46,.06);font-family:var(--font-head);font-weight:800;font-size:13px}
+.icon-btn{min-width:44px;height:44px;padding:0 4px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(200,16,46,.06);font-family:var(--font-head);font-weight:800;font-size:13px}
 .icon-btn svg{width:19px;height:19px;stroke:var(--ink);fill:none}
 .icon-btn.lang{padding:0 13px;color:var(--red);border-color:#F6D7DA;background:#FFF5F6}
 .menu-btn{display:flex}
@@ -212,7 +212,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gal-main img{width:100%;height:100%;object-fit:contain;touch-action:pan-y;-webkit-user-drag:none;user-select:none}
 .g-badges{position:absolute;top:16px;inset-inline-end:16px;z-index:2;display:flex;gap:6px}
 .g-badges .p-badge,.g-badges .p-cond{position:static}
-.g-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;z-index:2}
+.g-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;z-index:2}
 .g-arrow svg{width:15px;height:15px;stroke:var(--ink);fill:none;stroke-width:2.5}
 .g-arrow.prev{left:12px}.g-arrow.next{right:12px}
 [dir="rtl"] .g-count{left:auto;right:14px}
@@ -573,3 +573,7 @@ html.app-intro #intro{display:flex}
 .crumb2{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap}
 .crumb2 a{flex:0 0 auto}
 .crumb2 b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Tap targets: the filter chips and the round icon buttons are at least 44px tall, which is the
+   comfortable thumb size on a phone. Inline text links are left as text. */
+.acc-chip{min-height:44px;display:inline-flex;align-items:center}
