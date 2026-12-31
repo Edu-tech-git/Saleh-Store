@@ -88,6 +88,12 @@
       d.addEventListener(t, function () { startVids(); }, { passive: true, once: true });
     });
   }
+  // A visitor who has filtered or searched can always get back to the whole catalogue in one tap.
+  var freset = d.querySelector('[data-freset]');
+  if (freset) {
+    var active = location.search.replace(/^\?/, '').length > 0 || !!d.querySelector('#filter-form input:checked');
+    if (active) freset.hidden = false;
+  }
   // version selector (card + product page)
   d.addEventListener('click', function (e) {
     var b = e.target.closest('.vsel button'); if (!b) return;

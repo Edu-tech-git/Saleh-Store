@@ -68,7 +68,7 @@ const T = {
       filterH: 'تصفية المنتجات', clear: 'مسح الكل', cancel: 'إلغاء', show: 'عرض', resultsWord: 'منتج',
       fCat: 'القسم', fBrand: 'الماركة', fCpu: 'المعالج', fRam: 'RAM', fStorage: 'Hard', fGpu: 'كارت الشاشة',
       gpuNone: 'مدمج', gpuAmd2: 'AMD منفصل 2 جيجا', gpuNvidia4: 'NVIDIA منفصل 4 جيجا', gpuNvidia2: 'NVIDIA منفصل 2 جيجا',
-      countOne: 'منتج (بنسختين)', countWord: 'منتج', countWords: 'منتجات',
+      countOne: 'منتج (بنسختين)', countWord: 'منتج', countWords: 'منتجات', clearFilters: 'مسح الفلاتر',
       emptyH: 'مفيش حاجة بالمواصفات دي',
       empty: 'جرّب تشيل الفلاتر، أو كلمنا على واتساب وقولنا بتدور على إيه.'
     },
@@ -222,7 +222,7 @@ const T = {
       filterH: 'Filter products', clear: 'Clear all', cancel: 'Cancel', show: 'Show', resultsWord: 'products',
       fCat: 'Category', fBrand: 'Brand', fCpu: 'Processor', fRam: 'RAM', fStorage: 'Storage', fGpu: 'Graphics',
       gpuNone: 'Integrated', gpuAmd2: 'AMD 2GB dedicated', gpuNvidia4: 'NVIDIA 4GB dedicated', gpuNvidia2: 'NVIDIA 2GB dedicated',
-      countOne: 'product (two versions)', countWord: 'product', countWords: 'products',
+      countOne: 'product (two versions)', countWord: 'product', countWords: 'products', clearFilters: 'Clear filters',
       emptyH: 'Nothing matches that',
       empty: "Try clearing the filters, or message us on WhatsApp and tell us what you're after."
     },

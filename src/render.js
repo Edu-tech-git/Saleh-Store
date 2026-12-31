@@ -481,6 +481,7 @@ ${facet(tp.fCat, 'cat', cats)}${facet(tp.fBrand, 'brand', brands)}${facet(tp.fCp
 <label class="tb">${I.sort}<span class="sr-only">${tp.sort}</span><select id="sort" aria-label="${tp.sort}"><option value="recent">${tp.sort}: ${tp.sortNew}</option><option value="name">${tp.sort}: ${tp.sortName}</option></select></label></div>
 <div class="chips" data-chips></div>
 <p class="count" aria-live="polite" data-count><b>${P.length}</b> ${P.length === 1 ? tp.countWord : tp.countWords}</p>
+<a class="f-reset" href="${ctx.url('/products')}" data-freset hidden>${esc(tp.clearFilters)}</a>
 <div class="pgrid" data-grid>${P.map((p, i) => productCard(ctx, p, i, 2, GRID_SIZES, i === 0)).join('')}</div>
 <div class="empty" data-empty hidden role="status"><b>${tp.emptyH}</b><span>${tp.empty}</span><button type="button" class="btn btn-red" data-empty-clear>${tp.clear}</button></div>
 ${ctaStrip(ctx)}
