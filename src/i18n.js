@@ -214,6 +214,14 @@ const T = {
     },
     footer: { pages: 'الصفحات', cats: 'الأقسام', rights: 'كل الحقوق محفوظة', wa: 'واتساب', email: 'البريد الإلكتروني', fb: 'فيسبوك', fbSoon: 'فيسبوك (قريباً)', tag: 'بيع • صيانة', credit: 'الموقع من ايديوتك' },
     nf: { title: 'الصفحة مش موجودة | الصالح للكمبيوتر', h: 'الصفحة مش موجودة', p: 'الرابط ده مش شغال. ارجع للرئيسية، أو كلمنا على واتساب.', back: 'الرئيسية' },
+    // Favourites are kept on the visitor's own device, so the wording never promises an account,
+    // a cart or anything the shop can see.
+    fav: {
+      add: 'أضف للمفضلة', remove: 'شيل من المفضلة', title: 'المفضلة', clear: 'امسح الكل',
+      hold: 'اضغط واستمر لحد ما الدايرة تكتمل', holdKey: 'أو اضغط Space أو Enter واستمر',
+      cleared: 'المفضلة اتمسحت من الجهاز ده.', local: 'محفوظة على جهازك بس',
+      w1: 'محفوظة', wn: 'محفوظين'
+    },
     js: { chips: { cat: 'القسم', brand: 'الماركة', cpu: 'المعالج', ram: 'الذاكرة (RAM)', storage: 'التخزين', gpu: 'كارت الشاشة', q: 'بحث' }, ramWord: n => `${n} جيجا` }
   },
   en: {
@@ -426,6 +434,12 @@ const T = {
     },
     footer: { pages: 'Pages', cats: 'Categories', rights: 'All rights reserved', wa: 'WhatsApp', email: 'Email', fb: 'Facebook', fbSoon: 'Facebook (coming soon)', tag: 'SALES • SERVICE', credit: 'Site by Edu-tech' },
     nf: { title: 'Page not found | Al-Saleh Computer', h: 'Page not found', p: 'This link does not work. Go back home, or message us on WhatsApp.', back: 'Home' },
+    fav: {
+      add: 'Save to favourites', remove: 'Remove from favourites', title: 'Favourites', clear: 'Clear all',
+      hold: 'Press and hold until the ring completes', holdKey: 'or hold Space or Enter',
+      cleared: 'Favourites cleared on this device.', local: 'Saved on this device only',
+      w1: 'saved item', wn: 'saved items'
+    },
     js: { chips: { cat: 'Category', brand: 'Brand', cpu: 'Processor', ram: 'Memory (RAM)', storage: 'Storage', gpu: 'Graphics', q: 'Search' }, ramWord: n => `${n}GB` }
   }
 };

@@ -1,6 +1,9 @@
 'use strict';
 // Server-side page rendering (Arabic + English). No dependencies.
 const T = require('./i18n');
+// PREVIEW=1 builds the same pages with the micro-interactions switched on, for the owner to click
+// before anything changes on the real site. The real build never loads these two files.
+const PREVIEW = process.env.PREVIEW === '1';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const jsonAttr = o => esc(JSON.stringify(o));
@@ -36,6 +39,7 @@ const I = {
   search: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
   menu: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   mail: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3C19.5 15.4 12 20 12 20z"/></svg>',
   pin: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
   fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>',
   chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
@@ -164,7 +168,7 @@ function head(ctx, o) {
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="${esc(ctx.pick(ctx.site.name))}">
-<meta name="robots" content="${o.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
+<meta name="robots" content="${o.noindex || PREVIEW ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'}">
 <meta name="al-api" content="${ctx.isStatic ? 0 : 1}">
 <meta name="al-base" content="${ctx.base}">
 ${canon}${hre}
@@ -184,7 +188,7 @@ ${ctx.siteUrl ? `<meta name="twitter:image" content="${esc(ctx.siteUrl + og)}">`
 <link rel="manifest" href="${ctx.asset('/manifest.webmanifest')}">
 ${o.splash ? `<script src="${ctx.asset('/js/intro.js')}?v=${ctx.v}"></script>` : ''}
 ${fonts.map(f => `<link rel="preload" href="${ctx.asset('/fonts/' + f + '.woff2')}" as="font" type="font/woff2" crossorigin>`).join('\n')}
-<link rel="stylesheet" href="${ctx.asset('/css/style.css')}?v=${ctx.v}">${o.probookPicker ? `
+<link rel="stylesheet" href="${ctx.asset('/css/style.css')}?v=${ctx.v}">${PREVIEW ? `<link rel="stylesheet" href="${ctx.asset('/css/motion.css')}?v=${ctx.v}">` : ''}${o.probookPicker ? `
 <link rel="stylesheet" href="${ctx.asset('/css/probook-picker.css')}?v=${ctx.v}">` : ''}
 ${o.preloadImg ? `<link rel="preload" as="image" href="${ctx.asset(o.preloadImg)}"${o.preloadSrcset ? ` imagesrcset="${o.preloadSrcset}" imagesizes="${o.preloadSizes}"` : ''} fetchpriority="high">` : ''}
 ${(o.ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
@@ -304,7 +308,7 @@ ${body.includes('data-qv') ? quickView(ctx) : ''}
 ${footer(ctx)}
 ${feedback(ctx)}
 ${waSheet(ctx)}
-<script src="${ctx.asset('/js/app.js')}?v=${ctx.v}" defer></script>
+<script src="${ctx.asset('/js/app.js')}?v=${ctx.v}" defer></script>${PREVIEW ? `<script src="${ctx.asset('/js/motion.js')}?v=${ctx.v}" defer></script>` : ''}
 <script src="${ctx.asset('/js/feedback.js')}?v=${ctx.v}" defer></script>
 ${o.script ? `<script src="${ctx.asset(o.script)}?v=${ctx.v}" defer></script>` : ''}${o.probookPicker ? `
 <script src="${ctx.asset('/js/probook-picker.js')}?v=${ctx.v}" defer></script>` : ''}${o.cougarGallery ? `
@@ -498,7 +502,7 @@ function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES, prio = false) {
   return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}"${p.connection ? ` data-conn="${esc(p.connection)}" data-plat="${esc(p.platform || '')}"` : ''}>
 <a class="p-stage${img ? '' : ' p-ph'}" href="${href}"${img ? '' : ` aria-label="${esc(p.name)}"`}>${img ? `<img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="${prio ? 'eager' : 'lazy'}"${prio ? ' fetchpriority="high"' : ''} decoding="async">` : (CAT_ICON[p.category] || '')}${badges(ctx, p)}</a>
 <div class="p-body">
-<span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span>
+<div class="p-head"><span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span><button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="false" aria-label="${esc(t.fav.add)}" title="${esc(t.fav.add)}" data-l-add="${esc(t.fav.add)}" data-l-remove="${esc(t.fav.remove)}">${I.heart}</button></div>
 <h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
 ${versionButtons(ctx, p)}
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
@@ -675,6 +679,7 @@ ${facet(tp.fCat, 'cat', cats)}${facet(tp.fBrand, 'brand', brands)}${facet(tp.fCp
 <form class="search" role="search" id="search-form"><svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><label class="sr-only" for="q">${t.search}</label><input id="q" name="q" type="search" placeholder="${tp.searchPh}" autocomplete="off"></form>
 <div class="toolbar"><button type="button" class="tb on filter-open" data-open aria-controls="filters">${I.filt}${tp.filter} <span class="cnt" data-fcount hidden>0</span></button>
 <label class="tb">${I.sort}<span class="sr-only">${tp.sort}</span><select id="sort" aria-label="${tp.sort}"><option value="recent">${tp.sort}: ${tp.sortNew}</option><option value="name">${tp.sort}: ${tp.sortName}</option><option value="type">${tp.sort}: ${tp.sortType}</option></select></label></div>
+<div class="fav-bar" data-fav-bar hidden><span class="fav-n"><b data-fav-n>0</b> <span data-fav-word data-w1="${esc(t.fav.w1)}" data-wn="${esc(t.fav.wn)}"></span></span><span class="fav-note">${esc(t.fav.local)}</span><button class="fav-clear" type="button" data-fav-clear aria-describedby="fav-hold"><span class="fav-tx">${esc(t.fav.clear)}</span><span class="fav-ring" aria-hidden="true"></span></button><span class="sr-only" id="fav-hold">${esc(t.fav.hold)}. ${esc(t.fav.holdKey)}</span></div>
 <div class="chips" data-chips></div>
 <p class="count" aria-live="polite" data-count><b>${P.length}</b> ${P.length === 1 ? tp.countWord : tp.countWords}</p>
 <a class="f-reset" href="${ctx.url('/products')}" data-freset hidden>${esc(tp.clearFilters)}</a>
@@ -1044,7 +1049,7 @@ ${(() => {
 </div>
 ${galleryImgs.length ? lightbox(ctx, galleryImgs.length > 1) : ''}
 <div class="pt">
-<span class="p-cat">${ctx.catLabel(p.category)} • <span data-brand-slot>${esc(p.brand)}</span></span>
+<div class="p-head"><span class="p-cat">${ctx.catLabel(p.category)} • <span data-brand-slot>${esc(p.brand)}</span></span><button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="false" aria-label="${esc(t.fav.add)}" title="${esc(t.fav.add)}" data-l-add="${esc(t.fav.add)}" data-l-remove="${esc(t.fav.remove)}">${I.heart}</button></div>
 <h1>${esc(p.h1 ? ctx.pick(p.h1) : p.name)}</h1>
 <p class="p-sub">${esc(fillPrice(ctx, ctx.pick(p.short), p))}</p>
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>

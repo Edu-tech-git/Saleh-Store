@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Micro-interactions (preview build only)
+   Ten movements, one file. Everything here is additive: the page works with
+   this file missing, and every movement is switched off when the visitor asks
+   for reduced motion. Nothing here changes layout, prices, photos or copy.
+   ========================================================================== */
+
+/* shared: the card head that carries the heart */
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* ---- 1. Toggle Squash ---- */
+@keyframes mq-squash{0%{transform:scale(1)}35%{transform:scale(.94)}70%{transform:scale(1.03)}100%{transform:scale(1)}}
+.mq-squash{animation:mq-squash .22s cubic-bezier(.2,.7,.3,1)}
+
+/* ---- 2. Hold to Confirm (clearing saved favourites) ---- */
+.fav-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:14px;font-family:var(--font-alt)}
+.fav-bar[hidden]{display:none}
+.fav-n{font-weight:800;font-size:13px;color:var(--red-deep)}
+.fav-note{font-size:11.5px;color:var(--muted)}
+.fav-clear{position:relative;margin-inline-start:auto;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #F6D7DA;background:#FFF5F6;color:var(--red-deep);font-weight:800;font-size:12.5px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.fav-ring{position:absolute;inset:0;border-radius:12px;background:conic-gradient(var(--red) calc(var(--p,0) * 1%), rgba(217,4,41,.10) 0);opacity:0;transition:opacity .15s;pointer-events:none}
+.fav-clear.holding .fav-ring{opacity:1}
+.fav-clear.holding{color:#fff}
+.fav-clear.holding::after{content:'';position:absolute;inset:0;background:rgba(217,4,41,.18);pointer-events:none}
+.fav-clear .fav-tx{position:relative;z-index:1}
+
+/* ---- 3. Magnetic Button ---- */
+.mq-mag{transition:transform .22s cubic-bezier(.2,.7,.3,1);will-change:transform}
+.mq-mag-on{transition:transform .08s linear}
+
+/* ---- 4. Tab Pill Glide ---- */
+.mq-glide{position:absolute;z-index:0;left:0;top:0;border-radius:14px;background:rgba(217,4,41,.10);box-shadow:inset 0 0 0 1.5px rgba(217,4,41,.22);transition:left .28s cubic-bezier(.3,.8,.3,1),width .28s cubic-bezier(.3,.8,.3,1),top .2s,height .2s;pointer-events:none}
+.show-picks,.acc-filters{position:relative}
+.show-picks>*,.acc-filters>*{position:relative;z-index:1}
+.mq-glide-idle{opacity:0}
+
+/* ---- 5. Skeleton Handoff ---- */
+@keyframes mq-shimmer{0%{background-position:120% 0}100%{background-position:-20% 0}}
+.p-stage.mq-wait::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,#F4EDEE 20%,#FBF6F7 38%,#F4EDEE 56%);background-size:220% 100%;animation:mq-shimmer 1.15s linear infinite}
+.p-stage.mq-wait img{opacity:0}
+.p-stage img{transition:opacity .28s ease-out}
+.p-stage.mq-in::before{opacity:0;transition:opacity .25s;animation:none}
+
+/* ---- 6. Button to Progress ---- */
+.map-open.mq-loading{position:relative;pointer-events:none;color:var(--muted)}
+.map-open .mq-bar{position:absolute;inset-inline-start:0;bottom:0;height:3px;width:34%;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--red-bright));animation:mq-bar 1.05s ease-in-out infinite}
+@keyframes mq-bar{0%{inset-inline-start:-34%}100%{inset-inline-start:100%}}
+
+/* ---- 7. Origin-aware Menu ---- */
+@keyframes mq-pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.mq-origin{transform-origin:var(--mq-ox,50%) var(--mq-oy,50%);animation:mq-pop .24s cubic-bezier(.2,.8,.25,1)}
+
+/* ---- 8. Search Expand ---- */
+.search{transition:max-width .26s cubic-bezier(.3,.8,.3,1),box-shadow .2s}
+@media (min-width:768px){
+  .search.mq-expand{max-width:520px;box-shadow:0 10px 24px rgba(120,10,28,.08)}
+}
+
+/* ---- 9. Velocity Tilt ---- */
+.p-card{transform-style:preserve-3d}
+.mq-tilt{transition:transform .18s ease-out;will-change:transform}
+.mq-tilt-on{transition:transform .05s linear}
+
+/* ---- 10. Liquid Heart ---- */
+.fav{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:#C9B7BA;flex:0 0 auto;overflow:hidden;transition:color .2s,border-color .2s,background .2s}
+.fav svg{width:20px;height:20px;fill:transparent;stroke:currentColor;stroke-width:1.7;position:relative;z-index:1;transition:fill .2s,stroke .2s}
+.fav:hover{color:var(--red);background:#FFF5F6}
+.fav[aria-pressed="true"]{color:var(--red-deep)}
+.fav[aria-pressed="true"] svg{fill:var(--red);stroke:var(--red-deep)}
+.fav::after{content:'';position:absolute;inset-inline:0;bottom:0;height:0;background:rgba(217,4,41,.16);border-radius:50% 50% 0 0/16px 16px 0 0;transition:height .4s cubic-bezier(.3,.8,.3,1)}
+.fav[aria-pressed="true"]::after{height:100%;border-radius:0}
+@keyframes mq-beat{0%{transform:scale(1)}30%{transform:scale(1.18)}60%{transform:scale(.96)}100%{transform:scale(1)}}
+.fav.mq-beat svg{animation:mq-beat .42s cubic-bezier(.2,.7,.3,1)}
+
+/* ---- reduced motion: everything off, nothing shortened ---- */
+@media (prefers-reduced-motion: reduce){
+  .mq-squash,.mq-origin,.fav.mq-beat svg,.map-open .mq-bar{animation:none!important}
+  .mq-glide,.mq-mag,.mq-mag-on,.mq-tilt,.mq-tilt-on,.fav::after,.fav svg,.search,.p-stage img,.p-stage.mq-in::before{transition:none!important}
+  .p-stage.mq-wait::before{animation:none!important;background:#F4EDEE}
+  .map-open .mq-bar{animation:none!important;width:100%;inset-inline-start:0}
+  .mq-glide{display:none}
+  .mq-mag,.mq-tilt{transform:none!important}
+}
