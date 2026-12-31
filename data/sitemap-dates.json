@@ -1,10 +1,10 @@
 {
   "/": {
-    "hash": "13f799cc8b2ea8e8f06a41f68d37bc78266c87e0",
+    "hash": "46c76872e191e9d2edbf2555ee601e597b4a0834",
     "date": "2026-12-31"
   },
   "/products/": {
-    "hash": "8890c3ec91ce8c7a86912792186a387e3e672d8d",
+    "hash": "d0b8fe089e8b821f2a812a10135d2a6dc0732173",
     "date": "2026-12-31"
   },
   "/maintenance/": {
@@ -24,7 +24,7 @@
     "date": "2026-12-31"
   },
   "/accessories/": {
-    "hash": "daed0d773225d25c0442a4a8e902b48fa5b0d0f9",
+    "hash": "63c3e51a5d0b99e44e187a1534f5218ae531e89d",
     "date": "2026-12-31"
   },
   "/product/hp-probook-650-g2/": {
@@ -40,31 +40,31 @@
     "date": "2026-12-31"
   },
   "/product/gamma-gt202/": {
-    "hash": "d6925ea36d7124c1a936635549477e67851471e7",
+    "hash": "474c25e0d3473b67901cb71970987c7882900499",
     "date": "2026-12-31"
   },
   "/product/cougar-2082/": {
-    "hash": "1fc1835f7fedd6326208a4d31261881176fa360a",
+    "hash": "a9867b776edf2970e16be99268b47eb3be2fadd2",
     "date": "2026-12-31"
   },
   "/product/cougar-2082-white/": {
-    "hash": "9782cec89ecb5f30e5024c8cea6e5a05693b183c",
+    "hash": "a7c285184e77c50e2a12f3a63e22107ef1e273d6",
     "date": "2026-12-31"
   },
   "/product/point-pt600d/": {
-    "hash": "fe1364c3035c8132c109d16b3f537db4f1c4a760",
+    "hash": "1f41b12e0774a6ca48d4d5101192ebca85c08287",
     "date": "2026-12-31"
   },
   "/product/point-p202/": {
-    "hash": "36f3954a161c1eb6a7221fc1a19770650ef679e9",
+    "hash": "5b6ab619f90fbda2d78ba8d7c90a2ccc5983e172",
     "date": "2026-12-31"
   },
   "/product/cougar-doubleshock-3/": {
-    "hash": "a468db3f67df60cb010e1541ed3e35529117f205",
+    "hash": "39127b6f6d89e46937a271ae90eb8016201528ef",
     "date": "2026-12-31"
   },
   "/product/zero-7in1/": {
-    "hash": "5d1a26644094be45fc8d47bef42cb22711f969ec",
+    "hash": "55aef21616b643ae4737c773f184f52b728848c4",
     "date": "2026-12-31"
   },
   "/product/hp-elitebook-850-g5/": {
@@ -92,11 +92,11 @@
     "date": "2026-12-31"
   },
   "/en/": {
-    "hash": "97fe039e5e6b72c331cd6efe8e33177031032112",
+    "hash": "4b99b4cf808ad330e5800af8009d1989bcc78aa2",
     "date": "2026-12-31"
   },
   "/en/products/": {
-    "hash": "03c4f3d15be4103313d9deeda3ae8c86b70b4a74",
+    "hash": "10bff3b75338cbf221e2f9b55f469833bfb7f8a0",
     "date": "2026-12-31"
   },
   "/en/maintenance/": {
@@ -116,7 +116,7 @@
     "date": "2026-12-31"
   },
   "/en/accessories/": {
-    "hash": "fbc6f3e013d383d674030403e478b49126338bcd",
+    "hash": "2ca8a46146e98ab9ebb8ecc705afc59342b4af6f",
     "date": "2026-12-31"
   },
   "/en/product/hp-probook-650-g2/": {
@@ -132,31 +132,31 @@
     "date": "2026-12-31"
   },
   "/en/product/gamma-gt202/": {
-    "hash": "079004b8842a84a426affadd2c453bc2ce8eeb44",
+    "hash": "1d6d6239f293759493894688db1f3044ccb13ae4",
     "date": "2026-12-31"
   },
   "/en/product/cougar-2082/": {
-    "hash": "3e7ac992432a6d4f27b46de1e59f9080dbf1ab67",
+    "hash": "0b9285cd6d70698d8509483bc4aaca7f586fb7ed",
     "date": "2026-12-31"
   },
   "/en/product/cougar-2082-white/": {
-    "hash": "b327164ff23ee058312ea40a0f0fe06fc8a06a1e",
+    "hash": "2f81e4903f05be3086626937e91a0146b8c64488",
     "date": "2026-12-31"
   },
   "/en/product/point-pt600d/": {
-    "hash": "6ddbfef85478faf91a28a386da20d14bd67452f1",
+    "hash": "8f27b43c907fc4855a13e07fdc5cb8af56e0ba83",
     "date": "2026-12-31"
   },
   "/en/product/point-p202/": {
-    "hash": "6d2d95b98f51d20b9638789d8c5a556db3c836d7",
+    "hash": "d91e2fac0805fb79e43d81bbe61ca31cfff70011",
     "date": "2026-12-31"
   },
   "/en/product/cougar-doubleshock-3/": {
-    "hash": "f67c240d9c9a459e280cadbca2def2a7fe3de21a",
+    "hash": "7b900dd3f6aaf0309f6863634f47625f9f82bd82",
     "date": "2026-12-31"
   },
   "/en/product/zero-7in1/": {
-    "hash": "ed30357470e055cccc5b82e566fbff6851b8e3b5",
+    "hash": "9737e9166fc19e53ab6e2e1dda133aa3fc5c2750",
     "date": "2026-12-31"
   },
   "/en/product/hp-elitebook-850-g5/": {

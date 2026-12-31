@@ -787,7 +787,7 @@ function productPage(ctx, p) {
   const similar = others.length ? `<div class="pgrid">${others.map((o, i) => productCard(ctx, o, i)).join('')}</div>` : `<div class="similar">${soonCard}${soonCard}</div>`;
   const msg = ctx.pick(v.msg);
   const body = `<div class="container">
-<nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.catLink(p.category)}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.name)}</b></nav>
+<nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.catLink(p.category)}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.breadcrumb ? ctx.pick(p.breadcrumb) : p.name)}</b></nav>
 <div class="pp" data-product="${esc(p.id)}"${gallerySync ? ' data-gallery-sync' : ''}>
 <div class="gal" data-gallery>
 <div class="gal-main"><div class="g-badges">${badges(ctx, p)}</div>
@@ -809,7 +809,7 @@ ${(() => {
 ${galleryImgs.length ? lightbox(ctx, galleryImgs.length > 1) : ''}
 <div class="pt">
 <span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span>
-<h1>${esc(p.name)}</h1>
+<h1>${esc(p.h1 ? ctx.pick(p.h1) : p.name)}</h1>
 <p class="p-sub">${esc(title)}</p>
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
 ${useProbookPicker ? probookPicker(ctx, p) + '<div data-probook-fallback>' : ''}${p.versions.length > 1 ? `<div class="fg-h">${p.optLabel ? ctx.pick(p.optLabel) : tp.chooseVersion}</div>` : ''}

@@ -2238,7 +2238,7 @@
     "published": true,
     "category": "accessories",
     "brand": "COUGAR EGY",
-    "name": "Double Controller Gamepad 2082 white",
+    "name": "COUGAR 2082",
     "price": 450,
     "cpuFamily": "-",
     "cpu": "-",
@@ -2426,8 +2426,8 @@
       }
     ],
     "title": {
-      "ar": "جيم باد Double Controller 2082 من COUGAR EGY، اللون أبيض",
-      "en": "Double Controller Gamepad 2082 by COUGAR EGY, white"
+      "ar": "COUGAR 2082 أبيض",
+      "en": "COUGAR 2082 White"
     },
     "short": {
       "ar": "باقة فيها كنترولرين USB أبيض، Dual analog sticks وABXY واهتزاز، للكمبيوتر واللابتوب.",
@@ -2519,12 +2519,12 @@
     },
     "seo": {
       "ar": {
-        "title": "جيم باد Double Controller 2082 أبيض من COUGAR EGY | الصالح للكمبيوتر",
-        "desc": "Double Controller Gamepad 2082 من COUGAR EGY باللون الأبيض: كنترولرين USB في الباقة، Dual analog وABXY واهتزاز، للكمبيوتر واللابتوب. السعر 450 ج.م، اطلبه على واتساب."
+        "title": "جيم باد COUGAR 2082 أبيض | الصالح للكمبيوتر",
+        "desc": "COUGAR 2082 باللون الأبيض: كنترولرين USB في الباقة، Dual analog وABXY واهتزاز، للكمبيوتر واللابتوب. السعر 450 ج.م، اطلبه على واتساب."
       },
       "en": {
-        "title": "Double Controller Gamepad 2082 in white by COUGAR EGY | Al-Saleh Computer",
-        "desc": "COUGAR EGY Double Controller Gamepad 2082 in white: two USB controllers in the pack, dual analog sticks, ABXY buttons and vibration. EGP 450, order on WhatsApp."
+        "title": "COUGAR 2082 White gamepad | Al-Saleh Computer",
+        "desc": "COUGAR 2082 in white: two USB controllers in the pack, dual analog sticks, ABXY buttons and vibration, for PC and laptop. EGP 450, order on WhatsApp."
       }
     },
     "faq": [
@@ -2605,7 +2605,15 @@
     },
     "group": "wired",
     "condition": "new",
-    "subcat": "gamepads"
+    "subcat": "gamepads",
+    "breadcrumb": {
+      "ar": "COUGAR 2082 أبيض",
+      "en": "COUGAR 2082 White"
+    },
+    "h1": {
+      "ar": "COUGAR 2082 أبيض",
+      "en": "COUGAR 2082 White"
+    }
   },
   {
     "id": "point-pt600d",

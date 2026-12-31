@@ -567,3 +567,9 @@ html.app-intro #intro{display:flex}
 @media (min-width:768px){
   .xp-specs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 }
+
+/* Breadcrumb: on a phone the trail is a single row that shrinks the last crumb instead of
+   cutting a word in half at the edge. */
+.crumb2{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap}
+.crumb2 a{flex:0 0 auto}
+.crumb2 b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
