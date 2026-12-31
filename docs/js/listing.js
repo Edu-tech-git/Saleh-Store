@@ -64,7 +64,7 @@
   function match(it, s) {
     if (s.q && it.text.indexOf(s.q) < 0) return false;
     if (s.cat.length && s.cat.indexOf(it.cat) < 0) return false;
-    if (s.brand.length && s.brand.indexOf(it.brand) < 0) return false;
+    if (s.brand.length && !(it.brands || [it.brand]).some(function (b) { return s.brand.indexOf(b) > -1; })) return false;
     if (s.cpu.length && s.cpu.indexOf(it.cpu) < 0) return false;
     if (s.storage.length && s.storage.indexOf(it.storage) < 0) return false;
     // RAM and graphics describe a version, not the whole product, so both have to be true of the
@@ -114,6 +114,9 @@
       chipsEl.appendChild(el);
     }
     keys.forEach(function (k) { s[k].forEach(function (v) { chip(labels[k + ':' + v] || v, function () { form.querySelector('input[name="' + k + '"][value="' + v + '"]').checked = false; apply(); }); }); });
+    // The clear button only exists when there is something to clear.
+    var clearBtn = d.querySelector('[data-clear]');
+    if (clearBtn) clearBtn.hidden = (nSel + (s.q ? 1 : 0)) === 0;
     if (s.q) chip('“' + q.value.trim() + '”', function () { q.value = ''; apply(); });
     if (nSel + (s.q ? 1 : 0) > 1) chip(S.clear, clearAll, true);
     writeURL(s);

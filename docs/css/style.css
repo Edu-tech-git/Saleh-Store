@@ -70,7 +70,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero,.ihero{position:relative;overflow:hidden;color:#fff;isolation:isolate;background:#1c0409}
 .bgvid{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:38% 50%}
 .bgshade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(120,3,24,.92) 0%,rgba(190,4,36,.78) 52%,rgba(217,4,41,.34) 100%)}
-.hero{padding:34px 0 96px;text-align:left}
+.hero{padding:34px 0 96px;text-align:start}
 .hero::after{content:'';position:absolute;bottom:-1px;inset-inline:0;height:46px;background:var(--bg);border-radius:28px 28px 0 0}
 .hero-copy{max-width:290px;margin-inline-end:auto}
 .hero h1{font-size:31px;font-weight:900;line-height:1.35;margin:0 0 10px;text-shadow:0 2px 18px rgba(0,0,0,.25)}
@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-stats div+div{border-inline-start:1px solid rgba(255,255,255,.16)}
 .hero-stats b{display:block;font-size:17px;font-weight:900}
 .hero-stats span{font-size:11px;color:rgba(255,255,255,.85);font-weight:500}
-.ihero{padding:20px 0 34px;border-radius:0 0 28px 28px;text-align:left}
+.ihero{padding:18px 0 18px;border-radius:0 0 28px 28px;text-align:start}
 .crumbs{font-size:12px;color:rgba(255,255,255,.8);font-weight:600;margin-bottom:12px}
 .crumbs a:hover{text-decoration:underline}
 .crumbs b{color:#fff}
@@ -386,7 +386,7 @@ a.f-addr:hover{background:rgba(255,255,255,.2)}
   .hero h1{font-size:48px}
   .hero p{font-size:17px;max-width:440px}
   .hero-stats{max-width:380px}
-  .ihero{padding:30px 0 54px}
+  .ihero{padding:26px 0 26px}
   .ihero h1{font-size:40px}
   .ihero .container>*{max-width:520px}
   .ihero p{max-width:440px;font-size:15px}
@@ -791,7 +791,7 @@ a.c-card:active,.cat:active,.acc-tile:active{transform:scale(.99)}
 .f-chip.num svg{color:#22a55b}
 .f-addr{background:#fff;border:1px solid #E4E7EB;color:#3F444A;text-shadow:none}
 .f-addr svg{color:var(--red)}
-.footer .f-logo img{max-width:210px;height:auto}
+.footer .f-logo img{max-width:190px;height:auto}
 .ex-detail{background:#F6F7F9;color:var(--ink);border:1px solid #E4E7EB}
 .ex-detail b,.ex-detail strong{color:var(--ink)}
 .ex-detail a{color:var(--red-deep)}
@@ -802,3 +802,5 @@ a.c-card:active,.cat:active,.acc-tile:active{transform:scale(.99)}
 .footer .f-chip svg{width:18px;height:18px;stroke:var(--red-deep);fill:none}
 .footer .f-chip.num svg{stroke:none;fill:#22a55b}
 .footer .f-row{gap:8px;flex-wrap:wrap;justify-content:center}
+
+.ihero .crumbs,.ihero h1,.ihero p{text-align:start}
