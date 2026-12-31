@@ -7,6 +7,10 @@
 
   var d = document;
   var ref = 'TK-' + (1000 + Math.floor(Math.random() * 9000));
+  // The customer has to be able to read the reference before sending, because the email fallback
+  // tells them to quote it. Same value as the message and the confirmation line.
+  var refSlot = document.querySelector('[data-mf-ref]');
+  if (refSlot) refSlot.textContent = ref;
   var typeEl = form.querySelector('[name="mf-type"]');
   var brandEl = form.querySelector('[name="mf-brand"]');
   var modelEl = form.querySelector('[name="mf-model"]');
