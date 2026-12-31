@@ -824,3 +824,10 @@ a.c-card:active,.cat:active,.acc-tile:active{transform:scale(.99)}
 .p-foot .btn svg{width:15px;height:15px}
 .p-meta{margin-top:9px;padding-top:9px;gap:9px}
 .p-meta span{font-size:11px}
+
+/* Accessory section headings: the accent sits on the leading edge in both directions. */
+.acc-sec .sec-head h2::before{display:none}
+.acc-sec .sec-head h2{border-inline-start:5px solid var(--red);padding-inline-start:9px;border-radius:2px;line-height:1.25}
+/* Facet counts keep their distance from the label and stay secondary. */
+.opt em{padding-inline-start:12px}
+.f-pill .n{margin-inline-start:7px}

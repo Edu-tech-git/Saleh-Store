@@ -137,5 +137,59 @@
       "en": "Every day, 2 PM to midnight. No weekly day off."
     }
   },
-  "feedbackEmail": "salehlapstore@gmail.com"
+  "feedbackEmail": "salehlapstore@gmail.com",
+  "connections": [
+    {
+      "id": "wired",
+      "name": {
+        "ar": "سلكي",
+        "en": "Wired"
+      },
+      "note": {
+        "ar": "USB، للكمبيوتر واللابتوب.",
+        "en": "USB, for a PC or laptop."
+      }
+    },
+    {
+      "id": "wireless",
+      "name": {
+        "ar": "لاسلكي",
+        "en": "Wireless"
+      },
+      "note": {
+        "ar": "2.4GHz، من غير سلك.",
+        "en": "2.4GHz, no cable."
+      }
+    }
+  ],
+  "platforms": [
+    {
+      "id": "pc",
+      "name": {
+        "ar": "كمبيوتر",
+        "en": "PC"
+      }
+    },
+    {
+      "id": "ps2",
+      "name": {
+        "ar": "PS2",
+        "en": "PS2"
+      }
+    },
+    {
+      "id": "ps3",
+      "name": {
+        "ar": "PS3",
+        "en": "PS3"
+      }
+    },
+    {
+      "id": "multi",
+      "name": {
+        "ar": "متعدد",
+        "en": "Multi"
+      }
+    }
+  ]
 }

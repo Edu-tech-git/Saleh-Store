@@ -106,8 +106,10 @@
       }
     });
     if (s.sort === 'type') {
-      var ord = (C.typeOrder || []), rank = function (t) { var i = ord.indexOf(t); return i < 0 ? ord.length : i; };
-      shown.sort(function (a, b) { return (rank(a.ty) - rank(b.ty)) || a.name.localeCompare(b.name); });
+      var ord = (C.typeOrder || []), pord = (C.platOrder || []);
+      var rank = function (t) { var i = ord.indexOf(t); return i < 0 ? ord.length : i; };
+      var prank = function (t) { var i = pord.indexOf(t); return i < 0 ? pord.length : i; };
+      shown.sort(function (a, b) { return (rank(a.ty) - rank(b.ty)) || (prank(a.plat) - prank(b.plat)) || a.name.localeCompare(b.name); });
     } else {
       shown.sort(function (a, b) { return s.sort === 'name' ? a.name.localeCompare(b.name) : a.order - b.order; });
     }

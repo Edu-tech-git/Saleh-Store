@@ -1125,8 +1125,8 @@
         "USB 2.0",
         "من غير اهتزاز",
         "12 زرار",
-        "Plug and play",
-        "Digital و Analog"
+        "تشغيل مباشر",
+        "ديجيتال و أنالوج"
       ],
       "en": [
         "USB 2.0",
@@ -1152,11 +1152,11 @@
         },
         {
           "i": "check",
-          "t": "Digital و Analog mode"
+          "t": "وضع ديجيتال و أنالوج"
         },
         {
           "i": "check",
-          "t": "Plug and play، من غير تعريف"
+          "t": "تشغيل مباشر، من غير تعريف"
         }
       ],
       "en": [
@@ -1219,7 +1219,7 @@
           "en": "Mode"
         },
         "v": {
-          "ar": "Digital و Analog",
+          "ar": "ديجيتال و أنالوج",
           "en": "Digital and analog"
         }
       },
@@ -1249,7 +1249,7 @@
       "en": "GAMMA GT-202 wired USB gamepad"
     },
     "short": {
-      "ar": "دراع ألعاب GAMMA GT-202 سلكي بوصلة USB 2.0، يضم 12 زرًا ووضعَي Analog وDigital، ولا يدعم الاهتزاز.",
+      "ar": "دراع ألعاب GAMMA GT-202 سلكي بوصلة USB 2.0، يضم 12 زرًا ووضعَي أنالوج وديجيتال، ولا يدعم الاهتزاز.",
       "en": "A wired USB 2.0 game controller with 12 buttons, analog and digital modes, and no vibration."
     },
     "long": {
@@ -1285,7 +1285,7 @@
     "seo": {
       "ar": {
         "title": "دراع GAMMA GT-202 USB للكمبيوتر | الصالح للكمبيوتر",
-        "desc": "دراع ألعاب GAMMA GT-202 سلكي USB 2.0 للكمبيوتر واللابتوب، 12 زرًا ووضع Analog وDigital، بدون اهتزاز. السعر {price}."
+        "desc": "دراع ألعاب GAMMA GT-202 سلكي USB 2.0 للكمبيوتر واللابتوب، 12 زرًا ووضع أنالوج وديجيتال، بدون اهتزاز. السعر {price}."
       },
       "en": {
         "title": "GAMMA GT-202 USB gamepad | Al-Saleh Computer",
@@ -1360,14 +1360,16 @@
     "h1": {
       "ar": "دراع ألعاب GAMMA GT-202",
       "en": "GAMMA GT-202 gamepad"
-    }
+    },
+    "connection": "wired",
+    "platform": "pc"
   },
   {
     "id": "cougar-2082",
     "slug": "cougar-2082",
     "published": true,
     "category": "accessories",
-    "brand": "COUGAR EGY",
+    "brand": "COUGAR",
     "name": "Double Controller Gamepad 2082",
     "price": 285,
     "cpuFamily": "-",
@@ -1451,9 +1453,9 @@
     "chips": {
       "ar": [
         "USB",
-        "Dual analog sticks",
+        "عصاين أنالوج",
         "ABXY",
-        "Vibration",
+        "اهتزاز",
         "2 لاعبين"
       ],
       "en": [
@@ -1472,7 +1474,7 @@
         },
         {
           "i": "check",
-          "t": "Dual analog sticks"
+          "t": "عصاين أنالوج"
         },
         {
           "i": "check",
@@ -1537,7 +1539,7 @@
           "en": "Sticks"
         },
         "v": {
-          "ar": "Dual analog",
+          "ar": "عصاين أنالوج",
           "en": "Dual analog"
         }
       },
@@ -1587,7 +1589,7 @@
       "en": "Double Controller Gamepad 2082 by COUGAR EGY, black"
     },
     "short": {
-      "ar": "طقم دراعين ألعاب COUGAR EGY 2082 باللون الأسود، بوصلة USB سلكية، وعصايات Analog وأزرار حركة وأزرار كتف، مع دعم الاهتزاز.",
+      "ar": "طقم دراعين ألعاب COUGAR EGY 2082 باللون الأسود، بوصلة USB سلكية، وعصايات أنالوج وأزرار حركة وأزرار كتف، مع دعم الاهتزاز.",
       "en": "A pair of black COUGAR EGY 2082 wired USB controllers with analog sticks, action and shoulder buttons, plus vibration."
     },
     "long": {
@@ -1623,7 +1625,7 @@
     "seo": {
       "ar": {
         "title": "دراعين COUGAR 2082 أسود USB | الصالح للكمبيوتر",
-        "desc": "طقم دراعين COUGAR EGY 2082 أسود للكمبيوتر، USB، عصايات Analog وأزرار كتف واهتزاز. السعر {price} للطقم."
+        "desc": "طقم دراعين COUGAR EGY 2082 أسود للكمبيوتر، USB، عصايات أنالوج وأزرار كتف واهتزاز. السعر {price} للطقم."
       },
       "en": {
         "title": "COUGAR 2082 black double USB gamepad | Al-Saleh Computer",
@@ -1687,7 +1689,7 @@
           "en": "What are the specs?"
         },
         "a": {
-          "ar": "Model: 2082، الوصلة: USB، العصايات: Dual analog، الزراير: ABXY وزراير كتف",
+          "ar": "Model: 2082، الوصلة: USB، العصايات: عصاين أنالوج، الزراير: ABXY وزراير كتف",
           "en": "Model: 2082, Connection: USB, Sticks: Dual analog, Buttons: ABXY and shoulder triggers"
         }
       },
@@ -1712,7 +1714,9 @@
     "h1": {
       "ar": "دراعان COUGAR EGY 2082 أسود",
       "en": "COUGAR EGY 2082 black double gamepad"
-    }
+    },
+    "connection": "wired",
+    "platform": "pc"
   },
   {
     "id": "point-p202",
@@ -1767,10 +1771,10 @@
     ],
     "chips": {
       "ar": [
-        "Wired",
-        "Analog mode",
-        "4 shoulder buttons",
-        "D-pad"
+        "سلكي",
+        "وضع أنالوج",
+        "4 أزرار كتف",
+        "أسهم اتجاه"
       ],
       "en": [
         "Wired",
@@ -1791,7 +1795,7 @@
         },
         {
           "i": "check",
-          "t": "Analog mode بزراير SELECT وANALOG وSTART"
+          "t": "وضع أنالوج بزراير SELECT وANALOG وSTART"
         },
         {
           "i": "check",
@@ -1862,7 +1866,7 @@
           "en": "Mode"
         },
         "v": {
-          "ar": "Analog (SELECT / ANALOG / START)",
+          "ar": "وضع أنالوج (SELECT / ANALOG / START)",
           "en": "Analog (SELECT / ANALOG / START)"
         }
       },
@@ -1927,8 +1931,8 @@
     },
     "seo": {
       "ar": {
-        "title": "دراع POINT P-202 سلكي Analog | الصالح للكمبيوتر",
-        "desc": "دراع POINT P-202 Analog Controller 2 سلكي، مزود بوضع Analog وأزرار كتف وD-pad. تحقق من نوع منفذ جهازك واسأل عن السعر."
+        "title": "دراع POINT P-202 سلكي أنالوج | الصالح للكمبيوتر",
+        "desc": "دراع POINT P-202 Analog Controller 2 سلكي، مزود بوضع أنالوج وأزرار كتف وD-pad. تحقق من نوع منفذ جهازك واسأل عن السعر."
       },
       "en": {
         "title": "Point P-202 wired analog controller | Al-Saleh Computer",
@@ -1993,14 +1997,16 @@
     "h1": {
       "ar": "دراع POINT P-202 Analog Controller 2",
       "en": "Point P-202 Analog Controller 2"
-    }
+    },
+    "connection": "wired",
+    "platform": "ps2"
   },
   {
     "id": "usb-double-gamepad",
     "slug": "usb-double-gamepad",
     "published": true,
     "category": "accessories",
-    "brand": "Point · COUGAR EGY",
+    "brand": "Point · COUGAR",
     "name": "USB Double Gamepad",
     "price": 450,
     "cpuFamily": "-",
@@ -2077,8 +2083,8 @@
         "chips": {
           "ar": [
             "USB",
-            "4 axis · 12 buttons",
-            "Analog و Digital",
+            "4 محاور · 12 زرار",
+            "أنالوج و ديجيتال",
             "Turbo",
             "2 موتور اهتزاز"
           ],
@@ -2117,7 +2123,7 @@
               "en": "Sticks"
             },
             "v": {
-              "ar": "Dual analog",
+              "ar": "عصاين أنالوج",
               "en": "Dual analog"
             }
           },
@@ -2127,7 +2133,7 @@
               "en": "Buttons"
             },
             "v": {
-              "ar": "4 axis و12 زرار وD-pad",
+              "ar": "4 محاور و12 زرار وD-pad",
               "en": "4 axis, 12 buttons and a D-pad"
             }
           },
@@ -2161,11 +2167,11 @@
             },
             {
               "i": "cpu",
-              "t": "4 axis و12 زرار"
+              "t": "4 محاور و12 زرار"
             },
             {
               "i": "check",
-              "t": "Analog و Digital بمؤشر LED"
+              "t": "ديجيتال و أنالوج بمؤشر LED"
             },
             {
               "i": "check",
@@ -2227,7 +2233,7 @@
         "chips": {
           "ar": [
             "USB",
-            "Analog"
+            "أنالوج"
           ],
           "en": [
             "USB",
@@ -2261,7 +2267,7 @@
               "en": "Sticks"
             },
             "v": {
-              "ar": "Analog",
+              "ar": "أنالوج",
               "en": "Analog"
             }
           },
@@ -2289,7 +2295,7 @@
             },
             {
               "i": "check",
-              "t": "عصايات Analog"
+              "t": "عصايات أنالوج"
             },
             {
               "i": "check",
@@ -2320,8 +2326,8 @@
     "chips": {
       "ar": [
         "USB",
-        "4 axis · 12 buttons",
-        "Analog و Digital",
+        "4 محاور · 12 زرار",
+        "أنالوج و ديجيتال",
         "Turbo",
         "2 موتور اهتزاز"
       ],
@@ -2341,11 +2347,11 @@
         },
         {
           "i": "check",
-          "t": "4 axis و12 زرار"
+          "t": "4 محاور و12 زرار"
         },
         {
           "i": "check",
-          "t": "Analog و Digital بمؤشر LED"
+          "t": "ديجيتال و أنالوج بمؤشر LED"
         },
         {
           "i": "check",
@@ -2406,7 +2412,7 @@
           "en": "Sticks"
         },
         "v": {
-          "ar": "Dual analog",
+          "ar": "عصاين أنالوج",
           "en": "Dual analog"
         }
       },
@@ -2416,7 +2422,7 @@
           "en": "Buttons"
         },
         "v": {
-          "ar": "4 axis و12 زرار وD-pad",
+          "ar": "4 محاور و12 زرار وD-pad",
           "en": "4 axis, 12 buttons and a D-pad"
         }
       },
@@ -2463,7 +2469,7 @@
       "ar": [
         {
           "h": "مميزات المنتج واستخدامه",
-          "p": "يتيح الطقم اللعب المشترك في الألعاب التي تدعم لاعبين ووحدات تحكم. نسخة Point الزرقاء معروضة بأوضاع Analog وDigital وخصائص Turbo والاهتزاز."
+          "p": "يتيح الطقم اللعب المشترك في الألعاب التي تدعم لاعبين ووحدات تحكم. نسخة Point الزرقاء معروضة بأوضاع أنالوج وديجيتال وخصائص Turbo والاهتزاز."
         },
         {
           "h": "اختيارات المنتج والتوافق",
@@ -2584,7 +2590,9 @@
       "ar": "USB Double Gamepad",
       "en": "USB Double Gamepad"
     },
-    "variantKind": "color"
+    "variantKind": "color",
+    "connection": "wired",
+    "platform": "pc"
   },
   {
     "id": "cougar-doubleshock-3",
@@ -2639,9 +2647,9 @@
     ],
     "chips": {
       "ar": [
-        "Wired",
+        "سلكي",
         "PS3",
-        "Camouflage"
+        "كامو"
       ],
       "en": [
         "Wired",
@@ -2837,7 +2845,9 @@
     "h1": {
       "ar": "دراع COUGAR DoubleShock III للـPS3",
       "en": "COUGAR DoubleShock III PS3 controller"
-    }
+    },
+    "connection": "wired",
+    "platform": "ps3"
   },
   {
     "id": "zero-7in1",
@@ -2990,9 +3000,9 @@
     ],
     "chips": {
       "ar": [
-        "وايرلس 2.4GHz",
+        "لاسلكي 2.4GHz",
         "7 في 1",
-        "Digital و Analog",
+        "ديجيتال و أنالوج",
         "2 موتور اهتزاز",
         "PC · PS3 · Android"
       ],
@@ -3008,7 +3018,7 @@
       "ar": [
         {
           "i": "gamepad",
-          "t": "دراع وايرلس 2.4GHz، 7 في 1"
+          "t": "دراع لاسلكي 2.4GHz، 7 في 1"
         }
       ],
       "en": [
@@ -3035,7 +3045,7 @@
           "en": "Connection"
         },
         "v": {
-          "ar": "2.4GHz وايرلس",
+          "ar": "لاسلكي 2.4GHz",
           "en": "2.4GHz wireless"
         }
       },
@@ -3045,7 +3055,7 @@
           "en": "Mode"
         },
         "v": {
-          "ar": "Digital و Analog",
+          "ar": "ديجيتال و أنالوج",
           "en": "Digital and analog"
         }
       },
@@ -3081,7 +3091,7 @@
       },
       {
         "k": {
-          "ar": "Multi-channel",
+          "ar": "متعدد القنوات",
           "en": "Multi-channel"
         },
         "v": {
@@ -3115,7 +3125,7 @@
       "en": "Zero 2.4G wireless controller 7-in-1"
     },
     "short": {
-      "ar": "دراع ألعاب Zero Wireless 7-in-1 بتقنية اتصال لاسلكي 2.4GHz، مع وضعَي Analog وDigital ومحركَي اهتزاز. اختر الأزرق أو الأحمر أو الأبيض.",
+      "ar": "دراع ألعاب Zero Wireless 7-in-1 بتقنية اتصال لاسلكي 2.4GHz، مع وضعَي أنالوج وديجيتال ومحركَي اهتزاز. اختر الأزرق أو الأحمر أو الأبيض.",
       "en": "A Zero 7-in-1 wireless controller using 2.4GHz connectivity, with analog/digital modes and dual vibration motors. Choose blue, red or white."
     },
     "long": {
@@ -3150,8 +3160,8 @@
     },
     "seo": {
       "ar": {
-        "title": "دراع Zero 7-in-1 وايرلس 2.4GHz | الصالح للكمبيوتر",
-        "desc": "دراع Zero Wireless 7-in-1 بتوصيل لاسلكي 2.4GHz، وضع Analog وDigital واهتزاز مزدوج، بثلاثة ألوان. السعر {price}."
+        "title": "دراع Zero 7-in-1 لاسلكي 2.4GHz | الصالح للكمبيوتر",
+        "desc": "دراع Zero Wireless 7-in-1 بتوصيل لاسلكي 2.4GHz، وضع أنالوج وديجيتال واهتزاز مزدوج، بثلاثة ألوان. السعر {price}."
       },
       "en": {
         "title": "Zero 7-in-1 wireless gamepad | Al-Saleh Computer",
@@ -3227,7 +3237,7 @@
       "en": "Choose the colour"
     },
     "line": {
-      "ar": "وايرلس 2.4GHz · Digital و Analog · 2 موتور اهتزاز",
+      "ar": "لاسلكي 2.4GHz · ديجيتال و أنالوج · 2 موتور اهتزاز",
       "en": "2.4GHz wireless · digital and analog · two vibration motors"
     },
     "subcat": "gamepads",
@@ -3235,7 +3245,9 @@
     "h1": {
       "ar": "دراع Zero Wireless 7-in-1",
       "en": "Zero Wireless 7-in-1 gamepad"
-    }
+    },
+    "connection": "wireless",
+    "platform": "multi"
   },
   {
     "id": "elitebook-850-g5",

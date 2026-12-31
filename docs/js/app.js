@@ -252,23 +252,28 @@
 // panels, and the chip row stays the quick way through the page on a wide screen.
 (function () {
   var d = document;
-  function panels() { return d.querySelectorAll('[data-acc-sec]'); }
+  function panels() { return d.querySelectorAll('[data-conn-sec]'); }
   function chips() { return d.querySelectorAll('.acc-chip'); }
   function boxes() { return d.querySelectorAll('#acc-filter-form input[name="acc"]'); }
+  // The sections are the connection and the chips filter the platform, so the filter works on the
+  // cards themselves: a section disappears only when every card in it is filtered out.
   function show(ids) {
-    var all = ids.length === 0;
-    var secs = panels(), n = 0;
+    var all = ids.length === 0, n = 0, secs = panels();
     for (var j = 0; j < secs.length; j++) {
-      var on = all || ids.indexOf(secs[j].getAttribute('data-acc-sec')) > -1;
-      if (on) { secs[j].removeAttribute('hidden'); n += secs[j].querySelectorAll('[data-card]').length; }
-      else secs[j].setAttribute('hidden', '');
+      var cards = secs[j].querySelectorAll('[data-card]'), shown = 0;
+      for (var c = 0; c < cards.length; c++) {
+        var on = all || ids.indexOf(cards[c].getAttribute('data-plat')) > -1;
+        if (on) { cards[c].removeAttribute('hidden'); shown++; } else cards[c].setAttribute('hidden', '');
+      }
+      n += shown;
+      if (shown) secs[j].removeAttribute('hidden'); else secs[j].setAttribute('hidden', '');
     }
     var badge = d.querySelector('[data-acc-count]'), num = d.querySelector('[data-acc-n]');
     if (badge) { badge.textContent = ids.length ? n : ''; badge.hidden = !ids.length; }
     if (num) num.textContent = n;
     var cs = chips();
     for (var k = 0; k < cs.length; k++) {
-      var one = ids.length === 1 && cs[k].getAttribute('data-acc') === ids[0];
+      var one = ids.length === 1 && cs[k].getAttribute('data-plat') === ids[0];
       cs[k].classList.toggle('on', one);
       cs[k].setAttribute('aria-pressed', one ? 'true' : 'false');
     }
@@ -295,9 +300,11 @@
     var t = e.target;
     var chip = t.closest ? t.closest('.acc-chip') : null;
     if (chip) {
-      var id = chip.getAttribute('data-acc');
-      setBoxes([id]);
-      show([id]);
+      // A second tap on the same chip clears it, so the whole shelf comes back without the drawer.
+      var id = chip.getAttribute('data-plat');
+      var again = chip.getAttribute('aria-pressed') === 'true';
+      setBoxes(again ? [] : [id]);
+      show(again ? [] : [id]);
       return;
     }
     if (t.closest && t.closest('[data-acc-open]')) { e.preventDefault(); drawer(true); return; }
