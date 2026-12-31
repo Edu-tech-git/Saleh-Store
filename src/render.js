@@ -265,7 +265,8 @@ ${waSheet(ctx)}
 ${o.script ? `<script src="${ctx.asset(o.script)}?v=${ctx.v}" defer></script>` : ''}${o.probookPicker ? `
 <script src="${ctx.asset('/js/probook-picker.js')}?v=${ctx.v}" defer></script>` : ''}${o.cougarGallery ? `
 <script src="${ctx.asset('/js/cougar-gallery.js')}?v=${ctx.v}" defer></script>` : ''}${o.exploded ? `
-<script src="${ctx.asset('/js/exploded.js')}?v=${ctx.v}" defer></script>` : ''}
+<script src="${ctx.asset('/js/exploded.js')}?v=${ctx.v}" defer></script>` : ''}${o.explore ? `
+<script src="${ctx.asset('/js/explore.js')}?v=${ctx.v}" defer></script>` : ''}
 </body>
 </html>`;
 }
@@ -726,6 +727,29 @@ function lightbox(ctx, multi = true) {
 // The Interactive Exploded View. It only renders when the product data carries an enabled block with
 // an image whose rights are cleared: the shop's own photo or a licensed drawing. With no image there
 // is nothing honest to show, so the section is left out entirely instead of shipping a placeholder.
+// The explore section: the product's own spec table made pressable. A spec shows its value in a card,
+// and where a gallery photo genuinely shows that part the card offers the photo. Hotspots are only
+// placed on photos where the part is actually visible; nothing is drawn or moved to fake a view.
+function exploreSection(ctx, p) {
+  const ex = p.explore, tp = ctx.t.product;
+  if (!ex || !ex.enabled || !Array.isArray(ex.items) || !ex.items.length) return '';
+  const items = ex.items.filter(it => p.specs && p.specs[it.spec]);
+  if (!items.length) return '';
+  const buttons = items.map((it, n) => {
+    const sp = p.specs[it.spec];
+    return `<button type="button" class="xp-spec" data-xp="${n}" aria-pressed="false">${esc(ctx.pick(sp.k))}</button>`;
+  }).join('');
+  const details = items.map((it, n) => {
+    const sp = p.specs[it.spec];
+    const hasImg = it.img != null && p.images[it.img];
+    const hot = it.hotspot && hasImg ? ` data-xp-hot="1" data-xp-hot-img="${it.img}" data-xp-hot-x="${it.hotspot.x}" data-xp-hot-y="${it.hotspot.y}"` : '';
+    return `<template data-xp-detail="${n}"${hot}><h3>${esc(ctx.pick(sp.k))}</h3><p class="xp-val">${esc(ctx.pick(sp.v))}</p>${hasImg ? `<button type="button" class="btn btn-more xp-photo" data-xp-img="${it.img}">${esc(tp.xpSeePhoto)}</button>` : ''}</template>`;
+  }).join('');
+  return `<section class="sec2" id="explore"><h2>${tp.xpH}</h2><p class="xp-lead">${tp.xpLead}</p>
+<div class="xp" data-explore><div class="xp-specs">${buttons}</div><div class="xp-card" data-xp-card hidden aria-live="polite"></div></div>
+${details}<p class="xp-foot">${esc(tp.xpFoot)}</p></section>`;
+}
+
 function explodedSection(ctx, p) {
   const ex = p.exploded, tp = ctx.t.product;
   if (!ex || !ex.enabled || !ex.image || !Array.isArray(ex.parts) || !ex.parts.length) return '';
@@ -796,6 +820,7 @@ ${pointsHtml(ctx, p)}
 <section class="sec2"><h2>${tp.specsH}</h2><div class="tbl">
 ${specRows(ctx, p, tp)}
 ${p.specs && p.specs.some(r => /^(الحالة|Condition)$/i.test(ctx.pick(r.k).trim())) ? '' : `<div><span>${tp.rCond}</span><b>${p.condition === 'new' ? tp.condNew : tp.condUsed}</b></div>`}</div></section>
+${exploreSection(ctx, p)}
 ${explodedSection(ctx, p)}
 ${p.condition === 'new' ? '' : `<section class="sec2"><h2>${tp.condH}</h2><div class="cond-box"><b>${tp.condUsed}</b><span>${tp.checked}</span><p>${tp.condP}</p></div></section>`}
 ${faqs ? `<section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>` : ''}
@@ -835,7 +860,7 @@ ${readBlock(ctx, p)}</div>
   const ld = [orgLd(ctx), siteLd(ctx), productLd,
     crumbsLd(ctx, [{ name: tp.home, path: '/' }, { name: tp.products, path: '/products' }, { name: t.cats[p.category], path: '/' + p.category }, { name: p.name, path: '/product/' + p.slug }]),
     ...(p.faq.length ? [faqLd(ctx, p.faq)] : [])];
-  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', probookPicker: useProbookPicker, cougarGallery: gallerySync, exploded: !!(p.exploded && p.exploded.enabled && p.exploded.image), image: p.images.length ? p.images[0].src : undefined, ld }, body);
+  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', explore: !!(p.explore && p.explore.enabled), probookPicker: useProbookPicker, cougarGallery: gallerySync, exploded: !!(p.exploded && p.exploded.enabled && p.exploded.image), image: p.images.length ? p.images[0].src : undefined, ld }, body);
 }
 
 function maintenance(ctx) {

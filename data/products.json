@@ -876,7 +876,31 @@
     ],
     "condition": "used",
     "group": "",
-    "illustration": true
+    "illustration": true,
+    "explore": {
+      "enabled": true,
+      "items": [
+        {
+          "spec": 1
+        },
+        {
+          "spec": 2
+        },
+        {
+          "spec": 3
+        },
+        {
+          "spec": 4
+        },
+        {
+          "spec": 5
+        },
+        {
+          "spec": 6,
+          "img": 2
+        }
+      ]
+    }
   },
   {
     "id": "precision-5510",
@@ -1383,7 +1407,31 @@
     ],
     "condition": "used",
     "group": "",
-    "illustration": true
+    "illustration": true,
+    "explore": {
+      "enabled": true,
+      "items": [
+        {
+          "spec": 1
+        },
+        {
+          "spec": 2
+        },
+        {
+          "spec": 3
+        },
+        {
+          "spec": 4
+        },
+        {
+          "spec": 5
+        },
+        {
+          "spec": 6,
+          "img": 4
+        }
+      ]
+    }
   },
   {
     "id": "gamma-gt202",
@@ -3878,7 +3926,27 @@
     ],
     "condition": "used",
     "group": "",
-    "illustration": true
+    "illustration": true,
+    "explore": {
+      "enabled": true,
+      "items": [
+        {
+          "spec": 1
+        },
+        {
+          "spec": 2
+        },
+        {
+          "spec": 3
+        },
+        {
+          "spec": 4
+        },
+        {
+          "spec": 5
+        }
+      ]
+    }
   },
   {
     "id": "precision-3540",
@@ -4287,7 +4355,27 @@
     ],
     "condition": "used",
     "group": "",
-    "illustration": true
+    "illustration": true,
+    "explore": {
+      "enabled": true,
+      "items": [
+        {
+          "spec": 1
+        },
+        {
+          "spec": 2
+        },
+        {
+          "spec": 3
+        },
+        {
+          "spec": 4
+        },
+        {
+          "spec": 5
+        }
+      ]
+    }
   },
   {
     "id": "elitedisplay-e243d",
@@ -4728,7 +4816,38 @@
       "en": "Imported, no box"
     },
     "group": "",
-    "illustration": true
+    "illustration": true,
+    "explore": {
+      "enabled": true,
+      "items": [
+        {
+          "spec": 1,
+          "img": 0
+        },
+        {
+          "spec": 2,
+          "img": 0
+        },
+        {
+          "spec": 11
+        },
+        {
+          "spec": 10,
+          "img": 0,
+          "hotspot": {
+            "x": 0.54,
+            "y": 0.17
+          }
+        },
+        {
+          "spec": 12
+        },
+        {
+          "spec": 3,
+          "img": 0
+        }
+      ]
+    }
   },
   {
     "id": "probook-645-g1",
@@ -5064,7 +5183,27 @@
       }
     ],
     "condition": "used",
-    "group": ""
+    "group": "",
+    "explore": {
+      "enabled": true,
+      "items": [
+        {
+          "spec": 1
+        },
+        {
+          "spec": 2
+        },
+        {
+          "spec": 3
+        },
+        {
+          "spec": 4
+        },
+        {
+          "spec": 5
+        }
+      ]
+    }
   },
   {
     "id": "elitebook-850-g7",
@@ -5653,7 +5792,32 @@
         }
       ]
     },
-    "illustration": true
+    "illustration": true,
+    "explore": {
+      "enabled": true,
+      "items": [
+        {
+          "spec": 1
+        },
+        {
+          "spec": 2
+        },
+        {
+          "spec": 3
+        },
+        {
+          "spec": 4
+        },
+        {
+          "spec": 5,
+          "img": 10,
+          "hotspot": {
+            "x": 0.55,
+            "y": 0.8
+          }
+        }
+      ]
+    }
   },
   {
     "id": "zbook-studio-g5",
@@ -5981,6 +6145,23 @@
       }
     ],
     "condition": "used",
-    "group": ""
+    "group": "",
+    "explore": {
+      "enabled": true,
+      "items": [
+        {
+          "spec": 1
+        },
+        {
+          "spec": 2
+        },
+        {
+          "spec": 3
+        },
+        {
+          "spec": 4
+        }
+      ]
+    }
   }
 ]

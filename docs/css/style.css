@@ -548,3 +548,22 @@ html.app-intro #intro{display:flex}
 
 /* Only shown when a filter or a search is active: one tap back to the full catalogue. */
 .f-reset{display:inline-flex;align-items:center;min-height:32px;padding:6px 2px;font-family:var(--font-alt);font-size:12.5px;font-weight:700;color:var(--red-deep);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+/* Explore section: the spec table made pressable. Quiet by design: no badges, no overlays except the
+   one hotspot dot that only appears on a photo that actually shows the part. */
+.xp-lead{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.7}
+.xp{display:grid;gap:12px}
+.xp-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xp-spec{min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;text-align:center;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
+.xp-spec:hover{border-color:var(--red-deep)}
+.xp-spec[aria-pressed="true"]{border-color:var(--red-deep);box-shadow:0 0 0 1px var(--red-deep) inset;color:var(--red-deep)}
+.xp-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px}
+.xp-card h3{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--muted);font-family:var(--font-alt)}
+.xp-val{margin:0 0 10px;font-size:14px;line-height:1.7}
+.xp-photo{width:auto}
+.xp-foot{margin:12px 0 0;font-size:12px;color:var(--muted);font-family:var(--font-alt)}
+.xp-hot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid #fff;background:var(--red-deep);box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;padding:0;z-index:3}
+.xp-hot::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(255,255,255,.6)}
+@media (min-width:768px){
+  .xp-specs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+}
