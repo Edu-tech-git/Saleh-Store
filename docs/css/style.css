@@ -652,3 +652,8 @@ body.qv-open{overflow:hidden}
   .qv-body{padding-top:42px}
   .qv-cta{flex-wrap:wrap}
 }
+
+/* Accessories drawer: phones and tablets only, the chips cover the wide layout. */
+.acc-toolbar{display:flex;gap:8px;margin:0 0 12px}
+.acc-toolbar .tb{flex:0 0 auto;padding:10px 16px}
+@media (min-width:1024px){.acc-sheet,.acc-toolbar{display:none!important}}

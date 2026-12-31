@@ -193,23 +193,71 @@
 })();
 
 // Accessories sub-category chips: show the chosen section, hide the rest. No navigation, no library.
+// Accessories: the chips pick one type, the drawer picks any number of them. Both drive the same
+// panels, and the chip row stays the quick way through the page on a wide screen.
 (function () {
   var d = document;
-  d.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('.acc-chip') : null;
-    if (!b) return;
-    var id = b.getAttribute('data-acc');
-    var all = d.querySelectorAll('.acc-chip');
-    for (var i = 0; i < all.length; i++) {
-      var on = all[i] === b;
-      all[i].classList.toggle('on', on);
-      all[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-    var secs = d.querySelectorAll('[data-acc-sec]');
+  function panels() { return d.querySelectorAll('[data-acc-sec]'); }
+  function chips() { return d.querySelectorAll('.acc-chip'); }
+  function boxes() { return d.querySelectorAll('#acc-filter-form input[name="acc"]'); }
+  function show(ids) {
+    var all = ids.length === 0;
+    var secs = panels(), n = 0;
     for (var j = 0; j < secs.length; j++) {
-      if (secs[j].getAttribute('data-acc-sec') === id) secs[j].removeAttribute('hidden');
+      var on = all || ids.indexOf(secs[j].getAttribute('data-acc-sec')) > -1;
+      if (on) { secs[j].removeAttribute('hidden'); n += secs[j].querySelectorAll('[data-card]').length; }
       else secs[j].setAttribute('hidden', '');
     }
+    var badge = d.querySelector('[data-acc-count]'), num = d.querySelector('[data-acc-n]');
+    if (badge) { badge.textContent = ids.length ? n : ''; badge.hidden = !ids.length; }
+    if (num) num.textContent = n;
+    var cs = chips();
+    for (var k = 0; k < cs.length; k++) {
+      var one = ids.length === 1 && cs[k].getAttribute('data-acc') === ids[0];
+      cs[k].classList.toggle('on', one);
+      cs[k].setAttribute('aria-pressed', one ? 'true' : 'false');
+    }
+  }
+  function selected() {
+    var out = [], b = boxes();
+    for (var i = 0; i < b.length; i++) if (b[i].checked) out.push(b[i].value);
+    return out;
+  }
+  function setBoxes(ids) {
+    var b = boxes();
+    for (var i = 0; i < b.length; i++) b[i].checked = ids.indexOf(b[i].value) > -1;
+  }
+  function drawer(open) {
+    var s = d.getElementById('acc-filters'), dim = d.querySelector('[data-dim]'), btn = d.querySelector('[data-acc-open]');
+    if (!s) return;
+    s.classList.toggle('open', open);
+    if (dim) dim.classList.toggle('open', open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    d.body.style.overflow = open ? 'hidden' : '';
+    if (open) { var f = s.querySelector('input'); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (_) {} }, 260); }
+  }
+  d.addEventListener('click', function (e) {
+    var t = e.target;
+    var chip = t.closest ? t.closest('.acc-chip') : null;
+    if (chip) {
+      var id = chip.getAttribute('data-acc');
+      setBoxes([id]);
+      show([id]);
+      return;
+    }
+    if (t.closest && t.closest('[data-acc-open]')) { e.preventDefault(); drawer(true); return; }
+    if (t.closest && t.closest('[data-acc-clear]')) { setBoxes([]); show([]); return; }
+    // Apply first: its button carries the close attribute too, so close must not swallow it.
+    if (t.closest && t.closest('[data-acc-apply]')) { show(selected()); drawer(false); return; }
+    if (t.closest && t.closest('[data-acc-close]')) { drawer(false); return; }
+    if (t.closest && t.closest('[data-dim]')) { drawer(false); return; }
+  });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.keyCode === 27) drawer(false); });
+  d.addEventListener('change', function (e) {
+    if (!e.target || e.target.name !== 'acc') return;
+    var num = d.querySelector('[data-acc-n]'), ids = selected(), n = 0;
+    for (var i = 0; i < ids.length; i++) { var sec = d.querySelector('[data-acc-sec="' + ids[i] + '"]'); if (sec) n += sec.querySelectorAll('[data-card]').length; }
+    if (num) num.textContent = ids.length ? n : d.querySelectorAll('[data-card]').length;
   });
 })();
 

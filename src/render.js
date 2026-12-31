@@ -589,9 +589,23 @@ function accessories(ctx) {
     // Each panel is a named group, so it gets its own heading before the card titles (h3) inside it.
     return `<section class="acc-sec" data-acc-sec="${esc(x.id)}"${x.id === first ? '' : ' hidden'}><h2 class="sr-only">${esc(ctx.pick(x.name))}</h2>${inner}</section>`;
   }).join('');
+  // Same drawer as the products page, built from the only facet this page has: the accessory type.
+  // Mobile only - from 1024px the chips and the sections already show everything at once.
+  const tp = t.products;
+  const facetOpts = live.map(x => `<label class="opt"><input type="checkbox" name="acc" value="${esc(x.id)}"> ${esc(ctx.pick(x.name))} <em>${byType(x.id).length}</em></label>`).join('');
+  // A drawer with one facet cannot filter anything, so it only appears once a second type has stock.
+  const drawer = live.length < 2 ? '' : `<div class="dim" data-dim></div>
+<aside class="sheet acc-sheet" id="acc-filters" aria-label="${esc(a.listH)}">
+<div class="grab"></div>
+<div class="sh-head"><h2>${esc(a.listH)}</h2><button type="button" data-acc-clear>${tp.clear}</button></div>
+<div class="sh-body" id="acc-filter-form"><div class="fg" role="group" aria-label="${esc(a.listH)}"><div class="fg-h">${esc(a.listH)}</div>${facetOpts}</div></div>
+<div class="sh-foot"><button type="button" class="b" data-acc-close>${tp.cancel}</button><button type="button" class="a" data-acc-apply data-acc-close>${tp.show} <span data-acc-n>${P.length}</span> ${tp.resultsWord}</button></div>
+</aside>`;
   const body = `${innerHero(ctx, 'products', t.nav.accessories, a.h1a, a.h1b, a.p)}
 <div class="container">
 <section class="sec2">
+${drawer ? `<div class="toolbar acc-toolbar"><button type="button" class="tb on filter-open" data-acc-open aria-controls="acc-filters" aria-expanded="false">${I.filt}${tp.filter} <span class="cnt" data-acc-count hidden>0</span></button></div>` : ''}
+${drawer}
 <div class="filters-row acc-filters" role="group" aria-label="${esc(a.listH)}">${chips}</div>
 ${sections}
 <p class="acc-note">${a.note}</p></section>
