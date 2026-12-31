@@ -6,6 +6,9 @@
 
   var d = document;
   var ref = null;
+  var internalId = null;
+  var refDate = null;
+  var customerEl = form.querySelector('[name="mf-customer"]');
   var prepared = null;
   var typeEl = form.querySelector('[name="mf-type"]');
   var brandEl = form.querySelector('[name="mf-brand"]');
@@ -18,12 +21,13 @@
   var sentBtn = form.querySelector('[data-mf-sent]');
   var doneEl = form.querySelector('[data-mf-done]');
   var errs = {
+    customer: d.getElementById('mf-customer-e'),
     type: d.getElementById('mf-type-e'),
     fault: d.getElementById('mf-fault-e'),
     chan: d.getElementById('mf-channel-e'),
     contact: d.getElementById('mf-contact-e')
   };
-  var fields = { type: typeEl, fault: faultEl, chan: chanEl, contact: contactEl };
+  var fields = { customer: customerEl, type: typeEl, fault: faultEl, chan: chanEl, contact: contactEl };
   var at = function (k) { return form.getAttribute('data-' + k) || ''; };
   var en = d.documentElement.lang.toLowerCase().indexOf('en') === 0;
 
@@ -60,6 +64,10 @@
     contactEl.setAttribute('dir', 'ltr');
   }
 
+  function customerName() {
+    return (customerEl.value || '').trim().replace(/\s+/g, ' ');
+  }
+
   function validate() {
     var first = null;
     var req = at('err-req');
@@ -67,6 +75,8 @@
       setErr(key, error);
       if (error && !first) first = fields[key];
     }
+    var name = customerName();
+    check('customer', !name ? req : (name.length > 80 || !/\p{L}/u.test(name)) ? at('err-name') : '');
     check('type', typeEl.value ? '' : req);
     var fault = (faultEl.value || '').trim();
     check('fault', !fault ? req : fault.length < 10 ? at('err-short') : '');
@@ -90,21 +100,30 @@
     return el && el.selectedIndex > -1 ? el.options[el.selectedIndex].text : '';
   }
 
-  // 48 random bits, plus a date for easier inbox searches. A reference is allocated only after
-  // valid input and stays stable for retries within this page; it is not a server-side ticket.
-  function newRef() {
-    var date = new Date().toISOString().slice(2, 10).replace(/-/g, '');
-    var bytes = new Uint8Array(6);
+  // Cairo civil date at the time the first valid draft is prepared. The site cannot
+  // observe actual delivery. Keep the date stable when retrying the same request.
+  function cairoDate(now) {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', year: 'numeric'
+    }).formatToParts(now).filter(function (part) { return part.type !== 'literal'; })
+      .map(function (part) { return part.value; }).join('-');
+  }
+
+  // The human-readable reference can collide for people with the same name on the same
+  // date; the separate staff identifier disambiguates without a database.
+  function newInternalId() {
+    var bytes = new Uint8Array(8);
     if (typeof crypto !== 'undefined' && crypto.getRandomValues) crypto.getRandomValues(bytes);
     else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
-    var suffix = Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('').toUpperCase();
-    return 'TK-' + date + '-' + suffix;
+    return 'TK-' + Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('').toUpperCase();
   }
 
   function message() {
     var device = ((brandEl.value || '').trim() + ' ' + (modelEl.value || '').trim()).trim() || at('none');
     return [
       at('first') + ' — ' + ref,
+      at('l-customer') + ': ' + customerName(),
+      at('l-internal') + ': ' + internalId,
       at('l-type') + ': ' + pick(typeEl),
       at('l-device') + ': ' + device,
       at('l-fault') + ': ' + (faultEl.value || '').trim(),
@@ -131,7 +150,8 @@
 
   function prepare(kind) {
     if (!validate()) { clearDraft(); return null; }
-    if (!ref) ref = newRef();
+    if (!internalId) { internalId = newInternalId(); refDate = cairoDate(new Date()); }
+    ref = customerName() + '-' + refDate;
     var text = message();
     var url = kind === 'wa'
       ? at('wa') + '?text=' + encodeURIComponent(text)
@@ -155,8 +175,8 @@
   });
   form.addEventListener('submit', function (e) { e.preventDefault(); validate(); });
 
-  [typeEl, brandEl, modelEl, faultEl, chanEl, contactEl].forEach(function (el) {
-    var key = el === typeEl ? 'type' : el === faultEl ? 'fault' : el === chanEl ? 'chan' : el === contactEl ? 'contact' : null;
+  [customerEl, typeEl, brandEl, modelEl, faultEl, chanEl, contactEl].forEach(function (el) {
+    var key = el === customerEl ? 'customer' : el === typeEl ? 'type' : el === faultEl ? 'fault' : el === chanEl ? 'chan' : el === contactEl ? 'contact' : null;
     function changed() {
       clearDraft();
       if (key) setErr(key, '');

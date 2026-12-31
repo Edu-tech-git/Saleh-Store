@@ -1131,8 +1131,9 @@ ${readBlock(ctx, p)}</div>
 // ----- lightweight maintenance request form -----
 // It writes a ready message and hands it to the visitor's own WhatsApp or mail app. No database, no
 // storage, no upload field and no sending service: the site cannot know whether the message left, so
-// nothing here says it did. The reference number is made in the browser on load and only ever names
-// the conversation between the customer and the shop.
+// nothing here says it did. The reference is made in the browser after validation and only ever names
+// the conversation between the customer and the shop. The date/name reference is customer-facing;
+// a separate internal ID disambiguates same-name requests.
 function maintForm(ctx) {
   const m = ctx.maint(), f = m.form, svc = ctx.phone('service'), mail = (ctx.site.email || '').trim();
   const typeIds = ['laptop', 'desktop', 'monitor', 'other'], chanIds = ['wa', 'phone', 'email'];
@@ -1141,7 +1142,7 @@ function maintForm(ctx) {
   const err = id => `<em class="mf-err" id="${id}" hidden></em>`;
   const box = (id, label, control, described) => `<label class="mf-f" for="${id}"><span class="mf-l">${esc(label)}</span>${control}${described ? err(described) : ''}</label>`;
   const data = {
-    first: f.msgFirst, 'l-type': f.msgType, 'l-device': f.msgDevice, 'l-fault': f.msgFault, 'l-contact': f.msgContact,
+    first: f.msgFirst, 'l-customer': f.customer, 'l-internal': f.internalId, 'err-name': f.errName, 'l-type': f.msgType, 'l-device': f.msgDevice, 'l-fault': f.msgFault, 'l-contact': f.msgContact,
     attach: f.msgAttach, none: f.none, subject: f.subject,
     'err-req': f.errReq, 'err-short': f.errShort, 'err-phone': f.errPhone, 'err-mail': f.errMail, done: f.done,
     wa: ctx.wa(svc.wa), mail: 'mailto:' + mail
@@ -1151,6 +1152,7 @@ function maintForm(ctx) {
 <div class="sec-head"><h2>${esc(f.h2)}</h2></div>
 <p class="mf-lead">${esc(f.lead)}</p>
 <form class="mf" data-mf novalidate${attrs}>
+${box('mf-customer', f.customer, `<input id="mf-customer" name="mf-customer" type="text" autocomplete="name" maxlength="80" dir="auto" required aria-describedby="mf-customer-e" placeholder="${esc(f.customerPh)}">`, 'mf-customer-e')}
 ${box('mf-type', f.type, `<select id="mf-type" name="mf-type" required aria-describedby="mf-type-e">${opts(typeIds, f.types, f.typePh)}</select>`, 'mf-type-e')}
 <div class="mf-grid">
 ${box('mf-brand', f.brand, `<input id="mf-brand" name="mf-brand" type="text" autocomplete="organization" placeholder="${esc(f.brandPh)}">`)}
@@ -1166,7 +1168,7 @@ ${box('mf-contact', f.contact, `<input id="mf-contact" name="mf-contact" type="t
 </div>
 <p class="mf-fallback">${esc(f.mailFallback)}</p>
 <p class="mf-honest">${esc(f.honest)}</p>
-<div class="mf-sent"><span>${esc(f.askSent)}</span><button type="button" class="btn btn-more mf-sent-btn" data-mf-sent>${esc(f.sent)}</button></div>
+<div class="mf-sent"><span>${esc(f.askSent)}</span><button type="button" class="btn btn-more mf-sent-btn" data-mf-sent disabled>${esc(f.sent)}</button></div>
 <p class="mf-done" data-mf-done role="status" aria-live="polite" hidden></p>
 </form>
 </section>`;

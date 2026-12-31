@@ -182,6 +182,7 @@ const T = {
       form: {
         h2: 'ابعث مشكلة جهازك',
         lead: 'قولنا الجهاز فيه إيه، واختار تبعت على واتساب الصيانة أو الإيميل. الصور والفيديو ترفقهم بنفسك في التطبيق قبل ما تبعت.',
+        customer: 'اسم العميل', customerPh: 'اكتب اسمك', internalId: 'المعرف الداخلي', errName: 'اكتب اسمًا صحيحًا.',
         type: 'نوع الجهاز', typePh: 'اختار نوع الجهاز',
         types: ['لابتوب', 'كمبيوتر مكتبي', 'شاشة', 'جهاز آخر'],
         brand: 'الماركة', brandPh: 'HP / Dell / Lenovo',
@@ -394,6 +395,7 @@ const T = {
       form: {
         h2: 'Send us your device problem',
         lead: 'Tell us what the machine is doing, then send it on maintenance WhatsApp or email. You attach the photos and video yourself in the app before sending.',
+        customer: 'Your name', customerPh: 'Enter your name', internalId: 'Internal ID', errName: 'Enter a valid name.',
         type: 'Device type', typePh: 'Choose a device type',
         types: ['Laptop', 'Desktop PC', 'Monitor', 'Other device'],
         brand: 'Brand', brandPh: 'HP / Dell / Lenovo',

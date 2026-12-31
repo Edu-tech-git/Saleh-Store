@@ -30,20 +30,20 @@ class El {
   }
 }
 function setup(lang) {
-  const f = new El(), type = new El(), brand = new El(), model = new El(), fault = new El(), channel = new El(), contact = new El(), wa = new El(), mail = new El(), sent = new El(), done = new El();
+  const f = new El(), customer = new El(), type = new El(), brand = new El(), model = new El(), fault = new El(), channel = new El(), contact = new El(), wa = new El(), mail = new El(), sent = new El(), done = new El();
   type.options = [{ value: '', text: 'Choose' }, { value: 'laptop', text: 'Laptop' }];
   channel.options = [{ value: '', text: 'Choose' }, { value: 'wa', text: 'WhatsApp' }, { value: 'phone', text: 'Phone' }, { value: 'email', text: 'Email' }];
-  const nodes = { '[name="mf-type"]': type, '[name="mf-brand"]': brand, '[name="mf-model"]': model, '[name="mf-fault"]': fault, '[name="mf-channel"]': channel, '[name="mf-contact"]': contact, '[data-mf-wa]': wa, '[data-mf-mail]': mail, '[data-mf-sent]': sent, '[data-mf-done]': done };
+  const nodes = { '[name="mf-customer"]': customer, '[name="mf-type"]': type, '[name="mf-brand"]': brand, '[name="mf-model"]': model, '[name="mf-fault"]': fault, '[name="mf-channel"]': channel, '[name="mf-contact"]': contact, '[data-mf-wa]': wa, '[data-mf-mail]': mail, '[data-mf-sent]': sent, '[data-mf-done]': done };
   f.querySelector = s => nodes[s];
-  const errors = Object.fromEntries(['type', 'fault', 'channel', 'contact'].map(x => ['mf-' + x + '-e', new El()]));
-  for (const [k, v] of Object.entries({ first: 'Maintenance request', 'l-type': 'Type', 'l-device': 'Device', 'l-fault': 'Fault', 'l-contact': 'Contact', none: '-', attach: 'I will attach photos manually.', subject: 'Maintenance', 'err-req': 'Required', 'err-short': 'Too short', 'err-mail': 'Invalid email', 'err-phone': 'Invalid phone', wa: 'https://wa.me/201229982512', mail: 'mailto:salehlapstore@gmail.com' })) f.setAttribute('data-' + k, v);
+  const errors = Object.fromEntries(['customer', 'type', 'fault', 'channel', 'contact'].map(x => ['mf-' + x + '-e', new El()]));
+  for (const [k, v] of Object.entries({ first: 'Maintenance request', 'l-customer': 'Customer', 'l-internal': 'Internal ID', 'err-name': 'Invalid name', 'l-type': 'Type', 'l-device': 'Device', 'l-fault': 'Fault', 'l-contact': 'Contact', none: '-', attach: 'I will attach photos manually.', subject: 'Maintenance', 'err-req': 'Required', 'err-short': 'Too short', 'err-mail': 'Invalid email', 'err-phone': 'Invalid phone', wa: 'https://wa.me/201229982512', mail: 'mailto:salehlapstore@gmail.com' })) f.setAttribute('data-' + k, v);
   const context = { crypto: webcrypto, document: { documentElement: { lang }, querySelector: () => f, getElementById: id => errors[id] } };
   // No fetch, storage, navigation, or network globals are provided to the script.
   vm.runInNewContext(script, context);
   function valid(method = 'wa', value = '01234567890') {
-    type.change('laptop'); brand.change('HP'); model.change('Test model'); fault.change('A fictional test fault only'); channel.change(method); contact.change(value);
+    customer.change(lang === 'ar' ? 'عمر تجريبي' : 'Sample Omar'); type.change('laptop'); brand.change('HP'); model.change('Test model'); fault.change('A fictional test fault only'); channel.change(method); contact.change(value);
   }
-  return { f, type, brand, model, fault, channel, contact, wa, mail, sent, done, errors, valid };
+  return { f, customer, type, brand, model, fault, channel, contact, wa, mail, sent, done, errors, valid };
 }
 for (const lang of ['ar', 'en']) {
   const label = lang.toUpperCase() + ' ';
@@ -52,10 +52,25 @@ for (const lang of ['ar', 'en']) {
   });
   test(label + 'empty WhatsApp draft blocked; focus + aria-invalid', () => {
     const a = setup(lang); assert.equal(a.wa.emit('click').prevented, true);
-    assert.equal(a.type.focused, true); assert.equal(a.type.getAttribute('aria-invalid'), 'true');
+    assert.equal(a.customer.focused, true); assert.equal(a.customer.getAttribute('aria-invalid'), 'true');
     assert.equal(a.f.getAttribute('data-mf-last-wa'), null);
   });
   test(label + 'Enter never submits form', () => { const a = setup(lang); assert.equal(a.f.emit('submit').prevented, true); });
+  test(label + 'customer name is required', () => {
+    const a = setup(lang); a.valid(); a.customer.change('  ');
+    assert.equal(a.wa.emit('click').prevented, true); assert.equal(a.customer.getAttribute('aria-invalid'), 'true');
+    a.customer.change('123'); assert.equal(a.wa.emit('click').prevented, true);
+  });
+  test(label + 'date/name is the customer reference; internal ID disambiguates', () => {
+    const a = setup(lang), b = setup(lang); a.valid(); b.valid(); a.wa.emit('click'); b.wa.emit('click');
+    const date = new Intl.DateTimeFormat('en-GB', {timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date()).replaceAll('/', '-');
+    const expected = (lang === 'ar' ? 'عمر تجريبي' : 'Sample Omar') + '-' + date;
+    assert.ok(a.done.textContent.includes(expected)); assert.ok(b.done.textContent.includes(expected));
+    assert.ok(!a.done.textContent.includes('TK-'));
+    const t1 = new URL(a.wa.getAttribute('href')).searchParams.get('text'), t2 = new URL(b.wa.getAttribute('href')).searchParams.get('text');
+    assert.ok(t1.includes(expected)); assert.ok(t2.includes(expected));
+    assert.notEqual(t1.match(/TK-[A-F0-9]{16}/)[0], t2.match(/TK-[A-F0-9]{16}/)[0]);
+  });
   test(label + 'invalid short fault rejected', () => {
     const a = setup(lang); a.valid(); a.fault.change('short');
     assert.equal(a.wa.emit('click').prevented, true); assert.equal(a.fault.getAttribute('aria-invalid'), 'true');
@@ -67,7 +82,7 @@ for (const lang of ['ar', 'en']) {
       const url = new URL(a.wa.getAttribute('href'));
       assert.equal(url.origin + url.pathname, 'https://wa.me/201229982512');
       assert.match(url.searchParams.get('text'), /01234567890/);
-      assert.match(url.searchParams.get('text'), /TK-\d{6}-[A-F0-9]{12}/);
+      assert.match(url.searchParams.get('text'), /TK-[A-F0-9]{16}/);
       assert.equal(a.sent.disabled, false); assert.equal(a.done.hidden, false);
     });
   }
@@ -83,14 +98,15 @@ for (const lang of ['ar', 'en']) {
     assert.equal(a.mail.emit('click').prevented, false);
     const url = new URL(a.mail.getAttribute('href'));
     assert.equal(url.pathname, 'salehlapstore@gmail.com');
-    assert.match(url.searchParams.get('subject'), /TK-\d{6}-[A-F0-9]{12}/);
+    assert.match(url.searchParams.get('subject'), /(?:عمر تجريبي|Sample Omar)-\d{2}-\d{2}-\d{4}/);
+    assert.match(url.searchParams.get('body'), /TK-[A-F0-9]{16}/);
     assert.match(url.searchParams.get('body'), /Test & question\? #1/);
     assert.match(url.searchParams.get('body'), /test@example.invalid/);
   });
   test(label + 'retry through both channels preserves reference', () => {
     const a = setup(lang); a.valid(); a.wa.emit('click'); a.mail.emit('click');
-    const r1 = new URL(a.wa.getAttribute('href')).searchParams.get('text').match(/TK-\d{6}-[A-F0-9]{12}/)[0];
-    const r2 = new URL(a.mail.getAttribute('href')).searchParams.get('subject').match(/TK-\d{6}-[A-F0-9]{12}/)[0];
+    const r1 = new URL(a.wa.getAttribute('href')).searchParams.get('text').match(/TK-[A-F0-9]{16}/)[0];
+    const r2 = new URL(a.mail.getAttribute('href')).searchParams.get('body').match(/TK-[A-F0-9]{16}/)[0];
     assert.equal(r1, r2);
   });
   test(label + 'edit invalidates draft and disables sent status', () => {
