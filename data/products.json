@@ -4302,8 +4302,8 @@
     "screen": "23.8",
     "images": [
       {
-        "src": "/img/v2-hp-elitedisplay-e243d-home-front.webp",
-        "thumb": "/img/v2-hp-elitedisplay-e243d-home-front-600.webp",
+        "src": "/img/e243d-front.webp",
+        "thumb": "/img/e243d-front-600.webp",
         "alt": {
           "ar": "HP EliteDisplay E243d من الأمام، صورة تعريفية للموديل",
           "en": "HP EliteDisplay E243d, front view, model illustration"
@@ -4311,38 +4311,20 @@
         "kind": "illustration"
       },
       {
-        "src": "/img/v2-hp-elitedisplay-e243d-angle.webp",
-        "thumb": "/img/v2-hp-elitedisplay-e243d-angle-600.webp",
+        "src": "/img/e243d-left.webp",
+        "thumb": "/img/e243d-left-600.webp",
         "alt": {
-          "ar": "HP EliteDisplay E243d من زاوية",
-          "en": "HP EliteDisplay E243d, angled view"
+          "ar": "HP EliteDisplay E243d من زاوية على الشمال",
+          "en": "HP EliteDisplay E243d, angled view from the left"
         },
         "kind": "illustration"
       },
       {
-        "src": "/img/v2-hp-elitedisplay-e243d-angle-other.webp",
-        "thumb": "/img/v2-hp-elitedisplay-e243d-angle-other-600.webp",
+        "src": "/img/e243d-right.webp",
+        "thumb": "/img/e243d-right-600.webp",
         "alt": {
-          "ar": "HP EliteDisplay E243d من زاوية تانية",
-          "en": "HP EliteDisplay E243d, second angle"
-        },
-        "kind": "illustration"
-      },
-      {
-        "src": "/img/v2-hp-elitedisplay-e243d-back.webp",
-        "thumb": "/img/v2-hp-elitedisplay-e243d-back-600.webp",
-        "alt": {
-          "ar": "HP EliteDisplay E243d من ورا",
-          "en": "HP EliteDisplay E243d, rear view"
-        },
-        "kind": "illustration"
-      },
-      {
-        "src": "/img/v2-hp-elitedisplay-e243d-side.webp",
-        "thumb": "/img/v2-hp-elitedisplay-e243d-side-600.webp",
-        "alt": {
-          "ar": "HP EliteDisplay E243d الجنب",
-          "en": "HP EliteDisplay E243d, side view"
+          "ar": "HP EliteDisplay E243d من زاوية على اليمين",
+          "en": "HP EliteDisplay E243d, angled view from the right"
         },
         "kind": "illustration"
       }

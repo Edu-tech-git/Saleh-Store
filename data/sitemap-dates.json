@@ -1,10 +1,10 @@
 {
   "/": {
-    "hash": "899e7743b65168b16ecbd37dd0ca08f6a93f18bb",
+    "hash": "0edd392594b01f269e113feefb16594f8114d2f2",
     "date": "2026-12-31"
   },
   "/products/": {
-    "hash": "f7fafc56189935c7370805c0d075fe8cb0519c30",
+    "hash": "b7cab52153c0e56df60736f18d5cb016864e12c7",
     "date": "2026-12-31"
   },
   "/maintenance/": {
@@ -20,7 +20,7 @@
     "date": "2026-12-31"
   },
   "/monitors/": {
-    "hash": "da4af803fedb39d65d384cdb198a82dbf71c9ca3",
+    "hash": "1a7946336087939eb619795d618d93dba2139511",
     "date": "2026-12-31"
   },
   "/accessories/": {
@@ -72,7 +72,7 @@
     "date": "2026-12-31"
   },
   "/product/hp-elitedisplay-e243d/": {
-    "hash": "1ed7a635969f338e70d5f3336bd43e5bb41f19df",
+    "hash": "bd173641560f6c97edafe97d46060c8dfaa0b1cd",
     "date": "2026-12-31"
   },
   "/product/hp-probook-645-g1/": {
@@ -88,11 +88,11 @@
     "date": "2026-12-31"
   },
   "/en/": {
-    "hash": "cf7f8eca2f77cdfa5ed865707533478a534d80d7",
+    "hash": "e8fb8a1aac1a4f960253a79b71856abc7d1ac745",
     "date": "2026-12-31"
   },
   "/en/products/": {
-    "hash": "537021d150f9b6137098ff3535df9657c357d4b0",
+    "hash": "f75c6e2abd3643b2fb63b7d02d6707da2ca1d74f",
     "date": "2026-12-31"
   },
   "/en/maintenance/": {
@@ -108,7 +108,7 @@
     "date": "2026-12-31"
   },
   "/en/monitors/": {
-    "hash": "50aa9fa2a583af89d586838fe02f8476a815a58d",
+    "hash": "95d4e6b22f89547d0ad29e0e55bdd5570c2b5a3d",
     "date": "2026-12-31"
   },
   "/en/accessories/": {
@@ -160,7 +160,7 @@
     "date": "2026-12-31"
   },
   "/en/product/hp-elitedisplay-e243d/": {
-    "hash": "eba06e9667b684747a1906cd3100878574f9a667",
+    "hash": "721f21da03c357d293c2091d2f60bd6213ffb172",
     "date": "2026-12-31"
   },
   "/en/product/hp-probook-645-g1/": {
