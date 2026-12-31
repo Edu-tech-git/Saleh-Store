@@ -156,7 +156,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .srv b{font-size:14px;display:block}
 .srv span{font-size:12px;color:rgba(255,255,255,.85)}
 .cta-strip{margin:22px 0 8px;background:#fff;border:1.5px dashed rgba(200,16,46,.4);border-radius:20px;padding:18px;text-align:center}
-.cta-strip h3{font-size:16px;font-weight:900;margin-bottom:4px}
+.cta-strip h2{font-size:16px;font-weight:900;margin-bottom:4px}
 .cta-strip p{font-size:13px;color:var(--muted);margin-bottom:14px}
 
 /* ===== Listing ===== */

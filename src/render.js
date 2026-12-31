@@ -512,7 +512,8 @@ function accessories(ctx) {
     const inner = items.length
       ? soloOrRail(ctx, items)
       : `<p class="acc-empty">${a.typeEmpty}</p>`;
-    return `<section class="acc-sec" data-acc-sec="${esc(x.id)}"${x.id === first ? '' : ' hidden'}>${inner}</section>`;
+    // Each panel is a named group, so it gets its own heading before the card titles (h3) inside it.
+    return `<section class="acc-sec" data-acc-sec="${esc(x.id)}"${x.id === first ? '' : ' hidden'}><h2 class="sr-only">${esc(ctx.pick(x.name))}</h2>${inner}</section>`;
   }).join('');
   const body = `${innerHero(ctx, 'products', t.nav.accessories, a.h1a, a.h1b, a.p)}
 <div class="container">
