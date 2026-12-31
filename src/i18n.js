@@ -105,7 +105,14 @@ const T = {
       gpuBoth: 'النسخة 16: مدمج فقط<br>النسخة 8: AMD 2 جيجا',
       cpuChip: 'Core i5-6300U جيل سادس', ramChip: n => `RAM ${n} جيجا`, screenChip: '15.6 بوصة',
       gpuChip: { none: 'من غير كارت شاشة', amd2: 'كارت AMD 2 جيجا', nvidia4: 'كارت NVIDIA 4 جيجا', nvidia2: 'كارت NVIDIA 2 جيجا' },
-      prev: 'الصورة السابقة', next: 'الصورة التالية', viewPhoto: 'عرض الصورة'
+      prev: 'الصورة السابقة', next: 'الصورة التالية', viewPhoto: 'عرض الصورة',
+      zoomOpen: 'تكبير الصورة', lbLabel: 'صور المنتج', lbClose: 'إغلاق',
+      lbZoomIn: 'تكبير', lbZoomOut: 'تصغير', lbReset: 'الحجم الأصلي', lbHint: 'اسحب لتتنقل، وقرّب بإصبعين أو بعجلة الماوس',
+      exH: 'استكشف المكونات', exLead: 'اضغط على أي مكوّن عشان تشوف مكانه جوه الجهاز.',
+      exOpen: 'استكشف المكونات', exReset: 'عرض الجهاز بالكامل', exPart: 'الجزء',
+      exChoose: 'اختر مكوّنًا', exPick: 'الجهاز من الداخل', exPickHint: 'اختر الرام أو الـSSD أو البطارية أو أي جزء من القائمة.',
+      exFull: 'العرض الكامل', exFullHint: 'اختر أي مكوّن من القائمة.',
+      exNote: 'المخطط مرجعي بيوضّح مكان القطعة، مش إثبات لحالة الجهاز الفعلية. المواصفات المكتوبة من إعلان المحل، وسعة البطارية وصحتها ونوع الـSSD تحتاج فحص الجهاز.',
     },
     art: {
       title: `مقالات عن اللابتوب المستعمل والصيانة | الصالح للكمبيوتر`,
@@ -250,7 +257,14 @@ const T = {
       gpuBoth: '16 version: integrated only<br>8 version: AMD 2GB',
       cpuChip: 'Core i5-6300U, 6th gen', ramChip: n => `${n}GB RAM`, screenChip: '15.6" screen',
       gpuChip: { none: 'No dedicated card', amd2: 'AMD 2GB card', nvidia4: 'NVIDIA 4GB card', nvidia2: 'NVIDIA 2GB card' },
-      prev: 'Previous photo', next: 'Next photo', viewPhoto: 'View photo'
+      prev: 'Previous photo', next: 'Next photo', viewPhoto: 'View photo',
+      zoomOpen: 'Zoom the photo', lbLabel: 'Product photos', lbClose: 'Close',
+      lbZoomIn: 'Zoom in', lbZoomOut: 'Zoom out', lbReset: 'Reset zoom', lbHint: 'Swipe to move between photos, pinch or use the mouse wheel to zoom',
+      exH: 'Explore the parts', exLead: 'Tap any part to see where it sits inside the machine.',
+      exOpen: 'Explore the parts', exReset: 'Show the whole machine', exPart: 'Part',
+      exChoose: 'Pick a part', exPick: 'Inside the machine', exPickHint: 'Pick the RAM, the SSD, the battery or any part from the list.',
+      exFull: 'Whole machine', exFullHint: 'Pick any part from the list.',
+      exNote: 'The drawing is a reference for where a part sits, not evidence of the condition of this unit. The specs shown come from the shop listing; battery capacity and health, and the exact SSD type, need a check on the machine itself.',
     },
     art: {
       title: 'Articles on used laptops and repairs | Al-Saleh Computer',

@@ -52,7 +52,11 @@ const I = {
   wrench: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4L15 12l-3-3 2.7-2.7z"/></svg>',
   cart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h3l2.5 12h10L21 7H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>',
   reset: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>',
-  bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>'
+  bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>',
+  zoom: '<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  minus: '<svg viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/></svg>',
+  x: '<svg viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 };
 const MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1118.803263447063!2d29.977766061363297!3d31.227999516018066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5db80be8b1847%3A0x580e0282397c07d9!2sElsaleh%20For%20Computer%20Services!5e1!3m2!1sen!2seg!4v1796561889840!5m2!1sen!2seg';
 const CAT_ICON = { laptops: I.laptop, desktops: I.desktop, accessories: I.access, monitors: I.monitor };
@@ -129,7 +133,7 @@ function catCount(ctx, c) { return ctx.products.filter(p => p.category === c).le
 function head(ctx, o) {
   const { t, lang } = ctx;
   const path = o.path || '/';
-  const og = o.image || '/img/probook-front.webp';
+  const og = o.image || '/img/poster-hero.webp';
   // Canonical and hreflang point at the address the host actually serves (trailing slash), so the
   // two language versions of a page never compete as duplicates of each other.
   const canonPath = ctx.langPath(path);
@@ -260,7 +264,8 @@ ${waSheet(ctx)}
 <script src="${ctx.asset('/js/app.js')}?v=${ctx.v}" defer></script>
 ${o.script ? `<script src="${ctx.asset(o.script)}?v=${ctx.v}" defer></script>` : ''}${o.probookPicker ? `
 <script src="${ctx.asset('/js/probook-picker.js')}?v=${ctx.v}" defer></script>` : ''}${o.cougarGallery ? `
-<script src="${ctx.asset('/js/cougar-gallery.js')}?v=${ctx.v}" defer></script>` : ''}
+<script src="${ctx.asset('/js/cougar-gallery.js')}?v=${ctx.v}" defer></script>` : ''}${o.exploded ? `
+<script src="${ctx.asset('/js/exploded.js')}?v=${ctx.v}" defer></script>` : ''}
 </body>
 </html>`;
 }
@@ -703,6 +708,43 @@ function probookPicker(ctx, p) {
 </fieldset>`;
 }
 
+// One photo viewer per product page: the stage (arrows, counter, zoom button) plus a modal that opens
+// the full-size photo with pinch/wheel zoom, keyboard and a focus trap. The modal ships hidden and its
+// image stays empty until it is opened, so a visitor who never opens it downloads nothing extra.
+function lightbox(ctx, multi = true) {
+  const tp = ctx.t.product, rtl = ctx.t.dir === 'rtl';
+  const leftLabel = rtl ? tp.next : tp.prev, rightLabel = rtl ? tp.prev : tp.next;
+  return `<div class="lb" data-lb hidden data-single="${multi ? '0' : '1'}" role="dialog" aria-modal="true" aria-label="${esc(tp.lbLabel)}">
+<div class="lb-bar"><span class="lb-count" data-lb-count aria-live="polite"></span>
+<div class="lb-tools"><button type="button" class="lb-btn" data-lb-out aria-label="${esc(tp.lbZoomOut)}">${I.minus}</button><button type="button" class="lb-btn" data-lb-in aria-label="${esc(tp.lbZoomIn)}">${I.plus}</button><button type="button" class="lb-btn" data-lb-reset aria-label="${esc(tp.lbReset)}">${I.reset}</button><button type="button" class="lb-btn lb-x" data-lb-close aria-label="${esc(tp.lbClose)}">${I.x}</button></div></div>
+<div class="lb-stage" data-lb-stage><img data-lb-img alt="" decoding="async"></div>
+<button type="button" class="lb-nav prev" data-lb-prev aria-label="${esc(leftLabel)}">${I.left}</button><button type="button" class="lb-nav next" data-lb-next aria-label="${esc(rightLabel)}">${I.right}</button>
+<p class="lb-hint">${esc(tp.lbHint)}</p></div>`;
+}
+
+// The Interactive Exploded View. It only renders when the product data carries an enabled block with
+// an image whose rights are cleared: the shop's own photo or a licensed drawing. With no image there
+// is nothing honest to show, so the section is left out entirely instead of shipping a placeholder.
+function explodedSection(ctx, p) {
+  const ex = p.exploded, tp = ctx.t.product;
+  if (!ex || !ex.enabled || !ex.image || !Array.isArray(ex.parts) || !ex.parts.length) return '';
+  const vb = ex.viewBox || [0, 0, 772, 1200];
+  // A part's value comes from the product's own spec table when it has one, so the same number is
+  // never written twice in two places.
+  const partValue = part => (part.spec != null && p.specs && p.specs[part.spec] ? ctx.pick(p.specs[part.spec].v) : ctx.pick(part.value));
+  const parts = ex.parts.map(part => `<button type="button" class="ex-part" data-ex-part="${esc(part.id)}" aria-pressed="false" data-x="${part.x}" data-y="${part.y}" data-rx="${part.rx}" data-ry="${part.ry}"><b>${esc(ctx.pick(part.title))}</b><span>${esc(partValue(part))}</span></button>`).join('');
+  const details = ex.parts.map(part => `<template data-ex-detail="${esc(part.id)}"><span class="ex-num">${esc(tp.exPart)} ${part.num}</span><h3>${esc(ctx.pick(part.title))} • ${esc(partValue(part))}</h3><p>${esc(ctx.pick(part.detail))}</p></template>`).join('');
+  return `<section class="sec2" id="exploded"><h2>${tp.exH}</h2><p class="ex-lead">${tp.exLead}</p>
+<div class="ex" data-exploded data-viewbox="${vb.join(' ')}" data-src="${esc(ctx.asset(ex.image))}">
+<div class="ex-visual"><div class="ex-bar"><button type="button" class="btn btn-more ex-open" data-ex-open>${tp.exOpen}</button><button type="button" class="ex-reset" data-ex-reset hidden>${tp.exReset}</button></div>
+<svg class="ex-svg" data-ex-svg viewBox="${vb.join(' ')}" role="img" aria-label="${esc(ctx.pick(p.name))} ${esc(tp.exH)}" hidden><image data-ex-img href="" width="${vb[2]}" height="${vb[3]}"/><ellipse data-ex-hl cx="0" cy="0" rx="0" ry="0" opacity="0"/></svg></div>
+<div class="ex-side"><div class="ex-parts" data-ex-parts hidden role="group" aria-label="${esc(tp.exH)}">${parts}</div>
+<div class="ex-detail" data-ex-detail aria-live="polite" hidden><span class="ex-num">${esc(tp.exChoose)}</span><h3>${esc(tp.exPick)}</h3><p>${esc(tp.exPickHint)}</p></div>
+<template data-ex-reset-detail><span class="ex-num">${esc(tp.exFull)}</span><h3>${esc(tp.exPick)}</h3><p>${esc(tp.exFullHint)}</p></template>
+${details}<span class="ex-note">${esc(tp.exNote)}</span></div>
+</div></section>`;
+}
+
 function productPage(ctx, p) {
   const { t } = ctx, tp = t.product;
   const v = p.versions[0];
@@ -723,10 +765,11 @@ function productPage(ctx, p) {
 <div class="pp" data-product="${esc(p.id)}"${gallerySync ? ' data-gallery-sync' : ''}>
 <div class="gal" data-gallery>
 <div class="gal-main"><div class="g-badges">${badges(ctx, p)}</div>
-${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir="l" aria-label="${ctx.lang === 'ar' ? tp.next : tp.prev}">${I.left}</button><button type="button" class="g-arrow next" data-dir="r" aria-label="${ctx.lang === 'ar' ? tp.prev : tp.next}">${I.right}</button><span class="g-count" data-count>1 / ${galleryImgs.length}</span>` : ''}
-${galleryImgs.length ? `<img data-main src="${ctx.asset(galleryImgs[0].src)}" srcset="${imgSet(ctx, galleryImgs[0])}" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async">` : `<div class="gal-ph">${CAT_ICON[p.category] || ''}</div>`}</div>
+${galleryImgs.length > 1 ? `<button type="button" class="g-arrow prev" data-dir="l" aria-label="${ctx.lang === 'ar' ? tp.next : tp.prev}">${I.left}</button><button type="button" class="g-arrow next" data-dir="r" aria-label="${ctx.lang === 'ar' ? tp.prev : tp.next}">${I.right}</button><span class="g-count" data-count aria-live="polite">1 / ${galleryImgs.length}</span>` : ''}
+${galleryImgs.length ? `<img data-main src="${ctx.asset(galleryImgs[0].src)}" srcset="${imgSet(ctx, galleryImgs[0])}" sizes="(min-width:1024px) 540px, 92vw" width="1200" height="900" alt="${esc(ctx.pick(galleryImgs[0].alt))}" fetchpriority="high" decoding="async"><button type="button" class="g-zoom" data-zoom aria-label="${esc(tp.zoomOpen)}">${I.zoom}</button>` : `<div class="gal-ph">${CAT_ICON[p.category] || ''}</div>`}</div>
 <div class="thumbs"${galleryImgs.length ? '' : ' hidden'}>${galleryImgs.map((im, i) => `<button type="button" class="thumb" data-thumb="${i}" data-src="${ctx.asset(im.src)}" data-srcset="${imgSet(ctx, im)}" data-alt="${esc(ctx.pick(im.alt))}" aria-label="${tp.viewPhoto} ${i + 1}" aria-current="${i === 0}"><img src="${ctx.asset(im.thumb)}" width="168" height="126" alt="" loading="lazy"></button>`).join('')}</div>
 </div>
+${galleryImgs.length ? lightbox(ctx, galleryImgs.length > 1) : ''}
 <div class="pt">
 <span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span>
 <h1>${esc(p.name)}</h1>
@@ -741,6 +784,7 @@ ${pointsHtml(ctx, p)}
 <section class="sec2"><h2>${tp.specsH}</h2><div class="tbl">
 ${specRows(ctx, p, tp)}
 <div><span>${tp.rCond}</span><b>${p.condition === 'new' ? tp.condNew : tp.condUsed}</b></div></div></section>
+${explodedSection(ctx, p)}
 ${p.condition === 'new' ? '' : `<section class="sec2"><h2>${tp.condH}</h2><div class="cond-box"><b>${tp.condUsed}</b><span>${tp.checked}</span><p>${tp.condP}</p></div></section>`}
 ${faqs ? `<section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>` : ''}
 ${long ? `<section class="sec2"><details class="fold"><summary>${tp.longH}${I.chev}</summary><div class="long">${long}</div></details></section>` : ''}
@@ -750,9 +794,11 @@ ${readBlock(ctx, p)}</div>
   const seo = (p.seo && p.seo[ctx.lang]) || {};
   const productLd = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand },
-    description: ctx.pick(p.short), image: p.images.map(i => (ctx.siteUrl || '') + i.src), category: t.cats[p.category],
+    description: ctx.pick(p.short), category: t.cats[p.category],
     itemCondition: p.condition === 'new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition', sku: p.id
   };
+  // A product with no photo yet (the E243d monitor) must not publish an empty image list.
+  if (p.images.length) productLd.image = p.images.map(i => (ctx.siteUrl || '') + i.src);
   if (ctx.siteUrl) productLd.url = ctx.siteUrl + ctx.langPath('/product/' + p.slug);
   // Priced items only. An Offer with no price is invalid schema, and a product without a price says
   // "ask on WhatsApp" on the page, so it must not claim a price here either.
@@ -777,7 +823,7 @@ ${readBlock(ctx, p)}</div>
   const ld = [orgLd(ctx), siteLd(ctx), productLd,
     crumbsLd(ctx, [{ name: tp.home, path: '/' }, { name: tp.products, path: '/products' }, { name: t.cats[p.category], path: '/' + p.category }, { name: p.name, path: '/product/' + p.slug }]),
     ...(p.faq.length ? [faqLd(ctx, p.faq)] : [])];
-  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', probookPicker: useProbookPicker, cougarGallery: gallerySync, image: p.images.length ? p.images[0].src : undefined, ld }, body);
+  return layout(ctx, { title: seo.title || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: seo.desc || clip(ctx.pick(p.short), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', probookPicker: useProbookPicker, cougarGallery: gallerySync, exploded: !!(p.exploded && p.exploded.enabled && p.exploded.image), image: p.images.length ? p.images[0].src : undefined, ld }, body);
 }
 
 function maintenance(ctx) {

@@ -1,23 +1,197 @@
 (function () {
   'use strict';
-  var g = document.querySelector('[data-gallery]'); if (!g) return;
-  var main = g.querySelector('[data-main]'), th = [].slice.call(g.querySelectorAll('[data-thumb]')), cnt = g.querySelector('[data-count]'), i = 0;
-  function show(n) {
-    i = (n + th.length) % th.length;
-    main.src = th[i].getAttribute('data-src'); main.alt = th[i].getAttribute('data-alt');
-    // A browser keeps painting the previous srcset candidate when only src changes, so swap both.
-    var ss = th[i].getAttribute('data-srcset');
-    if (ss) main.setAttribute('srcset', ss); else main.removeAttribute('srcset');
-    th.forEach(function (t, k) { t.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-    if (cnt) cnt.textContent = (i + 1) + ' / ' + th.length;
-  }
-  th.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });
+  // Product photo viewer: stage (arrows, counter, thumbnails, swipe) plus a modal that opens the
+  // full-size photo with pinch / wheel zoom, keyboard and a focus trap.
+  // Works in both directions: in RTL the sequence runs right to left, so a rightward swipe is "next".
+  var g = document.querySelector('[data-gallery]');
+  if (!g) return;
+  var main = g.querySelector('[data-main]');
+  var thumbs = [].slice.call(g.querySelectorAll('[data-thumb]'));
+  var counter = g.querySelector('[data-count]');
   var rtl = document.documentElement.dir === 'rtl';
+  var i = 0;
+  if (!main || !thumbs.length) return;
+
+  function paint() {
+    var t = thumbs[i];
+    main.src = t.getAttribute('data-src');
+    main.alt = t.getAttribute('data-alt');
+    // A browser keeps painting the previous srcset candidate when only src changes, so swap both.
+    var ss = t.getAttribute('data-srcset');
+    if (ss) main.setAttribute('srcset', ss); else main.removeAttribute('srcset');
+    for (var k = 0; k < thumbs.length; k++) thumbs[k].setAttribute('aria-current', k === i ? 'true' : 'false');
+    if (counter) counter.textContent = (i + 1) + ' / ' + thumbs.length;
+    if (lbCount) lbCount.textContent = (i + 1) + ' / ' + thumbs.length;
+    if (lbImg) { lbImg.src = t.getAttribute('data-src'); lbImg.alt = t.getAttribute('data-alt'); resetZoom(); }
+  }
+  function show(n) {
+    if (!thumbs.length) return;
+    i = ((n % thumbs.length) + thumbs.length) % thumbs.length;
+    paint();
+  }
+
+  thumbs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });
+
   var L = g.querySelector('[data-dir="l"]'), R = g.querySelector('[data-dir="r"]');
   if (L) L.addEventListener('click', function () { show(i + (rtl ? 1 : -1)); });
   if (R) R.addEventListener('click', function () { show(i + (rtl ? -1 : 1)); });
-  g.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
-  var t0 = 0, mainBox = g.querySelector('.gal-main');
-  mainBox.addEventListener('touchstart', function (e) { t0 = e.changedTouches[0].clientX; }, { passive: true });
-  mainBox.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - t0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); }, { passive: true });
+
+  // Swipe on the stage. touch-action:pan-y in CSS keeps the page's vertical scroll working, and the
+  // handler only acts when the gesture is clearly horizontal.
+  var start = null, dragged = false;
+  main.addEventListener('pointerdown', function (e) {
+    dragged = false;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    start = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false };
+  });
+  main.addEventListener('pointermove', function (e) {
+    if (!start || e.pointerId !== start.id) return;
+    if (Math.abs(e.clientX - start.x) > 8) start.moved = true;
+  });
+  main.addEventListener('pointerup', function (e) {
+    if (!start || e.pointerId !== start.id) return;
+    var dx = e.clientX - start.x, dy = e.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    // RTL: the next photo sits to the left of the current one, so a rightward drag brings it in.
+    var forward = rtl ? dx > 0 : dx < 0;
+    show(i + (forward ? 1 : -1));
+    dragged = true;
+  });
+  main.addEventListener('pointercancel', function () { start = null; });
+
+  // ----- modal -----
+  var lb = document.querySelector('[data-lb]');
+  if (!lb) return;
+  var lbImg = lb.querySelector('[data-lb-img]');
+  var lbCount = lb.querySelector('[data-lb-count]');
+  var lbStage = lb.querySelector('[data-lb-stage]');
+  var opener = null, zoom = 1, tx = 0, ty = 0, pinch = null, drag = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function applyZoom() {
+    lbImg.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + zoom + ')';
+    lbImg.style.cursor = zoom > 1 ? 'grab' : 'zoom-in';
+  }
+  function resetZoom() { zoom = 1; tx = 0; ty = 0; applyZoom(); }
+  function zoomBy(f, cx, cy) {
+    var next = Math.min(4, Math.max(1, zoom * f));
+    if (next === zoom) return;
+    // Keep the point under the finger / cursor in place while scaling.
+    var r = lbStage.getBoundingClientRect();
+    var px = (cx == null ? r.width / 2 : cx - r.left) - r.width / 2;
+    var py = (cy == null ? r.height / 2 : cy - r.top) - r.height / 2;
+    var k = next / zoom;
+    tx = px - k * (px - tx);
+    ty = py - k * (py - ty);
+    zoom = next;
+    if (zoom === 1) { tx = 0; ty = 0; }
+    applyZoom();
+  }
+
+  function focusables() { return [].slice.call(lb.querySelectorAll('button:not([disabled])')); }
+
+  function open() {
+    // Return focus where it came from. A tap on the photo leaves focus on the body, so in that case
+    // the zoom button is the honest place to go back to.
+    opener = document.activeElement && document.activeElement !== document.body ? document.activeElement : zoomBtn;
+    lb.hidden = false;
+    lb.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('lb-open');
+    paint();
+    (lb.querySelector('[data-lb-close]') || lb).focus();
+  }
+  function close() {
+    lb.hidden = true;
+    lb.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('lb-open');
+    lbImg.removeAttribute('src');
+    resetZoom();
+    if (opener && opener.focus) opener.focus();
+  }
+
+  lb.querySelector('[data-lb-close]').addEventListener('click', close);
+  lb.querySelector('[data-lb-in]').addEventListener('click', function () { zoomBy(1.5); });
+  lb.querySelector('[data-lb-out]').addEventListener('click', function () { zoomBy(1 / 1.5); });
+  lb.querySelector('[data-lb-reset]').addEventListener('click', resetZoom);
+  lb.querySelector('[data-lb-prev]').addEventListener('click', function () { show(i - 1); });
+  lb.querySelector('[data-lb-next]').addEventListener('click', function () { show(i + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbStage) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      var step = e.key === 'ArrowRight' ? 1 : -1;
+      if (rtl) step = -step;
+      show(i + step);
+      return;
+    }
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomBy(1.5); return; }
+    if (e.key === '-') { e.preventDefault(); zoomBy(1 / 1.5); return; }
+    if (e.key === '0') { e.preventDefault(); resetZoom(); return; }
+    if (e.key === 'Tab') {
+      // Keep Tab inside the dialog while it is open.
+      var f = focusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // Wheel zoom on desktop, only inside the modal.
+  lbStage.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) < 2) return;
+    e.preventDefault();
+    zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY);
+  }, { passive: false });
+
+  // Pointer gestures: one finger pans when zoomed, two fingers pinch to zoom.
+  lbStage.addEventListener('pointerdown', function (e) {
+    lbStage.setPointerCapture(e.pointerId);
+    if (pinch) { pinch.points[e.pointerId] = { x: e.clientX, y: e.clientY }; return; }
+    if (zoom > 1) { drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, id: e.pointerId }; }
+    else { pinch = { points: {} }; pinch.points[e.pointerId] = { x: e.clientX, y: e.clientY }; }
+  });
+  lbStage.addEventListener('pointermove', function (e) {
+    if (drag && drag.id === e.pointerId) {
+      tx = drag.tx + (e.clientX - drag.x);
+      ty = drag.ty + (e.clientY - drag.y);
+      applyZoom();
+      return;
+    }
+    if (!pinch) return;
+    if (!pinch.points[e.pointerId]) { pinch.points[e.pointerId] = { x: e.clientX, y: e.clientY }; return; }
+    var ids = Object.keys(pinch.points);
+    var prev = pinch.points[e.pointerId];
+    pinch.points[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (ids.length >= 2) {
+      var other = pinch.points[ids[0] === e.pointerId ? ids[1] : ids[0]];
+      var before = Math.hypot(prev.x - other.x, prev.y - other.y);
+      var after = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+      if (before > 4 && after > 4) zoomBy(after / before, (e.clientX + other.x) / 2, (e.clientY + other.y) / 2);
+    }
+  });
+  function endPointer(e) {
+    if (drag && drag.id === e.pointerId) drag = null;
+    if (pinch) {
+      delete pinch.points[e.pointerId];
+      if (!Object.keys(pinch.points).length) pinch = null;
+    }
+  }
+  lbStage.addEventListener('pointerup', endPointer);
+  lbStage.addEventListener('pointercancel', endPointer);
+
+  var zoomBtn = g.querySelector('[data-zoom]');
+  if (zoomBtn) zoomBtn.addEventListener('click', open);
+  main.addEventListener('click', function () {
+    // A drag that changed photo must not also open the modal.
+    if (dragged) { dragged = false; return; }
+    open();
+  });
+  lbImg.addEventListener('dblclick', function (e) { if (zoom > 1) resetZoom(); else zoomBy(2, e.clientX, e.clientY); });
+
+  paint();
 })();

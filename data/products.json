@@ -2125,14 +2125,6 @@
           "ar": "Point PT-600D من ورا",
           "en": "Point PT-600D back"
         }
-      },
-      {
-        "src": "/img/cougar-2082-white-front.webp",
-        "thumb": "/img/cougar-2082-white-front-600.webp",
-        "alt": {
-          "ar": "COUGAR 2082 أبيض، USB Double Gamepad",
-          "en": "COUGAR 2082 in white, USB Double Gamepad"
-        }
       }
     ],
     "versions": [
@@ -2188,14 +2180,6 @@
         "sub": {
           "ar": "COUGAR 2082",
           "en": "COUGAR 2082"
-        },
-        "img": {
-          "src": "/img/cougar-2082-white-front.webp",
-          "thumb": "/img/cougar-2082-white-front-600.webp",
-          "alt": {
-            "ar": "COUGAR 2082 أبيض، USB Double Gamepad",
-            "en": "COUGAR 2082 in white, USB Double Gamepad"
-          }
         },
         "msg": {
           "ar": "عايز أسأل عن USB Double Gamepad، الموديل: COUGAR 2082، اللون: أبيض",
@@ -4920,19 +4904,19 @@
     "screen": "",
     "images": [
       {
-        "src": "/img/elitebook-850-g7-lid.webp",
-        "thumb": "/img/elitebook-850-g7-lid-600.webp",
-        "alt": {
-          "ar": "لابتوب HP EliteBook 850 G7 والغطاء مقفول",
-          "en": "HP EliteBook 850 G7 with the lid closed"
-        }
-      },
-      {
         "src": "/img/elitebook-850-g7-angle.webp",
         "thumb": "/img/elitebook-850-g7-angle-600.webp",
         "alt": {
           "ar": "لابتوب HP EliteBook 850 G7 من زاوية والغطاء مفتوح جزئياً",
           "en": "HP EliteBook 850 G7 at an angle with the lid part open"
+        }
+      },
+      {
+        "src": "/img/elitebook-850-g7-lid.webp",
+        "thumb": "/img/elitebook-850-g7-lid-600.webp",
+        "alt": {
+          "ar": "لابتوب HP EliteBook 850 G7 والغطاء مقفول",
+          "en": "HP EliteBook 850 G7 with the lid closed"
         }
       },
       {
@@ -5256,7 +5240,169 @@
       }
     ],
     "condition": "used",
-    "group": ""
+    "group": "",
+    "exploded": {
+      "enabled": false,
+      "rights": "pending",
+      "rightsNote": "The only drawing available today is HP's Maintenance and Service Guide illustration (page 18 of the guide), which is HP's copyrighted artwork. It must not be published on the shop site without HP's permission. This block stays disabled until the owner supplies either a licensed drawing or a photo of the shop's own unit, and the coordinates below are re-measured against that image.",
+      "image": null,
+      "viewBox": [
+        0,
+        0,
+        772,
+        1200
+      ],
+      "parts": [
+        {
+          "id": "screen",
+          "num": 1,
+          "x": 527,
+          "y": 229,
+          "rx": 171,
+          "ry": 180,
+          "title": {
+            "ar": "الشاشة",
+            "en": "Screen"
+          },
+          "value": {
+            "ar": "مجموعة الشاشة",
+            "en": "Display assembly"
+          },
+          "detail": {
+            "ar": "مجموعة الشاشة كاملة كما يظهر موضعها في دليل الموديل. الدقة ونوع البانل واللمس لهذا الجهاز مش مكتوبين في إعلان المحل، فمحتاجين تأكيد قبل ما نعرضهم.",
+            "en": "The display assembly, at the position the model's service guide shows. Resolution, panel type and touch are not in the shop listing, so they need confirming before we show them."
+          }
+        },
+        {
+          "id": "keyboard",
+          "num": 2,
+          "x": 392,
+          "y": 466,
+          "rx": 220,
+          "ry": 48,
+          "title": {
+            "ar": "لوحة المفاتيح",
+            "en": "Keyboard"
+          },
+          "value": {
+            "ar": "عربي/إنجليزي",
+            "en": "Arabic/English"
+          },
+          "detail": {
+            "ar": "الكيبورد عربي/إنجليزي حسب إعلان المحل. الإضاءة الخلفية مش مؤكدة للجهاز ده.",
+            "en": "Arabic/English keyboard per the shop listing. Backlight is not confirmed for this unit."
+          }
+        },
+        {
+          "id": "cpu",
+          "num": 9,
+          "x": 364,
+          "y": 670,
+          "rx": 140,
+          "ry": 48,
+          "title": {
+            "ar": "المعالج",
+            "en": "Processor"
+          },
+          "spec": 1,
+          "detail": {
+            "ar": "الجيل العاشر. المعالج مركّب على اللوحة الأم، فالرسم بيوضح مكان اللوحة مش شريحة منفصلة، ومش بنعرضه كقطعة تتغير.",
+            "en": "10th generation. The processor is mounted on the main board, so the drawing shows the board rather than a removable chip, and it is not presented as a part you swap."
+          }
+        },
+        {
+          "id": "gpu",
+          "num": 9,
+          "x": 364,
+          "y": 670,
+          "rx": 140,
+          "ry": 48,
+          "title": {
+            "ar": "كارت الشاشة",
+            "en": "Graphics"
+          },
+          "spec": 4,
+          "detail": {
+            "ar": "كارت مدمج جوه المعالج وعلى اللوحة الأم، مش كارت منفصل يقدر يتشال.",
+            "en": "Integrated graphics, inside the processor and on the main board, not a separate card that can be removed."
+          }
+        },
+        {
+          "id": "ram",
+          "num": 18,
+          "x": 420,
+          "y": 907,
+          "rx": 99,
+          "ry": 27,
+          "title": {
+            "ar": "الذاكرة RAM",
+            "en": "Memory"
+          },
+          "spec": 2,
+          "detail": {
+            "ar": "16 جيجا DDR4 حسب إعلان المحل. دليل HP بيوضح شرائح SO-DIMM، وعدد الشرائح المركّبة وإمكانية الترقية الفعلية تتأكد عند فحص الجهاز.",
+            "en": "16GB DDR4 per the shop listing. The HP guide shows SO-DIMM slots; how many modules are fitted and whether it can be upgraded needs checking on the unit."
+          }
+        },
+        {
+          "id": "ssd",
+          "num": 21,
+          "x": 641,
+          "y": 880,
+          "rx": 66,
+          "ry": 23,
+          "title": {
+            "ar": "التخزين SSD",
+            "en": "Storage"
+          },
+          "spec": 3,
+          "detail": {
+            "ar": "SSD سعة 256 جيجا حسب الإعلان. الدليل بيوضح موضع وحدة M.2، ونوع البروتوكول والماركة وصحة الهارد مش مؤكدين للجهاز ده.",
+            "en": "256GB SSD per the listing. The guide shows where the M.2 module sits; the protocol, brand and drive health are not confirmed for this unit."
+          }
+        },
+        {
+          "id": "battery",
+          "num": 22,
+          "x": 310,
+          "y": 988,
+          "rx": 174,
+          "ry": 47,
+          "title": {
+            "ar": "البطارية",
+            "en": "Battery"
+          },
+          "value": {
+            "ar": "موضع البطارية",
+            "en": "Battery bay"
+          },
+          "detail": {
+            "ar": "مكان البطارية جوه الجهاز. سعتها الحالية وصحتها مش بتتقرا من دليل الموديل، ومحتاجة فحص للوحدة نفسها.",
+            "en": "Where the battery sits inside the machine. Its current capacity and health cannot be read from the model's guide and need a check on the unit itself."
+          }
+        },
+        {
+          "id": "cooling",
+          "num": 14,
+          "x": 181,
+          "y": 807,
+          "rx": 84,
+          "ry": 31,
+          "title": {
+            "ar": "التبريد",
+            "en": "Cooling"
+          },
+          "value": {
+            "ar": "مروحة ومشتت",
+            "en": "Fan and heatsink"
+          },
+          "detail": {
+            "ar": "موضع المروحة في الرسم. شكل المشتت بيختلف بين النسخ، ومفيش عندنا نتائج حرارة أو حالة تبريد مقاسة للجهاز ده.",
+            "en": "The fan position in the drawing. The heatsink varies between versions, and we have no measured temperatures or cooling condition for this unit."
+          }
+        }
+      ]
+    }
   },
   {
     "id": "zbook-studio-g5",
@@ -5271,6 +5417,14 @@
     "screen": "",
     "images": [
       {
+        "src": "/img/zbook-studio-g5-screen.webp",
+        "thumb": "/img/zbook-studio-g5-screen-600.webp",
+        "alt": {
+          "ar": "لابتوب HP ZBook Studio G5 مفتوح وشاشة الدخول ظاهرة",
+          "en": "HP ZBook Studio G5 open showing the sign-in screen"
+        }
+      },
+      {
         "src": "/img/zbook-studio-g5-open.webp",
         "thumb": "/img/zbook-studio-g5-open-600.webp",
         "alt": {
@@ -5284,14 +5438,6 @@
         "alt": {
           "ar": "لابتوب HP ZBook Studio G5 والغطاء مقفول",
           "en": "HP ZBook Studio G5 with the lid closed"
-        }
-      },
-      {
-        "src": "/img/zbook-studio-g5-screen.webp",
-        "thumb": "/img/zbook-studio-g5-screen-600.webp",
-        "alt": {
-          "ar": "لابتوب HP ZBook Studio G5 مفتوح وشاشة الدخول ظاهرة",
-          "en": "HP ZBook Studio G5 open showing the sign-in screen"
         }
       }
     ],
