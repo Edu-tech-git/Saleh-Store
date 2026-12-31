@@ -769,3 +769,36 @@ a.c-card:active,.cat:active,.acc-tile:active{transform:scale(.99)}
   .show-price{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){.show-card.is-in{animation:none}}
+
+/* ===== light theme: page heroes, footer, product detail panel ===== */
+.hero,.ihero{background:linear-gradient(180deg,#FFFFFF 0%,#FBF7F7 100%);color:var(--ink)}
+.hero .bgvid,.ihero .bgvid{opacity:.07;filter:grayscale(1)}
+.hero .bgshade,.ihero .bgshade{background:linear-gradient(180deg,rgba(255,255,255,.90) 0%,rgba(251,247,247,.95) 100%)}
+.hero h1,.ihero h1{color:var(--ink)}
+.hero p,.ihero p{color:#4B5158}
+.hero .crumbs,.ihero .crumbs{color:#6B7280}
+.hero .crumbs b,.ihero .crumbs b{color:var(--ink)}
+.hero .crumbs a:hover,.ihero .crumbs a:hover{color:var(--red-deep)}
+.footer{background:linear-gradient(180deg,#FFFFFF 0%,#F7F3F4 100%);color:var(--ink);border-top:1px solid var(--line)}
+.footer .container{text-shadow:none}
+.footer h2,.footer .f-col h2{color:var(--ink)}
+.footer a,.footer .f-col a,.footer .tagline span{color:#3F444A}
+.footer a:hover{color:var(--red-deep)}
+.footer .f-copy,.footer .f-credit,.footer .f-off{color:#6B7280}
+.f-chip{background:#fff;border:1px solid #E4E7EB;color:var(--ink)}
+.f-chip:hover{background:#FFF6F7;border-color:#E9C9CE}
+.f-chip svg{color:var(--red-deep)}
+.f-chip.num svg{color:#22a55b}
+.f-addr{background:#fff;border:1px solid #E4E7EB;color:#3F444A;text-shadow:none}
+.f-addr svg{color:var(--red)}
+.footer .f-logo img{max-width:210px;height:auto}
+.ex-detail{background:#F6F7F9;color:var(--ink);border:1px solid #E4E7EB}
+.ex-detail b,.ex-detail strong{color:var(--ink)}
+.ex-detail a{color:var(--red-deep)}
+.g-count{background:rgba(255,255,255,.94);color:var(--ink);border:1px solid #E4E7EB;box-shadow:0 2px 8px rgba(26,27,34,.10)}
+.hero h1 .hl,.ihero h1 .hl{color:var(--red)}
+.footer .f-chip{height:auto;min-height:40px;padding:0 14px;gap:7px;white-space:nowrap;font-size:12.5px}
+.footer .f-chip.round{width:40px;height:40px;padding:0;flex:0 0 40px}
+.footer .f-chip svg{width:18px;height:18px;stroke:var(--red-deep);fill:none}
+.footer .f-chip.num svg{stroke:none;fill:#22a55b}
+.footer .f-row{gap:8px;flex-wrap:wrap;justify-content:center}

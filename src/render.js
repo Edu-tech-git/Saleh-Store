@@ -221,7 +221,7 @@ function footer(ctx) {
   // nothing that can stall or freeze.
   return `<footer class="footer">
 <div class="container">
-  <div class="f-logo"><img src="${ctx.asset('/img/logo-footer.webp')}" width="400" height="232" alt="${esc(ctx.pick(site.name))}" loading="lazy"><div class="tagline"><span>${f.tag}</span></div></div>
+  <div class="f-logo"><img src="${ctx.asset(ctx.lang === 'ar' ? '/img/logo-horizontal-ar.webp' : '/img/logo-horizontal.webp')}" width="360" height="111" alt="${esc(ctx.pick(site.name))}" loading="lazy"><div class="tagline"><span>${f.tag}</span></div></div>
   <div class="f-cols">
     <div class="f-col"><h2>${f.pages}</h2>
       <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a></div>
