@@ -1,9 +1,13 @@
 'use strict';
 // Server-side page rendering (Arabic + English). No dependencies.
 const T = require('./i18n');
+const crypto = require('crypto');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const jsonAttr = o => esc(JSON.stringify(o));
+function safeHttps(value) {
+  try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : ''; } catch (_) { return ''; }
+}
 // Every gallery photo ships the same width ladder. Switching the main photo has to swap srcset as
 // well as src: when only src changes the browser keeps painting the old srcset candidate.
 // The rail card is narrower than a full-width grid card, so the phone asks for an image that fits
@@ -133,6 +137,11 @@ function makeCtx(lang, site, products, opts = {}) {
 
 function catCount(ctx, c) { return ctx.products.filter(p => p.category === c).length; }
 
+// GitHub Pages does not serve our Node server's security headers. A meta CSP supplies the
+// available client-side restrictions without changing host or requiring external services.
+const STATIC_CSP = "default-src 'none'; script-src 'self' 'sha256-" +
+  crypto.createHash('sha256').update(PRE_FILTER).digest('base64') +
+  "'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'";
 function head(ctx, o) {
   const { t, lang } = ctx;
   const path = o.path || '/';
@@ -158,6 +167,7 @@ function head(ctx, o) {
     : ['cairo-latin'];
   return `<head>
 <meta charset="utf-8">
+${ctx.isStatic ? `<meta http-equiv="Content-Security-Policy" content="${esc(STATIC_CSP)}"><meta name="referrer" content="strict-origin-when-cross-origin">` : ''}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
@@ -215,8 +225,9 @@ function footer(ctx) {
   const { t, site } = ctx; const f = t.footer;
   const ph = site.phones;
   // No Facebook link until there is a real page: an icon that says "coming soon" is a dead end.
-  const fb = site.facebook
-    ? `<a class="f-chip round fb" href="${esc(site.facebook)}" rel="noopener" aria-label="${f.fb}">${I.fb}</a>`
+  const fbUrl = safeHttps(site.facebook);
+  const fb = fbUrl
+    ? `<a class="f-chip round fb" href="${esc(fbUrl)}" rel="noopener" aria-label="${f.fb}">${I.fb}</a>`
     : '';
   // The footer used to carry the old hero video (and its poster). It played on every page for about
   // 600KB and the shop is a phone-first site, so the backdrop is plain CSS now: nothing to load,
@@ -228,11 +239,11 @@ function footer(ctx) {
     <div class="f-col"><h2>${f.pages}</h2>
       <a href="${ctx.url('/')}">${t.nav.home}</a><a href="${ctx.url('/products')}">${t.nav.products}</a><a href="${ctx.url('/maintenance')}">${t.nav.maintenance}</a><a href="${ctx.url('/contact')}">${t.nav.contact}</a></div>
     <div class="f-col"><h2>${f.cats}</h2>
-      ${site.categories.map(c => catCount(ctx, c) ? `<a href="${ctx.catLink(c)}">${ctx.catLabel(c)}</a>` : `<span class="f-off">${ctx.catLabel(c)}</span>`).join('')}</div>
+      ${site.categories.map(c => catCount(ctx, c) ? `<a href="${ctx.catLink(c)}">${esc(ctx.catLabel(c))}</a>` : `<span class="f-off">${esc(ctx.catLabel(c))}</span>`).join('')}</div>
   </div>
   ${site.address ? `<a class="f-addr" href="${esc(mapsHref(site))}" target="_blank" rel="noopener">${I.pin}<span>${esc(addrFull(ctx))}</span></a>` : ''}
   <div class="f-row">
-    ${ph.map(p => `<a class="f-chip num" href="${ctx.wa(p.wa, '')}" rel="noopener" aria-label="${f.wa} ${t.phoneRole[p.id] || ''} ${p.display}">${I.wa}<span class="ltr">${p.display}</span></a>`).join('')}
+    ${ph.map(p => `<a class="f-chip num" href="${ctx.wa(p.wa, '')}" rel="noopener" aria-label="${f.wa} ${t.phoneRole[p.id] || ''} ${esc(p.display)}">${I.wa}<span class="ltr">${esc(p.display)}</span></a>`).join('')}
     <a class="f-chip round mail" href="mailto:${esc(site.email)}" aria-label="${f.email}">${I.mail}</a>
     ${feedbackButton(ctx)}
     ${fb}
@@ -506,7 +517,7 @@ function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES, prio = false) {
   return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}"${p.connection ? ` data-conn="${esc(p.connection)}" data-plat="${esc(p.platform || '')}"` : ''}>
 <a class="p-stage${img ? '' : ' p-ph'}" href="${href}"${img ? '' : ` aria-label="${esc(p.name)}"`}>${img ? `<img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="${prio ? 'eager' : 'lazy'}"${prio ? ' fetchpriority="high"' : ''} decoding="async">` : (CAT_ICON[p.category] || '')}${badges(ctx, p)}</a>
 <div class="p-body">
-<div class="p-head"><span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span><button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="false" aria-label="${esc(t.fav.add)}" title="${esc(t.fav.add)}" data-l-add="${esc(t.fav.add)}" data-l-remove="${esc(t.fav.remove)}">${I.heart}</button></div>
+<div class="p-head"><span class="p-cat">${esc(ctx.catLabel(p.category))} • ${esc(p.brand)}</span><button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="false" aria-label="${esc(t.fav.add)}" title="${esc(t.fav.add)}" data-l-add="${esc(t.fav.add)}" data-l-remove="${esc(t.fav.remove)}">${I.heart}</button></div>
 <h${lvl}><a href="${href}">${esc(p.name)}</a></h${lvl}>
 ${versionButtons(ctx, p)}
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
@@ -539,7 +550,7 @@ function home(ctx) {
           .map(p => `<img src="${ctx.asset(p.images[0].thumb || p.images[0].src)}" alt="" width="300" height="225" loading="lazy" decoding="async">`).join('')
       : '';
     const cls = (big ? ' cat-lg' : (c === 'accessories' ? ' cat-wide' : '')) + (n ? '' : ' cat-soon');
-    const inner = `<span class="ic">${CAT_ICON[c]}</span><span class="cat-txt"><b>${ctx.catLabel(c)}</b><span>${sub}</span></span>${shots ? `<span class="cat-shots">${shots}</span>` : ''}`;
+    const inner = `<span class="ic">${CAT_ICON[c]}</span><span class="cat-txt"><b>${esc(ctx.catLabel(c))}</b><span>${sub}</span></span>${shots ? `<span class="cat-shots">${shots}</span>` : ''}`;
     // A category with no stock stays visible but is not a link: tapping it would drop the customer
     // into the full catalogue, which reads as a broken promise.
     return n ? `<a class="cat${cls}" href="${ctx.catLink(c)}">${inner}</a>` : `<div class="cat${cls}">${inner}</div>`;
@@ -595,7 +606,7 @@ function home(ctx) {
 ${cats.map(c => {
     const items = ctx.products.filter(p => p.category === c);
     if (!items.length) return '';
-    return `<section class="section"><div class="container"><h2 class="rail-h">${ctx.catLabel(c)}</h2>${soloOrRail(ctx, items)}</div></section>`;
+    return `<section class="section"><div class="container"><h2 class="rail-h">${esc(ctx.catLabel(c))}</h2>${soloOrRail(ctx, items)}</div></section>`;
   }).join('')}
 <div class="container">${copyBlocks([{ h: h.needH, ps: h.needPs }])}</div>
 <div class="container"><section class="services"><h2>${h.srvH}</h2><p>${h.srvP}</p><div class="srv-list">
@@ -614,7 +625,7 @@ function ctaStrip(ctx) {
 }
 
 function innerHero(ctx, cur, crumb, h1a, h1b, p) {
-  return mediaHero(ctx, 'hero', 'ihero', `<div class="container"><div class="crumbs"><a href="${ctx.url('/')}">${ctx.t.nav.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${crumb}</b></div><h1>${h1a}${h1b ? ` <br><span class="hl">${h1b}</span>` : ''}</h1><p>${p}</p></div>`, '/img/poster-hero.webp', false).replace(' loading="lazy"', ' fetchpriority="high"');
+  return mediaHero(ctx, 'hero', 'ihero', `<div class="container"><div class="crumbs"><a href="${ctx.url('/')}">${ctx.t.nav.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(crumb)}</b></div><h1>${esc(h1a)}${h1b ? ` <br><span class="hl">${esc(h1b)}</span>` : ''}</h1><p>${esc(p)}</p></div>`, '/img/poster-hero.webp', false).replace(' loading="lazy"', ' fetchpriority="high"');
 }
 
 function facet(title, name, opts) {
@@ -803,7 +814,7 @@ function category(ctx, cat) {
 <div class="container">
 ${listing}
 ${copyBlocks(cp.blocks)}
-${others.length ? `<div class="filters-row">${others.map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${ctx.catLabel(c)} <span class="n">${catCount(ctx, c)}</span></a>`).join('')}</div>` : ''}
+${others.length ? `<div class="filters-row">${others.map(c => `<a class="f-pill" href="${ctx.catLink(c)}">${esc(ctx.catLabel(c))} <span class="n">${catCount(ctx, c)}</span></a>`).join('')}</div>` : ''}
 ${artsBlock(ctx, cat)}
 ${ctaStrip(ctx)}
 </div>`;
@@ -1056,7 +1067,7 @@ ${(() => {
 </div>
 ${galleryImgs.length ? lightbox(ctx, galleryImgs.length > 1) : ''}
 <div class="pt">
-<div class="p-head"><span class="p-cat">${ctx.catLabel(p.category)} • <span data-brand-slot>${esc(p.brand)}</span></span><button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="false" aria-label="${esc(t.fav.add)}" title="${esc(t.fav.add)}" data-l-add="${esc(t.fav.add)}" data-l-remove="${esc(t.fav.remove)}">${I.heart}</button></div>
+<div class="p-head"><span class="p-cat">${esc(ctx.catLabel(p.category))} • <span data-brand-slot>${esc(p.brand)}</span></span><button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="false" aria-label="${esc(t.fav.add)}" title="${esc(t.fav.add)}" data-l-add="${esc(t.fav.add)}" data-l-remove="${esc(t.fav.remove)}">${I.heart}</button></div>
 <h1>${esc(p.h1 ? ctx.pick(p.h1) : p.name)}</h1>
 <p class="p-sub">${esc(fillPrice(ctx, ctx.pick(p.short), p))}</p>
 <div class="specs" data-specs>${chipsFor(ctx, p, v).map(c => `<span class="spec">${esc(c)}</span>`).join('')}</div>
@@ -1190,17 +1201,17 @@ ${box('mf-contact', f.contact, `<input id="mf-contact" name="mf-contact" type="t
 function maintenance(ctx) {
   const { t } = ctx, m = ctx.maint();
   const svc = [[I.laptop, m.s1, m.s1s], [I.desktop, m.s2, m.s2s], [I.reset, m.s3, m.s3s], [I.bolt, m.s4, m.s4s]]
-    .map(([ic, a, b]) => `<div class="svc"><span class="ic">${ic}</span><div><b>${a}</b><span>${b}</span></div></div>`).join('');
+    .map(([ic, a, b]) => `<div class="svc"><span class="ic">${ic}</span><div><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
   const steps = [[m.st1, m.st1s], [m.st2, m.st2s], [m.st3, m.st3s], [m.st4, m.st4s]]
-    .map(([a, b], i) => `<div class="step"><span class="n"><span class="ltr">${i + 1}</span></span><div><b>${a}</b><span>${b}</span></div></div>`).join('');
-  const faqs = m.faq.map((f, i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${f[0]}${I.chev}</summary><div class="a">${f[1]}</div></details>`).join('');
+    .map(([a, b], i) => `<div class="step"><span class="n"><span class="ltr">${i + 1}</span></span><div><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
+  const faqs = m.faq.map((f, i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(f[0])}${I.chev}</summary><div class="a">${esc(f[1])}</div></details>`).join('');
   const body = `${innerHero(ctx, 'maintenance', t.nav.maintenance, m.h1a, m.h1b, m.p)}
 <div class="container">
-<section class="sec2"><div class="sec-head"><h2>${m.fixH}</h2></div><div class="svc-list">${svc}</div></section>
-<section class="sec2"><div class="sec-head"><h2>${m.startH}</h2></div><div class="steps">${steps}</div></section>
+<section class="sec2"><div class="sec-head"><h2>${esc(m.fixH)}</h2></div><div class="svc-list">${svc}</div></section>
+<section class="sec2"><div class="sec-head"><h2>${esc(m.startH)}</h2></div><div class="steps">${steps}</div></section>
 ${maintForm(ctx)}
-<section class="sec2"><div class="sec-head"><h2>${m.faqH}</h2></div>${faqs}</section>
-<section class="redcta"><h3>${m.ctaH}</h3><p>${m.ctaP}</p><a class="btn btn-main js-wa" href="${esc(ctx.waService(m.msg))}" rel="noopener" data-track="maintenance">${I.wa}${m.ctaBtn}</a></section>
+<section class="sec2"><div class="sec-head"><h2>${esc(m.faqH)}</h2></div>${faqs}</section>
+<section class="redcta"><h3>${esc(m.ctaH)}</h3><p>${esc(m.ctaP)}</p><a class="btn btn-main js-wa" href="${esc(ctx.waService(m.msg))}" rel="noopener" data-track="maintenance">${I.wa}${esc(m.ctaBtn)}</a></section>
 </div>`;
   const ld = [orgLd(ctx), { '@context': 'https://schema.org', '@type': 'Service', name: m.h1a + ' ' + m.h1b, provider: { '@type': 'Organization', name: ctx.pick(ctx.site.name) } },
     // The page shows these questions and answers, so the same three go into FAQPage. Tags are stripped
@@ -1212,8 +1223,8 @@ ${maintForm(ctx)}
 function contact(ctx) {
   const { t, site } = ctx, c = t.contact;
   const card = (cls, icon, title, sub, href) => href
-    ? `<a class="c-card js-wa" href="${esc(href)}" rel="noopener" data-track="contact"><span class="ic ${cls}">${icon}</span><div><b>${title}</b><span class="ltr">${sub}</span></div></a>`
-    : `<div class="c-card off"><span class="ic ${cls}">${icon}</span><div><b>${title}</b><span>${sub}</span></div></div>`;
+    ? `<a class="c-card js-wa" href="${esc(href)}" rel="noopener" data-track="contact"><span class="ic ${cls}">${icon}</span><div><b>${esc(title)}</b><span class="ltr">${esc(sub)}</span></div></a>`
+    : `<div class="c-card off"><span class="ic ${cls}">${icon}</span><div><b>${esc(title)}</b><span>${esc(sub)}</span></div></div>`;
   // The owner's own Google Maps embed for the shop, above the address card. Lazy so it never delays
   // the first paint of the page; the address card below still opens the Maps app in one tap.
   // The map is a third-party embed, so it is not loaded until it is asked for: the page paints
@@ -1226,7 +1237,7 @@ ${site.hours ? `<div class="c-card off"><span class="ic pin">${I.clock}</span><d
 ${card('wa', I.wa, c.sales, ctx.phone('sales').display, ctx.waSales(c.salesMsg))}
 ${card('wa', I.wa, c.service, ctx.phone('service').display, ctx.waService(c.serviceMsg))}
 <a class="c-card" href="mailto:${esc(site.email)}"><span class="ic mail">${I.mail}</span><div><b>${c.mail}</b><span class="ltr">${esc(site.email)}</span></div></a>
-${site.facebook ? `<a class="c-card" href="${esc(site.facebook)}" rel="noopener"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span class="ltr">Facebook</span></div></a>` : ''}
+${safeHttps(site.facebook) ? `<a class="c-card" href="${esc(safeHttps(site.facebook))}" rel="noopener"><span class="ic fb">${I.fb}</span><div><b>${c.fb}</b><span class="ltr">Facebook</span></div></a>` : ''}
 </div>
 <div class="fb-cta">${feedbackButton(ctx, 'btn btn-more fb-open')}</div>
 </div>`;
