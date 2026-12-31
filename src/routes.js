@@ -79,10 +79,8 @@ function sitemap(siteUrl, products, site, articles, accessories, dates) {
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${u}</urlset>`;
 }
 function robots(siteUrl) {
-  // Paths are relative to whatever the site is served from: at a domain root they stay /admin and
-  // /api/, under a subdirectory (today: GitHub Pages /Saleh-Store) they carry that prefix, which is
-  // what a crawler actually matches against. Moving to a custom domain needs no edit here.
-  const base = siteUrl ? new URL(siteUrl).pathname.replace(/\/+$/, '') : '';
-  return `User-agent: *\nAllow: /\nDisallow: ${base}/admin\nDisallow: ${base}/api/\n${siteUrl ? `Sitemap: ${siteUrl.replace(/\/+$/, '')}/sitemap.xml\n` : ''}`;
+  // Everything the crawler may reach is a public page, so there is nothing left to disallow. The
+  // sitemap URL carries the site's own base path, which is what a crawler matches against.
+  return `User-agent: *\nAllow: /\n${siteUrl ? `Sitemap: ${siteUrl.replace(/\/+$/, '')}/sitemap.xml\n` : ''}`;
 }
 module.exports = { render, allPaths, manifest, sitemap, robots, resolve, catSlugs };

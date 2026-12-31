@@ -3,10 +3,8 @@ const assert=require('assert/strict'),fs=require('fs'),path=require('path'),cryp
 const store=require('../src/store'),routes=require('../src/routes'),render=require('../src/render');
 const root=path.resolve(__dirname,'..'),dist=path.resolve(root,process.argv[2]||'dist');
 const site=store.site(), products=store.products(), opts={isStatic:true,siteUrl:'https://edu-tech-git.github.io/Saleh-Store',articles:store.articles(),accessories:store.accessories()};
-const admin=path.join(dist,'admin');
-assert.deepEqual(fs.readdirSync(admin),['index.html']);
-const notice=fs.readFileSync(path.join(admin,'index.html'),'utf8');
-assert.ok(!/<form|<input|<script|github_pat_/i.test(notice),'no public credential UI');
+assert.ok(!fs.existsSync(path.join(dist,'admin')),'no admin route in the published output');
+assert.ok(!fs.existsSync(path.join(root,'public','admin')),'no admin sources left in the project');
 const expected=crypto.createHash('sha256').update(render.PRE_FILTER).digest('base64');
 const paths=routes.allPaths(products,site,opts.articles,opts.accessories);
 for(const route of paths){
@@ -31,4 +29,4 @@ for(const lang of ['ar','en']){
   assert.ok(!html.includes('href="data:text/plain,audit-marker"'),route+' untrusted URL not rendered');
  }
 }
-console.log('Public security assertions PASS: '+paths.length+' pages, inert admin, escaping and URL protocol checks');
+console.log('Public security assertions PASS: '+paths.length+' pages, no admin route, escaping and URL protocol checks');

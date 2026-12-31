@@ -2,7 +2,7 @@
   "name": "al-saleh-computer-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Al-Saleh Computer website: Arabic/English, WhatsApp ordering, product catalog with admin panel.",
+  "description": "Al-Saleh Computer website: Arabic/English, WhatsApp ordering, product catalog.",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=18"

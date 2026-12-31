@@ -1,7 +1,7 @@
 'use strict';
 // Al-Saleh Computer web server. Node 18+ (no npm packages needed).
 //   node server.js            -> http://localhost:3000
-// Environment: PORT, SITE_URL (public https URL), ADMIN_USER, ADMIN_PASSWORD (enables /admin)
+// Environment: PORT, SITE_URL (public https URL)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -76,7 +76,7 @@ function serveStatic(req, res, pathname) {
   let rel;
   try { rel = decodeURIComponent(pathname); } catch (e) { return false; }
   const file = path.normalize(path.join(PUBLIC, rel));
-  if (!file.startsWith(PUBLIC + path.sep) || file.startsWith(path.join(PUBLIC, 'admin'))) return false;
+  if (!file.startsWith(PUBLIC + path.sep)) return false;
   let st; try { st = fs.statSync(file); } catch (e) { return false; }
   if (!st.isFile()) return false;
   const ext = path.extname(file).toLowerCase();
@@ -127,68 +127,6 @@ async function track(req, res) {
   send(res, 204, {}, '');
 }
 
-// ---------- admin ----------
-function authed(req) {
-  const pw = process.env.ADMIN_PASSWORD; if (!pw) return null;
-  const user = process.env.ADMIN_USER || 'admin';
-  const m = /^Basic (.+)$/.exec(req.headers.authorization || ''); if (!m) return false;
-  const [u, ...rest] = Buffer.from(m[1], 'base64').toString().split(':'), p = rest.join(':');
-  const eq = (a, b) => { const x = crypto.createHash('sha256').update(a).digest(), y = crypto.createHash('sha256').update(b).digest(); return crypto.timingSafeEqual(x, y); };
-  return eq(u, user) && eq(p, pw);
-}
-const SAFE_IMG = [[Buffer.from([0xff, 0xd8, 0xff]), 'jpg'], [Buffer.from('\x89PNG'), 'png'], [Buffer.from('RIFF'), 'webp']];
-async function admin(req, res, url) {
-  const a = authed(req);
-  if (a === null) return send(res, 503, { 'Content-Type': MIME['.txt'] }, 'Admin is disabled. Start the server with ADMIN_PASSWORD set.');
-  if (!a) return send(res, 401, { 'WWW-Authenticate': 'Basic realm="Al-Saleh admin", charset="UTF-8"', 'Content-Type': MIME['.txt'] }, 'Login required');
-  const p = url.pathname;
-  if (p === '/admin' || p === '/admin/') { return send(res, 200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-store' }, fs.readFileSync(path.join(PUBLIC, 'admin', 'index.html'))); }
-  if (p === '/admin/admin.js' || p === '/admin/admin.css') {
-    return send(res, 200, { 'Content-Type': MIME[path.extname(p)], 'Cache-Control': 'no-store' }, fs.readFileSync(path.join(PUBLIC, p)));
-  }
-  if (!p.startsWith('/api/admin/')) return send(res, 404, {}, 'Not found');
-  if (req.method !== 'GET' && (req.headers['x-requested-with'] !== 'fetch')) return json(res, 403, { error: 'missing header' });
-  const site = store.site();
-  try {
-    if (p === '/api/admin/state' && req.method === 'GET') return json(res, 200, { site, products: store.products(), clicks: store.clicks() });
-    if (p === '/api/admin/site' && req.method === 'PUT') {
-      const b = JSON.parse((await readBody(req, 20000)).toString());
-      const s = Object.assign({}, site);
-      if (typeof b.email === 'string' && /^[^@\s]+@[^@\s]+$/.test(b.email)) s.email = b.email;
-      if (typeof b.facebook === 'string' && (b.facebook === '' || /^https:\/\/(www\.)?(facebook|fb)\.com\//.test(b.facebook))) s.facebook = b.facebook;
-      if (Array.isArray(b.phones) && b.phones.length === 2 && b.phones.every(x => /^\d{11,15}$/.test(x.wa) && typeof x.display === 'string' && x.display.length < 20)) s.phones = b.phones.map((x, i) => ({ id: site.phones[i].id, display: x.display, wa: x.wa }));
-      store.saveSite(s); bust(); return json(res, 200, s);
-    }
-    if (p === '/api/admin/upload' && req.method === 'POST') {
-      const buf = await readBody(req, 6 * 1024 * 1024);
-      const hit = SAFE_IMG.find(([sig]) => buf.slice(0, sig.length).equals(sig)); if (!hit) return json(res, 400, { error: 'only jpg, png or webp' });
-      const name = Date.now() + '-' + crypto.randomBytes(3).toString('hex') + '.' + hit[1];
-      fs.mkdirSync(path.join(PUBLIC, 'img', 'uploads'), { recursive: true });
-      fs.writeFileSync(path.join(PUBLIC, 'img', 'uploads', name), buf);
-      return json(res, 200, { path: '/img/uploads/' + name });
-    }
-    const m = /^\/api\/admin\/products(?:\/([a-z0-9-]+))?$/.exec(p);
-    if (m) {
-      const list = store.products();
-      if (req.method === 'DELETE' && m[1]) { store.saveProducts(list.filter(x => x.id !== m[1])); bust(); return json(res, 200, { ok: true }); }
-      if ((req.method === 'POST' && !m[1]) || (req.method === 'PUT' && m[1])) {
-        const b = JSON.parse((await readBody(req, 200000)).toString());
-        if (m[1]) b.id = m[1];
-        const errs = store.validateProduct(b, site); if (errs.length) return json(res, 422, { errors: errs });
-        const i = list.findIndex(x => x.id === b.id);
-        if (req.method === 'POST' && i > -1) return json(res, 409, { errors: ['id already exists'] });
-        if (list.some(x => x.slug === b.slug && x.id !== b.id)) return json(res, 409, { errors: ['slug already used'] });
-        b.published = b.published !== false;
-        if (i > -1) list[i] = b; else list.push(b);
-        store.saveProducts(list); bust(); return json(res, 200, b);
-      }
-    }
-    return json(res, 404, { error: 'not found' });
-  } catch (e) {
-    return json(res, e.code === 413 ? 413 : 400, { error: e.code === 413 ? 'too large' : 'bad request' });
-  }
-}
-
 // ---------- server ----------
 const server = http.createServer(async (req, res) => {
   try {
@@ -198,7 +136,6 @@ const server = http.createServer(async (req, res) => {
     let p = url.pathname;
     if (base && (p === base || p.startsWith(base + '/'))) p = p.slice(base.length) || '/';
     if (p === '/healthz') return json(res, 200, { ok: true });
-    if (p === '/admin' || p.startsWith('/admin/') || p.startsWith('/api/admin/')) return admin(req, res, url);
     if (p === '/api/track' && req.method === 'POST') return track(req, res);
     if (p === '/api/products' && req.method === 'GET') return json(res, 200, store.products().filter(x => x.published !== false));
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { Allow: 'GET, HEAD' }, '');
@@ -213,5 +150,5 @@ const server = http.createServer(async (req, res) => {
     console.error(e); send(res, 500, { 'Content-Type': MIME['.txt'] }, 'Server error');
   }
 });
-if (require.main === module) server.listen(PORT, () => console.log(`Al-Saleh site running on http://localhost:${PORT}` + (process.env.ADMIN_PASSWORD ? '  (admin: /admin)' : '  (admin disabled: set ADMIN_PASSWORD)')));
+if (require.main === module) server.listen(PORT, () => console.log(`Al-Saleh site running on http://localhost:${PORT}`));
 module.exports = server;

@@ -1,7 +1,7 @@
 'use strict';
 // Exports the whole site as plain HTML files into ./dist so it can be hosted on any static host
 // (Netlify, Cloudflare Pages, GitHub Pages, a shared hosting plan...). The credential-entry
-// dashboard is intentionally excluded from public static exports.
+// dashboard was removed from the project, so nothing admin-shaped is exported.
 //   SITE_URL=https://your-domain.com node scripts/build-static.js
 const fs = require('fs');
 const path = require('path');
@@ -11,13 +11,9 @@ const routes = require('../src/routes');
 const root = path.join(__dirname, '..'), dist = path.join(root, process.env.OUT || 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-// Never deploy the credential-entry admin application to a shared public origin.
-// Keep local development source intact; the old public URL shows an inert notice only.
-const publicRoot = path.join(root, 'public');
-const adminRoot = path.join(publicRoot, 'admin');
-fs.cpSync(publicRoot, dist, { recursive: true, filter: src => src !== adminRoot && !src.startsWith(adminRoot + path.sep) });
-fs.mkdirSync(path.join(dist, 'admin'), { recursive: true });
-fs.writeFileSync(path.join(dist, 'admin', 'index.html'), `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'"><title>إدارة الموقع</title></head><body><main><h1>لوحة الإدارة العامة غير متاحة</h1><p>تتم إدارة الموقع من خلال حساب GitHub المعتمد. لا تدخل أي مفاتيح وصول في الموقع العام.</p><p lang="en" dir="ltr">Public administration is disabled. Manage the website in the authorized GitHub workspace.</p></main></body></html>`);
+// The static assets, fonts and scripts ship as they are. The credential-entry dashboard that used
+// to live in public/admin was removed from the project, so there is nothing to exclude.
+fs.cpSync(path.join(root, 'public'), dist, { recursive: true });
 const site = store.site(), products = store.products(), articles = store.articles();
 const accessories = store.accessories();
 const siteUrl = process.env.SITE_URL || '';
