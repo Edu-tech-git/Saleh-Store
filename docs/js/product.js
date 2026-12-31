@@ -203,3 +203,37 @@
 
   paint();
 })();
+
+// Section nav: keeps the pill for the block the reader is in lit while the page scrolls. A scroll
+// handler rather than an observer: with blocks of very different heights the observer's ratios were
+// jumping back to the first section, while "the last heading that has passed the top" is exact.
+(function () {
+  var nav = document.querySelector('.p-nav');
+  if (!nav) return;
+  var links = [].slice.call(nav.querySelectorAll('a'));
+  var map = {}, secs = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1), el = document.getElementById(id);
+    if (el) { map[id] = a; secs.push(el); }
+  });
+  if (!secs.length) return;
+  function set(id) {
+    links.forEach(function (a) {
+      var on = a === map[id];
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  var tick = false;
+  function update() {
+    tick = false;
+    var cur = secs[0];
+    for (var i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top <= 150) cur = secs[i];
+    set(cur.id);
+  }
+  function onScroll() { if (!tick) { tick = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  links.forEach(function (a) { a.addEventListener('click', function () { set(a.getAttribute('href').slice(1)); }); });
+  update();
+})();

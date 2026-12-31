@@ -867,6 +867,13 @@ function productPage(ctx, p) {
   const similar = others.length ? `<div class="pgrid">${others.map((o, i) => productCard(ctx, o, i)).join('')}</div>` : `<div class="similar">${soonCard}${soonCard}</div>`;
   const msg = ctx.pick(v.msg);
   const body = `<div class="container">
+<nav class="p-nav" aria-label="${tp.navLabel}"><div class="p-nav-in">${[
+      `<a href="#specs">${tp.specsH}</a>`,
+      p.condition === 'new' ? '' : `<a href="#cond">${tp.navCond}</a>`,
+      faqs ? `<a href="#faq">${tp.faqH}</a>` : '',
+      long ? `<a href="#long">${tp.details}</a>` : '',
+      `<a href="#similar">${tp.similarH}</a>`
+    ].filter(Boolean).join('')}</div></nav>
 <nav class="crumb2" aria-label="breadcrumb"><a href="${ctx.url('/')}">${tp.home}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.url('/products')}">${tp.products}</a> ${ctx.lang === 'ar' ? '←' : '→'} <a href="${ctx.catLink(p.category)}">${t.cats[p.category]}</a> ${ctx.lang === 'ar' ? '←' : '→'} <b>${esc(p.breadcrumb ? ctx.pick(p.breadcrumb) : p.name)}</b></nav>
 <div class="pp" data-product="${esc(p.id)}"${gallerySync ? ' data-gallery-sync' : ''}>
 <div class="gal" data-gallery>
@@ -898,15 +905,15 @@ ${versionButtons(ctx, p)}${useProbookPicker ? '</div>' : ''}
 ${pointsHtml(ctx, p)}
 <div class="p-foot buy"><a class="btn btn-wa big js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link>${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>
 </div></div>
-<section class="sec2"><h2>${tp.specsH}</h2><div class="tbl">
+<section class="sec2" id="specs"><h2>${tp.specsH}</h2><div class="tbl">
 ${specRows(ctx, p, tp)}
 ${p.specs && p.specs.some(r => /^(الحالة|Condition)$/i.test(ctx.pick(r.k).trim())) ? '' : `<div><span>${tp.rCond}</span><b>${p.condition === 'new' ? tp.condNew : tp.condUsed}</b></div>`}</div></section>
 ${exploreSection(ctx, p)}
 ${explodedSection(ctx, p)}
-${p.condition === 'new' ? '' : `<section class="sec2"><h2>${tp.condH}</h2><div class="cond-box"><b>${tp.condUsed}</b><span>${tp.checked}</span><p>${tp.condP}</p></div></section>`}
-${faqs ? `<section class="sec2"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>` : ''}
-${long ? `<section class="sec2"><details class="fold"><summary>${tp.longH}${I.chev}</summary><div class="long">${long}</div></details></section>` : ''}
-<section class="sec2"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>
+${p.condition === 'new' ? '' : `<section class="sec2" id="cond"><h2>${tp.condH}</h2><div class="cond-box"><b>${tp.condUsed}</b><span>${tp.checked}</span><p>${tp.condP}</p></div></section>`}
+${faqs ? `<section class="sec2" id="faq"><h2>${tp.faqH}</h2><div class="gap">${faqs}</div></section>` : ''}
+${long ? `<section class="sec2" id="long"><details class="fold"><summary>${tp.longH}${I.chev}</summary><div class="long">${long}</div></details></section>` : ''}
+<section class="sec2" id="similar"><h2>${tp.similarH}</h2><div class="gap">${similar}</div></section>
 ${readBlock(ctx, p)}</div>
 <div class="stickybar"><a class="btn btn-wa js-wa" href="${esc(ctx.waSales(msg))}" rel="noopener" data-track="${esc(p.id)}" data-wa-link data-label="${esc(p.price ? tp.order : tp.ask)}">${I.wa}<span>${p.price ? tp.order : tp.ask}</span></a></div>`;
   const seo = (p.seo && p.seo[ctx.lang]) || {};
