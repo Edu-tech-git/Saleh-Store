@@ -495,7 +495,7 @@ function productCard(ctx, p, i, lvl = 3, sizes = GRID_SIZES, prio = false) {
   const v = p.versions[0];
   const img = p.images[0];
   const href = ctx.url('/product/' + p.slug);
-  return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}">
+  return `<article class="p-card" data-card="${esc(p.id)}" data-cat="${esc(p.category)}" data-order="${i}"${p.connection ? ` data-conn="${esc(p.connection)}" data-plat="${esc(p.platform || '')}"` : ''}>
 <a class="p-stage${img ? '' : ' p-ph'}" href="${href}"${img ? '' : ` aria-label="${esc(p.name)}"`}>${img ? `<img src="${ctx.asset(img.thumb || img.src)}" srcset="${imgSet(ctx, img)}" sizes="${sizes}" width="${img.thumb ? 600 : 1200}" height="${img.thumb ? 450 : 900}" alt="${esc(ctx.pick(img.alt))}" loading="${prio ? 'eager' : 'lazy'}"${prio ? ' fetchpriority="high"' : ''} decoding="async">` : (CAT_ICON[p.category] || '')}${badges(ctx, p)}</a>
 <div class="p-body">
 <span class="p-cat">${ctx.catLabel(p.category)} • ${esc(p.brand)}</span>
@@ -620,7 +620,7 @@ function facet(title, name, opts) {
 function catalogData(ctx) {
   const tp = ctx.t.products;
   return ctx.products.map((p, i) => ({
-    id: p.id, order: i, cat: p.category, ty: p.category === 'accessories' ? 'acc:' + (p.subcat || '') + ':' + (p.group || '') : p.category, brand: p.brand, brands: (p.versions || []).map(v => v.brand).filter(Boolean).length ? [...new Set(p.versions.map(v => v.brand).filter(Boolean))] : [p.brand], cpu: p.cpuFamily, storage: p.storage,
+    id: p.id, order: i, cat: p.category, ty: p.category === 'accessories' ? 'acc:' + (p.connection || '') : p.category, plat: p.platform || '', brand: p.brand, brands: (p.versions || []).map(v => v.brand).filter(Boolean).length ? [...new Set(p.versions.map(v => v.brand).filter(Boolean))] : [p.brand], cpu: p.cpuFamily, storage: p.storage,
     ram: [...new Set(p.versions.map(v => v.ram))], gpu: [...new Set(p.versions.map(v => v.gpu))],
     versions: p.versions.map(v => ({ id: v.id, ram: v.ram, gpu: v.gpu, brand: v.brand || '' })),
     name: p.name,
@@ -654,14 +654,11 @@ function listing(ctx) {
   // group (wired / PlayStation / wireless) in the order the site already lists them.
   const typeOrder = [];
   (ctx.site.categories || []).forEach(c => {
-    if (c === 'accessories') {
-      const groups = (ctx.site.groups && ctx.site.groups.accessories) || [];
-      const subs = (ctx.site.accessoryTypes || []).map(x => x.id);
-      subs.forEach(sub => groups.forEach(g => typeOrder.push('acc:' + sub + ':' + g.id)));
-      if (!typeOrder.length) typeOrder.push(c);
-    } else typeOrder.push(c);
+    if (c === 'accessories') (ctx.site.connections || []).forEach(cn => typeOrder.push('acc:' + cn.id));
+    else typeOrder.push(c);
   });
-  const catalog = { lang: ctx.lang, cats: t.cats, items: catalogData(ctx), typeOrder, s: { count1: tp.countWord, countN: tp.countWords, show: tp.show, empty: tp.empty, clear: tp.clear, chips: t.js.chips, filter: tp.filter, gpu: { none: tp.gpuNone, amd2: tp.gpuAmd2, nvidia2: tp.gpuNvidia2, nvidia4: tp.gpuNvidia4 }, ram: ctx.lang === 'ar' ? ' جيجا' : 'GB' } };
+  const platOrder = (ctx.site.platforms || []).map(x => x.id);
+  const catalog = { lang: ctx.lang, cats: t.cats, items: catalogData(ctx), typeOrder, platOrder, s: { count1: tp.countWord, countN: tp.countWords, show: tp.show, empty: tp.empty, clear: tp.clear, chips: t.js.chips, filter: tp.filter, gpu: { none: tp.gpuNone, amd2: tp.gpuAmd2, nvidia2: tp.gpuNvidia2, nvidia4: tp.gpuNvidia4 }, ram: ctx.lang === 'ar' ? ' جيجا' : 'GB' } };
   const body = `${innerHero(ctx, 'products', t.nav.products, tp.h1a, tp.h1b, tp.p)}
 <div class="container">
 <div class="listing">
@@ -704,30 +701,30 @@ ${a.thumb ? `<span class="acc-pic"><img src="${ctx.asset(a.thumb)}" width="600" 
 
 function accessories(ctx) {
   const { t } = ctx, a = t.acc;
-  const types = ctx.site.accessoryTypes || [];
+  // Two separate taxonomies, never mixed: the sections are the connection (wired / wireless) and the
+  // chips filter the platform (PC / PS2 / PS3 / multi), so a cable type is never offered as a console.
+  const conns = ctx.site.connections || [];
+  const plats = ctx.site.platforms || [];
   const P = ctx.products.filter(p => p.category === 'accessories');
-  const byType = id => P.filter(p => (p.subcat || '') === id);
-  const first = (types.find(x => byType(x.id).length) || types[0] || {}).id;
-  // A type with nothing in stock gets neither a filter nor a panel: a chip that opens an empty
-  // shelf is a dead end. The type stays in site.json, so the chip and the panel come back by
-  // themselves as soon as a product is added to it.
-  const live = types.filter(x => byType(x.id).length);
-  const chips = live.map(x => {
-    const n = byType(x.id).length;
-    return `<button type="button" class="f-pill acc-chip${x.id === first ? ' on' : ''}" data-acc="${esc(x.id)}" aria-pressed="${x.id === first}">${esc(ctx.pick(x.name))} <span class="n">${n}</span></button>`;
+  const byConn = id => P.filter(p => (p.connection || '') === id);
+  const byPlat = id => P.filter(p => (p.platform || '') === id);
+  const first = (conns.find(x => byConn(x.id).length) || conns[0] || {}).id;
+  const livePlats = plats.filter(x => byPlat(x.id).length);
+  const chips = livePlats.map(x => {
+    const n = byPlat(x.id).length;
+    return `<button type="button" class="f-pill acc-chip" data-plat="${esc(x.id)}" aria-pressed="false">${esc(ctx.pick(x.name))} <span class="n">${n}</span></button>`;
   }).join('');
-  const sections = live.map(x => {
-    const items = byType(x.id);
+  const sections = conns.filter(x => byConn(x.id).length).map(x => {
+    const items = byConn(x.id);
     const inner = soloOrRail(ctx, items);
-    // Each panel is a named group, so it gets its own heading before the card titles (h3) inside it.
-    return `<section class="acc-sec" data-acc-sec="${esc(x.id)}"${x.id === first ? '' : ' hidden'}><h2 class="sr-only">${esc(ctx.pick(x.name))}</h2>${inner}</section>`;
+    return `<section class="acc-sec" data-conn-sec="${esc(x.id)}"><div class="sec-head"><h2>${esc(ctx.pick(x.name))}</h2>${x.note ? `<p class="grp-note">${esc(ctx.pick(x.note))}</p>` : ''}</div>${inner}</section>`;
   }).join('');
   // Same drawer as the products page, built from the only facet this page has: the accessory type.
   // Mobile only - from 1024px the chips and the sections already show everything at once.
   const tp = t.products;
-  const facetOpts = live.map(x => `<label class="opt"><input type="checkbox" name="acc" value="${esc(x.id)}"> ${esc(ctx.pick(x.name))} <em>${byType(x.id).length}</em></label>`).join('');
+  const facetOpts = livePlats.map(x => `<label class="opt"><input type="checkbox" name="acc" value="${esc(x.id)}"> ${esc(ctx.pick(x.name))} <em>${byPlat(x.id).length}</em></label>`).join('');
   // A drawer with one facet cannot filter anything, so it only appears once a second type has stock.
-  const drawer = live.length < 2 ? '' : `<div class="dim" data-dim></div>
+  const drawer = livePlats.length < 2 ? '' : `<div class="dim" data-dim></div>
 <aside class="sheet acc-sheet" id="acc-filters" aria-label="${esc(a.listH)}">
 <div class="grab"></div>
 <div class="sh-head"><h2>${esc(a.listH)}</h2><button type="button" data-acc-clear>${tp.clear}</button></div>
@@ -749,7 +746,7 @@ ${ctaStrip(ctx)}
     mainEntity: { '@type': 'ItemList', numberOfItems: ctx.accessories.length,
       itemListElement: ctx.accessories.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: ctx.pick(x.name), url: ctx.siteUrl ? ctx.siteUrl + ctx.langPath('/' + x.slug) : undefined })) }
   }, crumbsLd(ctx, [{ name: t.product.home, path: '/' }, { name: t.nav.products, path: '/products' }, { name: a.crumb, path: '/accessories' }])];
-  return layout(ctx, { title: a.title, desc: a.desc, path: '/accessories', cur: 'accessories', ...preloadFirst(ctx, (byType(first)[0]) || P[0]), ld }, body);
+  return layout(ctx, { title: a.title, desc: a.desc, path: '/accessories', cur: 'accessories', ...preloadFirst(ctx, (byConn(first)[0]) || P[0]), ld }, body);
 }
 
 function accessoryPage(ctx, acc, P = []) {

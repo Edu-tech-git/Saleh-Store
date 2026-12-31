@@ -853,3 +853,9 @@ a.c-card:active,.cat:active,.acc-tile:active{transform:scale(.99)}
 @media (min-width:768px){.mf{padding:22px}}
 /* The mail mark in the form is a line icon, so it must not be filled like the WhatsApp mark. */
 .mf [data-mf-mail] svg{fill:none;stroke:currentColor;stroke-width:2}
+/* Accessory section headings: the accent sits on the leading edge in both directions. */
+.acc-sec .sec-head h2::before{display:none}
+.acc-sec .sec-head h2{border-inline-start:5px solid var(--red);padding-inline-start:9px;border-radius:2px;line-height:1.25}
+/* Facet counts keep their distance from the label and stay secondary. */
+.opt em{padding-inline-start:12px}
+.f-pill .n{margin-inline-start:7px}
