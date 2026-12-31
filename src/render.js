@@ -511,15 +511,17 @@ function accessories(ctx) {
   const P = ctx.products.filter(p => p.category === 'accessories');
   const byType = id => P.filter(p => (p.subcat || '') === id);
   const first = (types.find(x => byType(x.id).length) || types[0] || {}).id;
-  const chips = types.map(x => {
+  // A type with nothing in stock gets neither a filter nor a panel: a chip that opens an empty
+  // shelf is a dead end. The type stays in site.json, so the chip and the panel come back by
+  // themselves as soon as a product is added to it.
+  const live = types.filter(x => byType(x.id).length);
+  const chips = live.map(x => {
     const n = byType(x.id).length;
     return `<button type="button" class="f-pill acc-chip${x.id === first ? ' on' : ''}" data-acc="${esc(x.id)}" aria-pressed="${x.id === first}">${esc(ctx.pick(x.name))} <span class="n">${n}</span></button>`;
   }).join('');
-  const sections = types.map(x => {
+  const sections = live.map(x => {
     const items = byType(x.id);
-    const inner = items.length
-      ? soloOrRail(ctx, items)
-      : `<p class="acc-empty">${a.typeEmpty}</p>`;
+    const inner = soloOrRail(ctx, items);
     // Each panel is a named group, so it gets its own heading before the card titles (h3) inside it.
     return `<section class="acc-sec" data-acc-sec="${esc(x.id)}"${x.id === first ? '' : ' hidden'}><h2 class="sr-only">${esc(ctx.pick(x.name))}</h2>${inner}</section>`;
   }).join('');

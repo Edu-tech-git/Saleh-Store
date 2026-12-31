@@ -91,8 +91,16 @@
   // A visitor who has filtered or searched can always get back to the whole catalogue in one tap.
   var freset = d.querySelector('[data-freset]');
   if (freset) {
-    var active = location.search.replace(/^\?/, '').length > 0 || !!d.querySelector('#filter-form input:checked');
-    if (active) freset.hidden = false;
+    // Keep the "clear filters" link in step while the visitor changes filters without a reload.
+    var fform = d.getElementById('filter-form'), fq = d.getElementById('q');
+    var syncReset = function () {
+      // The inputs are the truth: the catalogue script restores them from the URL on load.
+      var active = !!(fform && fform.querySelector('input:checked')) || !!(fq && fq.value.trim());
+      freset.hidden = !active;
+    };
+    if (fform) fform.addEventListener('change', syncReset);
+    if (fq) fq.addEventListener('input', syncReset);
+    syncReset();
   }
   // version selector (card + product page)
   d.addEventListener('click', function (e) {
@@ -101,8 +109,16 @@
     root.querySelectorAll('.vsel button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     var msg = b.getAttribute('data-msg'), chips = [];
     try { chips = JSON.parse(b.getAttribute('data-chips')); } catch (_) {}
-    var pic = b.getAttribute('data-img'), st = root.querySelector('.p-stage img');
-    if (pic && st) { st.src = pic; st.srcset = b.getAttribute('data-imgset') || ''; }
+    var pic = b.getAttribute('data-img'), set = b.getAttribute('data-imgset'), st = root.querySelector('.p-stage img');
+    if (pic && st) { st.src = pic; st.srcset = set || ''; }
+    // Product pages keep one gallery state: the chosen version moves the gallery to its photo through
+    // the thumbnail's own click, so main image, srcset, alt, counter, thumbnail and zoom all follow.
+    else if (set) {
+      var ths = [].slice.call(root.querySelectorAll('[data-gallery] [data-thumb]'));
+      for (var ti = 0; ti < ths.length; ti++) {
+        if (ths[ti].getAttribute('data-srcset') === set) { ths[ti].click(); break; }
+      }
+    }
     var sp = root.querySelector('[data-specs]');
     if (sp && chips.length) { sp.textContent = ''; chips.forEach(function (c) { var s = d.createElement('span'); s.className = 'spec'; s.textContent = c; sp.appendChild(s); }); }
     d.querySelectorAll('[data-wa-link]').forEach(function (a) {
