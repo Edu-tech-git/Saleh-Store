@@ -214,9 +214,10 @@ function footer(ctx) {
   const fb = site.facebook
     ? `<a class="f-chip round fb" href="${esc(site.facebook)}" rel="noopener" aria-label="${f.fb}">${I.fb}</a>`
     : '';
-  return `<footer class="footer" data-vid="hero">
-<img class="bgvid" src="${ctx.asset('/img/poster-hero.webp')}" width="960" height="540" alt="" loading="lazy" decoding="async">
-<span class="bgshade"></span>
+  // The footer used to carry the old hero video (and its poster). It played on every page for about
+  // 600KB and the shop is a phone-first site, so the backdrop is plain CSS now: nothing to load,
+  // nothing that can stall or freeze.
+  return `<footer class="footer">
 <div class="container">
   <div class="f-logo"><img src="${ctx.asset('/img/logo-footer.webp')}" width="400" height="232" alt="${esc(ctx.pick(site.name))}" loading="lazy"><div class="tagline"><span>${f.tag}</span></div></div>
   <div class="f-cols">

@@ -345,9 +345,7 @@ a.c-card:hover{transform:translateY(-2px)}
 .notfound h1{font-size:64px;color:var(--red);font-weight:900}
 
 /* ===== Footer ===== */
-.footer{margin-top:30px;color:#fff;padding:28px 0 20px;border-radius:30px 30px 0 0;position:relative;overflow:hidden;isolation:isolate;background:#C40422}
-.footer .bgshade{background:linear-gradient(180deg,rgba(122,2,24,.66) 0%,rgba(122,2,24,.70) 55%,rgba(122,2,24,.76) 100%)}
-.footer .bgvid{object-position:50% 30%}
+.footer{margin-top:30px;color:#fff;padding:28px 0 20px;border-radius:30px 30px 0 0;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 50% 0%,#D4142F 0%,#A8031D 46%,#6E0114 100%)}
 .footer .container{text-shadow:0 1px 3px rgba(0,0,0,.38)}
 .f-logo{text-align:center;margin-bottom:16px}
 .f-logo img{height:102px;width:auto;margin-inline:auto}
