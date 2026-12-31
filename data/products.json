@@ -12,6 +12,78 @@
     "screen": "15.6",
     "images": [
       {
+        "src": "/img/p650g2-01-home-front.webp",
+        "thumb": "/img/p650g2-01-home-front-600.webp",
+        "alt": {
+          "ar": "HP ProBook 650 G2 من الأمام، صورة الموديل",
+          "en": "HP ProBook 650 G2 front view, model image"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/p650g2-02-left-angle.webp",
+        "thumb": "/img/p650g2-02-left-angle-600.webp",
+        "alt": {
+          "ar": "HP ProBook 650 G2 من زاوية على الشمال",
+          "en": "HP ProBook 650 G2 left angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/p650g2-03-right-angle.webp",
+        "thumb": "/img/p650g2-03-right-angle-600.webp",
+        "alt": {
+          "ar": "HP ProBook 650 G2 من زاوية على اليمين",
+          "en": "HP ProBook 650 G2 right angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/p650g2-04-back-angle.webp",
+        "thumb": "/img/p650g2-04-back-angle-600.webp",
+        "alt": {
+          "ar": "HP ProBook 650 G2 من الخلف بزاوية",
+          "en": "HP ProBook 650 G2 rear angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/p650g2-05-lid.webp",
+        "thumb": "/img/p650g2-05-lid-600.webp",
+        "alt": {
+          "ar": "HP ProBook 650 G2 والغطاء مقفول",
+          "en": "HP ProBook 650 G2 lid closed"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/p650g2-06-side-left.webp",
+        "thumb": "/img/p650g2-06-side-left-600.webp",
+        "alt": {
+          "ar": "HP ProBook 650 G2 من الجنب الشمال",
+          "en": "HP ProBook 650 G2 left side"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/p650g2-07-side-right.webp",
+        "thumb": "/img/p650g2-07-side-right-600.webp",
+        "alt": {
+          "ar": "HP ProBook 650 G2 من الجنب اليمين",
+          "en": "HP ProBook 650 G2 right side"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/p650g2-08-closed-side.webp",
+        "thumb": "/img/p650g2-08-closed-side-600.webp",
+        "alt": {
+          "ar": "HP ProBook 650 G2 والغطاء مقفول من الجنب",
+          "en": "HP ProBook 650 G2 closed, side view"
+        },
+        "kind": "illustration"
+      },
+      {
         "src": "/img/probook-front.webp",
         "thumb": "/img/probook-front-600.webp",
         "alt": {
@@ -28,15 +100,6 @@
           "en": "HP ProBook 650 G2 with the lid closed, shop photo"
         },
         "kind": "unit"
-      },
-      {
-        "src": "/img/v2-hp-probook-650-g2-home-front.webp",
-        "thumb": "/img/v2-hp-probook-650-g2-home-front-600.webp",
-        "alt": {
-          "ar": "HP ProBook 650 G2 من الأمام، صورة تعريفية للموديل",
-          "en": "HP ProBook 650 G2, front view, model illustration"
-        },
-        "kind": "illustration"
       }
     ],
     "versions": [
@@ -1790,6 +1853,24 @@
     "screen": "0",
     "images": [
       {
+        "src": "/img/cougar-2082-black-double.webp",
+        "thumb": "/img/cougar-2082-black-double-600.webp",
+        "alt": {
+          "ar": "Double Controller Gamepad 2082 أسود، العلبة بذراعين",
+          "en": "Double Controller Gamepad 2082 in black, two controllers in the box"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/cougar-2082-black-detail.webp",
+        "thumb": "/img/cougar-2082-black-detail-600.webp",
+        "alt": {
+          "ar": "Double Controller Gamepad 2082 أسود، تفاصيل الذراع",
+          "en": "Double Controller Gamepad 2082 in black, controller detail"
+        },
+        "kind": "illustration"
+      },
+      {
         "src": "/img/cougar-2082-front.webp",
         "thumb": "/img/cougar-2082-front-600.webp",
         "alt": {
@@ -2152,6 +2233,381 @@
     "subcat": "gamepads"
   },
   {
+    "id": "cougar-2082-white",
+    "slug": "cougar-2082-white",
+    "published": true,
+    "category": "accessories",
+    "brand": "COUGAR EGY",
+    "name": "Double Controller Gamepad 2082 white",
+    "price": 450,
+    "cpuFamily": "-",
+    "cpu": "-",
+    "storage": "-",
+    "screen": "0",
+    "images": [
+      {
+        "src": "/img/cougar-2082-white-double.webp",
+        "thumb": "/img/cougar-2082-white-double-600.webp",
+        "alt": {
+          "ar": "Double Controller Gamepad 2082 أبيض، العلبة بذراعين",
+          "en": "Double Controller Gamepad 2082 in white, two controllers in the box"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/cougar-2082-white-detail.webp",
+        "thumb": "/img/cougar-2082-white-detail-600.webp",
+        "alt": {
+          "ar": "Double Controller Gamepad 2082 أبيض، تفاصيل الذراع",
+          "en": "Double Controller Gamepad 2082 in white, controller detail"
+        },
+        "kind": "illustration"
+      }
+    ],
+    "versions": [
+      {
+        "id": "white",
+        "ram": 0,
+        "gpu": "none",
+        "label": {
+          "ar": "أبيض",
+          "en": "White"
+        },
+        "sub": {
+          "ar": "",
+          "en": ""
+        },
+        "img": {
+          "src": "/img/cougar-2082-white-double.webp",
+          "thumb": "/img/cougar-2082-white-double-600.webp",
+          "alt": {
+            "ar": "Double Controller Gamepad 2082 أبيض",
+            "en": "Double Controller Gamepad 2082 in white"
+          }
+        },
+        "msg": {
+          "ar": "عايز أسأل عن Double Controller Gamepad 2082 من COUGAR EGY، اللون: أبيض",
+          "en": "Hi, I would like to ask about the COUGAR EGY Double Controller Gamepad 2082, colour: White"
+        }
+      }
+    ],
+    "chips": {
+      "ar": [
+        "USB",
+        "Dual analog sticks",
+        "ABXY",
+        "Vibration",
+        "2 لاعبين"
+      ],
+      "en": [
+        "USB",
+        "Dual analog sticks",
+        "ABXY",
+        "Vibration",
+        "Two players"
+      ]
+    },
+    "points": {
+      "ar": [
+        {
+          "i": "gamepad",
+          "t": "اتنين كنترولر في باقة واحدة"
+        },
+        {
+          "i": "check",
+          "t": "Dual analog sticks"
+        },
+        {
+          "i": "check",
+          "t": "ABXY وزراير كتف"
+        },
+        {
+          "i": "check",
+          "t": "اهتزاز"
+        },
+        {
+          "i": "laptop",
+          "t": "USB، للكمبيوتر واللابتوب"
+        }
+      ],
+      "en": [
+        {
+          "i": "gamepad",
+          "t": "Two controllers in one pack"
+        },
+        {
+          "i": "check",
+          "t": "Dual analog sticks"
+        },
+        {
+          "i": "check",
+          "t": "ABXY buttons and shoulder triggers"
+        },
+        {
+          "i": "check",
+          "t": "Vibration"
+        },
+        {
+          "i": "laptop",
+          "t": "USB, for a PC or laptop"
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": {
+          "ar": "Model",
+          "en": "Model"
+        },
+        "v": {
+          "ar": "2082",
+          "en": "2082"
+        }
+      },
+      {
+        "k": {
+          "ar": "الوصلة",
+          "en": "Connection"
+        },
+        "v": {
+          "ar": "USB",
+          "en": "USB"
+        }
+      },
+      {
+        "k": {
+          "ar": "العصايات",
+          "en": "Sticks"
+        },
+        "v": {
+          "ar": "Dual analog",
+          "en": "Dual analog"
+        }
+      },
+      {
+        "k": {
+          "ar": "الزراير",
+          "en": "Buttons"
+        },
+        "v": {
+          "ar": "ABXY وزراير كتف",
+          "en": "ABXY and shoulder triggers"
+        }
+      },
+      {
+        "k": {
+          "ar": "الاهتزاز",
+          "en": "Vibration"
+        },
+        "v": {
+          "ar": "أيوه",
+          "en": "Yes"
+        }
+      },
+      {
+        "k": {
+          "ar": "بيشتغل على",
+          "en": "Works with"
+        },
+        "v": {
+          "ar": "USB، كمبيوتر ولابتوب (Windows)",
+          "en": "USB, PC and laptop (Windows)"
+        }
+      },
+      {
+        "k": {
+          "ar": "الألوان",
+          "en": "Colours"
+        },
+        "v": {
+          "ar": "أبيض",
+          "en": "White"
+        }
+      }
+    ],
+    "title": {
+      "ar": "جيم باد Double Controller 2082 من COUGAR EGY، اللون أبيض",
+      "en": "Double Controller Gamepad 2082 by COUGAR EGY, white"
+    },
+    "short": {
+      "ar": "باقة فيها كنترولرين USB أبيض، Dual analog sticks وABXY واهتزاز، للكمبيوتر واللابتوب.",
+      "en": "Two white USB controllers in one pack, with dual analog sticks, ABXY buttons and vibration, for PC and laptop."
+    },
+    "long": {
+      "ar": [
+        {
+          "h": "الباقة",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "كنترولرين أبيض في باقة واحدة"
+            },
+            {
+              "i": "check",
+              "t": "Dual analog sticks"
+            },
+            {
+              "i": "check",
+              "t": "ABXY وزراير كتف"
+            },
+            {
+              "i": "check",
+              "t": "اهتزاز"
+            }
+          ]
+        },
+        {
+          "h": "بيشتغل على إيه",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "USB، للكمبيوتر واللابتوب (Windows)"
+            }
+          ]
+        },
+        {
+          "h": "السعر",
+          "items": [
+            {
+              "i": "chat",
+              "t": "450 ج.م، واطلبه على واتساب"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "h": "In the pack",
+          "items": [
+            {
+              "i": "gamepad",
+              "t": "Two white controllers in one pack"
+            },
+            {
+              "i": "check",
+              "t": "Dual analog sticks"
+            },
+            {
+              "i": "check",
+              "t": "ABXY buttons and shoulder triggers"
+            },
+            {
+              "i": "check",
+              "t": "Vibration"
+            }
+          ]
+        },
+        {
+          "h": "Works on",
+          "items": [
+            {
+              "i": "laptop",
+              "t": "USB, PC and laptop (Windows)"
+            }
+          ]
+        },
+        {
+          "h": "Price",
+          "items": [
+            {
+              "i": "chat",
+              "t": "EGP 450, order it on WhatsApp"
+            }
+          ]
+        }
+      ]
+    },
+    "seo": {
+      "ar": {
+        "title": "جيم باد Double Controller 2082 أبيض من COUGAR EGY | الصالح للكمبيوتر",
+        "desc": "Double Controller Gamepad 2082 من COUGAR EGY باللون الأبيض: كنترولرين USB في الباقة، Dual analog وABXY واهتزاز، للكمبيوتر واللابتوب. السعر 450 ج.م، اطلبه على واتساب."
+      },
+      "en": {
+        "title": "Double Controller Gamepad 2082 in white by COUGAR EGY | Al-Saleh Computer",
+        "desc": "COUGAR EGY Double Controller Gamepad 2082 in white: two USB controllers in the pack, dual analog sticks, ABXY buttons and vibration. EGP 450, order on WhatsApp."
+      }
+    },
+    "faq": [
+      {
+        "q": {
+          "ar": "السعر كام؟",
+          "en": "How much is it?"
+        },
+        "a": {
+          "ar": "450 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
+          "en": "EGP 450. Tap order on WhatsApp and the message reaches us with the device name."
+        }
+      },
+      {
+        "q": {
+          "ar": "ينفع نتقاسمها؟",
+          "en": "Can two people share it?"
+        },
+        "a": {
+          "ar": "أيوه، الباقة فيها كنترولرين.",
+          "en": "Yes, the pack has two controllers."
+        }
+      },
+      {
+        "q": {
+          "ar": "بيشتغل على الكونسول؟",
+          "en": "Does it work on a console?"
+        },
+        "a": {
+          "ar": "لأ، USB للكمبيوتر واللابتوب.",
+          "en": "No, USB for PC and laptop."
+        }
+      },
+      {
+        "q": {
+          "ar": "فيه ألوان تانية؟",
+          "en": "Are there other colours?"
+        },
+        "a": {
+          "ar": "الصفحة دي للأبيض بـ450 ج.م. الأسود بـ285 ج.م وله صفحة لوحده.",
+          "en": "This page is the white one at EGP 450. The black one is EGP 285 on its own page."
+        }
+      },
+      {
+        "q": {
+          "ar": "حالة الجهاز إيه؟",
+          "en": "What condition is it in?"
+        },
+        "a": {
+          "ar": "جديد.",
+          "en": "New."
+        }
+      },
+      {
+        "q": {
+          "ar": "مواصفات الجهاز إيه؟",
+          "en": "What are the specs?"
+        },
+        "a": {
+          "ar": "Model: 2082، الوصلة: USB، العصايات: Dual analog، الزراير: ABXY وزراير كتف",
+          "en": "Model: 2082, connection: USB, sticks: dual analog, buttons: ABXY and shoulder triggers"
+        }
+      },
+      {
+        "q": {
+          "ar": "إزاي أطلب؟",
+          "en": "How do I order?"
+        },
+        "a": {
+          "ar": "ابعتلنا على واتساب من الزرار، وقولنا اللي عايزه، ونكمل معاك.",
+          "en": "Message us on WhatsApp from the button, tell us what you want, and we take it from there."
+        }
+      }
+    ],
+    "optLabel": {
+      "ar": "اللون",
+      "en": "Colour"
+    },
+    "group": "wired",
+    "condition": "new",
+    "subcat": "gamepads"
+  },
+  {
     "id": "point-pt600d",
     "slug": "point-pt600d",
     "published": true,
@@ -2224,39 +2680,6 @@
             "Two vibration motors"
           ]
         }
-      },
-      {
-        "id": "white",
-        "ram": 0,
-        "gpu": "none",
-        "label": {
-          "ar": "أبيض",
-          "en": "White"
-        },
-        "sub": {
-          "ar": "COUGAR 2082",
-          "en": "COUGAR 2082"
-        },
-        "msg": {
-          "ar": "عايز أسأل عن USB Double Gamepad، الموديل: COUGAR 2082، اللون: أبيض",
-          "en": "Hi, I would like to ask about the USB Double Gamepad, model: COUGAR 2082, colour: White"
-        },
-        "chips": {
-          "ar": [
-            "USB",
-            "Dual analog sticks",
-            "ABXY",
-            "Vibration",
-            "2 لاعبين"
-          ],
-          "en": [
-            "USB",
-            "Dual analog sticks",
-            "ABXY",
-            "Vibration",
-            "Two players"
-          ]
-        }
       }
     ],
     "chips": {
@@ -2279,15 +2702,19 @@
       "ar": [
         {
           "i": "gamepad",
-          "t": "اتنين كنترولر USB في الباقة"
+          "t": "دراع USB سلكي من Point"
         },
         {
           "i": "check",
-          "t": "Dual analog sticks"
+          "t": "4 axis و12 زرار"
         },
         {
           "i": "check",
-          "t": "اهتزاز"
+          "t": "Analog و Digital بمؤشر LED"
+        },
+        {
+          "i": "check",
+          "t": "Turbo وD-pad بثمانية اتجاهات"
         },
         {
           "i": "laptop",
@@ -2297,19 +2724,23 @@
       "en": [
         {
           "i": "gamepad",
-          "t": "Two USB controllers in the pack"
+          "t": "Wired USB gamepad from Point"
         },
         {
           "i": "check",
-          "t": "Dual analog sticks"
+          "t": "4 axis and 12 buttons"
         },
         {
           "i": "check",
-          "t": "Vibration"
+          "t": "Analog and digital with an LED indicator"
+        },
+        {
+          "i": "check",
+          "t": "Turbo and an eight-way D-pad"
         },
         {
           "i": "laptop",
-          "t": "USB, for a PC or laptop"
+          "t": "USB, PC and laptop"
         }
       ]
     },
@@ -2320,8 +2751,8 @@
           "en": "Model"
         },
         "v": {
-          "ar": "Point PT-600D أو COUGAR 2082",
-          "en": "Point PT-600D or COUGAR 2082"
+          "ar": "Point PT-600D",
+          "en": "Point PT-600D"
         }
       },
       {
@@ -2330,18 +2761,8 @@
           "en": "Connection"
         },
         "v": {
-          "ar": "USB",
-          "en": "USB"
-        }
-      },
-      {
-        "k": {
-          "ar": "الباقة",
-          "en": "In the pack"
-        },
-        "v": {
-          "ar": "اتنين كنترولر",
-          "en": "Two controllers"
+          "ar": "USB سلكي",
+          "en": "USB, wired"
         }
       },
       {
@@ -2352,6 +2773,16 @@
         "v": {
           "ar": "Dual analog",
           "en": "Dual analog"
+        }
+      },
+      {
+        "k": {
+          "ar": "الزراير",
+          "en": "Buttons"
+        },
+        "v": {
+          "ar": "4 axis و12 زرار وD-pad",
+          "en": "4 axis, 12 buttons and a D-pad"
         }
       },
       {
@@ -2367,21 +2798,31 @@
       {
         "k": {
           "ar": "بيشتغل على",
-          "en": "Works with"
+          "en": "Works on"
         },
         "v": {
           "ar": "USB، كمبيوتر ولابتوب (Windows)",
           "en": "USB, PC and laptop (Windows)"
         }
+      },
+      {
+        "k": {
+          "ar": "الألوان",
+          "en": "Colours"
+        },
+        "v": {
+          "ar": "أزرق",
+          "en": "Blue"
+        }
       }
     ],
     "title": {
-      "ar": "اختار واحد: أزرق Point PT-600D أو أبيض COUGAR 2082. كل اختيار بـ450 ج.م.",
-      "en": "Choose one: blue Point PT-600D or white COUGAR 2082. Each option is EGP 450."
+      "ar": "جيم باد Point PT-600D سلكي USB، أزرق",
+      "en": "Point PT-600D wired USB gamepad, blue"
     },
     "short": {
-      "ar": "دراعين USB في الباقة، اختار أزرق Point PT-600D أو أبيض COUGAR 2082، كل اختيار 450 ج.م.",
-      "en": "Choose one: blue Point PT-600D or white COUGAR 2082. Each option is EGP 450."
+      "ar": "دراع USB سلكي أزرق من Point، بـ4 axis و12 زرار وTurbo واهتزاز، للكمبيوتر واللابتوب.",
+      "en": "A blue wired USB gamepad from Point, with 4 axis, 12 buttons, turbo and vibration, for PC and laptop."
     },
     "long": {
       "ar": [
@@ -2415,27 +2856,6 @@
           ]
         },
         {
-          "h": "أبيض · COUGAR 2082",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "COUGAR 2082 بوصلة USB"
-            },
-            {
-              "i": "check",
-              "t": "Dual analog sticks"
-            },
-            {
-              "i": "check",
-              "t": "ABXY وزراير كتف"
-            },
-            {
-              "i": "check",
-              "t": "اهتزاز"
-            }
-          ]
-        },
-        {
           "h": "بيشتغل على إيه",
           "items": [
             {
@@ -2449,7 +2869,7 @@
           "items": [
             {
               "i": "chat",
-              "t": "450 ج.م للاختيار الواحد، واطلبه على واتساب"
+              "t": "450 ج.م، واطلبه على واتساب"
             }
           ]
         }
@@ -2468,7 +2888,7 @@
             },
             {
               "i": "check",
-              "t": "Analog and digital mode with LED indicator"
+              "t": "Analog and digital with an LED indicator"
             },
             {
               "i": "check",
@@ -2476,7 +2896,7 @@
             },
             {
               "i": "check",
-              "t": "8-way direction pad"
+              "t": "Eight-way D-pad"
             },
             {
               "i": "check",
@@ -2485,28 +2905,7 @@
           ]
         },
         {
-          "h": "White · COUGAR 2082",
-          "items": [
-            {
-              "i": "gamepad",
-              "t": "COUGAR 2082 with a USB connection"
-            },
-            {
-              "i": "check",
-              "t": "Dual analog sticks"
-            },
-            {
-              "i": "check",
-              "t": "ABXY buttons and shoulder triggers"
-            },
-            {
-              "i": "check",
-              "t": "Vibration"
-            }
-          ]
-        },
-        {
-          "h": "What it works with",
+          "h": "Works on",
           "items": [
             {
               "i": "laptop",
@@ -2519,7 +2918,7 @@
           "items": [
             {
               "i": "chat",
-              "t": "EGP 450 per option, order it on WhatsApp"
+              "t": "EGP 450, order it on WhatsApp"
             }
           ]
         }
@@ -2527,12 +2926,12 @@
     },
     "seo": {
       "ar": {
-        "title": "جيم باد Point PT-600D سلكي USB | الصالح للكمبيوتر",
-        "desc": "دراعين USB في الباقة: اختار أزرق Point PT-600D بـ4 axis و12 زرار وTurbo، أو أبيض COUGAR 2082 بـABXY وزراير كتف. كل اختيار 450 ج.م، اطلبه على واتساب."
+        "title": "جيم باد Point PT-600D سلكي USB أزرق | الصالح للكمبيوتر",
+        "desc": "Point PT-600D أزرق بوصلة USB سلكي: 4 axis و12 زرار وTurbo وD-pad بثمانية اتجاهات و2 موتور اهتزاز، للكمبيوتر واللابتوب. السعر 450 ج.م، اطلبه على واتساب."
       },
       "en": {
-        "title": "Point PT-600D USB double gamepad | Al-Saleh Computer",
-        "desc": "Two USB controllers: blue Point PT-600D with 4 axis, 12 buttons and turbo, or white COUGAR 2082 with ABXY and shoulder buttons. EGP 450, order on WhatsApp."
+        "title": "Point PT-600D blue wired USB gamepad | Al-Saleh Computer",
+        "desc": "Blue Point PT-600D wired USB gamepad: 4 axis, 12 buttons, turbo, an eight-way D-pad and two vibration motors, for PC and laptop. EGP 450, order on WhatsApp."
       }
     },
     "faq": [
@@ -2542,28 +2941,8 @@
           "en": "How much is it?"
         },
         "a": {
-          "ar": "450 ج.م للاختيار الواحد، أزرق Point PT-600D أو أبيض COUGAR 2082. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها الموديل واللون.",
-          "en": "EGP 450 for either option, blue Point PT-600D or white COUGAR 2082. Tap order on WhatsApp and the message reaches us with the model and colour."
-        }
-      },
-      {
-        "q": {
-          "ar": "باخد الاتنين؟",
-          "en": "Do I get both controllers?"
-        },
-        "a": {
-          "ar": "لأ، بتختار واحد: أزرق Point PT-600D أو أبيض COUGAR 2082. كل اختيار بـ450 ج.م.",
-          "en": "No. You choose one option, blue Point PT-600D or white COUGAR 2082. Each is EGP 450."
-        }
-      },
-      {
-        "q": {
-          "ar": "الفرق بين الاختيارين إيه؟",
-          "en": "What is the difference between the two options?"
-        },
-        "a": {
-          "ar": "الاتنين USB وبيشتغلوا على الكمبيوتر واللابتوب وفيهم اهتزاز. الأزرق Point PT-600D فيه 4 axis و12 زرار وTurbo، والأبيض COUGAR 2082 فيه ABXY وزراير كتف.",
-          "en": "Both are USB, work on a PC or laptop and have vibration. The blue Point PT-600D has 4 axis, 12 buttons and turbo; the white COUGAR 2082 has ABXY buttons and shoulder triggers."
+          "ar": "450 ج.م. دوس اطلب على واتساب والرسالة بتوصلنا ومعاها اسم الجهاز.",
+          "en": "EGP 450. Tap order on WhatsApp and the message reaches us with the device name."
         }
       },
       {
@@ -2573,7 +2952,7 @@
         },
         "a": {
           "ar": "لأ، USB للكمبيوتر واللابتوب.",
-          "en": "No, it is USB for a PC or laptop."
+          "en": "No, USB for PC and laptop."
         }
       },
       {
@@ -2592,8 +2971,8 @@
           "en": "What are the specs?"
         },
         "a": {
-          "ar": "Model: Point PT-600D أو COUGAR 2082، الوصلة: USB، الباقة: اتنين كنترولر، العصايات: Dual analog",
-          "en": "Model: Point PT-600D or COUGAR 2082, Connection: USB, In the pack: Two controllers, Sticks: Dual analog"
+          "ar": "Model: Point PT-600D، الوصلة: USB سلكي، العصايات: Dual analog، الزراير: 4 axis و12 زرار وD-pad",
+          "en": "Model: Point PT-600D, connection: USB wired, sticks: dual analog, buttons: 4 axis, 12 buttons and a D-pad"
         }
       },
       {
@@ -4862,13 +5241,49 @@
     "screen": "14",
     "images": [
       {
-        "src": "/img/probook-645-g1-front.webp",
-        "thumb": "/img/probook-645-g1-front-600.webp",
+        "src": "/img/p645g1-01-home-front.webp",
+        "thumb": "/img/p645g1-01-home-front-600.webp",
         "alt": {
-          "ar": "لابتوب HP ProBook 645 G1",
-          "en": "HP ProBook 645 G1 laptop"
+          "ar": "HP ProBook 645 G1 من الأمام، صورة الموديل",
+          "en": "HP ProBook 645 G1 front view, model image"
         },
-        "kind": "unit"
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/p645g1-02-left-angle.webp",
+        "thumb": "/img/p645g1-02-left-angle-600.webp",
+        "alt": {
+          "ar": "HP ProBook 645 G1 من زاوية على الشمال",
+          "en": "HP ProBook 645 G1 left angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/p645g1-03-right-angle.webp",
+        "thumb": "/img/p645g1-03-right-angle-600.webp",
+        "alt": {
+          "ar": "HP ProBook 645 G1 من زاوية على اليمين",
+          "en": "HP ProBook 645 G1 right angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/p645g1-04-back-angle.webp",
+        "thumb": "/img/p645g1-04-back-angle-600.webp",
+        "alt": {
+          "ar": "HP ProBook 645 G1 من الخلف بزاوية",
+          "en": "HP ProBook 645 G1 rear angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/p645g1-05-lid.webp",
+        "thumb": "/img/p645g1-05-lid-600.webp",
+        "alt": {
+          "ar": "HP ProBook 645 G1 والغطاء مقفول",
+          "en": "HP ProBook 645 G1 lid closed"
+        },
+        "kind": "illustration"
       }
     ],
     "versions": [
@@ -5832,13 +6247,67 @@
     "screen": "",
     "images": [
       {
-        "src": "/img/zbook-studio-g5-screen.webp",
-        "thumb": "/img/zbook-studio-g5-screen-600.webp",
+        "src": "/img/zbook-g5-01-home-front.webp",
+        "thumb": "/img/zbook-g5-01-home-front-600.webp",
         "alt": {
-          "ar": "لابتوب HP ZBook Studio G5 مفتوح وشاشة الدخول ظاهرة",
-          "en": "HP ZBook Studio G5 open showing the sign-in screen"
+          "ar": "HP ZBook Studio G5 من الأمام، صورة الموديل",
+          "en": "HP ZBook Studio G5 front view, model image"
         },
-        "kind": "unit"
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/zbook-g5-02-left-angle.webp",
+        "thumb": "/img/zbook-g5-02-left-angle-600.webp",
+        "alt": {
+          "ar": "HP ZBook Studio G5 من زاوية على الشمال",
+          "en": "HP ZBook Studio G5 left angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/zbook-g5-03-right-angle.webp",
+        "thumb": "/img/zbook-g5-03-right-angle-600.webp",
+        "alt": {
+          "ar": "HP ZBook Studio G5 من زاوية على اليمين",
+          "en": "HP ZBook Studio G5 right angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/zbook-g5-04-back-angle.webp",
+        "thumb": "/img/zbook-g5-04-back-angle-600.webp",
+        "alt": {
+          "ar": "HP ZBook Studio G5 من الخلف بزاوية",
+          "en": "HP ZBook Studio G5 rear angle"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/zbook-g5-05-back-angle-other.webp",
+        "thumb": "/img/zbook-g5-05-back-angle-other-600.webp",
+        "alt": {
+          "ar": "HP ZBook Studio G5 من الخلف من ناحية تانية",
+          "en": "HP ZBook Studio G5 rear angle, other side"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/zbook-g5-06-closed-side.webp",
+        "thumb": "/img/zbook-g5-06-closed-side-600.webp",
+        "alt": {
+          "ar": "HP ZBook Studio G5 والغطاء مقفول من الجنب",
+          "en": "HP ZBook Studio G5 closed, side view"
+        },
+        "kind": "illustration"
+      },
+      {
+        "src": "/img/zbook-g5-07-lid.webp",
+        "thumb": "/img/zbook-g5-07-lid-600.webp",
+        "alt": {
+          "ar": "HP ZBook Studio G5 والغطاء مقفول",
+          "en": "HP ZBook Studio G5 lid closed"
+        },
+        "kind": "illustration"
       },
       {
         "src": "/img/zbook-studio-g5-open.webp",
