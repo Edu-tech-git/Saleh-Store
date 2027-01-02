@@ -21,6 +21,7 @@
   var mailLink = form.querySelector('[data-mf-mail]');
   var sentBtn = form.querySelector('[data-mf-sent]');
   var doneEl = form.querySelector('[data-mf-done]');
+  var newBtn = form.querySelector('[data-mf-new]');
   var errs = {
     customer: d.getElementById('mf-customer-e'),
     type: d.getElementById('mf-type-e'),
@@ -167,6 +168,7 @@
     prepared = { kind: kind, text: text };
     form.setAttribute('data-mf-last-' + kind, url);
     sentBtn.disabled = false;
+    if (newBtn) newBtn.hidden = false;
     showStatus((en ? 'Draft prepared. Send it in your app. Reference: ' : 'الرسالة جاهزة للإرسال من التطبيق. الرقم المرجعي: ') + ref);
     return url;
   }
@@ -193,6 +195,39 @@
     el.addEventListener('input', changed);
     el.addEventListener('change', changed);
   });
+
+  // Starting a second request is a deliberate act, not a side effect of editing a field. The first
+  // press arms it, the second one clears everything: fields, reference, Cairo date and the draft.
+  var armed = 0;
+  function disarm() {
+    armed = 0;
+    if (!newBtn) return;
+    newBtn.textContent = newBtn.getAttribute('data-label');
+    newBtn.classList.remove('is-armed');
+  }
+  if (newBtn) {
+    newBtn.addEventListener('click', function () {
+      if (!armed) {
+        armed = setTimeout(disarm, 5000);
+        newBtn.textContent = newBtn.getAttribute('data-confirm-label');
+        newBtn.classList.add('is-armed');
+        return;
+      }
+      clearTimeout(armed);
+      disarm();
+      [customerEl, brandEl, modelEl, faultEl, contactEl].forEach(function (el) { if (el) el.value = ''; });
+      if (chanEl) chanEl.value = chanEl.options && chanEl.options.length ? chanEl.options[0].value : '';
+      if (typeEl) typeEl.value = '';
+      internalId = null; refDate = null; prepared = null;
+      Object.keys(errs).forEach(function (k) { setErr(k, ''); });
+      doneEl.hidden = true; doneEl.textContent = '';
+      clearDraft();
+      updateInputMode();
+      newBtn.hidden = true;
+      showStatus(en ? 'The form is clear. The new request gets its own staff reference inside the message.' : 'الفورم اتفضى. الطلب الجديد بياخد رقمه الداخلي الخاص في الرسالة.');
+      if (customerEl) customerEl.focus();
+    });
+  }
 
   sentBtn.addEventListener('click', function () {
     if (!prepared || !validate() || prepared.text !== message()) {

@@ -1194,6 +1194,7 @@ ${box('mf-contact', f.contact, `<input id="mf-contact" name="mf-contact" type="t
 <p class="mf-honest">${esc(f.honest)}</p>
 <div class="mf-sent"><span>${esc(f.askSent)}</span><button type="button" class="btn btn-more mf-sent-btn" data-mf-sent disabled>${esc(f.sent)}</button></div>
 <p class="mf-done" data-mf-done role="status" aria-live="polite" hidden></p>
+<p class="mf-new-row"><button type="button" class="btn btn-more mf-new" data-mf-new data-label="${esc(f.newReq)}" data-confirm-label="${esc(f.newConfirm)}" hidden>${esc(f.newReq)}</button></p>
 </form>
 </section>`;
   return body;
