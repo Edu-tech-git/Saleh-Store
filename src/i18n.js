@@ -110,7 +110,7 @@ const T = {
     },
     fb: {
       open: 'رأيك يهمنا', title: 'رأيك يهمنا', lead: 'تقييمك بيساعدنا نصلح اللي محتاج تصليح. الرسالة بتتجهز هنا وتتبعت من بريدك انت.',
-      rate: 'تقييمك من 1 لـ5', rate5: 'ممتاز', rate1: 'ضعيف',
+      rate: 'تقييمك من 1 لـ5', rate5: 'ممتاز', rate1: 'ضعيف', rateOf: 'من 5',
       comment: 'اكتبلنا رأيك', commentPh: 'إيه اللي عجبك، وإيه اللي محتاج يتحسن؟',
       name: 'الاسم (اختياري)', contact: 'وسيلة تواصل (اختياري)', contactPh: 'تليفون أو إيميل',
       kind: 'رأيك بخصوص', sale: 'بيع', service: 'صيانة',
@@ -332,7 +332,7 @@ const T = {
     },
     fb: {
       open: 'Your opinion matters', title: 'Your opinion matters', lead: 'What you tell us is what we fix. The message is written here and sent from your own mail app.',
-      rate: 'Your rating, 1 to 5', rate5: 'Excellent', rate1: 'Poor',
+      rate: 'Your rating, 1 to 5', rate5: 'Excellent', rate1: 'Poor', rateOf: 'out of 5',
       comment: 'Tell us what you think', commentPh: 'What worked, and what should be better?',
       name: 'Name (optional)', contact: 'How to reach you (optional)', contactPh: 'Phone or email',
       kind: 'This is about', sale: 'Sales', service: 'Repair',

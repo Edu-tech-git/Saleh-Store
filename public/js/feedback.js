@@ -12,16 +12,33 @@
     : { subj: 'رأي من الموقع', rate: 'التقييم', comment: 'التعليق', name: 'الاسم', contact: 'التواصل', kind: 'بخصوص', sale: 'بيع', service: 'صيانة', need: 'اكتب رأيك الأول، وبعدها ابعت.', opened: 'الرسالة اتجهزت في برنامج البريد عندك. دوس إرسال من هناك.', none: '-' };
   var last = null;
 
+  // Everything behind the dialog is taken out of the page while it is open, so a keyboard or a screen
+  // reader cannot wander into the footer underneath it.
+  function behind(on) {
+    var kids = d.body ? d.body.children : [];
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el === box || /^(SCRIPT|STYLE|LINK)$/.test(el.tagName)) continue;
+      if (on) el.setAttribute('inert', '');
+      else el.removeAttribute('inert');
+    }
+  }
+  function focusables() {
+    return [].slice.call(box.querySelectorAll('button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (el) { return !el.disabled && !el.hidden && el.offsetWidth > 0; });
+  }
   function open(e) {
     last = e && e.currentTarget ? e.currentTarget : d.activeElement;
     box.hidden = false;
     d.documentElement.classList.add('fb-open');
+    behind(true);
     var first = box.querySelector('textarea, input, button');
     if (first) first.focus();
   }
   function close() {
     box.hidden = true;
     d.documentElement.classList.remove('fb-open');
+    behind(false);
     if (last && last.focus) last.focus();
   }
   d.querySelectorAll('[data-fb-open]').forEach(function (b) { b.addEventListener('click', open); });
@@ -29,8 +46,15 @@
     if (e.target.closest('[data-fb-close]') || e.target === box) close();
   });
   d.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || box.hidden) return;
-    close();
+    if (box.hidden) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    // Tab and Shift+Tab cycle inside the dialog instead of walking out into the page behind it.
+    var list = focusables();
+    if (!list.length) return;
+    var first = list[0], lastEl = list[list.length - 1], at = d.activeElement;
+    if (e.shiftKey && (at === first || !box.contains(at))) { e.preventDefault(); lastEl.focus(); }
+    else if (!e.shiftKey && (at === lastEl || !box.contains(at))) { e.preventDefault(); first.focus(); }
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();

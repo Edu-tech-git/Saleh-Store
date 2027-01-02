@@ -258,7 +258,9 @@ function footer(ctx) {
 // "sent" message is shown, because the site cannot know whether the mail app actually sent anything.
 function feedback(ctx) {
   const f = ctx.t.fb, to = (ctx.site.feedbackEmail || '').trim();
-  const star = n => `<label class="fb-rate-i"><input type="radio" name="fb-rating" value="${n}"${n === 5 ? ' checked' : ''}><span aria-hidden="true">${n}</span><em>${n === 5 ? f.rate5 : (n === 1 ? f.rate1 : '')}</em></label>`;
+  // Every star needs its own name: the digit is decorative, and only 1 and 5 had a word, so 2, 3 and 4
+  // arrived at a screen reader unnamed.
+  const star = n => `<label class="fb-rate-i"><input type="radio" name="fb-rating" value="${n}"${n === 5 ? ' checked' : ''} aria-label="${n} ${esc(f.rateOf)}${n === 5 ? ' — ' + esc(f.rate5) : (n === 1 ? ' — ' + esc(f.rate1) : '')}"><span aria-hidden="true">${n}</span><em>${n === 5 ? f.rate5 : (n === 1 ? f.rate1 : '')}</em></label>`;
   return `<div class="fbm" id="fb" role="dialog" aria-modal="true" aria-labelledby="fb-h" hidden data-fb-to="${esc(to)}">
 <div class="fb-panel">
 <button class="fb-x" type="button" data-fb-close aria-label="${esc(f.cancel)}">${I.x}</button>
