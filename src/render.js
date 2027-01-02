@@ -1109,7 +1109,9 @@ ${readBlock(ctx, p)}</div>
       const one = {
         '@type': 'Product',
         name: `${p.name} — ${ctx.pick(v.label)}`,
-        brand: { '@type': 'Brand', name: p.brand },
+        // The merged page holds two models under one roof, so a variant names its own maker rather
+        // than repeating "Point · COUGAR" on both.
+        brand: { '@type': 'Brand', name: (v.sub && ctx.pick(v.sub).trim().split(' ')[0]) || p.brand },
         sku: p.id + '-' + v.id
       };
       if (kind === 'color') one.color = ctx.pick(v.label); else one.model = ctx.pick(v.label);
@@ -1148,7 +1150,7 @@ ${readBlock(ctx, p)}</div>
   const ld = [orgLd(ctx), siteLd(ctx), productLd,
     crumbsLd(ctx, [{ name: tp.home, path: '/' }, { name: tp.products, path: '/products' }, { name: t.cats[p.category], path: '/' + p.category }, { name: p.name, path: '/product/' + p.slug }]),
     ...(p.faq.length ? [faqLd(ctx, p.faq, p)] : [])];
-  return layout(ctx, { title: fillPrice(ctx, seo.title, p) || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: fillPrice(ctx, seo.desc, p) || clip(fillPrice(ctx, ctx.pick(p.short), p), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', explore: !!(p.explore && p.explore.enabled), probookPicker: useProbookPicker, cougarGallery: gallerySync, exploded: !!(p.exploded && p.exploded.enabled && p.exploded.image), image: p.images.length ? p.images[0].src : undefined, ld }, body);
+  return layout(ctx, { title: fillPrice(ctx, seo.title, p) || `${ctx.pick(p.title)} | ${ctx.pick(ctx.site.name)}`, desc: fillPrice(ctx, seo.desc, p) || clip(fillPrice(ctx, ctx.pick(p.short), p), 158), ogType: 'product', path: '/product/' + p.slug, cur: 'products', script: '/js/product.js', explore: !!(p.explore && p.explore.enabled), probookPicker: useProbookPicker, cougarGallery: gallerySync, exploded: !!(p.exploded && p.exploded.enabled && p.exploded.image), image: p.shareImage || (p.images.length ? p.images[0].src : undefined), ld }, body);
 }
 
 // ----- lightweight maintenance request form -----
